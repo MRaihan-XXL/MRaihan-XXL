@@ -1,57 +1,121 @@
-<h1 align="center">Hey <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" height="30px" width="30px"> I'm Rey</h1>
+<p align="center">
+  <img src="assets/header-ssb.svg" alt="Rey — Super Saiyan Blue form header" width="100%" />
+</p>
 
-<img src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Banner" width="100%" />
+<p align="center">
+  <img src="https://img.shields.io/github/repos/MRaihan-XXL?style=flat-square&label=repos&color=1f6feb&labelColor=161b22" alt="Repositories" />
+  <img src="https://img.shields.io/github/followers/MRaihan-XXL?style=flat-square&label=followers&color=1f6feb&labelColor=161b22" alt="Followers" />
+  <img src="https://img.shields.io/github/last-commit/MRaihan-XXL?style=flat-square&label=last%20commit&color=58a6ff&labelColor=161b22" alt="Last commit" />
+  <img src="https://komarev.com/ghpvc/?username=MRaihan-XXL&color=1f6feb" alt="Profile views" />
+</p>
 
 ## 📌 About Me
-- 💡 <em>✏️ A sentence about you and what you do.</em>
 
-## 📊 GitHub Stats & Trophies
+- 🎓 College student — embedded systems & web development (Arduino/IoT labs, PHP web apps, Python scripts)
+- 🛠️ Building [all-in-one](https://github.com/MRaihan-XXL/all-in-one) — `aio`, one command that wires 8 AI coding agents to one shared context
+- 📚 Author of [PHP-Collection-Framework](https://github.com/MRaihan-XXL/PHP-Collection-Framework) — my own PHP collection library
+- 🐉 Dragon Ball fan since forever — this profile runs on **Super Saiyan Blue** (the blue matches GitHub's accent color — deliberate, not a coincidence)
+- ⚡ Power level: still rising
+
+## 🔄 Live Stats
+
+> Every widget below fetches fresh data when the page loads — **new repos, commits, and streaks show up automatically. No manual edits, ever.**
+
 <p align="center">
-  <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=mraihan-xxl"><img src="https://www.gitskins.com/api/section/stats?username=mraihan-xxl&theme=github-dark&mode=dark" alt="mraihan-xxl's GitHub Stats" width="49%" /></a>
-  <img src="https://streak-stats.demolab.com/?user=mraihan-xxl&theme=nightowl&hide_border=true&cache_seconds=86400" alt="mraihan-xxl's GitHub Streak" width="49%" />
+  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=MRaihan-XXL&show_icons=true&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9&ring_color=1f6feb&include_all_commits=true" alt="GitHub stats" />
+  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MRaihan-XXL&layout=compact&langs_count=8&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9" alt="Top languages" />
 </p>
 
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/stack?username=mraihan-xxl&theme=github-dark&mode=dark" alt="Top Languages" />
+  <img src="https://streak-stats.demolab.com/?user=MRaihan-XXL&hide_border=true&background=0d1117&border=1f6feb&fire=58a6ff&ring=1f6feb&currStreakNum=c9d1d9&sideNums=79c0ff&currStreakLabel=79c0ff&sideLabels=8b949e&dates=484f58" alt="GitHub streak" />
 </p>
+
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/stats?username=mraihan-xxl&theme=github-dark&mode=dark" alt="Rey's GitHub Trophies" />
+  <img src="https://ghchart.rshah.org/1f6feb/MRaihan-XXL" alt="Contribution chart, last year" />
 </p>
+
 <p align="center">
-  <img height="280em" src="https://www.gitskins.com/api/section/heatmap?username=mraihan-xxl&theme=github-dark&mode=dark" alt="mraihan-xxl's Activity Graph" />
+  <img height="70" src="https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png" alt="Pull Shark achievement" />
+  <img height="70" src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" alt="YOLO achievement" />
+  <img height="70" src="https://github.githubassets.com/assets/quickdraw-default-39c6aec8ff89.png" alt="Quickdraw achievement" />
 </p>
 
-## 🛠️ Languages & Tools
+## ⏰ Push Hours — last 90 days (WIB)
 
-> ## Programming Languages
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" alt="PHP" width="48" height="48" style="margin: 4px;" /></p>
+<img src="assets/work-hours.svg" width="100%" alt="Push activity heatmap by hour and weekday, WIB timezone" />
 
-> ## Frontend
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" width="48" height="48" style="margin: 4px;" /> <img src="https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" alt="Next.js" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="Tailwind CSS" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain.svg" alt="Bootstrap" width="48" height="48" style="margin: 4px;" /></p>
+<sub>Regenerated automatically every 6 hours by GitHub Actions from your public push timestamps — peak hour and totals are computed live.</sub>
 
-> ## Backend
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg" alt="Express.js" width="48" height="48" style="margin: 4px;" /></p>
+## 📦 Repos — live feed
 
-> ## Database
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="MySQL" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" alt="Redis" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/sqlite/sqlite-icon.svg" alt="SQLite" width="48" height="48" style="margin: 4px;" /></p>
+<img src="assets/live-repos.svg" width="100%" alt="Recently updated repositories, auto-refreshed" />
 
-> ## DevOps & Cloud
-<p align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/kubernetes/kubernetes-icon.svg" alt="Kubernetes" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg" alt="AWS" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" alt="Google Cloud" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/microsoft_azure/microsoft_azure-icon.svg" alt="Azure" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/jenkins/jenkins-icon.svg" alt="Jenkins" width="48" height="48" style="margin: 4px;" /></p>
+<sub>Same auto job: create or push a repo and it lands here within 6 hours. <a href="https://github.com/MRaihan-XXL?tab=repositories">See all repositories →</a></sub>
 
-> ## Tools
-<p align="center"><img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" alt="VS Code" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="Figma" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg" alt="Postman" width="48" height="48" style="margin: 4px;" /> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/webpack/webpack-original.svg" alt="Webpack" width="48" height="48" style="margin: 4px;" /> <img src="https://www.vectorlogo.zone/logos/vitejsdev/vitejsdev-icon.svg" alt="Vite" width="48" height="48" style="margin: 4px;" /></p>
+## 🛠️ Real Stack
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" width="44" height="44" alt="PHP" style="margin:4px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="44" height="44" alt="JavaScript" style="margin:4px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" width="44" height="44" alt="Python" style="margin:4px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" width="44" height="44" alt="C++" style="margin:4px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" width="44" height="44" alt="HTML5" style="margin:4px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" width="44" height="44" alt="CSS3" style="margin:4px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" width="44" height="44" alt="Docker" style="margin:4px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/arduino/arduino-original.svg" width="44" height="44" alt="Arduino" style="margin:4px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" width="44" height="44" alt="Git" style="margin:4px;" />
+  <img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" width="44" height="44" alt="VS Code" style="margin:4px;" />
+</p>
+
+<sub>PHP · JavaScript · Python · C++ · HTML/CSS · Docker · Arduino · Git · VS Code — the stack actually visible across the repositories below.</sub>
+
+## 🚀 Featured Work
+
+### 🤖 [all-in-one](https://github.com/MRaihan-XXL/all-in-one)
+> `aio` — one command wires **8 AI coding agents** to one shared context; live GitHub/npm/crates search on every prompt · JavaScript · GPL-3.0
+
+### 📚 [PHP-Collection-Framework](https://github.com/MRaihan-XXL/PHP-Collection-Framework)
+> My own PHP collection/library framework · PHP
+
+### 💹 [invest-nyawit](https://github.com/MRaihan-XXL/invest-nyawit)
+> Investment tool · Python
+
+### 🏭 [automated-sorting-conveyor](https://github.com/MRaihan-XXL/automated-sorting-conveyor)
+> Automated sorting conveyor project · HTML
+
+### 📡 [H1H024056_Praktikum_IoT](https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT)
+> IoT practicum — sensors & Arduino · C++
+
+<sub>…and the rest live in <a href="https://github.com/MRaihan-XXL?tab=repositories">repositories →</a></sub>
+
+## 🐉 Dragon Ball Corner
+
+<p align="center">
+  <img src="assets/dragon-ball.svg" width="170" alt="Four-star Dragon Ball floating in 3D style" />
+</p>
+
+> **"It's over 9000!"** — every time GitHub Actions refreshes the cards above.<br/>
+> Form chosen: **Super Saiyan Blue** — because the blue matches GitHub's theme. Fans know. 😉
+
+<sub>Canon: grayscale manga avatar + blue ki = GitHub dark background + accent blue. It all connects.</sub>
 
 ## 🔗 Connect with Me
-<p align="center"><a href="https://www.linkedin.com/in/your-handle" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/LinkedIN.svg" alt="LinkedIN" width="40" height="40" style="margin: 0 8px;"/></a> <a href="mailto:you@example.com" target="_blank"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/Gmail.svg" alt="Gmail" width="40" height="40" style="margin: 0 8px;"/></a></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://www.gitskins.com/api/section/heatmap?username=mraihan-xxl&theme=github-dark&mode=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/heatmap?username=mraihan-xxl&theme=github-dark&mode=dark" />
-  <img alt="github-snake" src="https://www.gitskins.com/api/section/heatmap?username=mraihan-xxl&theme=github-dark&mode=dark" />
-</picture>
+<p align="center">
+  <a href="https://www.linkedin.com/in/muhammad-raihan-izzuddin-ismadi-42896a306/"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/LinkedIN.svg" width="40" height="40" alt="LinkedIn" /></a>
+  <a href="mailto:m.raihan.izudin@gmail.com"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/Gmail.svg" width="40" height="40" alt="Gmail" /></a>
+</p>
 
-<div align="center">
-  <!---->
-</div>
+<details>
+<summary>⚙️ How the "live" part works</summary>
 
-<p align="center"><sub>Rey · <a href="https://www.gitskins.com/readme-generator?template=community-creative-dev-rt3x">creative dev</a> template by <a href="https://www.gitskins.com/creators/himanshu201031">@himanshu201031</a> · generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=mraihan-xxl">GitSkins</a></sub></p>
+1. **On every page view** — stats, top languages, streak, and the contribution chart render fresh from their APIs (short server-side cache).
+2. **Every 6 hours** — GitHub Actions (`.github/workflows/live-profile.yml`) runs `.github/scripts/render_live.py`, which pulls your public events + repos from the GitHub API and regenerates `assets/work-hours.svg` and `assets/live-repos.svg`, committing only when something changed.
+3. **Badges** (repos / followers / last commit / profile views) refresh via shields.io and komarev on each load.
+
+Everything above uses the public API — no personal token stored anywhere.
+</details>
+
+---
+
+<p align="center"><sub>Made with 💙 and Super Saiyan Blue · data syncs itself · © Rey MRaihan-XXL</sub></p>

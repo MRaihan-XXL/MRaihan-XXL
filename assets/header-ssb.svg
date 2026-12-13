@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Rey — Super Saiyan Blue form header">
+  <defs>
+    <radialGradient id="glowRad" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1f6feb" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#1f6feb" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#1f6feb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="textGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7f3ff"/>
+      <stop offset="45%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#1f6feb"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" dur="3.6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1f6feb" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#58a6ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#1f6feb" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ballGrad" cx="38%" cy="32%" r="75%">
+      <stop offset="0%" stop-color="#ffe2a8"/>
+      <stop offset="35%" stop-color="#ffb43d"/>
+      <stop offset="72%" stop-color="#f0883e"/>
+      <stop offset="100%" stop-color="#9a4a12"/>
+    </radialGradient>
+    <pattern id="halftone" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#58a6ff" opacity="0.14"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <g id="star5">
+      <polygon points="0,-11 2.7,-3.72 10.46,-3.4 4.38,1.42 6.47,8.9 0,4.6 -6.47,8.9 -4.38,1.42 -10.46,-3.4 -2.7,-3.72" fill="#e5484d"/>
+    </g>
+    <g id="spark">
+      <path d="M0,-7 L1.7,-1.7 L7,0 L1.7,1.7 L0,7 L-1.7,1.7 L-7,0 L-1.7,-1.7 Z" fill="#9ecbff"/>
+    </g>
+    <g id="ball4">
+      <circle r="52" fill="url(#ballGrad)"/>
+      <ellipse cx="-14" cy="-18" rx="22" ry="13" fill="#ffffff" opacity="0.5" filter="url(#soft)"/>
+      <ellipse cx="16" cy="26" rx="30" ry="16" fill="#5b2508" opacity="0.35" filter="url(#soft)"/>
+      <use href="#star5" x="0" y="-24"/>
+      <use href="#star5" x="-24" y="4"/>
+      <use href="#star5" x="24" y="4"/>
+      <use href="#star5" x="0" y="28"/>
+      <circle r="52" fill="none" stroke="#ffd9a0" stroke-opacity="0.55" stroke-width="2"/>
+    </g>
+    <style><![CDATA[
+      @keyframes rise { 0% { transform: translateY(40px); opacity: 0; } 12% { opacity: 0.95; } 100% { transform: translateY(-380px); opacity: 0; } }
+      .particle { animation: rise linear infinite; }
+      @keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+      .spark { animation: twinkle ease-in-out infinite; }
+      @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+      .bobber { animation: bob 3.4s ease-in-out infinite; }
+      .bobber2 { animation: bob 3.4s ease-in-out infinite; animation-delay: -1.7s; }
+      @keyframes flick { 0%, 100% { opacity: 0.95; } 40% { opacity: 0.25; } 45% { opacity: 1; } 68% { opacity: 0.35; } 74% { opacity: 0.9; } }
+      .bolt { animation: flick 2.7s linear infinite; }
+      @keyframes breathe { 0%, 100% { opacity: 0.20; } 50% { opacity: 0.42; } }
+      .aura { animation: breathe 3s ease-in-out infinite; }
+    ]]></style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="360" rx="20" fill="#0d1117"/>
+  <rect x="0" y="0" width="1200" height="360" rx="20" fill="url(#halftone)"/>
+  <ellipse cx="600" cy="165" rx="560" ry="215" fill="url(#glowRad)"/>
+
+  <!-- rising ki aura flames behind the name -->
+  <g class="aura">
+    <path d="M430,320 C450,240 470,250 480,170 C495,240 520,250 535,320 Z" fill="#1f6feb" opacity="0.30"/>
+    <path d="M545,325 C565,220 585,230 600,120 C618,230 640,225 660,325 Z" fill="#58a6ff" opacity="0.26"/>
+    <path d="M675,320 C692,250 715,245 728,180 C742,245 762,252 780,320 Z" fill="#1f6feb" opacity="0.30"/>
+  </g>
+
+  <!-- ki particles -->
+  <g fill="#79c0ff">
+    <circle class="particle" cx="180" cy="330" r="3.5" style="animation-duration:7s;animation-delay:-2s"/>
+    <circle class="particle" cx="260" cy="350" r="2.5" style="animation-duration:9s;animation-delay:-5s"/>
+    <circle class="particle" cx="330" cy="340" r="3" style="animation-duration:8s;animation-delay:-1s"/>
+    <circle class="particle" cx="430" cy="355" r="2.5" style="animation-duration:6.5s;animation-delay:-4s"/>
+    <circle class="particle" cx="520" cy="345" r="3.5" style="animation-duration:8.5s;animation-delay:-6s"/>
+    <circle class="particle" cx="610" cy="352" r="2.5" style="animation-duration:7.5s;animation-delay:-3s"/>
+    <circle class="particle" cx="700" cy="342" r="3" style="animation-duration:9.5s;animation-delay:-7s"/>
+    <circle class="particle" cx="790" cy="355" r="2.5" style="animation-duration:6.8s;animation-delay:-2.5s"/>
+    <circle class="particle" cx="870" cy="338" r="3.5" style="animation-duration:8.2s;animation-delay:-5.5s"/>
+    <circle class="particle" cx="950" cy="350" r="2.5" style="animation-duration:7.2s;animation-delay:-1.5s"/>
+    <circle class="particle" cx="1030" cy="345" r="3" style="animation-duration:9.2s;animation-delay:-4.5s"/>
+    <circle class="particle" cx="1110" cy="352" r="2.5" style="animation-duration:6.4s;animation-delay:-6.5s"/>
+  </g>
+
+  <!-- twinkling sparks -->
+  <g>
+    <use class="spark" href="#spark" x="120" y="80" style="animation-delay:0s"/>
+    <use class="spark" href="#spark" x="320" y="60" style="animation-delay:-1.2s"/>
+    <use class="spark" href="#spark" x="500" y="48" style="animation-delay:-2.4s"/>
+    <use class="spark" href="#spark" x="700" y="55" style="animation-delay:-0.6s"/>
+    <use class="spark" href="#spark" x="880" y="45" style="animation-delay:-1.8s"/>
+    <use class="spark" href="#spark" x="1080" y="90" style="animation-delay:-3s"/>
+    <use class="spark" href="#spark" x="240" y="250" style="animation-delay:-2.1s"/>
+    <use class="spark" href="#spark" x="960" y="260" style="animation-delay:-0.9s"/>
+    <use class="spark" href="#spark" x="1140" y="200" style="animation-delay:-2.7s"/>
+  </g>
+
+  <!-- lightning bolts -->
+  <g stroke="#9ecbff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <path class="bolt" d="M355,95 L335,140 L352,143 L332,190"/>
+    <path class="bolt" style="animation-delay:-1.3s" d="M845,90 L866,136 L849,140 L870,188"/>
+  </g>
+
+  <!-- dragon balls -->
+  <g class="bobber"><use href="#ball4" x="0" y="0" transform="translate(145,185) scale(1.05)"/></g>
+  <g class="bobber2"><use href="#ball4" x="0" y="0" transform="translate(1060,165) scale(0.8)"/></g>
+
+  <!-- name block -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="172" font-size="112" font-weight="800" letter-spacing="14" fill="url(#textGrad)" filter="url(#glow)">REY</text>
+    <text x="600" y="172" font-size="112" font-weight="800" letter-spacing="14" fill="url(#shine)">REY</text>
+    <text x="600" y="222" font-size="30" font-weight="600" letter-spacing="8" fill="#79c0ff">MRaihan-XXL</text>
+    <rect x="420" y="240" width="360" height="2.5" fill="url(#lineGrad)"/>
+    <text x="600" y="282" font-size="17" font-weight="600" letter-spacing="5" fill="#4493f8">⚡ SUPER SAIYAN BLUE FORM ⚡</text>
+    <text x="600" y="316" font-size="14" letter-spacing="3" fill="#8b949e">POWER LEVEL: RISING · GITHUB THEME MATCH: 100%</text>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="358" rx="19" fill="none" stroke="#1f6feb" stroke-opacity="0.5" stroke-width="2"/>
+</svg>
