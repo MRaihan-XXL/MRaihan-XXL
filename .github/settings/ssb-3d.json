@@ -1,0 +1,17 @@
+{
+  "type": "normal",
+  "fileName": "profile-custom-ssb.svg",
+  "backgroundColor": "#080b12",
+  "foregroundColor": "#c9d1d9",
+  "strongColor": "#58a6ff",
+  "weakColor": "#484f58",
+  "radarColor": "#1f6feb",
+  "growingAnimation": true,
+  "contribColors": [
+    "#161b22",
+    "#12305f",
+    "#17457f",
+    "#1f6feb",
+    "#58a6ff"
+  ]
+}

@@ -73,17 +73,9 @@ def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
 
-def rel_time(iso: str) -> str:
+def short_date(iso: str) -> str:
+    """Stable absolute date — no wall-clock text, so the SVG only changes on real data changes."""
     dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
-    seconds = (datetime.now(timezone.utc) - dt).total_seconds()
-    if seconds < 60:
-        return "just now"
-    if seconds < 3600:
-        return f"{int(seconds // 60)}m ago"
-    if seconds < 86400:
-        return f"{int(seconds // 3600)}h ago"
-    if seconds < 86400 * 30:
-        return f"{int(seconds // 86400)}d ago"
     return dt.strftime("%b %d, %Y")
 
 
@@ -123,7 +115,7 @@ def render_work_hours(events: list[dict]) -> str:
         f'&#9201; PUSH ACTIVITY &#8212; LAST 90 DAYS (WIB)</text>',
         f'<text x="{width / 2}" y="68" text-anchor="middle" font-family="{FONT}" '
         f'font-size="13" fill="#8b949e">based on your public push timestamps &#183; '
-        f'regenerated automatically every 6h</text>',
+        f'auto-sync every 5 minutes</text>',
     ]
 
     # hour labels (every 3 hours)
@@ -171,10 +163,9 @@ def render_work_hours(events: list[dict]) -> str:
         f'<text x="{width / 2}" y="{height - 34}" text-anchor="middle" font-family="{FONT}" '
         f'font-size="13" font-weight="600" fill="#79c0ff">{footer}</text>'
     )
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     parts.append(
         f'<text x="{width / 2}" y="{height - 14}" text-anchor="middle" font-family="{FONT}" '
-        f'font-size="10" fill="#484f58">generated {stamp} &#183; github-actions[bot]</text>'
+        f'font-size="10" fill="#484f58">auto-generated from GitHub API &#183; github-actions[bot]</text>'
     )
     parts.append("</svg>")
     return "\n".join(parts)
@@ -195,7 +186,7 @@ def render_live_repos(repos: list[dict]) -> str:
         f'&#128230; REPOSITORIES &#8212; LIVE FEED</text>',
         f'<text x="{width / 2}" y="68" text-anchor="middle" font-family="{FONT}" '
         f'font-size="13" fill="#8b949e">sorted by last push &#183; new repos appear here '
-        f'automatically &#183; regenerated every 6h</text>',
+        f'automatically &#183; auto-sync every 5 minutes</text>',
     ]
 
     if not repos:
@@ -245,13 +236,12 @@ def render_live_repos(repos: list[dict]) -> str:
         )
         parts.append(
             f'<text x="{width - 36}" y="{baseline}" text-anchor="end" font-family="{FONT}" '
-            f'font-size="13" fill="#58a6ff">{esc(rel_time(repo["pushed_at"]))}</text>'
+            f'font-size="13" fill="#58a6ff">{esc(short_date(repo["pushed_at"]))}</text>'
         )
 
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     parts.append(
         f'<text x="{width / 2}" y="{height - 16}" text-anchor="middle" font-family="{FONT}" '
-        f'font-size="10" fill="#484f58">generated {stamp} &#183; github-actions[bot]</text>'
+        f'font-size="10" fill="#484f58">auto-generated from GitHub API &#183; github-actions[bot]</text>'
     )
     parts.append("</svg>")
     return "\n".join(parts)

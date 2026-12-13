@@ -2,20 +2,17 @@ name: Live profile cards
 
 on:
   schedule:
-    - cron: '17 */6 * * *'   # every 6 hours
+    - cron: '*/5 * * * *'   # poll every 5 minutes (GitHub's minimum reliable interval)
   workflow_dispatch:
   push:
-    branches: [main]
-    paths:
-      - '.github/workflows/live-profile.yml'
-      - '.github/scripts/render_live.py'
+    branches: [main]        # instant refresh whenever you push to the profile repo
 
 permissions:
   contents: write
 
 concurrency:
-  group: live-profile
-  cancel-in-progress: true
+  group: profile-auto
+  cancel-in-progress: false
 
 jobs:
   render:
