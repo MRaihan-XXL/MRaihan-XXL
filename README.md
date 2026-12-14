@@ -1,5 +1,13 @@
 <p align="center">
-  <img src="assets/header-ssb.svg" alt="Rey — Super Saiyan Blue, embedded systems, web and AI tooling developer" width="100%" />
+  <img src="assets/opening-ssb.svg" alt="Looping Super Saiyan Blue Kaioken opening" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/aura-portrait.svg" alt="Super Saiyan Blue Kaioken portrait with animated aura" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/header-ssb.svg" alt="Rey — Super Saiyan Blue Kaioken portfolio header" width="100%" />
 </p>
 
 <p align="center">
@@ -9,13 +17,43 @@
   <img src="https://komarev.com/ghpvc/?username=MRaihan-XXL&color=1f6feb" alt="Profile views" />
 </p>
 
-## 01 — About
+## 01 — Identity & signal
 
-I build where hardware meets the web: Arduino and C++ lab work, PHP web applications, and small tools that remove repetitive work. Currently deepening embedded systems while shipping side projects in public.
+<img src="assets/about-panel.svg" width="100%" alt="Auto-read status, building-now, commit history and collaborations from GitHub data" />
 
-Dragon Ball came first. The Super Saiyan Blue portrait is deliberate — the cyan matches GitHub's accent, and the form fits the quiet-focus part of the job.
+<sub>Status, focus and recent history are read from repositories, commits and contribution history — regenerated automatically. No manual edits.</sub>
 
-## 02 — Selected work
+## 02 — Cockpit
+
+<p align="center">
+  <img width="49%" src="assets/scouter-radar.svg" alt="Dragon Ball style scouter radar of live GitHub metrics" />
+  <img width="49%" src="assets/stats-panel.svg" alt="Live telemetry panel with animated tiles and language mix" />
+</p>
+
+<sub>POWER = contributions · BLAST ATK = commits · STRIKE ATK = pull requests · BLAST DEF = repositories · STRIKE DEF = issues · HEALTH = longest streak.</sub>
+
+<img src="profile-3d-contrib/profile-custom-ssb.svg" width="100%" alt="Animated 3D GitHub contribution calendar in Super Saiyan Blue palette" />
+
+<details>
+<summary>Supporting live views</summary>
+
+**Push activity by hour (WIB)**
+
+<img src="assets/work-hours.svg" width="100%" alt="Push activity heatmap by hour and weekday" />
+
+**Repository feed**
+
+<img src="assets/live-repos.svg" width="100%" alt="Recently updated repositories, automatically refreshed" />
+
+<p align="center">
+  <img height="64" src="https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png" alt="Pull Shark achievement" />
+  <img height="64" src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" alt="YOLO achievement" />
+  <img height="64" src="https://github.githubassets.com/assets/quickdraw-default-39c6aec8ff89.png" alt="Quickdraw achievement" />
+</p>
+
+</details>
+
+## 03 — Selected work
 
 - **[all-in-one](https://github.com/MRaihan-XXL/all-in-one)** — JavaScript · `aio` wires eight AI coding agents to one shared context, with live GitHub/npm/crates search on every prompt.
 - **[PHP-Collection-Framework](https://github.com/MRaihan-XXL/PHP-Collection-Framework)** — PHP · a collection library written from scratch.
@@ -24,43 +62,6 @@ Dragon Ball came first. The Super Saiyan Blue portrait is deliberate — the cya
 - **[H1H024056_Praktikum_IoT](https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT)** — C++ · sensors and Arduino lab work.
 
 The rest lives in [all repositories](https://github.com/MRaihan-XXL?tab=repositories).
-
-## 03 — Live signal
-
-> Nothing here is edited by hand. Cards refresh on every page load; the repository feed and activity charts are re-rendered every 5 minutes and on every push to this repo.
-
-<p align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=MRaihan-XXL&show_icons=true&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9&ring_color=1f6feb&include_all_commits=true" alt="GitHub statistics" />
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MRaihan-XXL&layout=compact&langs_count=8&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9" alt="Top languages" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com/?user=MRaihan-XXL&hide_border=true&background=0d1117&border=1f6feb&fire=58a6ff&ring=1f6feb&currStreakNum=c9d1d9&sideNums=79c0ff&currStreakLabel=79c0ff&sideLabels=8b949e&dates=484f58" alt="GitHub contribution streak" />
-</p>
-
-### Contribution calendar — 3D
-
-<img src="profile-3d-contrib/profile-custom-ssb.svg" width="100%" alt="Animated 3D GitHub contribution calendar in Super Saiyan Blue palette" />
-
-<sub>Isometric calendar + activity radar, generated daily from the GitHub API. The SSB palette is a custom renderer setting.</sub>
-
-### Activity windows
-
-<img src="assets/work-hours.svg" width="100%" alt="Push activity by hour and weekday, WIB" />
-
-<sub>Public push timestamps, converted to WIB (UTC+7). Peak hour and totals are computed from live data.</sub>
-
-### Repository feed
-
-<img src="assets/live-repos.svg" width="100%" alt="Recently updated repositories, automatically refreshed" />
-
-<sub>New repositories appear here automatically after the next sync. See [all repositories](https://github.com/MRaihan-XXL?tab=repositories) for the full list.</sub>
-
-<p align="center">
-  <img height="64" src="https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png" alt="Pull Shark achievement" />
-  <img height="64" src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" alt="YOLO achievement" />
-  <img height="64" src="https://github.githubassets.com/assets/quickdraw-default-39c6aec8ff89.png" alt="Quickdraw achievement" />
-</p>
 
 ## 04 — Stack
 
@@ -89,12 +90,14 @@ The rest lives in [all repositories](https://github.com/MRaihan-XXL?tab=reposito
 <details>
 <summary>How the live layer works</summary>
 
-1. **On page load** — stats, language distribution, streak, and badges render from their APIs with a short server cache.
-2. **Every 5 minutes** — `.github/workflows/live-profile.yml` runs `render_live.py` against the public GitHub API and rewrites `assets/work-hours.svg` + `assets/live-repos.svg` only when the underlying data actually changes.
-3. **On every push to this repo** — the same workflow runs immediately (no waiting for the next poll).
-4. **Daily** — `.github/workflows/profile-3d.yml` regenerates the 3D contribution calendar with the SSB colour settings in `.github/settings/ssb-3d.json`.
+1. **On page load** — badges refresh from GitHub/shields with a short cache.
+2. **Every 5 minutes** — `.github/workflows/live-profile.yml` runs `render_live.py` against GitHub REST + GraphQL, then rewrites the five generated SVGs only when the underlying data changes.
+3. **On every push to this repo** — the same workflow runs immediately, with no waiting for the next poll. Status, building-now, commit history and collaborations are re-read from repositories and history on every run.
+4. **Daily** — `.github/workflows/profile-3d.yml` regenerates the 3D contribution calendar with the SSB palette in `.github/settings/ssb-3d.json`.
 
-All of it uses public data and the built-in workflow token — no credentials are stored in the README.
+Animations respect `prefers-reduced-motion`. All data is public — no credentials are stored in the README.
 </details>
 
 <p align="center"><sub>Rey · MRaihan-XXL · data synced automatically</sub></p>
+
+<sub>Character artwork: Dragon Ball Legends / dblegends.net — fan use with credit; © Bandai Namco. Motion, layout and live rendering by Rey.</sub>
