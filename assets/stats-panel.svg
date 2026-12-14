@@ -16,11 +16,11 @@
 <rect x="44" y="72" width="912" height="1" fill="#30363d"/>
 <rect x="44" y="100" width="286" height="126" rx="14" fill="#10151f" fill-opacity="0.92" stroke="#1f6feb" stroke-opacity="0.5"/>
 <text x="62" y="130" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="#f0c674">POWER</text>
-<text x="62" y="184" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="38" font-weight="700" fill="#f0f6fc">365</text>
+<text x="62" y="184" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="38" font-weight="700" fill="#f0f6fc">367</text>
 <rect x="62" y="204" width="160" height="2" fill="#58a6ff"><animate attributeName="width" from="0" to="160" dur="1.4s" fill="freeze"/></rect>
 <rect x="354" y="100" width="286" height="126" rx="14" fill="#10151f" fill-opacity="0.92" stroke="#1f6feb" stroke-opacity="0.5"/>
 <text x="372" y="130" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="#f0c674">BLAST ATK</text>
-<text x="372" y="184" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="38" font-weight="700" fill="#f0f6fc">336</text>
+<text x="372" y="184" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="38" font-weight="700" fill="#f0f6fc">338</text>
 <rect x="372" y="204" width="160" height="2" fill="#79c0ff"><animate attributeName="width" from="0" to="160" dur="1.4s" fill="freeze"/></rect>
 <rect x="664" y="100" width="286" height="126" rx="14" fill="#10151f" fill-opacity="0.92" stroke="#1f6feb" stroke-opacity="0.5"/>
 <text x="682" y="130" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="#f0c674">STRIKE ATK</text>
