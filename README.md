@@ -3,51 +3,62 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Public repositories" />
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
   <img src="https://img.shields.io/github/followers/MRaihan-XXL?style=flat-square&label=followers&color=1f6feb&labelColor=161b22" alt="Followers" />
   <img src="https://img.shields.io/github/last-commit/MRaihan-XXL/MRaihan-XXL?style=flat-square&label=last%20commit&color=58a6ff&labelColor=161b22" alt="Last commit" />
   <img src="https://komarev.com/ghpvc/?username=MRaihan-XXL&color=1f6feb" alt="Profile views" />
 </p>
 
-## 01 / SIGNAL — auto-read about you
+## 01 / SIGNAL
 
-<img src="assets/about-panel.svg" width="100%" alt="Auto-generated status, current focus, commit history, top repositories and collaborations" />
+<img src="assets/about-panel.svg" width="100%" alt="Auto-read status, current focus, commit history, top repositories and collaborations" />
 
-<sub>Status, "building now", commit-history lines, top repos and collaborations are re-read from repositories, history and public events every 5 minutes. No hand-written bio to go stale.</sub>
+<sub>Re-read every 5 minutes from repositories, contribution history and public events. Status, focus and collaborations are never hand-written.</sub>
 
-## 02 / HUD — form & telemetry
+## 02 / FORM — SSB roster
+
+<img src="assets/ssb-roster.svg" width="100%" alt="Goku, Vegeta, Gogeta and Vegito in Super Saiyan Blue, breaking out of their card frames" />
+
+<sub>Characters from the [SSB tag list](https://dblegends.net/characters?tags=45). Layered frames and floating cut-ins create depth without WebGL.</sub>
+
+## 03 / MOTION — recorded, looping
 
 <table width="100%">
 <tr>
-<td width="50%" valign="top" align="center">
-  <img src="assets/aura-portrait.svg" width="100%" alt="Super Saiyan Blue Kaioken aura portrait" />
-  <br />
-  <img src="assets/opening-ssb.svg" width="100%" alt="Looping SSB Kaioken opening animation" />
+<td width="50%" align="center" valign="top">
+  <img src="assets/illust2-play.gif" width="100%" alt="Character 738, illustration 2, Play animation" />
+  <br /><sub>738 / ILLUST. 2 / PLAY</sub>
 </td>
-<td width="50%" valign="top" align="center">
-  <img src="assets/scouter-radar.svg" width="100%" alt="Dragon Ball style scouter radar of live GitHub metrics" />
-  <br />
+<td width="50%" align="center" valign="top">
+  <img src="assets/opening-play.gif" width="100%" alt="Character 468 opening animation, Play mode" />
+  <br /><sub>468 / OPENING / PLAY</sub>
+</td>
+</tr>
+</table>
+
+<sub>Both clips are captured from the site's own Play mode and loop automatically on your profile.</sub>
+
+## 04 / TELEMETRY — one radar only
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+  <img src="assets/scouter-radar.svg" width="100%" alt="Scouter radar of six real GitHub metrics" />
+</td>
+<td width="50%" align="center" valign="top">
   <img src="assets/stats-panel.svg" width="100%" alt="Live telemetry panel" />
 </td>
 </tr>
 </table>
 
-<sub>Left: animated character render + looping opening. Right: six real metrics as a DB-style radar + telemetry tiles. Everything moves — aurora veil, foil sweep, aura rings, scan lines, radar sweep.</sub>
+<sub>POWER = contributions · BLAST ATK = commits · STRIKE ATK = PRs · BLAST DEF = repositories · STRIKE DEF = issues · HEALTH = longest streak. The duplicate radar in the 3D calendar is hidden.</sub>
 
-## 03 / 3D MODEL — real capture, looping
-
-<p align="center">
-  <img src="assets/ssb3d.gif" width="480" alt="Recorded 3D model of SSB Kaioken Goku with aura, looping" />
-</p>
-
-<sub>Captured from the dblegends 3D viewer (MODEL: ON, AURA: ON, transparent background composited on GitHub dark). The rotation loops automatically.</sub>
-
-## 04 / CONTRIBUTION MAP — 3D
+## 05 / CONTRIBUTION MAP — 3D
 
 <img src="profile-3d-contrib/profile-custom-ssb.svg" width="100%" alt="Animated 3D isometric contribution calendar, SSB palette" />
 
 <details>
-<summary>05 / DATA FEED — activity, repositories, achievements</summary>
+<summary>06 / DATA FEED — activity, repositories, achievements</summary>
 
 **Push activity by hour (WIB)**
 
@@ -65,17 +76,17 @@
 
 </details>
 
-## 06 / MISSION LOG — selected work
+## 07 / MISSION LOG
 
-- **[all-in-one](https://github.com/MRaihan-XXL/all-in-one)** — JavaScript · `aio` wires eight AI coding agents to one shared context, with live GitHub/npm/crates search on every prompt.
-- **[PHP-Collection-Framework](https://github.com/MRaihan-XXL/PHP-Collection-Framework)** — PHP · a collection library written from scratch.
+- **[all-in-one](https://github.com/MRaihan-XXL/all-in-one)** — JavaScript · `aio` wires eight AI coding agents to one shared context, with live GitHub/npm/crates search.
+- **[PHP-Collection-Framework](https://github.com/MRaihan-XXL/PHP-Collection-Framework)** — PHP · collection library written from scratch.
 - **[invest-nyawit](https://github.com/MRaihan-XXL/invest-nyawit)** — Python · investment tooling.
-- **[automated-sorting-conveyor](https://github.com/MRaihan-XXL/automated-sorting-conveyor)** — HTML · sorting-conveyor automation interface.
+- **[automated-sorting-conveyor](https://github.com/MRaihan-XXL/automated-sorting-conveyor)** — HTML · sorting-conveyor interface.
 - **[H1H024056_Praktikum_IoT](https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT)** — C++ · sensors and Arduino lab work.
 
-The rest is in [all repositories](https://github.com/MRaihan-XXL?tab=repositories).
+[All repositories →](https://github.com/MRaihan-XXL?tab=repositories)
 
-## 07 / LOADOUT — stack
+## 08 / LOADOUT — stack
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" width="42" height="42" alt="PHP" style="margin:4px;" />
@@ -90,7 +101,7 @@ The rest is in [all repositories](https://github.com/MRaihan-XXL?tab=repositorie
   <img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" width="42" height="42" alt="VS Code" style="margin:4px;" />
 </p>
 
-## 08 / TRANSMISSION — connect
+## 09 / TRANSMISSION
 
 <p align="center">
   <a href="https://www.linkedin.com/in/muhammad-raihan-izzuddin-ismadi-42896a306/"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/LinkedIN.svg" width="38" height="38" alt="LinkedIn" /></a>
@@ -100,14 +111,14 @@ The rest is in [all repositories](https://github.com/MRaihan-XXL?tab=repositorie
 <details>
 <summary>How the live layer works</summary>
 
-1. **Every 5 minutes** — `.github/workflows/live-profile.yml` reads the GitHub REST + GraphQL APIs and rewrites five SVGs only when the data changes: about panel, scouter radar, telemetry panel, activity heatmap and repository feed.
+1. **Every 5 minutes** — `.github/workflows/live-profile.yml` reads GitHub REST + GraphQL and rewrites the about panel, scouter radar, telemetry panel, activity heatmap and repository feed, but only when data changes.
 2. **On every push to this repo** — the same job runs immediately.
-3. **Daily** — `.github/workflows/profile-3d.yml` regenerates the 3D contribution calendar with the SSB colour settings.
-4. **On page load** — badges refresh from shields/GitHub, and every SVG animation (aurora, foil, aura rings, radar sweep, opening loop) plays in the browser.
+3. **Daily** — `.github/workflows/profile-3d.yml` regenerates the 3D calendar and strips its baked-in radar, so only the Scouter radar remains.
+4. **On page load** — badges refresh; all SVG/CSS motion and both Play clips loop in the browser.
 
-All of it uses public data plus the built-in workflow token — no credentials are stored here.
+Public data + built-in workflow token only — no credentials are stored here.
 </details>
 
 <p align="center"><sub>Rey · MRaihan-XXL · data synced automatically</sub></p>
 
-<sub>Character artwork: Dragon Ball Legends / dblegends.net and PNGkit — fan use with credit; © Bandai Namco. Rendered effects, telemetry and layout by Rey.</sub>
+<sub>Character artwork: Dragon Ball Legends / dblegends.net — fan use with credit; © Bandai Namco. Layout, telemetry and rendered effects by Rey.</sub>
