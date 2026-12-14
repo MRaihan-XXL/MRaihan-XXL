@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover-editorial.svg" alt="Rey — manga editorial cover with Super Saiyan Blue Goku" width="100%" />
+  <img src="assets/cover-editorial.svg" alt="Rey — manga editorial cover with Rose Goku Black" width="100%" />
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@ I'm Rey — a student working where hardware meets the web. Most of my time goes
 <details>
 <summary>The auto-read status card (updates every 5 minutes)</summary>
 
-<img src="assets/about-panel.svg" width="100%" alt="Auto-read status, current focus, commit history and collaborations" />
+<img src="assets/about-print.svg" width="100%" alt="Auto-read status, current focus, commit history and collaborations" />
 
 <sub>Status, focus, commit lines, top repositories and collaborators are read from repositories, contribution history and public events. Nobody types these by hand.</sub>
 
@@ -37,21 +37,21 @@ Everything else is in [my repositories](https://github.com/MRaihan-XXL?tab=repos
 <table width="100%">
 <tr>
 <td width="50%" align="center" valign="top">
-  <img src="assets/illust2-play-wide.gif" width="100%" alt="Character 738, illustration 2, Play animation" />
+  <img src="assets/illust2-play-wide.gif" width="100%" alt="Character 754, illustration 2, Play animation" />
 </td>
 <td width="50%" align="center" valign="top">
-  <img src="assets/opening-play-wide.gif" width="100%" alt="Character 468 opening, Play animation" />
+  <img src="assets/opening-play-wide.gif" width="100%" alt="Character 717 opening, Play animation" />
 </td>
 </tr>
 </table>
 
-<p align="center"><sub>Left: 738 / ILLUST. 2 / PLAY. Right: 468 / OPENING / PLAY. Both are the site's own animations, recorded and looped here.</sub></p>
+<p align="center"><sub>Left: 754 / ILLUST. 2 / PLAY. Right: 717 / OPENING / PLAY. Both are the site's own animations, recorded and looped here.</sub></p>
 
 ## The roster
 
-<img src="assets/roster-editorial.svg" width="100%" alt="Goku, Vegeta, Gogeta and Vegito in Super Saiyan Blue, breaking out of their frames" />
+<img src="assets/roster-editorial.svg" width="100%" alt="Gohan, Cell, Vegeta and Vegito breaking out of their frames" />
 
-<p align="center"><sub>Four Saiyans from the [SSB tag list](https://dblegends.net/characters?tags=45), one form. Ink frames, halftone, cut-ins.</sub></p>
+<p align="center"><sub>Four fighters from the <a href="https://dblegends.net/characters">Dragon Ball Legends roster</a>, mixed rarity. Ink frames, halftone, cut-ins.</sub></p>
 
 ## Live numbers
 
