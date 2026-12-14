@@ -44,4 +44,6 @@ jobs:
             exit 0
           fi
           git commit -m "chore(3d): refresh SSB contribution chart"
+          git fetch origin main
+          git rebase origin/main
           git push
