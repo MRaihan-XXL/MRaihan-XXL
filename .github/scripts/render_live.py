@@ -508,6 +508,115 @@ def render_about_panel(m: dict) -> str:
     return "\n".join(parts)
 
 
+EDITORIAL_CSS = """<style><![CDATA[
+@keyframes radarSpin { to { transform:rotate(360deg); } }
+.sweep-arm { transform-origin:330px 356px; animation:radarSpin 9s linear infinite; }
+@keyframes inkFade { 0%,100% { opacity:0.7; } 50% { opacity:1; } }
+.ink { animation:inkFade 5s cubic-bezier(0.32,0.72,0,1) infinite; }
+]]></style>"""
+
+DISPLAY_FONT = "Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif"
+MONO_FONT = "'Courier New', Courier, monospace"
+SERIF_FONT = "Georgia, 'Times New Roman', serif"
+
+
+def render_live_card(m: dict) -> str:
+    """One editorial stat card: DB-style radar + live numbers, no duplicated radar."""
+    width, height = 940, 660
+    cx, cy, radius = 330, 356, 186
+    axes = [
+        ("POWER", m["contributions"], 600),
+        ("BLAST ATK", m["commits"], 600),
+        ("STRIKE ATK", m["prs"], 20),
+        ("BLAST DEF", m["repos"], 20),
+        ("STRIKE DEF", m["issues"], 20),
+        ("HEALTH", m["streak"], 30),
+    ]
+
+    def point(i: int, r: float) -> tuple[float, float]:
+        angle = math.radians(-90 + 60 * i)
+        return cx + r * math.cos(angle), cy + r * math.sin(angle)
+
+    def polygon(r: float) -> str:
+        return " ".join(f"{px:.1f},{py:.1f}" for px, py in (point(i, r) for i in range(6)))
+
+    parts: list[str] = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'width="{width}" height="{height}" role="img" aria-label="Live GitHub numbers and one Dragon Ball style radar">',
+        "<defs>",
+        '<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">'
+        '<circle cx="2" cy="2" r="1.3" fill="#f0b429" opacity="0.2"/></pattern>',
+        EDITORIAL_CSS,
+        "</defs>",
+        f'<rect width="{width}" height="{height}" fill="#06080d"/>',
+        f'<rect width="{width}" height="{height}" fill="url(#dots)"/>',
+        f'<rect x="2" y="2" width="{width - 4}" height="{height - 4}" fill="none" '
+        f'stroke="#f2ead9" stroke-width="2"/>',
+        f'<text x="32" y="58" font-family="{DISPLAY_FONT}" font-size="42" fill="#f2ead9">LIVE NUMBERS</text>',
+        f'<text x="908" y="56" text-anchor="end" font-family="{MONO_FONT}" font-size="12" '
+        f'letter-spacing="2" fill="#f0b429">AUTO-READ / 5 MIN</text>',
+        f'<text x="32" y="84" font-family="{SERIF_FONT}" font-size="17" font-style="italic" '
+        f'fill="#8b949e">six metrics, pulled from your own history</text>',
+        f'<rect x="32" y="100" width="876" height="3" fill="#f0b429"/>',
+        f'<circle cx="{cx}" cy="{cy}" r="230" fill="#0a1710"/>',
+    ]
+    for ring in (0.25, 0.5, 0.75, 1.0):
+        parts.append(
+            f'<polygon points="{polygon(radius * ring)}" fill="none" stroke="#3c6b4f" '
+            f'stroke-width="1.5" stroke-opacity="0.9"/>'
+        )
+    for i in range(6):
+        px, py = point(i, radius)
+        parts.append(
+            f'<line x1="{cx}" y1="{cy}" x2="{px:.1f}" y2="{py:.1f}" '
+            f'stroke="#3c6b4f" stroke-width="1.5"/>'
+        )
+    scaled = [point(i, radius * min(1.0, (value / cap) ** 0.62)) for i, (_, value, cap) in enumerate(axes)]
+    data_points = " ".join(f"{px:.1f},{py:.1f}" for px, py in scaled)
+    parts.append(
+        f'<polygon class="ink" points="{data_points}" fill="#1f6feb" fill-opacity="0.45" '
+        f'stroke="#f0b429" stroke-width="3"/>'
+    )
+    vx, vy = point(0, radius)
+    parts.append(
+        f'<g class="sweep-arm"><line x1="{cx}" y1="{cy}" x2="{vx:.1f}" y2="{vy:.1f}" '
+        f'stroke="#58a6ff" stroke-width="2" opacity="0.7"/></g>'
+    )
+    for i, (label, value, _) in enumerate(axes):
+        lx, ly = point(i, radius + 34)
+        anchor = "middle" if abs(lx - cx) < 24 else ("start" if lx > cx else "end")
+        parts.append(
+            f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-family="{MONO_FONT}" '
+            f'font-size="11" fill="#f0b429">{label}</text>'
+        )
+        parts.append(
+            f'<text x="{lx:.1f}" y="{ly + 22:.1f}" text-anchor="{anchor}" font-family="{DISPLAY_FONT}" '
+            f'font-size="24" fill="#f2ead9">{value}</text>'
+        )
+
+    for i, (label, value, cap) in enumerate(axes):
+        y = 148 + i * 76
+        parts.append(
+            f'<text x="620" y="{y}" font-family="{MONO_FONT}" font-size="13" '
+            f'letter-spacing="1" fill="#f0b429">{label}</text>'
+        )
+        parts.append(
+            f'<text x="908" y="{y + 4}" text-anchor="end" font-family="{DISPLAY_FONT}" '
+            f'font-size="32" fill="#f2ead9">{value}</text>'
+        )
+        parts.append(
+            f'<rect x="620" y="{y + 14}" width="288" height="3" fill="#1a2f22"/>'
+            f'<rect x="620" y="{y + 14}" width="{max(4, min(1.0, (value / cap) ** 0.62) * 288):.1f}" '
+            f'height="3" fill="#f0b429"/>'
+        )
+    parts.append(
+        f'<text x="32" y="636" font-family="{MONO_FONT}" font-size="10" fill="#8b949e">'
+        f'GITHUB REST + GRAPHQL &#183; AUTO-GENERATED BY REY</text>'
+    )
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
 PANEL_CSS = """<style><![CDATA[
 @keyframes sweep { 0% { transform:translateY(-8px); opacity:0; } 15% { opacity:0.7; } 85% { opacity:0.7; } 100% { transform:translateY(520px); opacity:0; } }
 .sweep { animation:sweep 7s cubic-bezier(0.32,0.72,0,1) infinite; }
@@ -700,6 +809,7 @@ def main() -> None:
         "stats-panel.svg": render_stats_panel(metrics),
         "scouter-radar.svg": render_scouter_radar(metrics),
         "about-panel.svg": render_about_panel(metrics),
+        "live-card.svg": render_live_card(metrics),
     }
     for filename, svg in outputs.items():
         (ASSETS / filename).write_text(svg, encoding="utf-8")

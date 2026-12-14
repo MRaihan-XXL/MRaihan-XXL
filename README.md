@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header-ssb.svg" alt="Rey — Super Saiyan Blue Kaioken cover" width="100%" />
+  <img src="assets/cover-editorial.svg" alt="Rey — manga editorial cover with Super Saiyan Blue Goku" width="100%" />
 </p>
 
 <p align="center">
@@ -9,64 +9,70 @@
   <img src="https://komarev.com/ghpvc/?username=MRaihan-XXL&color=1f6feb" alt="Profile views" />
 </p>
 
-## 01 / SIGNAL
+## About
 
-<img src="assets/about-panel.svg" width="100%" alt="Auto-read status, current focus, commit history, top repositories and collaborations" />
-
-<sub>Re-read every 5 minutes from repositories, contribution history and public events. Status, focus and collaborations are never hand-written.</sub>
-
-## 02 / FORM — SSB roster
-
-<img src="assets/ssb-roster.svg" width="100%" alt="Goku, Vegeta, Gogeta and Vegito in Super Saiyan Blue, breaking out of their card frames" />
-
-<sub>Characters from the [SSB tag list](https://dblegends.net/characters?tags=45). Layered frames and floating cut-ins create depth without WebGL.</sub>
-
-## 03 / MOTION — recorded, looping
-
-<table width="100%">
-<tr>
-<td width="50%" align="center" valign="top">
-  <img src="assets/illust2-play.gif" width="100%" alt="Character 738, illustration 2, Play animation" />
-  <br /><sub>738 / ILLUST. 2 / PLAY</sub>
-</td>
-<td width="50%" align="center" valign="top">
-  <img src="assets/opening-play.gif" width="100%" alt="Character 468 opening animation, Play mode" />
-  <br /><sub>468 / OPENING / PLAY</sub>
-</td>
-</tr>
-</table>
-
-<sub>Both clips are captured from the site's own Play mode and loop automatically on your profile.</sub>
-
-## 04 / TELEMETRY — one radar only
-
-<table width="100%">
-<tr>
-<td width="50%" align="center" valign="top">
-  <img src="assets/scouter-radar.svg" width="100%" alt="Scouter radar of six real GitHub metrics" />
-</td>
-<td width="50%" align="center" valign="top">
-  <img src="assets/stats-panel.svg" width="100%" alt="Live telemetry panel" />
-</td>
-</tr>
-</table>
-
-<sub>POWER = contributions · BLAST ATK = commits · STRIKE ATK = PRs · BLAST DEF = repositories · STRIKE DEF = issues · HEALTH = longest streak. The duplicate radar in the 3D calendar is hidden.</sub>
-
-## 05 / CONTRIBUTION MAP — 3D
-
-<img src="profile-3d-contrib/profile-custom-ssb.svg" width="100%" alt="Animated 3D isometric contribution calendar, SSB palette" />
+I'm Rey — a student working where hardware meets the web. Most of my time goes to Arduino and C++ lab work, PHP web apps, and small tools that remove repetitive work. I started with Dragon Ball long before I started with Git, so the blue hair on this page is not an accident: it is the same blue GitHub uses.
 
 <details>
-<summary>06 / DATA FEED — activity, repositories, achievements</summary>
+<summary>The auto-read status card (updates every 5 minutes)</summary>
+
+<img src="assets/about-panel.svg" width="100%" alt="Auto-read status, current focus, commit history and collaborations" />
+
+<sub>Status, focus, commit lines, top repositories and collaborators are read from repositories, contribution history and public events. Nobody types these by hand.</sub>
+
+</details>
+
+## What I've shipped
+
+- **[all-in-one](https://github.com/MRaihan-XXL/all-in-one)** — `aio` connects eight coding agents to one shared context; searches GitHub, npm and crates on every prompt. JavaScript.
+- **[PHP-Collection-Framework](https://github.com/MRaihan-XXL/PHP-Collection-Framework)** — a collection library I wrote from scratch.
+- **[invest-nyawit](https://github.com/MRaihan-XXL/invest-nyawit)** — investment tooling in Python.
+- **[automated-sorting-conveyor](https://github.com/MRaihan-XXL/automated-sorting-conveyor)** — an interface for a sorting-conveyor project.
+- **[H1H024056_Praktikum_IoT](https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT)** — sensors and Arduino lab work in C++.
+
+Everything else is in [my repositories](https://github.com/MRaihan-XXL?tab=repositories).
+
+## In motion
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+  <img src="assets/illust2-play-wide.gif" width="100%" alt="Character 738, illustration 2, Play animation" />
+</td>
+<td width="50%" align="center" valign="top">
+  <img src="assets/opening-play-wide.gif" width="100%" alt="Character 468 opening, Play animation" />
+</td>
+</tr>
+</table>
+
+<p align="center"><sub>Left: 738 / ILLUST. 2 / PLAY. Right: 468 / OPENING / PLAY. Both are the site's own animations, recorded and looped here.</sub></p>
+
+## The roster
+
+<img src="assets/roster-editorial.svg" width="100%" alt="Goku, Vegeta, Gogeta and Vegito in Super Saiyan Blue, breaking out of their frames" />
+
+<p align="center"><sub>Four Saiyans from the [SSB tag list](https://dblegends.net/characters?tags=45), one form. Ink frames, halftone, cut-ins.</sub></p>
+
+## Live numbers
+
+<img src="assets/live-card.svg" width="100%" alt="One Dragon Ball style radar and six real GitHub metrics" />
+
+<p align="center"><sub>POWER = contributions · BLAST ATK = commits · STRIKE ATK = PRs · BLAST DEF = repositories · STRIKE DEF = issues · HEALTH = longest streak. One radar, no duplicates.</sub></p>
+
+## My year in blocks
+
+<img src="profile-3d-contrib/profile-custom-ssb.svg" width="100%" alt="Animated 3D isometric contribution calendar" />
+
+<details>
+<summary>More activity, repositories and achievements</summary>
 
 **Push activity by hour (WIB)**
 
-<img src="assets/work-hours.svg" width="100%" alt="Push activity heatmap by hour and weekday" />
+<img src="assets/work-hours.svg" width="100%" alt="Push activity heatmap" />
 
 **Repository feed**
 
-<img src="assets/live-repos.svg" width="100%" alt="Recently updated repositories, auto-refreshed" />
+<img src="assets/live-repos.svg" width="100%" alt="Recently updated repositories" />
 
 <p align="center">
   <img height="64" src="https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png" alt="Pull Shark" />
@@ -76,17 +82,7 @@
 
 </details>
 
-## 07 / MISSION LOG
-
-- **[all-in-one](https://github.com/MRaihan-XXL/all-in-one)** — JavaScript · `aio` wires eight AI coding agents to one shared context, with live GitHub/npm/crates search.
-- **[PHP-Collection-Framework](https://github.com/MRaihan-XXL/PHP-Collection-Framework)** — PHP · collection library written from scratch.
-- **[invest-nyawit](https://github.com/MRaihan-XXL/invest-nyawit)** — Python · investment tooling.
-- **[automated-sorting-conveyor](https://github.com/MRaihan-XXL/automated-sorting-conveyor)** — HTML · sorting-conveyor interface.
-- **[H1H024056_Praktikum_IoT](https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT)** — C++ · sensors and Arduino lab work.
-
-[All repositories →](https://github.com/MRaihan-XXL?tab=repositories)
-
-## 08 / LOADOUT — stack
+## Tools
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" width="42" height="42" alt="PHP" style="margin:4px;" />
@@ -101,7 +97,7 @@
   <img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" width="42" height="42" alt="VS Code" style="margin:4px;" />
 </p>
 
-## 09 / TRANSMISSION
+## Contact
 
 <p align="center">
   <a href="https://www.linkedin.com/in/muhammad-raihan-izzuddin-ismadi-42896a306/"><img src="https://raw.githubusercontent.com/gauravghongde/social-icons/9d939e1c5b7ea4a24ac39c3e4631970c0aa1b920/SVG/Color/LinkedIN.svg" width="38" height="38" alt="LinkedIn" /></a>
@@ -111,14 +107,14 @@
 <details>
 <summary>How the live layer works</summary>
 
-1. **Every 5 minutes** — `.github/workflows/live-profile.yml` reads GitHub REST + GraphQL and rewrites the about panel, scouter radar, telemetry panel, activity heatmap and repository feed, but only when data changes.
+1. **Every 5 minutes** — GitHub Actions reads the public REST + GraphQL APIs and rewrites the status card, live numbers, activity heatmap and repository feed only when the data changes.
 2. **On every push to this repo** — the same job runs immediately.
-3. **Daily** — `.github/workflows/profile-3d.yml` regenerates the 3D calendar and strips its baked-in radar, so only the Scouter radar remains.
-4. **On page load** — badges refresh; all SVG/CSS motion and both Play clips loop in the browser.
+3. **Daily** — the 3D contribution calendar is rebuilt, with its built-in radar stripped so only one radar remains.
+4. **On page load** — badges and every SVG animation refresh; the two recorded clips loop.
 
-Public data + built-in workflow token only — no credentials are stored here.
+Public data plus the built-in workflow token — no credentials are stored here.
 </details>
 
 <p align="center"><sub>Rey · MRaihan-XXL · data synced automatically</sub></p>
 
-<sub>Character artwork: Dragon Ball Legends / dblegends.net — fan use with credit; © Bandai Namco. Layout, telemetry and rendered effects by Rey.</sub>
+<sub>Character artwork: Dragon Ball Legends / dblegends.net and PNGkit — fan use with credit; © Bandai Namco. Ink layout, typography and telemetry by Rey.</sub>
