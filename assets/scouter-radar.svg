@@ -24,13 +24,13 @@
 <line x1="320" y1="292" x2="320.0" y2="468.0" stroke="#f0b429" stroke-opacity="0.2" stroke-width="1"/>
 <line x1="320" y1="292" x2="167.6" y2="380.0" stroke="#f0b429" stroke-opacity="0.2" stroke-width="1"/>
 <line x1="320" y1="292" x2="167.6" y2="204.0" stroke="#f0b429" stroke-opacity="0.2" stroke-width="1"/>
-<polygon class="pulse" points="320.0,163.1 426.0,230.8 436.7,359.4 320.0,451.1 296.2,305.7 258.2,256.3" fill="#1f6feb" fill-opacity="0.55" stroke="#f0b429" stroke-width="3"/>
+<polygon class="pulse" points="320.0,162.9 426.2,230.7 436.7,359.4 320.0,451.1 296.2,305.7 258.2,256.3" fill="#1f6feb" fill-opacity="0.55" stroke="#f0b429" stroke-width="3"/>
 <g class="spin"><line x1="320" y1="292" x2="320.0" y2="116.0" stroke="#58a6ff" stroke-opacity="0.75" stroke-width="2"/></g>
 <polygon points="320,280 324,288 332,288 326,294 328,302 320,297 312,302 314,294 308,288 316,288" fill="#f0c674"/>
 <text x="320.0" y="82.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1" fill="#f0c674">POWER</text>
-<text x="320.0" y="98.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#79c0ff">363</text>
+<text x="320.0" y="98.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#79c0ff">364</text>
 <text x="501.9" y="187.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1" fill="#f0c674">BLAST ATK</text>
-<text x="501.9" y="203.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#79c0ff">334</text>
+<text x="501.9" y="203.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#79c0ff">335</text>
 <text x="501.9" y="397.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1" fill="#f0c674">STRIKE ATK</text>
 <text x="501.9" y="413.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#79c0ff">13</text>
 <text x="320.0" y="502.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1" fill="#f0c674">BLAST DEF</text>
