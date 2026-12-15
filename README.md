@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover-editorial.svg" alt="Rey — manga editorial cover with Rose Goku Black" width="100%" />
+  <img src="assets/cover-editorial.svg" alt="Rey — Super Saiyan Blue cover with SS Vegito breaking the frame" width="100%" />
 </p>
 
 <p align="center">
@@ -49,9 +49,9 @@ Everything else is in [my repositories](https://github.com/MRaihan-XXL?tab=repos
 
 ## The roster
 
-<img src="assets/roster-editorial.svg" width="100%" alt="Gohan, Cell, Vegeta and Vegito breaking out of their frames" />
+<img src="assets/roster-editorial.svg" width="100%" alt="Gogeta, Vegeta and Vegito in blue verified-rarity frames" />
 
-<p align="center"><sub>Four fighters from the <a href="https://dblegends.net/characters?tags=45">Dragon Ball Legends roster</a>, mixed rarity. Ink frames, halftone, cut-ins.</sub></p>
+<p align="center"><sub>Three Super Saiyan Blue units from the <a href="https://dblegends.net/characters">Dragon Ball Legends roster</a> — rarity verified against each unit's DBL code. Blue frames, cyan halftone, cut-ins.</sub></p>
 
 ## Live numbers
 
@@ -130,4 +130,4 @@ Public data plus the built-in workflow token — no credentials are stored here.
 
 <p align="center"><sub>Rey · MRaihan-XXL · data synced automatically</sub></p>
 
-<sub>Character artwork: Dragon Ball Legends / dblegends.net and PNGkit — fan use with credit; © Bandai Namco. Ink layout, typography and telemetry by Rey.</sub>
+<sub>Character artwork: Dragon Ball Legends / dblegends.net and PNGkit — fan use with credit; © Bandai Namco. Blue-energy layout, typography and telemetry by Rey.</sub>
