@@ -37,27 +37,40 @@ Everything else is in [my repositories](https://github.com/MRaihan-XXL?tab=repos
 <table width="100%">
 <tr>
 <td width="50%" align="center" valign="top">
-  <img src="assets/illust2-play-wide.gif" width="100%" alt="Character 754, illustration 2, Play animation" />
+  <img src="assets/play-751-ssj4.gif" width="100%" alt="Character 751, Super Saiyan 4 Goku and Vegeta, Play animation" />
 </td>
 <td width="50%" align="center" valign="top">
-  <img src="assets/opening-play-wide.gif" width="100%" alt="Character 717 opening, Play animation" />
+  <img src="assets/play-754-majin.gif" width="100%" alt="Character 754, Majin Vegeta, Play animation" />
 </td>
 </tr>
 </table>
 
-<p align="center"><sub>Left: 754 / ILLUST. 2 / PLAY. Right: 717 / OPENING / PLAY. Both are the site's own animations, recorded and looped here.</sub></p>
+<p align="center"><sub>Left: 751 / SSJ4 GOKU &amp; VEGETA / PLAY. Right: 754 / MAJIN VEGETA / PLAY. Both recorded in real time from the site's own animation engine, looped at original speed.</sub></p>
 
 ## The roster
 
 <img src="assets/roster-editorial.svg" width="100%" alt="Gohan, Cell, Vegeta and Vegito breaking out of their frames" />
 
-<p align="center"><sub>Four fighters from the <a href="https://dblegends.net/characters">Dragon Ball Legends roster</a>, mixed rarity. Ink frames, halftone, cut-ins.</sub></p>
+<p align="center"><sub>Four fighters from the <a href="https://dblegends.net/characters?tags=45">Dragon Ball Legends roster</a>, mixed rarity. Ink frames, halftone, cut-ins.</sub></p>
 
 ## Live numbers
 
 <img src="assets/live-card.svg" width="100%" alt="One Dragon Ball style radar and six real GitHub metrics" />
 
 <p align="center"><sub>POWER = contributions · BLAST ATK = commits · STRIKE ATK = PRs · BLAST DEF = repositories · STRIKE DEF = issues · HEALTH = longest streak. One radar, no duplicates.</sub></p>
+
+<img src="https://gitshine.com/card/MRaihan-XXL?layout=full&theme=night" alt="GitShine: contributions, streaks and top languages" />
+
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+  <img src="https://gitshine.com/card/MRaihan-XXL?layout=languages&theme=night" alt="GitShine: top languages by code size" />
+</td>
+<td width="50%" align="center" valign="top">
+  <img src="https://gitshine.com/card/MRaihan-XXL?layout=week&theme=night" alt="GitShine: weekly contribution pattern" />
+</td>
+</tr>
+</table>
 
 ## My year in blocks
 
