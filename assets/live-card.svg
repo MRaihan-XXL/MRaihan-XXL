@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 740" width="940" height="740" role="img" aria-label="Live GitHub numbers and one Dragon Ball style radar">
 <defs>
-<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#f0b429" opacity="0.2"/></pattern>
+<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#39c5ff" opacity="0.2"/></pattern>
 <style><![CDATA[
 @keyframes radarSpin { to { transform:rotate(360deg); } }
 .sweep-arm { transform-origin:330px 356px; animation:radarSpin 9s linear infinite; }
@@ -8,58 +8,58 @@
 .ink { animation:inkFade 5s cubic-bezier(0.32,0.72,0,1) infinite; }
 ]]></style>
 </defs>
-<rect width="940" height="740" fill="#06080d"/>
+<rect width="940" height="740" fill="#080b12"/>
 <rect width="940" height="740" fill="url(#dots)"/>
-<rect x="2" y="2" width="936" height="736" fill="none" stroke="#f2ead9" stroke-width="2"/>
-<text x="32" y="58" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="42" fill="#f2ead9">LIVE NUMBERS</text>
-<text x="908" y="56" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="12" letter-spacing="2" fill="#f0b429">AUTO-READ / 5 MIN</text>
+<rect x="2" y="2" width="936" height="736" fill="none" stroke="#58a6ff" stroke-width="2"/>
+<text x="32" y="58" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="42" fill="#e6f1ff">LIVE NUMBERS</text>
+<text x="908" y="56" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="12" letter-spacing="2" fill="#39c5ff">AUTO-READ / 5 MIN</text>
 <text x="32" y="84" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#8b949e">six metrics, pulled from your own history</text>
-<rect x="32" y="100" width="876" height="3" fill="#f0b429"/>
-<circle cx="330" cy="356" r="230" fill="#0a1710"/>
-<polygon points="330.0,309.5 370.3,332.8 370.3,379.2 330.0,402.5 289.7,379.2 289.7,332.8" fill="none" stroke="#3c6b4f" stroke-width="1.5" stroke-opacity="0.9"/>
-<polygon points="330.0,263.0 410.5,309.5 410.5,402.5 330.0,449.0 249.5,402.5 249.5,309.5" fill="none" stroke="#3c6b4f" stroke-width="1.5" stroke-opacity="0.9"/>
-<polygon points="330.0,216.5 450.8,286.2 450.8,425.8 330.0,495.5 209.2,425.8 209.2,286.2" fill="none" stroke="#3c6b4f" stroke-width="1.5" stroke-opacity="0.9"/>
-<polygon points="330.0,170.0 491.1,263.0 491.1,449.0 330.0,542.0 168.9,449.0 168.9,263.0" fill="none" stroke="#3c6b4f" stroke-width="1.5" stroke-opacity="0.9"/>
-<line x1="330" y1="356" x2="330.0" y2="170.0" stroke="#3c6b4f" stroke-width="1.5"/>
-<line x1="330" y1="356" x2="491.1" y2="263.0" stroke="#3c6b4f" stroke-width="1.5"/>
-<line x1="330" y1="356" x2="491.1" y2="449.0" stroke="#3c6b4f" stroke-width="1.5"/>
-<line x1="330" y1="356" x2="330.0" y2="542.0" stroke="#3c6b4f" stroke-width="1.5"/>
-<line x1="330" y1="356" x2="168.9" y2="449.0" stroke="#3c6b4f" stroke-width="1.5"/>
-<line x1="330" y1="356" x2="168.9" y2="263.0" stroke="#3c6b4f" stroke-width="1.5"/>
-<polygon class="ink" points="330.0,216.8 444.7,289.8 453.3,427.2 330.0,524.2 304.9,370.5 264.7,318.3" fill="#1f6feb" fill-opacity="0.45" stroke="#f0b429" stroke-width="3"/>
+<rect x="32" y="100" width="876" height="3" fill="#39c5ff"/>
+<circle cx="330" cy="356" r="230" fill="#0a1220"/>
+<polygon points="330.0,309.5 370.3,332.8 370.3,379.2 330.0,402.5 289.7,379.2 289.7,332.8" fill="none" stroke="#1f4a8c" stroke-width="1.5" stroke-opacity="0.9"/>
+<polygon points="330.0,263.0 410.5,309.5 410.5,402.5 330.0,449.0 249.5,402.5 249.5,309.5" fill="none" stroke="#1f4a8c" stroke-width="1.5" stroke-opacity="0.9"/>
+<polygon points="330.0,216.5 450.8,286.2 450.8,425.8 330.0,495.5 209.2,425.8 209.2,286.2" fill="none" stroke="#1f4a8c" stroke-width="1.5" stroke-opacity="0.9"/>
+<polygon points="330.0,170.0 491.1,263.0 491.1,449.0 330.0,542.0 168.9,449.0 168.9,263.0" fill="none" stroke="#1f4a8c" stroke-width="1.5" stroke-opacity="0.9"/>
+<line x1="330" y1="356" x2="330.0" y2="170.0" stroke="#1f4a8c" stroke-width="1.5"/>
+<line x1="330" y1="356" x2="491.1" y2="263.0" stroke="#1f4a8c" stroke-width="1.5"/>
+<line x1="330" y1="356" x2="491.1" y2="449.0" stroke="#1f4a8c" stroke-width="1.5"/>
+<line x1="330" y1="356" x2="330.0" y2="542.0" stroke="#1f4a8c" stroke-width="1.5"/>
+<line x1="330" y1="356" x2="168.9" y2="449.0" stroke="#1f4a8c" stroke-width="1.5"/>
+<line x1="330" y1="356" x2="168.9" y2="263.0" stroke="#1f4a8c" stroke-width="1.5"/>
+<polygon class="ink" points="330.0,216.8 444.7,289.8 453.3,427.2 330.0,524.2 304.9,370.5 264.7,318.3" fill="#1f6feb" fill-opacity="0.45" stroke="#39c5ff" stroke-width="3"/>
 <g class="sweep-arm"><line x1="330" y1="356" x2="330.0" y2="170.0" stroke="#58a6ff" stroke-width="2" opacity="0.7"/></g>
-<text x="330.0" y="136.0" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="11" fill="#f0b429">POWER</text>
-<text x="330.0" y="158.0" text-anchor="middle" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#f2ead9">376</text>
-<text x="520.5" y="246.0" text-anchor="start" font-family="'Courier New', Courier, monospace" font-size="11" fill="#f0b429">BLAST ATK</text>
-<text x="520.5" y="268.0" text-anchor="start" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#f2ead9">347</text>
-<text x="520.5" y="466.0" text-anchor="start" font-family="'Courier New', Courier, monospace" font-size="11" fill="#f0b429">STRIKE ATK</text>
-<text x="520.5" y="488.0" text-anchor="start" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#f2ead9">13</text>
-<text x="330.0" y="576.0" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="11" fill="#f0b429">BLAST DEF</text>
-<text x="330.0" y="598.0" text-anchor="middle" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#f2ead9">17</text>
-<text x="139.5" y="466.0" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" fill="#f0b429">STRIKE DEF</text>
-<text x="139.5" y="488.0" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#f2ead9">1</text>
-<text x="139.5" y="246.0" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" fill="#f0b429">HEALTH</text>
-<text x="139.5" y="268.0" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#f2ead9">7</text>
-<text x="620" y="148" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#f0b429">POWER</text>
-<text x="908" y="152" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#f2ead9">376</text>
-<rect x="620" y="162" width="288" height="3" fill="#1a2f22"/><rect x="620" y="162" width="215.6" height="3" fill="#f0b429"/>
-<text x="620" y="224" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#f0b429">BLAST ATK</text>
-<text x="908" y="228" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#f2ead9">347</text>
-<rect x="620" y="238" width="288" height="3" fill="#1a2f22"/><rect x="620" y="238" width="205.1" height="3" fill="#f0b429"/>
-<text x="620" y="300" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#f0b429">STRIKE ATK</text>
-<text x="908" y="304" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#f2ead9">13</text>
-<rect x="620" y="314" width="288" height="3" fill="#1a2f22"/><rect x="620" y="314" width="220.5" height="3" fill="#f0b429"/>
-<text x="620" y="376" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#f0b429">BLAST DEF</text>
-<text x="908" y="380" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#f2ead9">17</text>
-<rect x="620" y="390" width="288" height="3" fill="#1a2f22"/><rect x="620" y="390" width="260.4" height="3" fill="#f0b429"/>
-<text x="620" y="452" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#f0b429">STRIKE DEF</text>
-<text x="908" y="456" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#f2ead9">1</text>
-<rect x="620" y="466" width="288" height="3" fill="#1a2f22"/><rect x="620" y="466" width="45.0" height="3" fill="#f0b429"/>
-<text x="620" y="528" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#f0b429">HEALTH</text>
-<text x="908" y="532" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#f2ead9">7</text>
-<rect x="620" y="542" width="288" height="3" fill="#1a2f22"/><rect x="620" y="542" width="116.8" height="3" fill="#f0b429"/>
-<text x="620" y="600" font-family="'Courier New', Courier, monospace" font-size="12" fill="#f0b429">ACTIVE DAYS</text><text x="908" y="600" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="22" fill="#f2ead9">67</text>
-<text x="620" y="634" font-family="'Courier New', Courier, monospace" font-size="12" fill="#f0b429">BUSIEST MONTH</text><text x="908" y="634" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="22" fill="#f2ead9">Oct</text>
-<text x="620" y="668" font-family="'Courier New', Courier, monospace" font-size="12" fill="#f0b429">OTHER REPOS</text><text x="908" y="668" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="22" fill="#f2ead9">5</text>
+<text x="330.0" y="136.0" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="11" fill="#39c5ff">POWER</text>
+<text x="330.0" y="158.0" text-anchor="middle" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#e6f1ff">376</text>
+<text x="520.5" y="246.0" text-anchor="start" font-family="'Courier New', Courier, monospace" font-size="11" fill="#39c5ff">BLAST ATK</text>
+<text x="520.5" y="268.0" text-anchor="start" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#e6f1ff">347</text>
+<text x="520.5" y="466.0" text-anchor="start" font-family="'Courier New', Courier, monospace" font-size="11" fill="#39c5ff">STRIKE ATK</text>
+<text x="520.5" y="488.0" text-anchor="start" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#e6f1ff">13</text>
+<text x="330.0" y="576.0" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="11" fill="#39c5ff">BLAST DEF</text>
+<text x="330.0" y="598.0" text-anchor="middle" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#e6f1ff">17</text>
+<text x="139.5" y="466.0" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" fill="#39c5ff">STRIKE DEF</text>
+<text x="139.5" y="488.0" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#e6f1ff">1</text>
+<text x="139.5" y="246.0" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" fill="#39c5ff">HEALTH</text>
+<text x="139.5" y="268.0" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="24" fill="#e6f1ff">7</text>
+<text x="620" y="148" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#39c5ff">POWER</text>
+<text x="908" y="152" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#e6f1ff">376</text>
+<rect x="620" y="162" width="288" height="3" fill="#12233f"/><rect x="620" y="162" width="215.6" height="3" fill="#39c5ff"/>
+<text x="620" y="224" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#39c5ff">BLAST ATK</text>
+<text x="908" y="228" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#e6f1ff">347</text>
+<rect x="620" y="238" width="288" height="3" fill="#12233f"/><rect x="620" y="238" width="205.1" height="3" fill="#39c5ff"/>
+<text x="620" y="300" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#39c5ff">STRIKE ATK</text>
+<text x="908" y="304" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#e6f1ff">13</text>
+<rect x="620" y="314" width="288" height="3" fill="#12233f"/><rect x="620" y="314" width="220.5" height="3" fill="#39c5ff"/>
+<text x="620" y="376" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#39c5ff">BLAST DEF</text>
+<text x="908" y="380" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#e6f1ff">17</text>
+<rect x="620" y="390" width="288" height="3" fill="#12233f"/><rect x="620" y="390" width="260.4" height="3" fill="#39c5ff"/>
+<text x="620" y="452" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#39c5ff">STRIKE DEF</text>
+<text x="908" y="456" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#e6f1ff">1</text>
+<rect x="620" y="466" width="288" height="3" fill="#12233f"/><rect x="620" y="466" width="45.0" height="3" fill="#39c5ff"/>
+<text x="620" y="528" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#39c5ff">HEALTH</text>
+<text x="908" y="532" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="32" fill="#e6f1ff">7</text>
+<rect x="620" y="542" width="288" height="3" fill="#12233f"/><rect x="620" y="542" width="116.8" height="3" fill="#39c5ff"/>
+<text x="620" y="600" font-family="'Courier New', Courier, monospace" font-size="12" fill="#39c5ff">ACTIVE DAYS</text><text x="908" y="600" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="22" fill="#e6f1ff">67</text>
+<text x="620" y="634" font-family="'Courier New', Courier, monospace" font-size="12" fill="#39c5ff">BUSIEST MONTH</text><text x="908" y="634" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="22" fill="#e6f1ff">Oct</text>
+<text x="620" y="668" font-family="'Courier New', Courier, monospace" font-size="12" fill="#39c5ff">OTHER REPOS</text><text x="908" y="668" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="22" fill="#e6f1ff">6</text>
 <text x="32" y="720" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">GITHUB REST + GRAPHQL &#183; AUTO-GENERATED BY REY</text>
 </svg>

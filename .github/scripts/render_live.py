@@ -381,7 +381,7 @@ def render_live_repos(repos: list[dict]) -> str:
         stars = repo.get("stargazers_count", 0)
         parts.append(
             f'<text x="710" y="{baseline}" font-family="{FONT}" font-size="13" '
-            f'fill="#f0883e">&#9733; {stars}</text>'
+            f'fill="#39c5ff">&#9733; {stars}</text>'
         )
         parts.append(
             f'<text x="{width - 36}" y="{baseline}" text-anchor="end" font-family="{FONT}" '
@@ -421,9 +421,9 @@ def render_about_panel(m: dict) -> str:
         f'<rect width="{width}" height="{height}" rx="20" fill="url(#aboutbg)"/>',
         f'<rect width="{width}" height="{height}" rx="20" filter="url(#aboutgrain)" opacity="0.045"/>',
         f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="19" fill="none" '
-        f'stroke="#f0b429" stroke-opacity="0.42" stroke-width="1.5"/>',
+        f'stroke="#39c5ff" stroke-opacity="0.42" stroke-width="1.5"/>',
         f'<text x="44" y="56" font-family="{FONT}" font-size="20" font-weight="700" '
-        f'letter-spacing="3" fill="#f0c674">SIGNAL / AUTO-READ</text>',
+        f'letter-spacing="3" fill="#79c0ff">SIGNAL / AUTO-READ</text>',
         f'<text x="956" y="56" text-anchor="end" font-family="{FONT}" font-size="11" '
         f'letter-spacing="2" fill="#58a6ff">REPOS &#183; HISTORY &#183; COLLAB</text>',
         f'<rect x="44" y="72" width="912" height="1" fill="#30363d"/>',
@@ -437,7 +437,7 @@ def render_about_panel(m: dict) -> str:
     parts.append(f'<circle class="blink" cx="70" cy="124" r="6" fill="#58a6ff"/>')
     parts.append(
         f'<text x="88" y="130" font-family="{FONT}" font-size="12" font-weight="600" '
-        f'letter-spacing="2" fill="#f0c674">STATUS</text>'
+        f'letter-spacing="2" fill="#79c0ff">STATUS</text>'
     )
     parts.append(
         f'<text x="68" y="180" font-family="{FONT}" font-size="34" font-weight="700" '
@@ -451,7 +451,7 @@ def render_about_panel(m: dict) -> str:
     # building now
     parts.append(
         f'<text x="44" y="244" font-family="{FONT}" font-size="12" font-weight="600" '
-        f'letter-spacing="2" fill="#f0c674">BUILDING NOW</text>'
+        f'letter-spacing="2" fill="#79c0ff">BUILDING NOW</text>'
     )
     building, lang = m["building"]
     parts.append(
@@ -466,12 +466,12 @@ def render_about_panel(m: dict) -> str:
     # commit history messages
     parts.append(
         f'<text x="44" y="316" font-family="{FONT}" font-size="12" font-weight="600" '
-        f'letter-spacing="2" fill="#f0c674">FROM COMMIT HISTORY</text>'
+        f'letter-spacing="2" fill="#79c0ff">FROM COMMIT HISTORY</text>'
     )
     for i, message in enumerate(m["messages"]):
         y = 345 + i * 27
         parts.append(
-            f'<circle cx="50" cy="{y - 4}" r="2.5" fill="#f0b429"/>'
+            f'<circle cx="50" cy="{y - 4}" r="2.5" fill="#39c5ff"/>'
             f'<text x="64" y="{y}" font-family="{FONT}" font-size="13" '
             f'fill="#9fb2c9">{esc(message)}</text>'
         )
@@ -479,7 +479,7 @@ def render_about_panel(m: dict) -> str:
     # top repos by commits (right column)
     parts.append(
         f'<text x="520" y="96" font-family="{FONT}" font-size="12" font-weight="600" '
-        f'letter-spacing="2" fill="#f0c674">TOP REPOS BY COMMITS</text>'
+        f'letter-spacing="2" fill="#79c0ff">TOP REPOS BY COMMITS</text>'
     )
     peak = max((count for _, count in m["history"]), default=1) or 1
     for i, (name, count) in enumerate(m["history"]):
@@ -500,7 +500,7 @@ def render_about_panel(m: dict) -> str:
     # collaborations
     parts.append(
         f'<text x="520" y="290" font-family="{FONT}" font-size="12" font-weight="600" '
-        f'letter-spacing="2" fill="#f0c674">COLLABORATING — OTHER REPOS</text>'
+        f'letter-spacing="2" fill="#79c0ff">COLLABORATING — OTHER REPOS</text>'
     )
     for i, name in enumerate(m["external"]):
         y = 320 + i * 28
@@ -516,7 +516,7 @@ def render_about_panel(m: dict) -> str:
         )
 
     parts.append(
-        f'<rect class="sweep" x="0" y="0" width="{width}" height="2" fill="#f0b429" opacity="0.4"/>'
+        f'<rect class="sweep" x="0" y="0" width="{width}" height="2" fill="#39c5ff" opacity="0.4"/>'
     )
     parts.append(
         f'<text x="44" y="532" font-family="{FONT}" font-size="10" fill="#484f58">'
@@ -563,37 +563,37 @@ def render_live_card(m: dict) -> str:
         f'width="{width}" height="{height}" role="img" aria-label="Live GitHub numbers and one Dragon Ball style radar">',
         "<defs>",
         '<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">'
-        '<circle cx="2" cy="2" r="1.3" fill="#f0b429" opacity="0.2"/></pattern>',
+        '<circle cx="2" cy="2" r="1.3" fill="#39c5ff" opacity="0.2"/></pattern>',
         EDITORIAL_CSS,
         "</defs>",
-        f'<rect width="{width}" height="{height}" fill="#06080d"/>',
+        f'<rect width="{width}" height="{height}" fill="#080b12"/>',
         f'<rect width="{width}" height="{height}" fill="url(#dots)"/>',
         f'<rect x="2" y="2" width="{width - 4}" height="{height - 4}" fill="none" '
-        f'stroke="#f2ead9" stroke-width="2"/>',
-        f'<text x="32" y="58" font-family="{DISPLAY_FONT}" font-size="42" fill="#f2ead9">LIVE NUMBERS</text>',
+        f'stroke="#58a6ff" stroke-width="2"/>',
+        f'<text x="32" y="58" font-family="{DISPLAY_FONT}" font-size="42" fill="#e6f1ff">LIVE NUMBERS</text>',
         f'<text x="908" y="56" text-anchor="end" font-family="{MONO_FONT}" font-size="12" '
-        f'letter-spacing="2" fill="#f0b429">AUTO-READ / 5 MIN</text>',
+        f'letter-spacing="2" fill="#39c5ff">AUTO-READ / 5 MIN</text>',
         f'<text x="32" y="84" font-family="{SERIF_FONT}" font-size="17" font-style="italic" '
         f'fill="#8b949e">six metrics, pulled from your own history</text>',
-        f'<rect x="32" y="100" width="876" height="3" fill="#f0b429"/>',
-        f'<circle cx="{cx}" cy="{cy}" r="230" fill="#0a1710"/>',
+        f'<rect x="32" y="100" width="876" height="3" fill="#39c5ff"/>',
+        f'<circle cx="{cx}" cy="{cy}" r="230" fill="#0a1220"/>',
     ]
     for ring in (0.25, 0.5, 0.75, 1.0):
         parts.append(
-            f'<polygon points="{polygon(radius * ring)}" fill="none" stroke="#3c6b4f" '
+            f'<polygon points="{polygon(radius * ring)}" fill="none" stroke="#1f4a8c" '
             f'stroke-width="1.5" stroke-opacity="0.9"/>'
         )
     for i in range(6):
         px, py = point(i, radius)
         parts.append(
             f'<line x1="{cx}" y1="{cy}" x2="{px:.1f}" y2="{py:.1f}" '
-            f'stroke="#3c6b4f" stroke-width="1.5"/>'
+            f'stroke="#1f4a8c" stroke-width="1.5"/>'
         )
     scaled = [point(i, radius * min(1.0, (value / cap) ** 0.62)) for i, (_, value, cap) in enumerate(axes)]
     data_points = " ".join(f"{px:.1f},{py:.1f}" for px, py in scaled)
     parts.append(
         f'<polygon class="ink" points="{data_points}" fill="#1f6feb" fill-opacity="0.45" '
-        f'stroke="#f0b429" stroke-width="3"/>'
+        f'stroke="#39c5ff" stroke-width="3"/>'
     )
     vx, vy = point(0, radius)
     parts.append(
@@ -605,27 +605,27 @@ def render_live_card(m: dict) -> str:
         anchor = "middle" if abs(lx - cx) < 24 else ("start" if lx > cx else "end")
         parts.append(
             f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-family="{MONO_FONT}" '
-            f'font-size="11" fill="#f0b429">{label}</text>'
+            f'font-size="11" fill="#39c5ff">{label}</text>'
         )
         parts.append(
             f'<text x="{lx:.1f}" y="{ly + 22:.1f}" text-anchor="{anchor}" font-family="{DISPLAY_FONT}" '
-            f'font-size="24" fill="#f2ead9">{value}</text>'
+            f'font-size="24" fill="#e6f1ff">{value}</text>'
         )
 
     for i, (label, value, cap) in enumerate(axes):
         y = 148 + i * 76
         parts.append(
             f'<text x="620" y="{y}" font-family="{MONO_FONT}" font-size="13" '
-            f'letter-spacing="1" fill="#f0b429">{label}</text>'
+            f'letter-spacing="1" fill="#39c5ff">{label}</text>'
         )
         parts.append(
             f'<text x="908" y="{y + 4}" text-anchor="end" font-family="{DISPLAY_FONT}" '
-            f'font-size="32" fill="#f2ead9">{value}</text>'
+            f'font-size="32" fill="#e6f1ff">{value}</text>'
         )
         parts.append(
-            f'<rect x="620" y="{y + 14}" width="288" height="3" fill="#1a2f22"/>'
+            f'<rect x="620" y="{y + 14}" width="288" height="3" fill="#12233f"/>'
             f'<rect x="620" y="{y + 14}" width="{max(4, min(1.0, (value / cap) ** 0.62) * 288):.1f}" '
-            f'height="3" fill="#f0b429"/>'
+            f'height="3" fill="#39c5ff"/>'
         )
     extra = [
         ("ACTIVE DAYS", m["active_days"]),
@@ -635,9 +635,9 @@ def render_live_card(m: dict) -> str:
     for i, (label, value) in enumerate(extra):
         y = 600 + i * 34
         parts.append(
-            f'<text x="620" y="{y}" font-family="{MONO_FONT}" font-size="12" fill="#f0b429">{label}</text>'
+            f'<text x="620" y="{y}" font-family="{MONO_FONT}" font-size="12" fill="#39c5ff">{label}</text>'
             f'<text x="908" y="{y}" text-anchor="end" font-family="{DISPLAY_FONT}" '
-            f'font-size="22" fill="#f2ead9">{value}</text>'
+            f'font-size="22" fill="#e6f1ff">{value}</text>'
         )
     parts.append(
         f'<text x="32" y="720" font-family="{MONO_FONT}" font-size="10" fill="#8b949e">'
@@ -655,61 +655,61 @@ def render_about_print(m: dict) -> str:
         f'width="{width}" height="{height}" role="img" aria-label="Auto-read status on a printed sheet">',
         "<defs>",
         '<pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">'
-        '<circle cx="2" cy="2" r="1.3" fill="#f0b429" opacity="0.22"/></pattern>',
+        '<circle cx="2" cy="2" r="1.3" fill="#39c5ff" opacity="0.22"/></pattern>',
         "</defs>",
-        f'<rect width="{width}" height="{height}" fill="#06080d"/>',
+        f'<rect width="{width}" height="{height}" fill="#080b12"/>',
         f'<rect width="{width}" height="{height}" fill="url(#halftone)"/>',
-        f'<rect x="32" y="30" width="876" height="600" fill="#f2ead9" stroke="#06080d" stroke-width="4"/>',
-        f'<rect x="42" y="40" width="856" height="580" fill="none" stroke="#06080d" '
-        f'stroke-opacity="0.55" stroke-width="1.5"/>',
-        f'<text x="64" y="92" font-family="{DISPLAY_FONT}" font-size="40" fill="#06080d">STATUS / AUTO-READ</text>',
+        f'<rect x="32" y="30" width="876" height="600" fill="#0d1424" stroke="#58a6ff" stroke-width="4"/>',
+        f'<rect x="42" y="40" width="856" height="580" fill="none" stroke="#58a6ff" '
+        f'stroke-opacity="0.4" stroke-width="1.5"/>',
+        f'<text x="64" y="92" font-family="{DISPLAY_FONT}" font-size="40" fill="#e6f1ff">STATUS / AUTO-READ</text>',
         f'<text x="876" y="90" text-anchor="end" font-family="{MONO_FONT}" font-size="11" '
-        f'letter-spacing="2" fill="#06080d">REPOS &#183; HISTORY &#183; COLLAB</text>',
-        f'<rect x="64" y="106" width="812" height="4" fill="#d42b2b"/>',
+        f'letter-spacing="2" fill="#79c0ff">REPOS &#183; HISTORY &#183; COLLAB</text>',
+        f'<rect x="64" y="106" width="812" height="4" fill="#39c5ff"/>',
         f'<text x="64" y="138" font-family="{SERIF_FONT}" font-size="17" font-style="italic" '
-        f'fill="#333">what the repositories say about you right now</text>',
-        f'<text x="64" y="204" font-family="{MONO_FONT}" font-size="13" fill="#d42b2b">STATUS</text>',
-        f'<text x="64" y="256" font-family="{DISPLAY_FONT}" font-size="52" fill="#06080d">{esc(m["status"])}</text>',
-        f'<text x="470" y="140" font-family="{MONO_FONT}" font-size="12" fill="#333">'
+        f'fill="#9fb7d8">what the repositories say about you right now</text>',
+        f'<text x="64" y="204" font-family="{MONO_FONT}" font-size="13" fill="#39c5ff">STATUS</text>',
+        f'<text x="64" y="256" font-family="{DISPLAY_FONT}" font-size="52" fill="#e6f1ff">{esc(m["status"])}</text>',
+        f'<text x="470" y="140" font-family="{MONO_FONT}" font-size="12" fill="#8b949e">'
         f'LAST PUSH &#183; {esc(m["last_push"])}</text>',
-        f'<text x="64" y="310" font-family="{MONO_FONT}" font-size="13" fill="#d42b2b">BUILDING NOW</text>',
-        f'<text x="64" y="342" font-family="{DISPLAY_FONT}" font-size="26" fill="#06080d">{esc(m["building"][0])}</text>',
-        f'<text x="64" y="368" font-family="{MONO_FONT}" font-size="12" fill="#555">'
+        f'<text x="64" y="310" font-family="{MONO_FONT}" font-size="13" fill="#39c5ff">BUILDING NOW</text>',
+        f'<text x="64" y="342" font-family="{DISPLAY_FONT}" font-size="26" fill="#e6f1ff">{esc(m["building"][0])}</text>',
+        f'<text x="64" y="368" font-family="{MONO_FONT}" font-size="12" fill="#8b949e">'
         f'{esc(m["building"][1])}</text>',
-        f'<text x="64" y="392" font-family="{MONO_FONT}" font-size="13" fill="#d42b2b">FROM COMMIT HISTORY</text>',
+        f'<text x="64" y="392" font-family="{MONO_FONT}" font-size="13" fill="#39c5ff">FROM COMMIT HISTORY</text>',
     ]
     for i, message in enumerate(m["messages"]):
         y = 422 + i * 28
         parts.append(
-            f'<text x="64" y="{y}" font-family="{MONO_FONT}" font-size="12" fill="#222">'
+            f'<text x="64" y="{y}" font-family="{MONO_FONT}" font-size="12" fill="#b9d4f2">'
             f'&#8226; {esc(message[:46])}</text>'
         )
     parts.append(
-        f'<text x="500" y="170" font-family="{MONO_FONT}" font-size="13" fill="#d42b2b">'
+        f'<text x="500" y="170" font-family="{MONO_FONT}" font-size="13" fill="#39c5ff">'
         f'TOP REPOS BY COMMITS</text>'
     )
     peak = max((count for _, count in m["history"]), default=1) or 1
     for i, (name, count) in enumerate(m["history"]):
         y = 204 + i * 40
         parts.append(
-            f'<text x="500" y="{y}" font-family="{MONO_FONT}" font-size="13" fill="#06080d">{esc(name[:24])}</text>'
+            f'<text x="500" y="{y}" font-family="{MONO_FONT}" font-size="13" fill="#e6f1ff">{esc(name[:24])}</text>'
             f'<text x="876" y="{y}" text-anchor="end" font-family="{DISPLAY_FONT}" font-size="22" '
-            f'fill="#06080d">{count}</text>'
-            f'<rect x="500" y="{y + 8}" width="376" height="3" fill="#b9b2a4"/>'
-            f'<rect x="500" y="{y + 8}" width="{max(4, count / peak * 376):.1f}" height="3" fill="#d42b2b"/>'
+            f'fill="#e6f1ff">{count}</text>'
+            f'<rect x="500" y="{y + 8}" width="376" height="3" fill="#1a2f4a"/>'
+            f'<rect x="500" y="{y + 8}" width="{max(4, count / peak * 376):.1f}" height="3" fill="#39c5ff"/>'
         )
     parts.append(
-        f'<text x="500" y="400" font-family="{MONO_FONT}" font-size="13" fill="#d42b2b">'
+        f'<text x="500" y="400" font-family="{MONO_FONT}" font-size="13" fill="#39c5ff">'
         f'COLLABORATING &#8212; OTHER REPOS</text>'
     )
     for i, name in enumerate(m["external"]):
         y = 432 + i * 30
         parts.append(
-            f'<text x="500" y="{y}" font-family="{MONO_FONT}" font-size="12" fill="#06080d">'
+            f'<text x="500" y="{y}" font-family="{MONO_FONT}" font-size="12" fill="#b9d4f2">'
             f'&#8226; {esc(name[:38])}</text>'
         )
     parts.append(
-        f'<text x="64" y="600" font-family="{MONO_FONT}" font-size="10" fill="#555">'
+        f'<text x="64" y="600" font-family="{MONO_FONT}" font-size="10" fill="#8b949e">'
         f'auto-read from repositories, contribution history &amp; public events &#183; {m["active_days"]} active days</text>'
     )
     parts.append("</svg>")
@@ -747,9 +747,9 @@ def render_stats_panel(m: dict) -> str:
         f'<rect width="{width}" height="{height}" rx="20" fill="url(#panelbg)"/>',
         f'<rect width="{width}" height="{height}" rx="20" filter="url(#grain)" opacity="0.045"/>',
         f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="19" fill="none" '
-        f'stroke="#f0b429" stroke-opacity="0.42" stroke-width="1.5"/>',
+        f'stroke="#39c5ff" stroke-opacity="0.42" stroke-width="1.5"/>',
         f'<text x="44" y="56" font-family="{FONT}" font-size="20" font-weight="700" '
-        f'letter-spacing="3" fill="#f0c674">TELEMETRY / LIVE</text>',
+        f'letter-spacing="3" fill="#79c0ff">TELEMETRY / LIVE</text>',
         f'<text x="956" y="56" text-anchor="end" font-family="{FONT}" font-size="11" '
         f'letter-spacing="2" fill="#58a6ff">GITHUB API &#183; 5 MIN SYNC</text>',
         f'<rect x="44" y="72" width="912" height="1" fill="#30363d"/>',
@@ -758,8 +758,8 @@ def render_stats_panel(m: dict) -> str:
     tiles = [
         ("POWER", m["contributions"], "#58a6ff"),
         ("BLAST ATK", m["commits"], "#79c0ff"),
-        ("STRIKE ATK", m["prs"], "#f0c674"),
-        ("BLAST DEF", m["repos"], "#f0b429"),
+        ("STRIKE ATK", m["prs"], "#79c0ff"),
+        ("BLAST DEF", m["repos"], "#39c5ff"),
         ("STRIKE DEF", m["issues"], "#8b949e"),
         ("HEALTH", m["streak"], "#58a6ff"),
     ]
@@ -772,7 +772,7 @@ def render_stats_panel(m: dict) -> str:
         )
         parts.append(
             f'<text x="{x + 18}" y="{y + 30}" font-family="{FONT}" font-size="12" '
-            f'font-weight="600" letter-spacing="2" fill="#f0c674">{label}</text>'
+            f'font-weight="600" letter-spacing="2" fill="#79c0ff">{label}</text>'
         )
         parts.append(
             f'<text x="{x + 18}" y="{y + 84}" font-family="{FONT}" font-size="38" '
@@ -799,7 +799,7 @@ def render_stats_panel(m: dict) -> str:
             )
         x += w
     parts.append(
-        f'<rect class="sweep" x="0" y="0" width="{width}" height="2" fill="#f0b429" opacity="0.4"/>'
+        f'<rect class="sweep" x="0" y="0" width="{width}" height="2" fill="#39c5ff" opacity="0.4"/>'
     )
     parts.append(
         f'<text x="44" y="504" font-family="{FONT}" font-size="10" fill="#484f58">'
@@ -838,31 +838,31 @@ def render_scouter_radar(m: dict) -> str:
         "</defs>",
         '<rect width="640" height="640" rx="24" fill="#080b12"/>',
         '<rect x="1" y="1" width="638" height="638" rx="23" fill="none" '
-        'stroke="#f0b429" stroke-opacity="0.42" stroke-width="1.5"/>',
+        'stroke="#39c5ff" stroke-opacity="0.42" stroke-width="1.5"/>',
         f'<circle cx="{cx}" cy="{cy}" r="260" fill="url(#radarglow)"/>',
         f'<text x="320" y="42" text-anchor="middle" font-family="{FONT}" font-size="15" '
-        f'font-weight="700" letter-spacing="4" fill="#f0c674">SCOUTER / LIVE</text>',
+        f'font-weight="700" letter-spacing="4" fill="#79c0ff">SCOUTER / LIVE</text>',
         f'<text x="320" y="64" text-anchor="middle" font-family="{FONT}" font-size="10" '
         f'letter-spacing="2" fill="#58a6ff">SIX METRICS &#183; REAL DATA</text>',
     ]
 
     for ring in (0.25, 0.5, 0.75, 1.0):
         parts.append(
-            f'<polygon points="{polygon(radius * ring)}" fill="none" stroke="#f0b429" '
+            f'<polygon points="{polygon(radius * ring)}" fill="none" stroke="#39c5ff" '
             f'stroke-opacity="0.24" stroke-width="1"/>'
         )
     for i in range(6):
         px, py = point(i, radius)
         parts.append(
             f'<line x1="{cx}" y1="{cy}" x2="{px:.1f}" y2="{py:.1f}" '
-            f'stroke="#f0b429" stroke-opacity="0.2" stroke-width="1"/>'
+            f'stroke="#39c5ff" stroke-opacity="0.2" stroke-width="1"/>'
         )
 
     scaled = [point(i, radius * min(1.0, (value / cap) ** 0.62)) for i, (_, value, cap) in enumerate(axes)]
     data_points = " ".join(f"{px:.1f},{py:.1f}" for px, py in scaled)
     parts.append(
         f'<polygon class="pulse" points="{data_points}" fill="#1f6feb" fill-opacity="0.55" '
-        f'stroke="#f0b429" stroke-width="3"/>'
+        f'stroke="#39c5ff" stroke-width="3"/>'
     )
     vx, vy = point(0, radius)
     parts.append(
@@ -872,7 +872,7 @@ def render_scouter_radar(m: dict) -> str:
     parts.append(
         f'<polygon points="{cx},{cy - 12} {cx + 4},{cy - 4} {cx + 12},{cy - 4} '
         f'{cx + 6},{cy + 2} {cx + 8},{cy + 10} {cx},{cy + 5} {cx - 8},{cy + 10} '
-        f'{cx - 6},{cy + 2} {cx - 12},{cy - 4} {cx - 4},{cy - 4}" fill="#f0c674"/>'
+        f'{cx - 6},{cy + 2} {cx - 12},{cy - 4} {cx - 4},{cy - 4}" fill="#79c0ff"/>'
     )
 
     for i, (label, value, _) in enumerate(axes):
@@ -880,7 +880,7 @@ def render_scouter_radar(m: dict) -> str:
         anchor = "middle" if abs(lx - cx) < 24 else ("start" if lx > cx else "end")
         parts.append(
             f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-family="{FONT}" '
-            f'font-size="11" font-weight="600" letter-spacing="1" fill="#f0c674">{label}</text>'
+            f'font-size="11" font-weight="600" letter-spacing="1" fill="#79c0ff">{label}</text>'
         )
         parts.append(
             f'<text x="{lx:.1f}" y="{ly + 16:.1f}" text-anchor="{anchor}" font-family="{FONT}" '

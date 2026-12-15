@@ -8,45 +8,45 @@
 <text x="36" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">01</text>
 <text x="70" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">all-in-one</text>
 <circle cx="560" cy="115" r="6" fill="#f1e05a"/><text x="574" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">JavaScript</text>
-<text x="710" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f0883e">&#9733; 0</text>
+<text x="710" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#39c5ff">&#9733; 0</text>
 <text x="884" y="120" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Dec 14, 2026</text>
 <text x="36" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">02</text>
 <text x="70" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">automated-sorting-conveyor</text>
 <circle cx="560" cy="151" r="6" fill="#e34c26"/><text x="574" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">HTML</text>
-<text x="710" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f0883e">&#9733; 0</text>
+<text x="710" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#39c5ff">&#9733; 0</text>
 <text x="884" y="156" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Dec 07, 2026</text>
 <rect x="20" y="168" width="880" height="32" rx="8" fill="#161b22" fill-opacity="0.55"/>
 <text x="36" y="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">03</text>
 <text x="70" y="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">H1H024056-Raihan-Pemweb2</text>
 <circle cx="560" cy="187" r="6" fill="#4f5d95"/><text x="574" y="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">PHP</text>
-<text x="710" y="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f0883e">&#9733; 0</text>
+<text x="710" y="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#39c5ff">&#9733; 0</text>
 <text x="884" y="192" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Nov 28, 2026</text>
 <text x="36" y="228" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">04</text>
 <text x="70" y="228" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">H1H024056_Praktikum_IoT</text>
 <circle cx="560" cy="223" r="6" fill="#f34b7d"/><text x="574" y="228" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">C++</text>
-<text x="710" y="228" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f0883e">&#9733; 0</text>
+<text x="710" y="228" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#39c5ff">&#9733; 0</text>
 <text x="884" y="228" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Nov 24, 2026</text>
 <rect x="20" y="240" width="880" height="32" rx="8" fill="#161b22" fill-opacity="0.55"/>
 <text x="36" y="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">05</text>
 <text x="70" y="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">prompt-mint</text>
 <circle cx="560" cy="259" r="6" fill="#f1e05a"/><text x="574" y="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">JavaScript</text>
-<text x="710" y="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f0883e">&#9733; 0</text>
+<text x="710" y="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#39c5ff">&#9733; 0</text>
 <text x="884" y="264" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Oct 20, 2026</text>
 <text x="36" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">06</text>
 <text x="70" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">invest-nyawit</text>
 <circle cx="560" cy="295" r="6" fill="#3572a5"/><text x="574" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">Python</text>
-<text x="710" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f0883e">&#9733; 0</text>
+<text x="710" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#39c5ff">&#9733; 0</text>
 <text x="884" y="300" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Oct 14, 2026</text>
 <rect x="20" y="312" width="880" height="32" rx="8" fill="#161b22" fill-opacity="0.55"/>
 <text x="36" y="336" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">07</text>
 <text x="70" y="336" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">MRaihan-XXL.github.io</text>
 <circle cx="560" cy="331" r="6" fill="#e34c26"/><text x="574" y="336" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">HTML</text>
-<text x="710" y="336" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f0883e">&#9733; 0</text>
+<text x="710" y="336" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#39c5ff">&#9733; 0</text>
 <text x="884" y="336" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Oct 13, 2026</text>
 <text x="36" y="372" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">08</text>
 <text x="70" y="372" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">Final-Project-Pemweb (fork)</text>
 <circle cx="560" cy="367" r="6" fill="#4f5d95"/><text x="574" y="372" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">PHP</text>
-<text x="710" y="372" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f0883e">&#9733; 0</text>
+<text x="710" y="372" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#39c5ff">&#9733; 0</text>
 <text x="884" y="372" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Jun 26, 2026</text>
 <text x="460.0" y="418" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="10" fill="#484f58">auto-generated from GitHub API &#183; github-actions[bot]</text>
 </svg>
