@@ -12,17 +12,17 @@
 <g>
 <rect x="28" y="200" width="330" height="96" fill="#0d1424" stroke="#1f6feb" stroke-width="1.5"/>
 <text x="44" y="226" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#8b949e">CURRENT STREAK</text>
-<text x="44" y="276" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="42" fill="#39c5ff">6d</text>
+<text x="44" y="276" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="42" fill="#39c5ff">5d</text>
 </g>
 <g>
 <rect x="386" y="200" width="330" height="96" fill="#0d1424" stroke="#1f6feb" stroke-width="1.5"/>
 <text x="402" y="226" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#8b949e">ACTIVE DAYS / 365</text>
-<text x="402" y="276" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="42" fill="#58a6ff">69</text>
+<text x="402" y="276" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="42" fill="#58a6ff">68</text>
 </g>
 <g>
 <rect x="744" y="200" width="328" height="96" fill="#0d1424" stroke="#1f6feb" stroke-width="1.5"/>
 <text x="760" y="226" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#8b949e">LAST PUSH (UTC)</text>
 <text x="760" y="276" font-family="'Courier New', Courier, monospace" font-size="24" fill="#e6f1ff">Dec 16, 2026</text>
 </g>
-<text x="28" y="318" font-family="'Courier New', Courier, monospace" font-size="12" fill="#8b949e">SNAPSHOT Dec 16 2026 18:35 UTC &#183; REST + GRAPHQL &#183; PUBLIC DATA ONLY</text>
+<text x="28" y="318" font-family="'Courier New', Courier, monospace" font-size="12" fill="#8b949e">SNAPSHOT Dec 16 2026 18:41 UTC &#183; REST + GRAPHQL &#183; PUBLIC DATA ONLY</text>
 </svg>

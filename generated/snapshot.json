@@ -1,20 +1,24 @@
 {
   "light": {
-    "contributions": 382,
+    "contributions": 381,
     "contributions_30d": 34,
-    "contributions_90d": 234,
-    "contributions_365d": 382,
-    "prev_30d": 19,
-    "delta_30d": 78.9,
+    "contributions_90d": 233,
+    "contributions_365d": 381,
+    "prev_30d": 18,
+    "delta_30d": 88.9,
     "commits_365d": null,
-    "active_days_365": 69,
-    "current_streak": 6,
+    "active_days_365": 68,
+    "current_streak": 5,
     "longest_streak": 7,
     "busiest_weekday": {
       "name": "Wed",
-      "contributions": 105
+      "contributions": 104
     },
     "daily_90d": [
+      {
+        "date": "2026-09-18",
+        "count": 0
+      },
       {
         "date": "2026-09-19",
         "count": 0
@@ -113,11 +117,11 @@
       },
       {
         "date": "2026-10-13",
-        "count": 13
+        "count": 14
       },
       {
         "date": "2026-10-14",
-        "count": 16
+        "count": 15
       },
       {
         "date": "2026-10-15",
@@ -370,10 +374,6 @@
       {
         "date": "2026-12-16",
         "count": 2
-      },
-      {
-        "date": "2026-12-17",
-        "count": 1
       }
     ],
     "last_push": {
@@ -1800,11 +1800,11 @@
       },
       {
         "date": "2026-10-13",
-        "count": 13
+        "count": 14
       },
       {
         "date": "2026-10-14",
-        "count": 16
+        "count": 15
       },
       {
         "date": "2026-10-15",
@@ -2057,10 +2057,6 @@
       {
         "date": "2026-12-16",
         "count": 2
-      },
-      {
-        "date": "2026-12-17",
-        "count": 1
       }
     ]
   },
@@ -3330,11 +3326,11 @@
       },
       {
         "date": "2026-10-13",
-        "count": 13
+        "count": 14
       },
       {
         "date": "2026-10-14",
-        "count": 16
+        "count": 15
       },
       {
         "date": "2026-10-15",
@@ -3587,10 +3583,6 @@
       {
         "date": "2026-12-16",
         "count": 2
-      },
-      {
-        "date": "2026-12-17",
-        "count": 1
       }
     ],
     "repos": [
@@ -3758,19 +3750,19 @@
   },
   "insights": [
     {
-      "text": "Contributions in the last 30 days (34) are higher than the previous 30 days (19): +78.9%.",
+      "text": "Contributions in the last 30 days (34) are higher than the previous 30 days (18): +88.9%.",
       "period": "30 days vs previous 30 days",
       "method": "GraphQL contribution calendar, UTC, 30-day windows",
-      "metric": "contributions_30d=34; prev_30d=19",
-      "timestamp": "2026-12-16T18:35:16Z",
+      "metric": "contributions_30d=34; prev_30d=18",
+      "timestamp": "2026-12-16T18:41:30Z",
       "status": "available"
     },
     {
-      "text": "Wed is the most active weekday across the available contribution calendar (105 contributions).",
+      "text": "Wed is the most active weekday across the available contribution calendar (104 contributions).",
       "period": "365 days",
       "method": "Sum of contribution counts grouped by UTC weekday",
-      "metric": "busiest_weekday=Wed; count=105",
-      "timestamp": "2026-12-16T18:35:16Z",
+      "metric": "busiest_weekday=Wed; count=104",
+      "timestamp": "2026-12-16T18:41:30Z",
       "status": "available"
     },
     {
@@ -3778,7 +3770,7 @@
       "period": "last daily language refresh",
       "method": "GitHub languages API, byte totals on owned non-fork repositories",
       "metric": "language=JavaScript; share=64%; repos=9",
-      "timestamp": "2026-12-16T18:35:16Z",
+      "timestamp": "2026-12-16T18:41:30Z",
       "status": "available"
     },
     {
@@ -3786,19 +3778,19 @@
       "period": "latest public push",
       "method": "REST repositories list sorted by pushed_at; age in UTC",
       "metric": "repo=all-in-one; pushed_at=2026-12-16T14:12:44Z",
-      "timestamp": "2026-12-16T18:35:16Z",
+      "timestamp": "2026-12-16T18:41:30Z",
       "status": "available"
     },
     {
-      "text": "Active days in the available calendar: 69. Consistency is counted as days with at least one contribution.",
+      "text": "Active days in the available calendar: 68. Consistency is counted as days with at least one contribution.",
       "period": "365 days",
       "method": "GraphQL contribution calendar, UTC",
-      "metric": "active_days_365=69",
-      "timestamp": "2026-12-16T18:35:16Z",
+      "metric": "active_days_365=68",
+      "timestamp": "2026-12-16T18:41:30Z",
       "status": "available"
     }
   ],
-  "generated_at": "2026-12-16T18:35:16Z",
-  "last_success_at": "2026-12-16T18:35:16Z",
+  "generated_at": "2026-12-16T18:41:30Z",
+  "last_success_at": "2026-12-16T18:41:30Z",
   "status": "ok"
 }
