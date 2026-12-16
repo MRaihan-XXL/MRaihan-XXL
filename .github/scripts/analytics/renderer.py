@@ -84,31 +84,41 @@ def _shell(width: int, height: int, label: str, body: str) -> str:
 
 
 def render_dev_status(snapshot: dict) -> str:
-    """Narrow canvas: text stays legible when GitHub scales to a 390px phone."""
+    """Full-width status: current project plus three large live KPI cards."""
     light = snapshot.get("light") or {}
     push = light.get("last_push") or {}
     stamp = _stamp(snapshot)
     status = push.get("status") or "UNKNOWN"
     status_color = {"ACTIVE": CYAN, "STEADY": BLUE, "QUIET": SLATE}.get(status, SLATE)
-    building = push.get("repo")
     streak = light.get("current_streak")
     body = f'''
-<text x="28" y="36" font-family="{MONO}" font-size="13" letter-spacing="2" fill="{CYAN}">DEVELOPER STATUS</text>
-<text x="28" y="56" font-family="{MONO}" font-size="10" letter-spacing="1" fill="{SLATE}">CURRENTLY BUILDING</text>
-<rect x="460" y="20" width="92" height="26" fill="{NAVY}" stroke="{status_color}" stroke-width="2"/>
-<text x="506" y="38" text-anchor="middle" font-family="{MONO}" font-size="12" font-weight="bold" fill="{status_color}">{status}</text>
-<rect x="28" y="70" width="524" height="1" fill="{CYAN}" fill-opacity="0.5"/>
-<text x="28" y="112" font-family="{DISPLAY}" font-size="38" fill="{ICE}">{esc(dash(building))}</text>
-<text x="28" y="134" font-family="{MONO}" font-size="12" fill="{SKY}">{esc(dash(push.get("language")))} &#183; {dash(push.get("age_days"))}d ago</text>
-<text x="28" y="176" font-family="{MONO}" font-size="11" fill="{SLATE}">CURRENT STREAK</text>
-<text x="552" y="178" text-anchor="end" font-family="{DISPLAY}" font-size="24" fill="{CYAN}">{dash(streak)}{"d" if streak is not None else ""}</text>
-<text x="28" y="218" font-family="{MONO}" font-size="11" fill="{SLATE}">ACTIVE DAYS / 365</text>
-<text x="552" y="220" text-anchor="end" font-family="{DISPLAY}" font-size="24" fill="{BRIGHT}">{dash(light.get("active_days_365"))}</text>
-<text x="28" y="260" font-family="{MONO}" font-size="11" fill="{SLATE}">LAST PUSH (UTC)</text>
-<text x="552" y="262" text-anchor="end" font-family="{MONO}" font-size="14" fill="{ICE}">{esc(dash(_short_date(push.get("pushed_at"))))}</text>
-<text x="28" y="310" font-family="{MONO}" font-size="9" fill="{SLATE}">SNAPSHOT {esc(stamp)} &#183; REST + GRAPHQL &#183; PUBLIC DATA</text>
+<text x="28" y="42" font-family="{DISPLAY}" font-size="24" fill="{CYAN}">DEVELOPER STATUS</text>
+<text x="28" y="66" font-family="{MONO}" font-size="13" letter-spacing="2" fill="{SLATE}">CURRENTLY BUILDING</text>
+<rect x="960" y="20" width="112" height="32" fill="{NAVY}" stroke="{status_color}" stroke-width="2"/>
+<text x="1016" y="42" text-anchor="middle" font-family="{MONO}" font-size="16" font-weight="bold" fill="{status_color}">{status}</text>
+<line x1="28" y1="82" x2="1072" y2="82" stroke="{CYAN}" stroke-opacity="0.6"/>
+<text x="28" y="146" font-family="{DISPLAY}" font-size="58" fill="{ICE}">{esc(dash(push.get("repo")))}</text>
+<text x="28" y="176" font-family="{MONO}" font-size="16" fill="{SKY}">{esc(dash(push.get("language")))} &#183; {dash(push.get("age_days"))}d ago &#183; UTC</text>
+<g>
+<rect x="28" y="200" width="330" height="96" fill="{PANEL}" stroke="{BLUE}" stroke-width="1.5"/>
+<text x="44" y="226" font-family="{MONO}" font-size="13" letter-spacing="1" fill="{SLATE}">CURRENT STREAK</text>
+<text x="44" y="276" font-family="{DISPLAY}" font-size="42" fill="{CYAN}">{dash(streak)}{"d" if streak is not None else ""}</text>
+</g>
+<g>
+<rect x="386" y="200" width="330" height="96" fill="{PANEL}" stroke="{BLUE}" stroke-width="1.5"/>
+<text x="402" y="226" font-family="{MONO}" font-size="13" letter-spacing="1" fill="{SLATE}">ACTIVE DAYS / 365</text>
+<text x="402" y="276" font-family="{DISPLAY}" font-size="42" fill="{BRIGHT}">{dash(light.get("active_days_365"))}</text>
+</g>
+<g>
+<rect x="744" y="200" width="328" height="96" fill="{PANEL}" stroke="{BLUE}" stroke-width="1.5"/>
+<text x="760" y="226" font-family="{MONO}" font-size="13" letter-spacing="1" fill="{SLATE}">LAST PUSH (UTC)</text>
+<text x="760" y="276" font-family="{MONO}" font-size="24" fill="{ICE}">{esc(dash(_short_date(push.get("pushed_at"))))}</text>
+</g>
+<text x="28" y="318" font-family="{MONO}" font-size="12" fill="{SLATE}">SNAPSHOT {esc(stamp)} &#183; REST + GRAPHQL &#183; PUBLIC DATA ONLY</text>
 '''
-    return _shell(580, 330, "Developer status: live repository activity and GitHub metrics", body)
+    return _shell(1100, 330, "Developer status with live repository activity and three KPIs", body)
+
+
 
 
 def _short_date(value) -> str:
@@ -197,59 +207,69 @@ def render_intel_languages(snapshot: dict) -> str:
 
 
 def render_intel_insights(snapshot: dict) -> str:
-    """Vertical stack at 580px keeps every insight readable on a phone."""
+    """Wide two-column insight cards; the fifth note spans the full width."""
     notes = snapshot.get("insights") or []
     cards = []
     for i, note in enumerate(notes[:5]):
-        y = 78 + i * 132
+        last = i == 4
+        x = 28
+        w = 1044
+        if not last:
+            x = 28 + (i % 2) * 532
+            w = 520
+        y = 78 + (i // 2) * 146
+        h = 132 if last else 134
         color = CYAN if note.get("status") == "available" else SLATE
-        lines = wrap(note.get("text", ""), width=52, limit=3)
+        lines = wrap(note.get("text", ""), width=38, limit=3)
         text_lines = "".join(
-            f'<text x="44" y="{y + 50 + j * 20}" font-family="{FONT}" font-size="14" fill="{ICE}">{esc(line)}</text>'
+            f'<text x="{x + 18}" y="{y + 58 + j * 26}" font-family="{FONT}" font-size="20" fill="{ICE}">{esc(line)}</text>'
             for j, line in enumerate(lines)
         )
         cards.append(f'''
-<rect x="28" y="{y}" width="524" height="122" fill="{PANEL}" stroke="{color}" stroke-width="2"/>
-<rect x="28" y="{y}" width="4" height="122" fill="{color}"/>
-<text x="44" y="{y + 24}" font-family="{MONO}" font-size="9" letter-spacing="0" fill="{color}">{esc(note.get("period", ""))[:24]} &#183; {esc(note.get("method", ""))[:30]}</text>
+<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PANEL}" stroke="{color}" stroke-width="2"/>
+<rect x="{x}" y="{y}" width="4" height="{h}" fill="{color}"/>
+<text x="{x + 18}" y="{y + 28}" font-family="{MONO}" font-size="10" fill="{color}">{esc(note.get("period", ""))[:24]} &#183; {esc(note.get("method", ""))[:30]}</text>
 {text_lines}
-<text x="44" y="{y + 115}" font-family="{MONO}" font-size="8" fill="{SLATE}">{esc(note.get("metric", ""))[:34]} &#183; {esc(_short_date(note.get("timestamp")))}</text>
+<text x="{x + 18}" y="{y + h - 14}" font-family="{MONO}" font-size="10" fill="{SLATE}">{esc(note.get("metric", ""))[:60]} &#183; {esc(_short_date(note.get("timestamp")))}</text>
 ''')
+    height = 94 + ((len(notes[:5]) + 1) // 2) * 146 + 12
     body = f'''
-<text x="28" y="36" font-family="{DISPLAY}" font-size="28" fill="{ICE}">AUTOMATED INSIGHTS</text>
-<text x="28" y="56" font-family="{MONO}" font-size="10" letter-spacing="1" fill="{CYAN}">EVIDENCE-BASED &#183; PERIOD + METHOD + TIMESTAMP</text>
+<text x="28" y="40" font-family="{DISPLAY}" font-size="32" fill="{ICE}">AUTOMATED INSIGHTS</text>
+<text x="28" y="62" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{CYAN}">EVIDENCE-BASED &#183; PERIOD + METHOD + SOURCE METRIC + TIMESTAMP</text>
 {"".join(cards)}
 '''
-    return _shell(580, 78 + len(notes[:5]) * 132 + 20, "Automated evidence-based developer insights", body)
+    return _shell(1100, height, "Wide evidence-based developer insight cards", body)
+
+
 
 
 def render_dev_journey(snapshot: dict) -> str:
-    """Vertical timeline at 580px; repository creation dates only."""
+    """Wide horizontal timeline: repository creation milestones only."""
     light = snapshot.get("light") or {}
     points = (light.get("timeline") or [])[:6]
     if points:
+        x0, x1 = 150, 950
+        step = (x1 - x0) / max(1, len(points) - 1)
         nodes = []
         for i, item in enumerate(points):
-            y = 102 + i * 54
+            x = x0 + i * step
             color = LANG_COLORS.get(item.get("language"), BLUE)
             nodes.append(f'''
-<circle cx="46" cy="{y}" r="6" fill="{NAVY}" stroke="{CYAN}" stroke-width="3"/>
-<text x="68" y="{y - 8}" font-family="{MONO}" font-size="10" fill="{CYAN}">{esc(item["year"])}</text>
-<text x="68" y="{y + 12}" font-family="{DISPLAY}" font-size="19" fill="{ICE}">{esc(item["name"][:22])}</text>
-<text x="552" y="{y + 4}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{color}">{esc(dash(item.get("language")))}</text>
-<line x1="46" y1="{y + 14}" x2="46" y2="{y + 54}" stroke="{BLUE}" stroke-opacity="0.6" stroke-width="2"/>
+<circle cx="{x:.0f}" cy="158" r="7" fill="{NAVY}" stroke="{CYAN}" stroke-width="3"/>
+<text x="{x:.0f}" y="126" text-anchor="middle" font-family="{MONO}" font-size="15" fill="{CYAN}">{esc(item["year"])}</text>
+<text x="{x:.0f}" y="{202 + (i % 2) * 34}" text-anchor="middle" font-family="{DISPLAY}" font-size="22" fill="{ICE}">{esc(item["name"][:20])}</text>
+<text x="{x:.0f}" y="{228 + (i % 2) * 34}" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{color}">{esc(dash(item.get("language")))}</text>
 ''')
-        body_nodes = "".join(nodes)
+        body_nodes = f'<line x1="{x0}" y1="158" x2="{x1}" y2="158" stroke="{BLUE}" stroke-width="2"/>' + "".join(nodes)
     else:
-        body_nodes = '<text x="290" y="170" text-anchor="middle" font-family="' + MONO + f'" font-size="13" fill="{SLATE}">timeline data unavailable — will retry</text>'
-    height = 96 + max(1, len(points)) * 54 + 34
+        body_nodes = f'<text x="550" y="170" text-anchor="middle" font-family="{MONO}" font-size="16" fill="{SLATE}">timeline data unavailable — will retry</text>'
     body = f'''
-<text x="28" y="36" font-family="{DISPLAY}" font-size="28" fill="{ICE}">DEVELOPER JOURNEY</text>
-<text x="28" y="56" font-family="{MONO}" font-size="10" letter-spacing="1" fill="{CYAN}">REPOSITORY CREATION MILESTONES</text>
+<text x="28" y="40" font-family="{DISPLAY}" font-size="32" fill="{ICE}">DEVELOPER JOURNEY</text>
+<text x="28" y="62" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{CYAN}">REPOSITORY CREATION MILESTONES &#183; NO INVENTED FIRST COMMITS</text>
 {body_nodes}
-<text x="28" y="{height - 12}" font-family="{MONO}" font-size="9" fill="{SLATE}">SNAPSHOT {esc(_stamp(snapshot))} &#183; SOURCE: REST CREATED_AT</text>
+<text x="28" y="286" font-family="{MONO}" font-size="11" fill="{SLATE}">SNAPSHOT {esc(_stamp(snapshot))} &#183; SOURCE: REST CREATED_AT</text>
 '''
-    return _shell(580, height, "Development timeline from repository creation dates", body)
+    return _shell(1100, 300, "Wide development timeline from repository creation dates", body)
 
 
 def render_repo_ranking(snapshot: dict) -> str:

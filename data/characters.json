@@ -1,72 +1,81 @@
 {
-  "dataset_version": 2,
+  "dataset_version": 3,
   "generated_on": "2026-12-16",
   "source_site": "https://dblegends.net",
-  "license_note": "Dragon Ball Legends artwork (c) Bandai Namco Entertainment. Fan-use on a personal developer profile with visible credit; no watermark removal, no commercial distribution claim. Live-revalidated against dblegends.net card metadata on 2026-12-16.",
-  "filter": "ULTRA or LEGEND only; hero 554 is the main identity, eight supports fill a 4x2 grid",
+  "license_note": "Dragon Ball Legends artwork (c) Bandai Namco Entertainment. Fan-use on a personal developer profile with visible credit; no watermark removal, no commercial distribution claim. All eight supports use genuine transparent _Character.png source art from dblegends.net View Assets, live-revalidated on 2026-12-16.",
+  "filter": "ULTRA or LEGEND only; the final eight are ULTRA units with genuine transparent character art. All 17 LEGEND units (including DBL95-02L Broly: Fury / ID 730) were inspected: none exposes a transparent _Character.png, so they are excluded to honour the transparency requirement.",
   "characters": [
     {
       "id": 554, "name": "Super Saiyan God SS Vegito", "display": "VEGITO",
       "code": "DBL61-01U", "rarity": "ULTRA", "element": "RED",
       "role": "hero", "art": "assets/characters/cut_554.webp", "art_style": "cutout",
       "aura": "#39c5ff", "source": "https://dblegends.net/character/554",
-      "verified": "live card data: DBL61-01U / ULTRA; spine scene assets/animatedarts/554/base/scene.json"
+      "verified": "live card data DBL61-01U / ULTRA; spine scene assets/animatedarts/554/base/scene.json",
+      "asset_source": "assets/card_arts/0554_VegitoSSGSS_554/0554_VegitoSSGSS_554_Character.png"
     },
     {
-      "id": 729, "name": "Super Saiyan God SS Gogeta", "display": "SSGSS GOGETA",
-      "code": "DBL95-01U", "rarity": "ULTRA", "element": "RED",
-      "role": "support", "art": "assets/characters/cut_729.webp", "art_style": "feathered",
-      "aura": "#39c5ff", "source": "https://dblegends.net/character/729",
-      "verified": "live card data: DBL95-01U / ULTRA"
-    },
-    {
-      "id": 748, "name": "Super Saiyan God SS Vegeta", "display": "SSGSS VEGETA",
-      "code": "DBL100-01L", "rarity": "LEGEND", "element": "YEL",
-      "role": "support", "art": "assets/characters/cut_748.webp", "art_style": "feathered",
-      "aura": "#58a6ff", "source": "https://dblegends.net/character/748",
-      "verified": "live card data: DBL100-01L / LEGEND"
-    },
-    {
-      "id": 754, "name": "Majin Vegeta", "display": "MAJIN VEGETA",
-      "code": "DBL102-02L", "rarity": "LEGEND", "element": "RED",
-      "role": "support", "art": "assets/characters/cut_754.webp", "art_style": "feathered",
-      "aura": "#79c0ff", "source": "https://dblegends.net/character/754",
-      "verified": "live card data: DBL102-02L / LEGEND"
-    },
-    {
-      "id": 656, "name": "Beast Gohan", "display": "BEAST GOHAN",
-      "code": "DBL78-05U", "rarity": "ULTRA", "element": "YEL",
-      "role": "support", "art": "assets/characters/cut_656.webp", "art_style": "cutout",
-      "aura": "#a78bfa", "source": "https://dblegends.net/character/656",
-      "verified": "live card data: DBL78-05U / ULTRA"
-    },
-    {
-      "id": 666, "name": "Perfect Cell", "display": "PERFECT CELL",
-      "code": "DBL81-01U", "rarity": "ULTRA", "element": "RED",
-      "role": "support", "art": "assets/characters/cut_666.webp", "art_style": "cutout",
-      "aura": "#39c5ff", "source": "https://dblegends.net/character/666",
-      "verified": "live card data: DBL81-01U / ULTRA"
+      "id": 508, "name": "Super Saiyan God SS Gogeta", "display": "SSB GOGETA",
+      "code": "DBL54-05U", "rarity": "ULTRA", "element": "PUR",
+      "role": "support", "art": "assets/characters/cut_508.webp", "art_style": "cutout",
+      "aura": "#58a6ff", "source": "https://dblegends.net/character/508",
+      "verified": "live card data DBL54-05U / ULTRA",
+      "asset_source": "assets/card_arts/0508_GogetaSSGSS_508/0508_GogetaSSGSS_508_Character.png"
     },
     {
       "id": 495, "name": "Legendary Super Saiyan Broly", "display": "LSS BROLY",
       "code": "DBL51-03U", "rarity": "ULTRA", "element": "PUR",
       "role": "support", "art": "assets/characters/cut_495.webp", "art_style": "cutout",
       "aura": "#86efac", "source": "https://dblegends.net/character/495",
-      "verified": "live card data: DBL51-03U / ULTRA"
+      "verified": "live card data DBL51-03U / ULTRA",
+      "asset_source": "assets/card_arts/0495_BrolySS1_495/0495_BrolySS1_495_Character.png"
     },
     {
       "id": 586, "name": "Ultra Instinct -Sign- Goku", "display": "UI SIGN GOKU",
       "code": "DBL66-04U", "rarity": "ULTRA", "element": "YEL",
       "role": "support", "art": "assets/characters/cut_586.webp", "art_style": "cutout",
       "aura": "#e6f1ff", "source": "https://dblegends.net/character/586",
-      "verified": "live card data: DBL66-04U / ULTRA"
+      "verified": "live card data DBL66-04U / ULTRA",
+      "asset_source": "assets/card_arts/0586_GokuUIS_586/0586_GokuUIS_586_Character.png"
     },
     {
-      "id": 508, "name": "Super Saiyan God SS Gogeta", "display": "SSB GOGETA 508",
-      "code": "DBL54-05U", "rarity": "ULTRA", "element": "PUR",
-      "role": "support", "art": "assets/characters/cut_508.webp", "art_style": "cutout",
-      "aura": "#58a6ff", "source": "https://dblegends.net/character/508",
-      "verified": "live card data: DBL54-05U / ULTRA"
+      "id": 656, "name": "Beast Gohan", "display": "BEAST GOHAN",
+      "code": "DBL78-05U", "rarity": "ULTRA", "element": "YEL",
+      "role": "support", "art": "assets/characters/cut_656.webp", "art_style": "cutout",
+      "aura": "#a78bfa", "source": "https://dblegends.net/character/656",
+      "verified": "live card data DBL78-05U / ULTRA",
+      "asset_source": "assets/card_arts/0656_GohanSHB_656/0656_GohanSHB_656_Character.png"
+    },
+    {
+      "id": 666, "name": "Perfect Cell", "display": "PERFECT CELL",
+      "code": "DBL81-01U", "rarity": "ULTRA", "element": "RED",
+      "role": "support", "art": "assets/characters/cut_666.webp", "art_style": "cutout",
+      "aura": "#86efac", "source": "https://dblegends.net/character/666",
+      "verified": "live card data DBL81-01U / ULTRA",
+      "asset_source": "assets/card_arts/0666_PerfectCell_666/0666_PerfectCell_666_Character.png"
+    },
+    {
+      "id": 511, "name": "Hit", "display": "HIT",
+      "code": "DBL55-03U", "rarity": "ULTRA", "element": "PUR",
+      "role": "support", "art": "assets/characters/cut_511.webp", "art_style": "cutout",
+      "aura": "#a78bfa", "source": "https://dblegends.net/character/511",
+      "verified": "live card data DBL55-03U / ULTRA",
+      "asset_source": "assets/card_arts/0511_Hit_511/0511_Hit_511_Character.png"
+    },
+    {
+      "id": 532, "name": "Super Saiyan Rose Goku Black", "display": "ROSE GOKU BLACK",
+      "code": "DBL57-01U", "rarity": "ULTRA", "element": "PUR",
+      "role": "support", "art": "assets/characters/cut_532.webp", "art_style": "cutout",
+      "aura": "#f0abfc", "source": "https://dblegends.net/character/532",
+      "verified": "live card data DBL57-01U / ULTRA",
+      "asset_source": "assets/card_arts/0532_GokuBlackRose_532/0532_GokuBlackRose_532_Character.png"
+    },
+    {
+      "id": 538, "name": "Buu: Kid", "display": "KID BUU",
+      "code": "DBL58-03U", "rarity": "ULTRA", "element": "YEL",
+      "role": "support", "art": "assets/characters/cut_538.webp", "art_style": "cutout",
+      "aura": "#f9a8d4", "source": "https://dblegends.net/character/538",
+      "verified": "live card data DBL58-03U / ULTRA",
+      "asset_source": "assets/card_arts/0538_BuuFinal_538/0538_BuuFinal_538_Character.png"
     }
   ]
 }

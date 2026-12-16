@@ -15,7 +15,7 @@
 
 I'm Rey — a student working where hardware meets the web: Arduino and C++ lab work, PHP web apps, and small tools that remove repetitive work. I started with Dragon Ball long before Git, so the blue hair on this page is not an accident — it is the same blue GitHub uses.
 
-<img src="assets/dev-status.svg" width="580" alt="Currently building: live repository activity and GitHub metrics with timestamp" />
+<img src="assets/dev-status.svg" width="1100" alt="Currently building: live repository activity and GitHub metrics with timestamp" />
 
 <p align="center"><sub>Current focus, active repositories and the latest push are computed from public repositories, contribution history and public events. Timestamps are shown in UTC. Nothing here is typed by hand.</sub></p>
 
@@ -55,7 +55,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 </tr>
 </table>
 
-<img src="assets/intel-insights.svg" width="580" alt="Automated developer insights with period, source metrics and generation timestamp" />
+<img src="assets/intel-insights.svg" width="1100" alt="Automated developer insights with period, source metrics and generation timestamp" />
 
 <details>
 <summary>Data sources, periods &amp; methodology</summary>
@@ -91,7 +91,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 <img src="generated/character-showcase.svg" width="100%" alt="SSB Vegito hero above exactly eight supporting ULTRA and LEGEND characters arranged in four columns and two rows, each with name, rarity and DBL code" />
 
-<p align="center"><sub>One Vegito identity, eight supporting units in an equal 4 &#215; 2 collection. Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=LEGEND%2CULTRA">source database</a>; SP and other rarities are excluded. Supporting cards use transparent art with individual idle motion and aura; blue remains the environment, not a filter on every character.</sub></p>
+<p align="center"><sub>One Vegito identity, eight re-curated supporting units in an equal 4 &#215; 2 collection. Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=ULTRA%2CLEGEND">live source</a>; SP and other rarities are excluded. All eight use genuine transparent <code>_Character.png</code> source art — Broly and Cell keep green auras, Beast and Hit keep violet, Rose and Kid Buu keep pink. Every LEGEND unit was inspected too (including Broly: Fury, DBL95-02L) but none exposes a transparent cutout, so they are excluded to preserve art integrity.</sub></p>
 
 <p align="center">
   <img src="assets/animations/vegito-motion.gif" alt="Autoplaying SSB Vegito motion: animated hair, torso, arms, hands and blue energy aura, looping continuously" />
@@ -104,14 +104,14 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 | Supporting unit | Rarity | DBL ID | Element |
 | --- | --- | --- | --- |
-| SSGSS Gogeta (729) | ULTRA | DBL95-01U | RED |
-| SSGSS Vegeta (748) | LEGEND | DBL100-01L | YEL |
-| Majin Vegeta (754) | LEGEND | DBL102-02L | RED |
-| Beast Gohan (656) | ULTRA | DBL78-05U | YEL |
-| Perfect Cell (666) | ULTRA | DBL81-01U | RED |
+| SSB Gogeta (508) | ULTRA | DBL54-05U | PUR |
 | LSS Broly (495) | ULTRA | DBL51-03U | PUR |
 | UI Sign Goku (586) | ULTRA | DBL66-04U | YEL |
-| SSB Gogeta (508) | ULTRA | DBL54-05U | PUR |
+| Beast Gohan (656) | ULTRA | DBL78-05U | YEL |
+| Perfect Cell (666) | ULTRA | DBL81-01U | RED |
+| Hit (511) | ULTRA | DBL55-03U | PUR |
+| Rose Goku Black (532) | ULTRA | DBL57-01U | PUR |
+| Kid Buu (538) | ULTRA | DBL58-03U | YEL |
 
 Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
 
@@ -133,7 +133,7 @@ Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
 
 ## Developer Journey
 
-<img src="assets/dev-journey.svg" width="580" alt="Development timeline from repository creation dates only" />
+<img src="assets/dev-journey.svg" width="1100" alt="Development timeline from repository creation dates only" />
 
 <details>
 <summary>Year in review</summary>
