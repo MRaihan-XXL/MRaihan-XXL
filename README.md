@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="assets/cover-editorial.svg" alt="Rey — Super Saiyan Blue hero with SS Vegito, layered blue energy, and live GitHub status" width="100%" />
+  <img src="assets/cover-editorial.svg" alt="Rey — SSB Vegito breaking the frame with layered blue energy and live GitHub status" width="100%" />
 </p>
+
+<p align="center"><sub><strong>MAIN IDENTITY</strong> · SUPER SAIYAN GOD SS VEGITO · <strong>ULTRA</strong> · DBL61-01U · artwork: Dragon Ball Legends / dblegends.net</sub></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
@@ -13,7 +15,7 @@
 
 I'm Rey — a student working where hardware meets the web: Arduino and C++ lab work, PHP web apps, and small tools that remove repetitive work. I started with Dragon Ball long before Git, so the blue hair on this page is not an accident — it is the same blue GitHub uses.
 
-<img src="assets/dev-status.svg" width="100%" alt="Currently building: live repository activity, active days, and last push read from the GitHub API" />
+<img src="assets/dev-status.svg" width="580" alt="Currently building: live repository activity and GitHub metrics with timestamp" />
 
 <p align="center"><sub>Current focus, active repositories and the latest push are computed from public repositories, contribution history and public events. Timestamps are shown in UTC. Nothing here is typed by hand.</sub></p>
 
@@ -40,29 +42,29 @@ Everything else is in [my repositories](https://github.com/MRaihan-XXL?tab=repos
 
 ## Developer Intelligence
 
-A scouter-style radar normalizes six real metrics against documented caps. Everything below it comes from the same API snapshot: contribution windows, language bytes, and evidence-based notes.
-
-<img src="assets/live-card.svg" width="100%" alt="Six-metric radar of real GitHub activity: contributions, commits, pull requests, repositories, issues and longest streak" />
+Four views of the same verified GitHub snapshot: contribution trend, byte-based language distribution, daily activity rhythm, and owned-repository performance. Blue scanning lines and technical borders keep the scouter-inspired feel without inventing combat statistics.
 
 <table width="100%">
 <tr>
-<td width="50%" align="center" valign="top"><img src="assets/intel-trend.svg" width="100%" alt="Contribution trend line: 30, 90 and 365 day windows" /></td>
-<td width="50%" align="center" valign="top"><img src="assets/intel-languages.svg" width="100%" alt="Language distribution by bytes of code in public repositories" /></td>
+<td width="50%" align="center" valign="top"><img src="assets/intel-trend.svg" width="580" alt="Contribution trend line across 30, 90 and 365 day windows" /></td>
+<td width="50%" align="center" valign="top"><img src="assets/intel-languages.svg" width="580" alt="Language distribution by bytes of code in public repositories" /></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><img src="assets/work-hours.svg" width="100%" alt="Contribution heatmap by weekday and hour in WIB" /></td>
+<td width="50%" align="center" valign="top"><img src="assets/repo-ranking.svg" width="580" alt="Repository ranking by stars with last update dates" /></td>
 </tr>
 </table>
 
-<img src="assets/intel-insights.svg" width="100%" alt="Automated developer insights with period, source metrics and generation timestamp" />
+<img src="assets/intel-insights.svg" width="580" alt="Automated developer insights with period, source metrics and generation timestamp" />
 
 <details>
-<summary>Activity rhythm &amp; methodology</summary>
+<summary>Data sources, periods &amp; methodology</summary>
 
-**Push activity by hour (WIB)**
-
-<img src="assets/work-hours.svg" width="100%" alt="Heatmap of push activity by hour" />
-
-- **Contribution windows** — 30/90/365 days from the GraphQL contribution calendar, counted in UTC; current and longest streak come from the same calendar.
-- **Commits / PRs / issues** — the radar uses GraphQL all-time `contributionsCollection` totals; 30-day PR and issue figures come from a separate GitHub search query. Merged PRs are counted once, not doubles.
+- **Contribution windows** — 30/90/365 days from the GraphQL contribution calendar, UTC; active days, streaks and busiest weekday come from the same calendar.
+- **Commits / PRs / issues** — repository totals come from GraphQL `contributionsCollection`; 30-day PR and issue figures come from a separate GitHub search query. Merged PRs are counted once.
 - **Languages** — share of bytes reported by the GitHub languages API across owned, non-fork repositories. This measures code volume, not expertise.
+- **Heatmap** — push activity by weekday and hour (UTC+7), based on public events; the date range is printed on the card.
+- **Repository ranking** — stars and last-push dates of owned non-fork repositories, sorted by stars.
 - **Missing vs zero** — `—` means the API did not return a value; `0` means a confirmed zero. Failed requests never overwrite the last valid snapshot.
 - **Insights** — generated only from the metrics above; each note carries its period, source metric and timestamp. If data is insufficient, the panel says so.
 
@@ -87,15 +89,33 @@ A scouter-style radar normalizes six real metrics against documented caps. Every
 
 ## Legends Showcase
 
-<img src="generated/character-showcase.svg" width="100%" alt="Editorial showcase of five rarity-verified Dragon Ball Legends units: featured SSGSS Gogeta, SSGSS Vegeta, Majin Vegeta, Beast Gohan and Perfect Cell" />
+<img src="generated/character-showcase.svg" width="100%" alt="SSB Vegito hero above exactly eight supporting ULTRA and LEGEND characters arranged in four columns and two rows, each with name, rarity and DBL code" />
 
-<p align="center"><sub>One featured ULTRA unit and four supporting ULTRA / LEGEND units. Every name, DBL code and rarity is verified against the <a href="https://dblegends.net/characters?rar=LEGEND%2CULTRA">source database</a> — SP and other rarities are deliberately excluded. Art: Dragon Ball Legends / dblegends.net; fan use with credit, no watermark removed.</sub></p>
+<p align="center"><sub>One Vegito identity, eight supporting units in an equal 4 &#215; 2 collection. Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=LEGEND%2CULTRA">source database</a>; SP and other rarities are excluded. Supporting cards use transparent art with individual idle motion and aura; blue remains the environment, not a filter on every character.</sub></p>
 
 <p align="center">
-  <img src="assets/play-754-majin.gif" alt="Majin Vegeta, DBL102-02L, Play animation recorded in real time" />
+  <img src="assets/animations/vegito-motion.gif" alt="Autoplaying SSB Vegito motion: animated hair, torso, arms, hands and blue energy aura, looping continuously" />
 </p>
 
-<p align="center"><sub>Motion layer: a verified LEGEND unit from the showcase, recorded in real time from the game's own animation engine and looped at original speed. Hero aura, sparks and showcase accents are animated SVG — no JavaScript runs in the README.</sub></p>
+<p align="center"><sub>Directly embedded looping GIF — no play button, no video player, no JavaScript. Captured from the character's own looping idle performance; a <a href="assets/animations/vegito-motion-still.png">static frame</a> is kept as fallback.</sub></p>
+
+<details>
+<summary>Roster metadata — names, rarity and verified DBL IDs</summary>
+
+| Supporting unit | Rarity | DBL ID | Element |
+| --- | --- | --- | --- |
+| SSGSS Gogeta (729) | ULTRA | DBL95-01U | RED |
+| SSGSS Vegeta (748) | LEGEND | DBL100-01L | YEL |
+| Majin Vegeta (754) | LEGEND | DBL102-02L | RED |
+| Beast Gohan (656) | ULTRA | DBL78-05U | YEL |
+| Perfect Cell (666) | ULTRA | DBL81-01U | RED |
+| LSS Broly (495) | ULTRA | DBL51-03U | PUR |
+| UI Sign Goku (586) | ULTRA | DBL66-04U | YEL |
+| SSB Gogeta (508) | ULTRA | DBL54-05U | PUR |
+
+Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
+
+</details>
 
 ## Contribution Universe
 
@@ -113,7 +133,7 @@ A scouter-style radar normalizes six real metrics against documented caps. Every
 
 ## Developer Journey
 
-<img src="assets/dev-journey.svg" width="100%" alt="Development timeline from repository creation dates only" />
+<img src="assets/dev-journey.svg" width="580" alt="Development timeline from repository creation dates only" />
 
 <details>
 <summary>Year in review</summary>
@@ -134,8 +154,8 @@ A scouter-style radar normalizes six real metrics against documented caps. Every
 <details>
 <summary>How the live layer works</summary>
 
-1. **Every 5 minutes** — GitHub Actions reads public REST + GraphQL data, recomputes the KPI snapshot, and rewrites the status, radar, trend, language, insight and timeline cards only when the rendered content changes.
-2. **Once daily** — heavier queries (per-repository languages, PR/issue search) refresh; the 3D contribution chart is rebuilt with its redundant baked-in radar stripped.
+1. **Every 5 minutes** — GitHub Actions reads public REST + GraphQL data, recomputes the snapshot, and rewrites status, trend, language, heatmap, repository-ranking, insight and timeline cards only when rendered content changes.
+2. **Once daily** — heavier queries (per-repository languages, PR/issue search) refresh; the 3D contribution calendar is rebuilt with its redundant baked-in radar stripped.
 3. **Hero** — the cinematic cover is deterministic; a live strip is injected from the same snapshot, so the hero reads real data without a second API call.
 4. **Fallback** — failed or rate-limited requests never overwrite the last valid snapshot; unavailable values render as `—`, never as invented zeros.
 5. **No secrets** — public data plus the built-in workflow token; nothing is stored in this repository.

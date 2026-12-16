@@ -250,3 +250,44 @@ def render_dev_journey(snapshot: dict) -> str:
 <text x="28" y="{height - 12}" font-family="{MONO}" font-size="9" fill="{SLATE}">SNAPSHOT {esc(_stamp(snapshot))} &#183; SOURCE: REST CREATED_AT</text>
 '''
     return _shell(580, height, "Development timeline from repository creation dates", body)
+
+
+def render_repo_ranking(snapshot: dict) -> str:
+    """Real repository performance: stars, forks, last update — no combat stats."""
+    light = snapshot.get("light") or {}
+    repos = [
+        r for r in (light.get("repos") or [])
+        if not r.get("fork") and not r.get("archived")
+    ]
+    rows = []
+    if repos:
+        by_stars = sorted(repos, key=lambda r: (r.get("stars") or 0), reverse=True)[:6]
+        peak = max((r.get("stars") or 0) for r in by_stars) or 1
+        for i, r in enumerate(by_stars):
+            y = 96 + i * 44
+            stars = r.get("stars") or 0
+            width = max(3, int(220 * stars / peak))
+            color = LANG_COLORS.get(r.get("language"), BLUE)
+            rows.append(f'''
+<text x="28" y="{y + 12}" font-family="{MONO}" font-size="11" fill="{ICE}">{esc(r["name"][:22])}</text>
+<rect x="210" y="{y + 1}" width="220" height="14" fill="{PANEL}"/>
+<rect x="210" y="{y + 1}" width="{width}" height="14" fill="{color}"/>
+<text x="446" y="{y + 13}" font-family="{MONO}" font-size="11" fill="{SKY}">&#9733; {stars}</text>
+<text x="552" y="{y + 13}" text-anchor="end" font-family="{MONO}" font-size="9" fill="{SLATE}">{esc(dash(_short_date(r.get("pushed_at"))))}</text>
+''')
+        active = sorted(repos, key=lambda r: r.get("pushed_at") or "", reverse=True)[:3]
+        lines = " · ".join(r["name"] for r in active)
+    else:
+        lines = "unavailable"
+        rows.append(
+            f'<text x="290" y="200" text-anchor="middle" font-family="{MONO}" '
+            f'font-size="13" fill="{SLATE}">repository data unavailable — will retry</text>'
+        )
+    body = f'''
+<text x="28" y="36" font-family="{DISPLAY}" font-size="28" fill="{ICE}">REPOSITORY PERFORMANCE</text>
+<text x="28" y="56" font-family="{MONO}" font-size="10" letter-spacing="1" fill="{CYAN}">STARS &#183; OWNED NON-FORK REPOSITORIES</text>
+{"".join(rows)}
+<text x="28" y="378" font-family="{MONO}" font-size="9" fill="{SLATE}">MOST RECENTLY PUSHED: {esc(lines[:70])}</text>
+<text x="28" y="398" font-family="{MONO}" font-size="9" fill="{SLATE}">SNAPSHOT {esc(_stamp(snapshot))} &#183; SOURCE: REST REPOSITORIES</text>
+'''
+    return _shell(580, 420, "Repository performance by stars and last update", body)

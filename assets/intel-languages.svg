@@ -39,7 +39,7 @@
 <rect x="190" y="299" width="240" height="15" fill="#0d1424"/>
 <rect x="190" y="299" width="13" height="15" fill="#f34b7d"/>
 <text x="446" y="311" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">3%</text>
-<text x="500" y="311" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">36KB</text>
+<text x="500" y="311" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">37KB</text>
 
 <text x="40" y="348" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">REFRESHED Dec 16, 2026 &#183; SOURCE: GITHUB LANGUAGES API</text>
 </svg>

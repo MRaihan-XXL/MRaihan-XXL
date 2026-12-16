@@ -46,11 +46,11 @@ def main() -> None:
     html = renderer.esc
 
     block = f'''<g id="live-bar">
-<rect x="44" y="446" width="1112" height="26" fill="{renderer.PANEL2}" stroke="{renderer.CYAN}" stroke-opacity="0.5" stroke-width="1"/>
-<text x="60" y="463" font-family="{renderer.MONO}" font-size="10" letter-spacing="1" fill="{renderer.CYAN}">STREAK &#183; {html(streak)}{streak_suffix}{cached}</text>
-<text x="250" y="463" font-family="{renderer.MONO}" font-size="10" letter-spacing="1" fill="{renderer.SKY}">30D &#183; {html(d30)}{cached}</text>
-<text x="440" y="463" font-family="{renderer.MONO}" font-size="10" letter-spacing="1" fill="{renderer.ICE}">LAST PUSH &#183; {html(repo)} / {html(age_days)}{age_suffix}</text>
-<text x="1140" y="463" text-anchor="end" font-family="{renderer.MONO}" font-size="9" fill="{renderer.SLATE}">ART: DRAGON BALL LEGENDS / DBLEGENDS.NET</text>
+<rect x="520" y="486" width="652" height="28" fill="{renderer.PANEL2}" stroke="{renderer.CYAN}" stroke-opacity="0.55" stroke-width="1"/>
+<text x="532" y="505" font-family="{renderer.MONO}" font-size="11" letter-spacing="1" fill="{renderer.CYAN}">STREAK &#183; {html(streak)}{streak_suffix}{cached}</text>
+<text x="700" y="505" font-family="{renderer.MONO}" font-size="11" letter-spacing="1" fill="{renderer.SKY}">30D &#183; {html(d30)}{cached}</text>
+<text x="864" y="505" font-family="{renderer.MONO}" font-size="11" letter-spacing="1" fill="{renderer.ICE}">LAST PUSH &#183; {html(repo)} / {html(age_days)}{age_suffix}</text>
+<text x="1160" y="505" text-anchor="end" font-family="{renderer.MONO}" font-size="9" fill="{renderer.SLATE}">LIVE{cached}</text>
 </g>'''
 
     source = COVER.read_text(encoding="utf-8")

@@ -5,7 +5,9 @@ Outputs (auto-refreshed by .github/workflows/live-profile.yml every 5 minutes):
   - assets/work-hours.svg   : push-activity heatmap, hour x weekday, WIB (UTC+7)
   - assets/live-repos.svg   : most recently pushed repositories
   - assets/about-print.svg  : auto-read status from real repository activity
-  - assets/live-card.svg    : DB-style radar driven by real GitHub metrics
+
+Meaningful GitHub analytics (trend, languages, heatmap, repository ranking)
+are produced by render_intelligence.py from the verified snapshot.
 
 The Developer Intelligence cards are produced by collect_analytics.py +
 render_intelligence.py + render_hero.py (same workflow, same snapshot).
@@ -402,125 +404,9 @@ def render_live_repos(repos: list[dict]) -> str:
 
 
 
-EDITORIAL_CSS = """<style><![CDATA[
-@keyframes radarSpin { to { transform:rotate(360deg); } }
-.sweep-arm { transform-origin:330px 356px; animation:radarSpin 9s linear infinite; }
-@keyframes inkFade { 0%,100% { opacity:0.7; } 50% { opacity:1; } }
-.ink { animation:inkFade 5s cubic-bezier(0.32,0.72,0,1) infinite; }
-]]></style>"""
-
 DISPLAY_FONT = "Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif"
 MONO_FONT = "'Courier New', Courier, monospace"
 SERIF_FONT = "Georgia, 'Times New Roman', serif"
-
-
-def render_live_card(m: dict) -> str:
-    """One editorial stat card: DB-style radar + live numbers, no duplicated radar."""
-    width, height = 940, 740
-    cx, cy, radius = 330, 356, 186
-    axes = [
-        ("POWER", m["contributions"], 600),
-        ("BLAST ATK", m["commits"], 600),
-        ("STRIKE ATK", m["prs"], 20),
-        ("BLAST DEF", m["repos"], 20),
-        ("STRIKE DEF", m["issues"], 20),
-        ("HEALTH", m["streak"], 30),
-    ]
-
-    def point(i: int, r: float) -> tuple[float, float]:
-        angle = math.radians(-90 + 60 * i)
-        return cx + r * math.cos(angle), cy + r * math.sin(angle)
-
-    def polygon(r: float) -> str:
-        return " ".join(f"{px:.1f},{py:.1f}" for px, py in (point(i, r) for i in range(6)))
-
-    parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="{width}" height="{height}" role="img" aria-label="Live GitHub numbers and one Dragon Ball style radar">',
-        "<defs>",
-        '<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">'
-        '<circle cx="2" cy="2" r="1.3" fill="#39c5ff" opacity="0.2"/></pattern>',
-        EDITORIAL_CSS,
-        "</defs>",
-        f'<rect width="{width}" height="{height}" fill="#080b12"/>',
-        f'<rect width="{width}" height="{height}" fill="url(#dots)"/>',
-        f'<rect x="2" y="2" width="{width - 4}" height="{height - 4}" fill="none" '
-        f'stroke="#58a6ff" stroke-width="2"/>',
-        f'<text x="32" y="58" font-family="{DISPLAY_FONT}" font-size="36" fill="#e6f1ff">DEVELOPER INTELLIGENCE</text>',
-        f'<text x="908" y="56" text-anchor="end" font-family="{MONO_FONT}" font-size="12" '
-        f'letter-spacing="2" fill="#39c5ff">AUTO-READ / 5 MIN</text>',
-        f'<text x="32" y="84" font-family="{SERIF_FONT}" font-size="17" font-style="italic" '
-        f'fill="#8b949e">six metrics, pulled from your own history</text>',
-        f'<rect x="32" y="100" width="876" height="3" fill="#39c5ff"/>',
-        f'<circle cx="{cx}" cy="{cy}" r="230" fill="#0a1220"/>',
-    ]
-    for ring in (0.25, 0.5, 0.75, 1.0):
-        parts.append(
-            f'<polygon points="{polygon(radius * ring)}" fill="none" stroke="#1f4a8c" '
-            f'stroke-width="1.5" stroke-opacity="0.9"/>'
-        )
-    for i in range(6):
-        px, py = point(i, radius)
-        parts.append(
-            f'<line x1="{cx}" y1="{cy}" x2="{px:.1f}" y2="{py:.1f}" '
-            f'stroke="#1f4a8c" stroke-width="1.5"/>'
-        )
-    scaled = [point(i, radius * min(1.0, (value / cap) ** 0.62)) for i, (_, value, cap) in enumerate(axes)]
-    data_points = " ".join(f"{px:.1f},{py:.1f}" for px, py in scaled)
-    parts.append(
-        f'<polygon class="ink" points="{data_points}" fill="#1f6feb" fill-opacity="0.45" '
-        f'stroke="#39c5ff" stroke-width="3"/>'
-    )
-    vx, vy = point(0, radius)
-    parts.append(
-        f'<g class="sweep-arm"><line x1="{cx}" y1="{cy}" x2="{vx:.1f}" y2="{vy:.1f}" '
-        f'stroke="#58a6ff" stroke-width="2" opacity="0.7"/></g>'
-    )
-    for i, (label, value, _) in enumerate(axes):
-        lx, ly = point(i, radius + 34)
-        anchor = "middle" if abs(lx - cx) < 24 else ("start" if lx > cx else "end")
-        parts.append(
-            f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-family="{MONO_FONT}" '
-            f'font-size="11" fill="#39c5ff">{label}</text>'
-        )
-        parts.append(
-            f'<text x="{lx:.1f}" y="{ly + 22:.1f}" text-anchor="{anchor}" font-family="{DISPLAY_FONT}" '
-            f'font-size="24" fill="#e6f1ff">{value}</text>'
-        )
-
-    for i, (label, value, cap) in enumerate(axes):
-        y = 148 + i * 76
-        parts.append(
-            f'<text x="620" y="{y}" font-family="{MONO_FONT}" font-size="13" '
-            f'letter-spacing="1" fill="#39c5ff">{label}</text>'
-        )
-        parts.append(
-            f'<text x="908" y="{y + 4}" text-anchor="end" font-family="{DISPLAY_FONT}" '
-            f'font-size="32" fill="#e6f1ff">{value}</text>'
-        )
-        parts.append(
-            f'<rect x="620" y="{y + 14}" width="288" height="3" fill="#12233f"/>'
-            f'<rect x="620" y="{y + 14}" width="{max(4, min(1.0, (value / cap) ** 0.62) * 288):.1f}" '
-            f'height="3" fill="#39c5ff"/>'
-        )
-    extra = [
-        ("ACTIVE DAYS", m["active_days"]),
-        ("BUSIEST MONTH", m["busiest_month"]),
-        ("OTHER REPOS", m["external_count"]),
-    ]
-    for i, (label, value) in enumerate(extra):
-        y = 600 + i * 34
-        parts.append(
-            f'<text x="620" y="{y}" font-family="{MONO_FONT}" font-size="12" fill="#39c5ff">{label}</text>'
-            f'<text x="908" y="{y}" text-anchor="end" font-family="{DISPLAY_FONT}" '
-            f'font-size="22" fill="#e6f1ff">{value}</text>'
-        )
-    parts.append(
-        f'<text x="32" y="720" font-family="{MONO_FONT}" font-size="10" fill="#8b949e">'
-        f'GITHUB REST + GRAPHQL &#183; AUTO-GENERATED BY REY</text>'
-    )
-    parts.append("</svg>")
-    return "\n".join(parts)
 
 
 def render_about_print(m: dict) -> str:
@@ -608,7 +494,6 @@ def main() -> None:
         "work-hours.svg": render_work_hours(events),
         "live-repos.svg": render_live_repos(repos),
         "about-print.svg": render_about_print(metrics),
-        "live-card.svg": render_live_card(metrics),
     }
     for filename, svg in outputs.items():
         (ASSETS / filename).write_text(svg, encoding="utf-8")

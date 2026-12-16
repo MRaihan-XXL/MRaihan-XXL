@@ -2,7 +2,7 @@
 """Render Developer Intelligence SVGs from the committed snapshot.
 
 Reads generated/snapshot.json (never calls the API itself) and atomically
-writes five SVGs into assets/. Missing data renders as an em dash.
+writes six SVGs into assets/. Missing data renders as an em dash.
 """
 from __future__ import annotations
 
@@ -29,6 +29,7 @@ def main() -> None:
         "intel-languages.svg": renderer.render_intel_languages(snap),
         "intel-insights.svg": renderer.render_intel_insights(snap),
         "dev-journey.svg": renderer.render_dev_journey(snap),
+        "repo-ranking.svg": renderer.render_repo_ranking(snap),
     }
     ASSETS.mkdir(parents=True, exist_ok=True)
     for name, svg in outputs.items():

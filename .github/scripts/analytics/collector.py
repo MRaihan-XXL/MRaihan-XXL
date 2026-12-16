@@ -58,6 +58,10 @@ def _collect_light() -> tuple[dict, bool]:
 
     repos_raw = api.api_get(f"/users/{api.USER}/repos", {"per_page": 100, "sort": "pushed"})
     repos = validator.valid_repos(repos_raw)
+    # The profile repo is refreshed by this very workflow; its bot commits are not
+    # evidence of what the developer is currently building.
+    if repos:
+        repos = [r for r in repos if r["name"].lower() != api.USER.lower()] or None
     profile = api.api_get(f"/users/{api.USER}")
     public_repos = None
     if isinstance(profile, dict):
