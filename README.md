@@ -97,7 +97,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 <img src="generated/character-showcase.svg" width="100%" alt="SSB Vegito hero above exactly eight supporting ULTRA and LEGEND characters arranged in four columns and two rows, each with name, rarity and DBL code" />
 
-<p align="center"><sub>One Vegito identity, eight re-curated supporting units in an equal 4 &#215; 2 collection: **four ULTRA and four LEGEND** (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=ULTRA%2CLEGEND">live source</a>. ULTRA cutouts come from transparent <code>_Character.png</code> View Assets; LEGEND cutouts come from transparent <code>_Chara_*.webp</code> sprite layers inside their animated scene assets. Original aura colors stay intact — Broly keeps green, Beast keeps violet.</sub></p>
+<p align="center"><sub>One Vegito identity, eight re-curated supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=ULTRA%2CLEGEND">live source</a>. ULTRA cutouts come from transparent <code>_Character.png</code> View Assets; LEGEND cutouts come from transparent <code>_Chara_*.webp</code> sprite layers inside their animated scene assets. Original aura colors stay intact — Broly keeps green, Beast keeps violet.</sub></p>
 
 <details>
 <summary>Roster metadata — names, rarity and verified DBL IDs</summary>
