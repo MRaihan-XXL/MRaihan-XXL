@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 454" width="580" height="454" role="img" aria-label="Development timeline from repository creation dates"><defs>
+<pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#39c5ff" opacity="0.16"/></pattern>
+<linearGradient id="fillblue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6feb" stop-opacity="0.55"/><stop offset="100%" stop-color="#1f6feb" stop-opacity="0.02"/></linearGradient>
+</defs><rect width="580" height="454" fill="#080b12"/><rect width="580" height="454" fill="url(#halftone)"/><rect x="1" y="1" width="578" height="452" fill="none" stroke="#39c5ff" stroke-opacity="0.4" stroke-width="1.5"/>
+<text x="28" y="36" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="28" fill="#e6f1ff">DEVELOPER JOURNEY</text>
+<text x="28" y="56" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="1" fill="#39c5ff">REPOSITORY CREATION MILESTONES</text>
+
+<circle cx="46" cy="102" r="6" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
+<text x="68" y="94" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39c5ff">2025</text>
+<text x="68" y="114" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="19" fill="#e6f1ff">PHP-Collection-Framewo</text>
+<text x="552" y="106" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" fill="#4f5d95">PHP</text>
+<line x1="46" y1="116" x2="46" y2="156" stroke="#1f6feb" stroke-opacity="0.6" stroke-width="2"/>
+
+<circle cx="46" cy="156" r="6" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
+<text x="68" y="148" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39c5ff">2025</text>
+<text x="68" y="168" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="19" fill="#e6f1ff">Muhammad-Raihan-Izzudd</text>
+<text x="552" y="160" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" fill="#4f5d95">PHP</text>
+<line x1="46" y1="170" x2="46" y2="210" stroke="#1f6feb" stroke-opacity="0.6" stroke-width="2"/>
+
+<circle cx="46" cy="210" r="6" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
+<text x="68" y="202" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39c5ff">2026</text>
+<text x="68" y="222" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="19" fill="#e6f1ff">Tugas-Sistem-Mikrokont</text>
+<text x="552" y="214" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" fill="#f34b7d">C++</text>
+<line x1="46" y1="224" x2="46" y2="264" stroke="#1f6feb" stroke-opacity="0.6" stroke-width="2"/>
+
+<circle cx="46" cy="264" r="6" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
+<text x="68" y="256" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39c5ff">2026</text>
+<text x="68" y="276" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="19" fill="#e6f1ff">H1H024056_Praktikum-Si</text>
+<text x="552" y="268" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" fill="#f34b7d">C++</text>
+<line x1="46" y1="278" x2="46" y2="318" stroke="#1f6feb" stroke-opacity="0.6" stroke-width="2"/>
+
+<circle cx="46" cy="318" r="6" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
+<text x="68" y="310" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39c5ff">2026</text>
+<text x="68" y="330" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="19" fill="#e6f1ff">Tugas-Sistem-Mikrokont</text>
+<text x="552" y="322" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" fill="#1f6feb">—</text>
+<line x1="46" y1="332" x2="46" y2="372" stroke="#1f6feb" stroke-opacity="0.6" stroke-width="2"/>
+
+<circle cx="46" cy="372" r="6" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
+<text x="68" y="364" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39c5ff">2026</text>
+<text x="68" y="384" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="19" fill="#e6f1ff">Sistem-Parkir-Otomatis</text>
+<text x="552" y="376" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="11" fill="#f34b7d">C++</text>
+<line x1="46" y1="386" x2="46" y2="426" stroke="#1f6feb" stroke-opacity="0.6" stroke-width="2"/>
+
+<text x="28" y="442" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">SNAPSHOT Dec 16 2026 00:31 UTC &#183; SOURCE: REST CREATED_AT</text>
+</svg>

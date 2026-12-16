@@ -4,8 +4,11 @@
 Outputs (auto-refreshed by .github/workflows/live-profile.yml every 5 minutes):
   - assets/work-hours.svg   : push-activity heatmap, hour x weekday, WIB (UTC+7)
   - assets/live-repos.svg   : most recently pushed repositories
-  - assets/stats-panel.svg  : live telemetry tiles + language mix
-  - assets/scouter-radar.svg: DB-style radar driven by real GitHub metrics
+  - assets/about-print.svg  : auto-read status from real repository activity
+  - assets/live-card.svg    : DB-style radar driven by real GitHub metrics
+
+The Developer Intelligence cards are produced by collect_analytics.py +
+render_intelligence.py + render_hero.py (same workflow, same snapshot).
 
 Stdlib only. Data: GitHub REST + GraphQL APIs.
 """
@@ -396,134 +399,7 @@ def render_live_repos(repos: list[dict]) -> str:
     return "\n".join(parts)
 
 
-ABOUT_CSS = """<style><![CDATA[
-@keyframes blinkStatus { 0%,100% { opacity:1; } 50% { opacity:0.22; } }
-.blink { animation:blinkStatus 2.1s cubic-bezier(0.32,0.72,0,1) infinite; }
-@keyframes sweepAbout { 0% { transform:translateY(-6px); opacity:0; } 12% { opacity:0.7; } 88% { opacity:0.7; } 100% { transform:translateY(560px); opacity:0; } }
-.sweep { animation:sweepAbout 8s cubic-bezier(0.32,0.72,0,1) infinite; }
-@media (prefers-reduced-motion: reduce) { .sweep,.spin,.pulse,.blink { animation:none !important; } }
-]]></style>"""
 
-
-def render_about_panel(m: dict) -> str:
-    width, height = 1000, 560
-    parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="{width}" height="{height}" role="img" aria-label="Auto-generated about and status from repository history">',
-        "<defs>",
-        '<linearGradient id="aboutbg" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0%" stop-color="#080b12"/><stop offset="100%" stop-color="#0f1624"/>'
-        "</linearGradient>",
-        '<filter id="aboutgrain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>'
-        '<feColorMatrix type="saturate" values="0"/></filter>',
-        ABOUT_CSS,
-        "</defs>",
-        f'<rect width="{width}" height="{height}" rx="20" fill="url(#aboutbg)"/>',
-        f'<rect width="{width}" height="{height}" rx="20" filter="url(#aboutgrain)" opacity="0.045"/>',
-        f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="19" fill="none" '
-        f'stroke="#39c5ff" stroke-opacity="0.42" stroke-width="1.5"/>',
-        f'<text x="44" y="56" font-family="{FONT}" font-size="20" font-weight="700" '
-        f'letter-spacing="3" fill="#79c0ff">SIGNAL / AUTO-READ</text>',
-        f'<text x="956" y="56" text-anchor="end" font-family="{FONT}" font-size="11" '
-        f'letter-spacing="2" fill="#58a6ff">REPOS &#183; HISTORY &#183; COLLAB</text>',
-        f'<rect x="44" y="72" width="912" height="1" fill="#30363d"/>',
-    ]
-
-    # status tile
-    parts.append(
-        '<rect x="44" y="92" width="440" height="112" rx="14" fill="#10151f" '
-        'stroke="#1f6feb" stroke-opacity="0.5"/>'
-    )
-    parts.append(f'<circle class="blink" cx="70" cy="124" r="6" fill="#58a6ff"/>')
-    parts.append(
-        f'<text x="88" y="130" font-family="{FONT}" font-size="12" font-weight="600" '
-        f'letter-spacing="2" fill="#79c0ff">STATUS</text>'
-    )
-    parts.append(
-        f'<text x="68" y="180" font-family="{FONT}" font-size="34" font-weight="700" '
-        f'fill="#9ecbff">{esc(m["status"])}</text>'
-    )
-    parts.append(
-        f'<text x="464" y="180" text-anchor="end" font-family="{FONT}" font-size="12" '
-        f'fill="#8b949e">LAST PUSH &#183; {esc(m["last_push"])}</text>'
-    )
-
-    # building now
-    parts.append(
-        f'<text x="44" y="244" font-family="{FONT}" font-size="12" font-weight="600" '
-        f'letter-spacing="2" fill="#79c0ff">BUILDING NOW</text>'
-    )
-    building, lang = m["building"]
-    parts.append(
-        f'<text x="44" y="274" font-family="{FONT}" font-size="20" font-weight="600" '
-        f'fill="#f0f6fc">{esc(building)}</text>'
-    )
-    parts.append(
-        f'<circle cx="356" cy="268" r="6" fill="{LANG_COLORS.get(lang, "#8b949e")}"/>'
-        f'<text x="370" y="274" font-family="{FONT}" font-size="14" fill="#79c0ff">{esc(lang)}</text>'
-    )
-
-    # commit history messages
-    parts.append(
-        f'<text x="44" y="316" font-family="{FONT}" font-size="12" font-weight="600" '
-        f'letter-spacing="2" fill="#79c0ff">FROM COMMIT HISTORY</text>'
-    )
-    for i, message in enumerate(m["messages"]):
-        y = 345 + i * 27
-        parts.append(
-            f'<circle cx="50" cy="{y - 4}" r="2.5" fill="#39c5ff"/>'
-            f'<text x="64" y="{y}" font-family="{FONT}" font-size="13" '
-            f'fill="#9fb2c9">{esc(message)}</text>'
-        )
-
-    # top repos by commits (right column)
-    parts.append(
-        f'<text x="520" y="96" font-family="{FONT}" font-size="12" font-weight="600" '
-        f'letter-spacing="2" fill="#79c0ff">TOP REPOS BY COMMITS</text>'
-    )
-    peak = max((count for _, count in m["history"]), default=1) or 1
-    for i, (name, count) in enumerate(m["history"]):
-        y = 126 + i * 34
-        parts.append(
-            f'<text x="520" y="{y}" font-family="{FONT}" font-size="14" '
-            f'fill="#c9d1d9">{esc(name[:26])}</text>'
-        )
-        parts.append(
-            f'<text x="956" y="{y}" text-anchor="end" font-family="{FONT}" font-size="14" '
-            f'font-weight="600" fill="#58a6ff">{count}</text>'
-        )
-        parts.append(
-            f'<rect x="520" y="{y + 8}" width="180" height="3" fill="#161b22"/>'
-            f'<rect x="520" y="{y + 8}" width="{max(4, count / peak * 180):.1f}" height="3" fill="#1f6feb"/>'
-        )
-
-    # collaborations
-    parts.append(
-        f'<text x="520" y="290" font-family="{FONT}" font-size="12" font-weight="600" '
-        f'letter-spacing="2" fill="#79c0ff">COLLABORATING — OTHER REPOS</text>'
-    )
-    for i, name in enumerate(m["external"]):
-        y = 320 + i * 28
-        parts.append(
-            f'<circle cx="524" cy="{y - 4}" r="2.5" fill="#58a6ff"/>'
-            f'<text x="538" y="{y}" font-family="{FONT}" font-size="13" '
-            f'fill="#79c0ff">{esc(name[:40])}</text>'
-        )
-    if not m["external"]:
-        parts.append(
-            f'<text x="538" y="320" font-family="{FONT}" font-size="13" '
-            f'fill="#8b949e">no cross-account commits found</text>'
-        )
-
-    parts.append(
-        f'<rect class="sweep" x="0" y="0" width="{width}" height="2" fill="#39c5ff" opacity="0.4"/>'
-    )
-    parts.append(
-        f'<text x="44" y="532" font-family="{FONT}" font-size="10" fill="#484f58">'
-        f'auto-read from repositories, contribution history &amp; public events &#183; github-actions[bot]</text>'
-    )
-    parts.append("</svg>")
-    return "\n".join(parts)
 
 
 EDITORIAL_CSS = """<style><![CDATA[
@@ -570,7 +446,7 @@ def render_live_card(m: dict) -> str:
         f'<rect width="{width}" height="{height}" fill="url(#dots)"/>',
         f'<rect x="2" y="2" width="{width - 4}" height="{height - 4}" fill="none" '
         f'stroke="#58a6ff" stroke-width="2"/>',
-        f'<text x="32" y="58" font-family="{DISPLAY_FONT}" font-size="42" fill="#e6f1ff">LIVE NUMBERS</text>',
+        f'<text x="32" y="58" font-family="{DISPLAY_FONT}" font-size="36" fill="#e6f1ff">DEVELOPER INTELLIGENCE</text>',
         f'<text x="908" y="56" text-anchor="end" font-family="{MONO_FONT}" font-size="12" '
         f'letter-spacing="2" fill="#39c5ff">AUTO-READ / 5 MIN</text>',
         f'<text x="32" y="84" font-family="{SERIF_FONT}" font-size="17" font-style="italic" '
@@ -716,183 +592,9 @@ def render_about_print(m: dict) -> str:
     return "\n".join(parts)
 
 
-PANEL_CSS = """<style><![CDATA[
-@keyframes sweep { 0% { transform:translateY(-8px); opacity:0; } 15% { opacity:0.7; } 85% { opacity:0.7; } 100% { transform:translateY(520px); opacity:0; } }
-.sweep { animation:sweep 7s cubic-bezier(0.32,0.72,0,1) infinite; }
-@media (prefers-reduced-motion: reduce) { .sweep,.spin,.pulse,.blink { animation:none !important; } }
-]]></style>"""
-
-RADAR_CSS = """<style><![CDATA[
-@keyframes sweepRadar { to { transform:rotate(360deg); } }
-.spin { transform-origin:320px 292px; animation:sweepRadar 9s linear infinite; }
-@keyframes pulseFill { 0%,100% { opacity:0.72; } 50% { opacity:1; } }
-.pulse { animation:pulseFill 4.5s cubic-bezier(0.32,0.72,0,1) infinite; }
-@media (prefers-reduced-motion: reduce) { .sweep,.spin,.pulse,.blink { animation:none !important; } }
-]]></style>"""
 
 
-def render_stats_panel(m: dict) -> str:
-    width, height = 1000, 520
-    parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="{width}" height="{height}" role="img" aria-label="Live GitHub telemetry panel">',
-        "<defs>",
-        '<linearGradient id="panelbg" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0%" stop-color="#080b12"/><stop offset="100%" stop-color="#111827"/>'
-        "</linearGradient>",
-        '<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>'
-        '<feColorMatrix type="saturate" values="0"/></filter>',
-        PANEL_CSS,
-        "</defs>",
-        f'<rect width="{width}" height="{height}" rx="20" fill="url(#panelbg)"/>',
-        f'<rect width="{width}" height="{height}" rx="20" filter="url(#grain)" opacity="0.045"/>',
-        f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="19" fill="none" '
-        f'stroke="#39c5ff" stroke-opacity="0.42" stroke-width="1.5"/>',
-        f'<text x="44" y="56" font-family="{FONT}" font-size="20" font-weight="700" '
-        f'letter-spacing="3" fill="#79c0ff">TELEMETRY / LIVE</text>',
-        f'<text x="956" y="56" text-anchor="end" font-family="{FONT}" font-size="11" '
-        f'letter-spacing="2" fill="#58a6ff">GITHUB API &#183; 5 MIN SYNC</text>',
-        f'<rect x="44" y="72" width="912" height="1" fill="#30363d"/>',
-    ]
 
-    tiles = [
-        ("POWER", m["contributions"], "#58a6ff"),
-        ("BLAST ATK", m["commits"], "#79c0ff"),
-        ("STRIKE ATK", m["prs"], "#79c0ff"),
-        ("BLAST DEF", m["repos"], "#39c5ff"),
-        ("STRIKE DEF", m["issues"], "#8b949e"),
-        ("HEALTH", m["streak"], "#58a6ff"),
-    ]
-    for i, (label, value, color) in enumerate(tiles):
-        col, row = i % 3, i // 3
-        x, y = 44 + col * 310, 100 + row * 152
-        parts.append(
-            f'<rect x="{x}" y="{y}" width="286" height="126" rx="14" fill="#10151f" '
-            f'fill-opacity="0.92" stroke="#1f6feb" stroke-opacity="0.5"/>'
-        )
-        parts.append(
-            f'<text x="{x + 18}" y="{y + 30}" font-family="{FONT}" font-size="12" '
-            f'font-weight="600" letter-spacing="2" fill="#79c0ff">{label}</text>'
-        )
-        parts.append(
-            f'<text x="{x + 18}" y="{y + 84}" font-family="{FONT}" font-size="38" '
-            f'font-weight="700" fill="#f0f6fc">{value}</text>'
-        )
-        parts.append(
-            f'<rect x="{x + 18}" y="{y + 104}" width="160" height="2" fill="{color}">'
-            f'<animate attributeName="width" from="0" to="160" dur="1.4s" fill="freeze"/></rect>'
-        )
-
-    langs = m["languages"]
-    total = sum(count for _, count in langs) or 1
-    x = 44
-    for lang, count in langs:
-        w = count / total * 900
-        parts.append(
-            f'<rect x="{x:.1f}" y="444" width="{w:.1f}" height="12" '
-            f'fill="{LANG_COLORS.get(lang, "#8b949e")}" fill-opacity="0.9"/>'
-        )
-        if w > 72:
-            parts.append(
-                f'<text x="{x + 4:.1f}" y="480" font-family="{FONT}" font-size="11" '
-                f'fill="#9fb2c9">{esc(lang)}</text>'
-            )
-        x += w
-    parts.append(
-        f'<rect class="sweep" x="0" y="0" width="{width}" height="2" fill="#39c5ff" opacity="0.4"/>'
-    )
-    parts.append(
-        f'<text x="44" y="504" font-family="{FONT}" font-size="10" fill="#484f58">'
-        f'auto-generated from GitHub API &#183; github-actions[bot]</text>'
-    )
-    parts.append("</svg>")
-    return "\n".join(parts)
-
-
-def render_scouter_radar(m: dict) -> str:
-    cx, cy, radius = 320, 292, 176
-    axes = [
-        ("POWER", m["contributions"], 600),
-        ("BLAST ATK", m["commits"], 600),
-        ("STRIKE ATK", m["prs"], 20),
-        ("BLAST DEF", m["repos"], 20),
-        ("STRIKE DEF", m["issues"], 20),
-        ("HEALTH", m["streak"], 30),
-    ]
-
-    def point(index: int, r: float) -> tuple[float, float]:
-        angle = math.radians(-90 + 60 * index)
-        return cx + r * math.cos(angle), cy + r * math.sin(angle)
-
-    def polygon(r: float) -> str:
-        return " ".join(f"{px:.1f},{py:.1f}" for px, py in (point(i, r) for i in range(6)))
-
-    parts: list[str] = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" '
-        'role="img" aria-label="Dragon Ball style scouter radar of live GitHub metrics">',
-        "<defs>",
-        '<radialGradient id="radarglow" cx="50%" cy="50%" r="50%">'
-        '<stop offset="0%" stop-color="#1f6feb" stop-opacity="0.28"/>'
-        '<stop offset="100%" stop-color="#1f6feb" stop-opacity="0"/></radialGradient>',
-        RADAR_CSS,
-        "</defs>",
-        '<rect width="640" height="640" rx="24" fill="#080b12"/>',
-        '<rect x="1" y="1" width="638" height="638" rx="23" fill="none" '
-        'stroke="#39c5ff" stroke-opacity="0.42" stroke-width="1.5"/>',
-        f'<circle cx="{cx}" cy="{cy}" r="260" fill="url(#radarglow)"/>',
-        f'<text x="320" y="42" text-anchor="middle" font-family="{FONT}" font-size="15" '
-        f'font-weight="700" letter-spacing="4" fill="#79c0ff">SCOUTER / LIVE</text>',
-        f'<text x="320" y="64" text-anchor="middle" font-family="{FONT}" font-size="10" '
-        f'letter-spacing="2" fill="#58a6ff">SIX METRICS &#183; REAL DATA</text>',
-    ]
-
-    for ring in (0.25, 0.5, 0.75, 1.0):
-        parts.append(
-            f'<polygon points="{polygon(radius * ring)}" fill="none" stroke="#39c5ff" '
-            f'stroke-opacity="0.24" stroke-width="1"/>'
-        )
-    for i in range(6):
-        px, py = point(i, radius)
-        parts.append(
-            f'<line x1="{cx}" y1="{cy}" x2="{px:.1f}" y2="{py:.1f}" '
-            f'stroke="#39c5ff" stroke-opacity="0.2" stroke-width="1"/>'
-        )
-
-    scaled = [point(i, radius * min(1.0, (value / cap) ** 0.62)) for i, (_, value, cap) in enumerate(axes)]
-    data_points = " ".join(f"{px:.1f},{py:.1f}" for px, py in scaled)
-    parts.append(
-        f'<polygon class="pulse" points="{data_points}" fill="#1f6feb" fill-opacity="0.55" '
-        f'stroke="#39c5ff" stroke-width="3"/>'
-    )
-    vx, vy = point(0, radius)
-    parts.append(
-        f'<g class="spin"><line x1="{cx}" y1="{cy}" x2="{vx:.1f}" y2="{vy:.1f}" '
-        f'stroke="#58a6ff" stroke-opacity="0.75" stroke-width="2"/></g>'
-    )
-    parts.append(
-        f'<polygon points="{cx},{cy - 12} {cx + 4},{cy - 4} {cx + 12},{cy - 4} '
-        f'{cx + 6},{cy + 2} {cx + 8},{cy + 10} {cx},{cy + 5} {cx - 8},{cy + 10} '
-        f'{cx - 6},{cy + 2} {cx - 12},{cy - 4} {cx - 4},{cy - 4}" fill="#79c0ff"/>'
-    )
-
-    for i, (label, value, _) in enumerate(axes):
-        lx, ly = point(i, radius + 34)
-        anchor = "middle" if abs(lx - cx) < 24 else ("start" if lx > cx else "end")
-        parts.append(
-            f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-family="{FONT}" '
-            f'font-size="11" font-weight="600" letter-spacing="1" fill="#79c0ff">{label}</text>'
-        )
-        parts.append(
-            f'<text x="{lx:.1f}" y="{ly + 16:.1f}" text-anchor="{anchor}" font-family="{FONT}" '
-            f'font-size="14" font-weight="700" fill="#79c0ff">{value}</text>'
-        )
-
-    parts.append(
-        f'<text x="320" y="612" text-anchor="middle" font-family="{FONT}" font-size="10" '
-        f'fill="#484f58">auto-generated from GitHub API &#183; github-actions[bot]</text>'
-    )
-    parts.append("</svg>")
-    return "\n".join(parts)
 
 
 def main() -> None:
@@ -905,8 +607,6 @@ def main() -> None:
     outputs = {
         "work-hours.svg": render_work_hours(events),
         "live-repos.svg": render_live_repos(repos),
-        "stats-panel.svg": render_stats_panel(metrics),
-        "scouter-radar.svg": render_scouter_radar(metrics),
         "about-print.svg": render_about_print(metrics),
         "live-card.svg": render_live_card(metrics),
     }
