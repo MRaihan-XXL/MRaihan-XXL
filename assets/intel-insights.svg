@@ -8,8 +8,8 @@
 <rect x="28" y="78" width="524" height="122" fill="#0d1424" stroke="#39c5ff" stroke-width="2"/>
 <rect x="28" y="78" width="4" height="122" fill="#39c5ff"/>
 <text x="44" y="102" font-family="'Courier New', Courier, monospace" font-size="9" letter-spacing="0" fill="#39c5ff">30 days vs previous 30 d &#183; GraphQL contribution calendar,</text>
-<text x="44" y="128" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="14" fill="#e6f1ff">Contributions in the last 30 days (33) are higher</text><text x="44" y="148" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="14" fill="#e6f1ff">than the previous 30 days (18): +83.3%.</text>
-<text x="44" y="193" font-family="'Courier New', Courier, monospace" font-size="8" fill="#8b949e">contributions_30d=33; prev_30d=18 &#183; Dec 16, 2026</text>
+<text x="44" y="128" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="14" fill="#e6f1ff">Contributions in the last 30 days (34) are higher</text><text x="44" y="148" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="14" fill="#e6f1ff">than the previous 30 days (18): +88.9%.</text>
+<text x="44" y="193" font-family="'Courier New', Courier, monospace" font-size="8" fill="#8b949e">contributions_30d=34; prev_30d=18 &#183; Dec 16, 2026</text>
 
 <rect x="28" y="210" width="524" height="122" fill="#0d1424" stroke="#39c5ff" stroke-width="2"/>
 <rect x="28" y="210" width="4" height="122" fill="#39c5ff"/>
