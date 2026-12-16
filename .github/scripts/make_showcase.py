@@ -47,10 +47,10 @@ DEFS = """<defs>
 </defs>"""
 
 parts = [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-label="Legends Showcase: SSB Vegito hero with eight rarity-verified supporting characters in a four-by-two grid">',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" width="1200" height="830" role="img" aria-label="Legends Showcase: SSB Vegito hero with eight rarity-verified supporting characters in a four-by-two grid">',
     DEFS,
-    f'<rect width="1200" height="780" fill="{NAVY}"/>',
-    f'<rect width="1200" height="780" fill="url(#halftone)"/>',
+    f'<rect width="1200" height="830" fill="{NAVY}"/>',
+    f'<rect width="1200" height="830" fill="url(#halftone)"/>',
     f'<text x="28" y="42" font-family="{DISPLAY}" font-size="34" fill="{ICE}">LEGENDS SHOWCASE</text>',
     f'<text x="28" y="62" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{CYAN}">1 HERO &#183; 8 SUPPORTS &#183; 4 x 2 &#183; DBL CODE VERIFIED</text>',
     f'<text x="1172" y="42" text-anchor="end" font-family="{SERIF}" font-style="italic" font-size="18" fill="{SKY}">the chosen eight</text>',
@@ -74,7 +74,7 @@ parts += [
 ]
 
 # ---- 4x2 equal supporting grid ----
-CELL_W, CELL_H, GAP, X0, Y0 = 276, 244, 12, 28, 240
+CELL_W, CELL_H, GAP, X0, Y0 = 276, 270, 12, 28, 240
 for i, c in enumerate(supports[:8]):
     row, col = divmod(i, 4)
     x = X0 + col * (CELL_W + GAP)
@@ -85,8 +85,10 @@ for i, c in enumerate(supports[:8]):
     delay = round(i * 0.43, 2)
     parts += [
         f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" fill="{PANEL}" stroke="{BLUE}" stroke-opacity="0.75" stroke-width="1.5"/>',
-        f'<ellipse cx="{x + CELL_W / 2:.0f}" cy="{y + 110}" rx="92" ry="86" fill="{aura}" class="cellAura" filter="url(#softglow)" style="animation-delay:-{delay}s"/>',
-        f'<g class="floaty" style="animation-delay:-{delay}s"><image href="{url}" x="{x + 38}" y="{y + 12}" width="200" height="178" preserveAspectRatio="xMidYMid meet"/></g>',
+        f'<ellipse cx="{x + CELL_W / 2:.0f}" cy="{y + 104}" rx="70" ry="30" fill="{aura}" class="cellAura" filter="url(#softglow)" style="animation-delay:-{delay}s"/>',
+        f'<g class="floaty" style="animation-delay:-{delay}s"><image href="{url}" x="{x + 16}" y="{y + 8}" width="244" height="198" preserveAspectRatio="xMidYMid meet"/></g>',
+        # small foreground shard: character passes behind this edge (depth cue)
+        f'<rect x="{x + 16 + (i % 2) * 196}" y="{y + 8}" width="32" height="{14 if i % 2 else 9}" fill="{PANEL2}" stroke="{aura}" stroke-opacity="0.8" stroke-width="1.5"/>',
         f'<rect x="{x}" y="{y + CELL_H - 60}" width="{CELL_W}" height="60" fill="{PANEL2}"/>',
         f'<rect x="{x}" y="{y + CELL_H - 60}" width="{CELL_W}" height="1.5" fill="{aura}" fill-opacity="0.8"/>',
         f'<text x="{x + 12}" y="{y + CELL_H - 30}" font-family="{DISPLAY}" font-size="17" fill="{ICE}">{c.get("display", c["name"]).upper()[:18]}</text>',
@@ -96,7 +98,7 @@ for i, c in enumerate(supports[:8]):
     ]
 
 parts.append(
-    f'<text x="28" y="768" font-family="{MONO}" font-size="9" fill="{SLATE}">'
+    f'<text x="28" y="820" font-family="{MONO}" font-size="9" fill="{SLATE}">'
     f'ART: DRAGON BALL LEGENDS / DBLEGENDS.NET &#183; FAN USE WITH CREDIT &#183; © BANDAI NAMCO</text>'
 )
 parts.append("</svg>")

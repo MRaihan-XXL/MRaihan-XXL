@@ -5,6 +5,12 @@
 <p align="center"><sub><strong>MAIN IDENTITY</strong> · SUPER SAIYAN GOD SS VEGITO · <strong>ULTRA</strong> · DBL61-01U · artwork: Dragon Ball Legends / dblegends.net</sub></p>
 
 <p align="center">
+  <img src="assets/animations/vegito-motion.gif" alt="Vegito hero motion: animated hair, aura and energy, autoplaying and looping" />
+</p>
+
+<p align="center"><sub>Hero animation is an autoplaying loop from the character's own idle performance — no play button, no video player, no JavaScript. <a href="assets/animations/vegito-motion-still.png">Static fallback</a>.</sub></p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
   <img src="https://img.shields.io/github/followers/MRaihan-XXL?style=flat-square&label=followers&color=1f6feb&labelColor=161b22" alt="Followers" />
   <img src="https://img.shields.io/github/last-commit/MRaihan-XXL/MRaihan-XXL?style=flat-square&label=last%20commit&color=58a6ff&labelColor=161b22" alt="Last commit" />
@@ -91,13 +97,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 <img src="generated/character-showcase.svg" width="100%" alt="SSB Vegito hero above exactly eight supporting ULTRA and LEGEND characters arranged in four columns and two rows, each with name, rarity and DBL code" />
 
-<p align="center"><sub>One Vegito identity, eight re-curated supporting units in an equal 4 &#215; 2 collection. Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=ULTRA%2CLEGEND">live source</a>; SP and other rarities are excluded. All eight use genuine transparent <code>_Character.png</code> source art — Broly and Cell keep green auras, Beast and Hit keep violet, Rose and Kid Buu keep pink. Every LEGEND unit was inspected too (including Broly: Fury, DBL95-02L) but none exposes a transparent cutout, so they are excluded to preserve art integrity.</sub></p>
-
-<p align="center">
-  <img src="assets/animations/vegito-motion.gif" alt="Autoplaying SSB Vegito motion: animated hair, torso, arms, hands and blue energy aura, looping continuously" />
-</p>
-
-<p align="center"><sub>Directly embedded looping GIF — no play button, no video player, no JavaScript. Captured from the character's own looping idle performance; a <a href="assets/animations/vegito-motion-still.png">static frame</a> is kept as fallback.</sub></p>
+<p align="center"><sub>One Vegito identity, eight re-curated supporting units in an equal 4 &#215; 2 collection: **four ULTRA and four LEGEND** (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=ULTRA%2CLEGEND">live source</a>. ULTRA cutouts come from transparent <code>_Character.png</code> View Assets; LEGEND cutouts come from transparent <code>_Chara_*.webp</code> sprite layers inside their animated scene assets. Original aura colors stay intact — Broly keeps green, Beast keeps violet.</sub></p>
 
 <details>
 <summary>Roster metadata — names, rarity and verified DBL IDs</summary>
@@ -108,10 +108,10 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 | LSS Broly (495) | ULTRA | DBL51-03U | PUR |
 | UI Sign Goku (586) | ULTRA | DBL66-04U | YEL |
 | Beast Gohan (656) | ULTRA | DBL78-05U | YEL |
-| Perfect Cell (666) | ULTRA | DBL81-01U | RED |
-| Hit (511) | ULTRA | DBL55-03U | PUR |
-| Rose Goku Black (532) | ULTRA | DBL57-01U | PUR |
-| Kid Buu (538) | ULTRA | DBL58-03U | YEL |
+| Broly: Fury (730) | LEGEND | DBL95-02L | PUR |
+| SSGSS Vegeta (748) | LEGEND | DBL100-01L | YEL |
+| Majin Vegeta (754) | LEGEND | DBL102-02L | RED |
+| Super Vegito (717) | LEGEND | DBL92-01L | PUR |
 
 Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
 
