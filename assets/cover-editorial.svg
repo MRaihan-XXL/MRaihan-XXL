@@ -73,9 +73,9 @@
 <!--LIVE:START-->
 <g id="live-bar">
 <rect x="44" y="446" width="1112" height="26" fill="#0a1220" stroke="#39c5ff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="60" y="463" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="1" fill="#39c5ff">STREAK &#183; 4d</text>
-<text x="250" y="463" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="1" fill="#79c0ff">30D &#183; 32</text>
-<text x="440" y="463" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="1" fill="#e6f1ff">LAST PUSH &#183; all-in-one / 0d</text>
+<text x="60" y="463" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="1" fill="#39c5ff">STREAK &#183; 5d</text>
+<text x="250" y="463" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="1" fill="#79c0ff">30D &#183; 33</text>
+<text x="440" y="463" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="1" fill="#e6f1ff">LAST PUSH &#183; MRaihan-XXL / 0d</text>
 <text x="1140" y="463" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">ART: DRAGON BALL LEGENDS / DBLEGENDS.NET</text>
 </g>
 <!--LIVE:END-->
