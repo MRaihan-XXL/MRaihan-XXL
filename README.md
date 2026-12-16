@@ -4,11 +4,7 @@
 
 <p align="center"><sub><strong>MAIN IDENTITY</strong> · SUPER SAIYAN GOD SS VEGITO · <strong>ULTRA</strong> · DBL61-01U · artwork: Dragon Ball Legends / dblegends.net</sub></p>
 
-<p align="center">
-  <img src="assets/animations/vegito-motion.gif" alt="Vegito hero motion: animated hair, aura and energy, autoplaying and looping" />
-</p>
-
-<p align="center"><sub>Hero animation is an autoplaying loop from the character's own idle performance — no play button, no video player, no JavaScript. <a href="assets/animations/vegito-motion-still.png">Static fallback</a>.</sub></p>
+<p align="center"><sub>The hero SVG carries its own looping aura, energy arcs, lightning and subtle character motion — no separate media block, no player, no JavaScript. <a href="assets/cover-editorial-static.svg">Static no-motion version</a> for reduced-motion readers; the animated composition is also complete with motion disabled.</sub></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
@@ -70,7 +66,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 - **Commits / PRs / issues** — repository totals come from GraphQL `contributionsCollection`; 30-day PR and issue figures come from a separate GitHub search query. Merged PRs are counted once.
 - **Languages** — share of bytes reported by the GitHub languages API across owned, non-fork repositories. This measures code volume, not expertise.
 - **Heatmap** — push activity by weekday and hour (UTC+7), based on public events; the date range is printed on the card.
-- **Repository ranking** — stars and last-push dates of owned non-fork repositories, sorted by stars.
+- **Repository ranking** — stars and last-push dates of owned non-fork repositories, sorted by stars. The profile badge counts public repositories from the REST profile endpoint (including the profile repo); the ranking excludes that repo and forks, so the two totals can differ.
 - **Missing vs zero** — `—` means the API did not return a value; `0` means a confirmed zero. Failed requests never overwrite the last valid snapshot.
 - **Insights** — generated only from the metrics above; each note carries its period, source metric and timestamp. If data is insufficient, the panel says so.
 
@@ -97,7 +93,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 <img src="generated/character-showcase.svg" width="100%" alt="SSB Vegito hero above exactly eight supporting ULTRA and LEGEND characters arranged in four columns and two rows, each with name, rarity and DBL code" />
 
-<p align="center"><sub>One Vegito identity, eight re-curated supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=ULTRA%2CLEGEND">live source</a>. ULTRA cutouts come from transparent <code>_Character.png</code> View Assets; LEGEND cutouts come from transparent <code>_Chara_*.webp</code> sprite layers inside their animated scene assets. Original aura colors stay intact — Broly keeps green, Beast keeps violet.</sub></p>
+<p align="center"><sub>One Vegito identity, eight re-curated supporting units in an equal 4 &#215; 2 collection (<a href="generated/character-showcase-static.svg">static version</a>): four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=ULTRA%2CLEGEND">live source</a>. ULTRA cutouts come from transparent <code>_Character.png</code> View Assets; LEGEND cutouts come from transparent <code>_Chara_*.webp</code> sprite layers inside their animated scene assets. Original aura colors stay intact — Broly keeps green, Beast keeps violet.</sub></p>
 
 <details>
 <summary>Roster metadata — names, rarity and verified DBL IDs</summary>

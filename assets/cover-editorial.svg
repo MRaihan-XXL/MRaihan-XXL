@@ -15,12 +15,18 @@
 @keyframes aurapulse { 0%,100% { opacity:0.7; } 50% { opacity:1; } }
 @keyframes floaty { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-9px); } }
 @keyframes sweep { 0% { transform:translateY(70px); } 100% { transform:translateY(470px); } }
+@keyframes bob { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-4px) scale(1.006); } }
+@keyframes dash { to { stroke-dashoffset:-160; } }
+@keyframes shard { 0%,100% { transform:translateY(0); } 50% { transform:translateY(2px); } }
 .drift { animation:drift 9s ease-in-out infinite; }
 .flick { animation:flicker 4.2s ease-in-out infinite; }
 .aura { animation:aurapulse 5.5s ease-in-out infinite; }
 .floaty { animation:floaty 7s ease-in-out infinite; }
 .sweep { animation:sweep 6.5s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .drift,.flick,.aura,.floaty,.sweep { animation:none !important; } }
+.bob { animation:bob 6.4s ease-in-out infinite; transform-origin:770px 300px; }
+.arc { animation:dash 3.2s linear infinite; }
+.shard { animation:shard 5.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .drift,.flick,.aura,.floaty,.sweep,.bob,.arc,.shard { animation:none !important; } }
 ]]></style>
 </defs>
 <!-- L1 background -->
@@ -42,38 +48,49 @@
 <rect x="570" y="70" width="380" height="400" fill="#0a1220"/>
 <rect x="576" y="76" width="368" height="388" fill="none" stroke="#39c5ff" stroke-opacity="0.7" stroke-width="1.5"/>
 <text x="1170" y="170" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif" font-size="140" fill="none" stroke="#39c5ff" stroke-opacity="0.3" stroke-width="2">VEGITO</text>
-<ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" class="aura"/>
-<path class="flick" style="animation-delay:-0.0s" d="M505,40 L521,88 L507,96 L527,138" fill="none" stroke="#39c5ff" stroke-width="2" stroke-opacity="0.72"/>
-<path class="flick" style="animation-delay:-1.4s" d="M1010,44 L998,88 L1012,96 L996,136" fill="none" stroke="#39c5ff" stroke-width="2" stroke-opacity="0.72"/>
-<path class="flick" style="animation-delay:-2.1s" d="M462,196 L478,230 L466,238 L484,268" fill="none" stroke="#39c5ff" stroke-width="2" stroke-opacity="0.72"/>
-<rect class="sweep" x="576" y="76" width="368" height="2" fill="#39c5ff" opacity="0.25" clip-path="url(#inFrame)"/>
+<ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" class="aura" opacity="0.7">
+<animate attributeName="opacity" values="0.7;1;0.7" dur="5.5s" repeatCount="indefinite"/></ellipse>
+<path class="flick" d="M505,40 L521,88 L507,96 L527,138" fill="none" stroke="#39c5ff" stroke-width="2" stroke-opacity="0.72"><animate attributeName="opacity" values="1;0.8;1;0.86;1" dur="3.8s" repeatCount="indefinite"/></path>
+<path class="flick" d="M1010,44 L998,88 L1012,96 L996,136" fill="none" stroke="#39c5ff" stroke-width="2" stroke-opacity="0.72"><animate attributeName="opacity" values="1;0.8;1;0.86;1" dur="4.3s" repeatCount="indefinite"/></path>
+<path class="flick" d="M462,196 L478,230 L466,238 L484,268" fill="none" stroke="#39c5ff" stroke-width="2" stroke-opacity="0.72"><animate attributeName="opacity" values="1;0.8;1;0.86;1" dur="4.9s" repeatCount="indefinite"/></path>
+<path class="arc" d="M588,340 C650,438 900,438 962,296" fill="none" stroke="#39c5ff" stroke-width="3" stroke-opacity="0.5" stroke-dasharray="80 40">
+<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.2s" repeatCount="indefinite"/></path>
+<path class="arc" d="M612,126 C700,52 890,62 952,182" fill="none" stroke="#1f6feb" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="60 50">
+<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="4.4s" begin="-1.6s" repeatCount="indefinite"/></path>
+<rect class="sweep" x="576" y="76" width="368" height="2" fill="#39c5ff" opacity="0.25" clip-path="url(#inFrame)">
+<animateTransform attributeName="transform" type="translate" values="0 70;0 470" dur="6.5s" repeatCount="indefinite"/></rect>
 
 <!-- L3 inside frame / L4 outside frame: same registered image -->
+<g class="bob">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="6.4s" repeatCount="indefinite"/>
 <g filter="url(#hardshadow)" clip-path="url(#inFrame)" class="drift"><use href="#vegito"/></g>
 <g filter="url(#hardshadow)" clip-path="url(#outFrame)" class="drift"><use href="#vegito"/></g>
+</g>
 
 <!-- cast shadow: character pressing through the frame -->
 <path d="M600,452 L900,452 L930,484 L560,484 Z" fill="#000000" opacity="0.55" filter="url(#softshadow)"/>
 
 <!-- L5 foreground frame shards: visible occlusion of the character -->
-<rect x="570" y="70" width="380" height="12" fill="url(#shard)" stroke="#39c5ff" stroke-width="2"/>
-<rect x="570" y="461" width="210" height="9" fill="url(#shard)" stroke="#39c5ff" stroke-width="1.5"/>
-<rect x="941" y="70" width="9" height="150" fill="url(#shard)" stroke="#39c5ff" stroke-width="1.5"/>
+<rect class="shard" x="570" y="70" width="380" height="12" fill="url(#shard)" stroke="#39c5ff" stroke-width="2"/>
+<rect class="shard" style="animation-delay:-1.9s" x="570" y="461" width="210" height="9" fill="url(#shard)" stroke="#39c5ff" stroke-width="1.5"/>
+<rect class="shard" style="animation-delay:-0.8s" x="941" y="70" width="9" height="150" fill="url(#shard)" stroke="#39c5ff" stroke-width="1.5"/>
+<path class="arc" d="M556,392 C620,470 880,472 968,380" fill="none" stroke="#e6f1ff" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="48 62">
+<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.6s" begin="-2.3s" repeatCount="indefinite"/></path>
 <rect x="570" y="70" width="11" height="46" fill="url(#shard)" stroke="#39c5ff" stroke-width="1.5"/>
 <rect x="940" y="70" width="10" height="46" fill="url(#shard)" stroke="#39c5ff" stroke-width="1.5"/>
 <path d="M570,79 L950,79 M570,470 L780,470 M950,220 L950,470" fill="none" stroke="#e6f1ff" stroke-opacity="0.35" stroke-width="1"/>
 <path d="M570,64 L570,70 L596,70 M950,70 L950,96 M570,470 L570,444" fill="none" stroke="#39c5ff" stroke-width="4"/>
 
 <!-- L6 foreground sparks -->
-<circle class="floaty" style="animation-delay:-0.0s" cx="520" cy="110" r="2.0" fill="#39c5ff" opacity="0.8"/>
-<circle class="floaty" style="animation-delay:-1.1s" cx="548" cy="52" r="1.6" fill="#79c0ff" opacity="0.8"/>
-<circle class="floaty" style="animation-delay:-0.5s" cx="995" cy="96" r="2.2" fill="#39c5ff" opacity="0.8"/>
-<circle class="floaty" style="animation-delay:-2.0s" cx="1040" cy="250" r="1.7" fill="#79c0ff" opacity="0.8"/>
-<circle class="floaty" style="animation-delay:-3.1s" cx="528" cy="340" r="1.8" fill="#39c5ff" opacity="0.8"/>
-<circle class="floaty" style="animation-delay:-1.6s" cx="1002" cy="388" r="2.1" fill="#79c0ff" opacity="0.8"/>
-<circle class="floaty" style="animation-delay:-2.5s" cx="618" cy="450" r="1.5" fill="#39c5ff" opacity="0.8"/>
-<circle class="floaty" style="animation-delay:-0.9s" cx="972" cy="28" r="1.7" fill="#79c0ff" opacity="0.8"/>
-<circle class="floaty" style="animation-delay:-1.8s" cx="705" cy="30" r="1.9" fill="#39c5ff" opacity="0.8"/>
+<circle class="floaty" cx="520" cy="110" r="2.0" fill="#39c5ff" opacity="0.8"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" dur="6.0s" begin="-0.0s" repeatCount="indefinite"/></circle>
+<circle class="floaty" cx="548" cy="52" r="1.6" fill="#79c0ff" opacity="0.8"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" dur="6.5s" begin="-1.1s" repeatCount="indefinite"/></circle>
+<circle class="floaty" cx="995" cy="96" r="2.2" fill="#39c5ff" opacity="0.8"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" dur="7.0s" begin="-0.5s" repeatCount="indefinite"/></circle>
+<circle class="floaty" cx="1040" cy="250" r="1.7" fill="#79c0ff" opacity="0.8"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" dur="7.5s" begin="-2.0s" repeatCount="indefinite"/></circle>
+<circle class="floaty" cx="528" cy="340" r="1.8" fill="#39c5ff" opacity="0.8"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" dur="6.0s" begin="-3.1s" repeatCount="indefinite"/></circle>
+<circle class="floaty" cx="1002" cy="388" r="2.1" fill="#79c0ff" opacity="0.8"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" dur="6.5s" begin="-1.6s" repeatCount="indefinite"/></circle>
+<circle class="floaty" cx="618" cy="450" r="1.5" fill="#39c5ff" opacity="0.8"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" dur="7.0s" begin="-2.5s" repeatCount="indefinite"/></circle>
+<circle class="floaty" cx="972" cy="28" r="1.7" fill="#79c0ff" opacity="0.8"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" dur="7.5s" begin="-0.9s" repeatCount="indefinite"/></circle>
+<circle class="floaty" cx="705" cy="30" r="1.9" fill="#39c5ff" opacity="0.8"><animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" dur="6.0s" begin="-1.8s" repeatCount="indefinite"/></circle>
 
 <!-- L7 dedicated metadata panel (clear of the silhouette) -->
 <rect x="28" y="484" width="1144" height="76" fill="#080b12" fill-opacity="0.94"/>

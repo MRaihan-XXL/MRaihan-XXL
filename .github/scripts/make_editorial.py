@@ -46,18 +46,26 @@ DEFS = f"""<defs>
 @keyframes aurapulse {{ 0%,100% {{ opacity:0.7; }} 50% {{ opacity:1; }} }}
 @keyframes floaty {{ 0%,100% {{ transform:translateY(0); }} 50% {{ transform:translateY(-9px); }} }}
 @keyframes sweep {{ 0% {{ transform:translateY(70px); }} 100% {{ transform:translateY(470px); }} }}
+@keyframes bob {{ 0%,100% {{ transform:translateY(0) scale(1); }} 50% {{ transform:translateY(-4px) scale(1.006); }} }}
+@keyframes dash {{ to {{ stroke-dashoffset:-160; }} }}
+@keyframes shard {{ 0%,100% {{ transform:translateY(0); }} 50% {{ transform:translateY(2px); }} }}
 .drift {{ animation:drift 9s ease-in-out infinite; }}
 .flick {{ animation:flicker 4.2s ease-in-out infinite; }}
 .aura {{ animation:aurapulse 5.5s ease-in-out infinite; }}
 .floaty {{ animation:floaty 7s ease-in-out infinite; }}
 .sweep {{ animation:sweep 6.5s linear infinite; }}
-@media (prefers-reduced-motion: reduce) {{ .drift,.flick,.aura,.floaty,.sweep {{ animation:none !important; }} }}
+.bob {{ animation:bob 6.4s ease-in-out infinite; transform-origin:770px 300px; }}
+.arc {{ animation:dash 3.2s linear infinite; }}
+.shard {{ animation:shard 5.5s ease-in-out infinite; }}
+@media (prefers-reduced-motion: reduce) {{ .drift,.flick,.aura,.floaty,.sweep,.bob,.arc,.shard {{ animation:none !important; }} }}
 ]]></style>
 </defs>"""
 
 particles = "\n".join(
-    f'<circle class="floaty" style="animation-delay:-{d}s" cx="{cx}" cy="{cy}" r="{r}" '
-    f'fill="{"#79c0ff" if i % 2 else "#39c5ff"}" opacity="0.8"/>'
+    f'<circle class="floaty" cx="{cx}" cy="{cy}" r="{r}" '
+    f'fill="{"#79c0ff" if i % 2 else "#39c5ff"}" opacity="0.8">'
+    f'<animateTransform attributeName="transform" type="translate" values="0 0; 0 -9; 0 0" '
+    f'dur="{6.0 + (i % 4) * 0.5}s" begin="-{d}s" repeatCount="indefinite"/></circle>'
     for i, (cx, cy, r, d) in enumerate([
         (520, 110, 2.0, 0.0), (548, 52, 1.6, 1.1), (995, 96, 2.2, 0.5),
         (1040, 250, 1.7, 2.0), (528, 340, 1.8, 3.1), (1002, 388, 2.1, 1.6),
@@ -65,11 +73,12 @@ particles = "\n".join(
     ])
 )
 bolts = "\n".join(
-    f'<path class="flick" style="animation-delay:-{d}s" d="{p}" fill="none" stroke="{CYAN}" stroke-width="2" stroke-opacity="0.72"/>'
+    f'<path class="flick" d="{p}" fill="none" stroke="{CYAN}" stroke-width="2" stroke-opacity="0.72">'
+    f'<animate attributeName="opacity" values="1;0.8;1;0.86;1" dur="{3.8 + d}s" repeatCount="indefinite"/></path>'
     for p, d in [
         ("M505,40 L521,88 L507,96 L527,138", 0.0),
-        ("M1010,44 L998,88 L1012,96 L996,136", 1.4),
-        ("M462,196 L478,230 L466,238 L484,268", 2.1),
+        ("M1010,44 L998,88 L1012,96 L996,136", 0.5),
+        ("M462,196 L478,230 L466,238 L484,268", 1.1),
     ]
 )
 
@@ -102,21 +111,32 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <rect x="570" y="70" width="380" height="400" fill="{PANEL2}"/>
 <rect x="576" y="76" width="368" height="388" fill="none" stroke="{CYAN}" stroke-opacity="0.7" stroke-width="1.5"/>
 <text x="1170" y="170" text-anchor="end" font-family="{DISPLAY}" font-size="140" fill="none" stroke="{CYAN}" stroke-opacity="0.3" stroke-width="2">VEGITO</text>
-<ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" class="aura"/>
+<ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" class="aura" opacity="0.7">
+<animate attributeName="opacity" values="0.7;1;0.7" dur="5.5s" repeatCount="indefinite"/></ellipse>
 {bolts}
-<rect class="sweep" x="576" y="76" width="368" height="2" fill="{CYAN}" opacity="0.25" clip-path="url(#inFrame)"/>
+<path class="arc" d="M588,340 C650,438 900,438 962,296" fill="none" stroke="{CYAN}" stroke-width="3" stroke-opacity="0.5" stroke-dasharray="80 40">
+<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.2s" repeatCount="indefinite"/></path>
+<path class="arc" d="M612,126 C700,52 890,62 952,182" fill="none" stroke="{BLUE}" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="60 50">
+<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="4.4s" begin="-1.6s" repeatCount="indefinite"/></path>
+<rect class="sweep" x="576" y="76" width="368" height="2" fill="{CYAN}" opacity="0.25" clip-path="url(#inFrame)">
+<animateTransform attributeName="transform" type="translate" values="0 70;0 470" dur="6.5s" repeatCount="indefinite"/></rect>
 
 <!-- L3 inside frame / L4 outside frame: same registered image -->
+<g class="bob">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="6.4s" repeatCount="indefinite"/>
 <g filter="url(#hardshadow)" clip-path="url(#inFrame)" class="drift"><use href="#vegito"/></g>
 <g filter="url(#hardshadow)" clip-path="url(#outFrame)" class="drift"><use href="#vegito"/></g>
+</g>
 
 <!-- cast shadow: character pressing through the frame -->
 <path d="M600,452 L900,452 L930,484 L560,484 Z" fill="#000000" opacity="0.55" filter="url(#softshadow)"/>
 
 <!-- L5 foreground frame shards: visible occlusion of the character -->
-<rect x="570" y="70" width="380" height="12" fill="url(#shard)" stroke="{CYAN}" stroke-width="2"/>
-<rect x="570" y="461" width="210" height="9" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5"/>
-<rect x="941" y="70" width="9" height="150" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5"/>
+<rect class="shard" x="570" y="70" width="380" height="12" fill="url(#shard)" stroke="{CYAN}" stroke-width="2"/>
+<rect class="shard" style="animation-delay:-1.9s" x="570" y="461" width="210" height="9" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5"/>
+<rect class="shard" style="animation-delay:-0.8s" x="941" y="70" width="9" height="150" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5"/>
+<path class="arc" d="M556,392 C620,470 880,472 968,380" fill="none" stroke="{ICE}" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="48 62">
+<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.6s" begin="-2.3s" repeatCount="indefinite"/></path>
 <rect x="570" y="70" width="11" height="46" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5"/>
 <rect x="940" y="70" width="10" height="46" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5"/>
 <path d="M570,79 L950,79 M570,470 L780,470 M950,220 L950,470" fill="none" stroke="{ICE}" stroke-opacity="0.35" stroke-width="1"/>

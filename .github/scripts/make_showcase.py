@@ -39,10 +39,12 @@ DEFS = """<defs>
 @keyframes floaty { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
 @keyframes aurapulse { 0%,100% { opacity:0.5; transform:scale(1); } 50% { opacity:0.9; transform:scale(1.06); } }
 @keyframes cellpulse { 0%,100% { opacity:0.10; } 50% { opacity:0.20; } }
+@keyframes dash { to { stroke-dashoffset:-140; } }
 .floaty { animation:floaty 7s ease-in-out infinite; }
 .aura { animation:aurapulse 5s ease-in-out infinite; transform-origin:center; }
 .cellAura { animation:cellpulse 5s ease-in-out infinite; opacity:0.12; }
-@media (prefers-reduced-motion: reduce) { .floaty,.aura,.cellAura { animation:none !important; } }
+.cardArc { animation:dash 3.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .floaty,.aura,.cellAura,.cardArc { animation:none !important; } }
 ]]></style>
 </defs>"""
 
@@ -61,10 +63,12 @@ parts = [
 huri = uri(ROOT / hero["art"])
 hcode, hcol = RARITY[hero["rarity"]]
 parts += [
-    f'<ellipse cx="150" cy="168" rx="170" ry="80" fill="url(#heroaura)" class="aura"/>',
+    f'<ellipse cx="150" cy="168" rx="170" ry="80" fill="url(#heroaura)" class="aura" opacity="0.7">'
+    f'<animate attributeName="opacity" values="0.7;1;0.7" dur="5.5s" repeatCount="indefinite"/></ellipse>',
     f'<rect x="28" y="82" width="1144" height="144" fill="{PANEL}" stroke="{BRIGHT}" stroke-width="2"/>',
     f'<path d="M28,104 L28,82 L52,82 M1172,204 L1172,226 L1148,226" fill="none" stroke="{CYAN}" stroke-width="3"/>',
-    f'<g class="floaty"><image href="{huri}" x="52" y="86" width="150" height="132" preserveAspectRatio="xMidYMax meet"/></g>',
+    f'<g class="floaty"><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="6.4s" repeatCount="indefinite"/>'
+    f'<image href="{huri}" x="52" y="86" width="150" height="132" preserveAspectRatio="xMidYMax meet"/></g>',
     f'<text x="232" y="118" font-family="{DISPLAY}" font-size="34" fill="{ICE}">VEGITO</text>',
     f'<text x="232" y="140" font-family="{MONO}" font-size="12" letter-spacing="2" fill="{CYAN}">SUPER SAIYAN GOD SS &#183; MAIN IDENTITY</text>',
     f'<rect x="232" y="156" width="54" height="26" fill="{NAVY}" stroke="{hcol}" stroke-width="2"/>',
@@ -85,8 +89,12 @@ for i, c in enumerate(supports[:8]):
     delay = round(i * 0.43, 2)
     parts += [
         f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" fill="{PANEL}" stroke="{BLUE}" stroke-opacity="0.75" stroke-width="1.5"/>',
-        f'<ellipse cx="{x + CELL_W / 2:.0f}" cy="{y + 104}" rx="70" ry="30" fill="{aura}" class="cellAura" filter="url(#softglow)" style="animation-delay:-{delay}s"/>',
-        f'<g class="floaty" style="animation-delay:-{delay}s"><image href="{url}" x="{x + 16}" y="{y + 8}" width="244" height="198" preserveAspectRatio="xMidYMid meet"/></g>',
+        f'<ellipse cx="{x + CELL_W / 2:.0f}" cy="{y + 104}" rx="70" ry="30" fill="{aura}" class="cellAura" filter="url(#softglow)" opacity="0.12">'
+        f'<animate attributeName="opacity" values="0.10;0.20;0.10" dur="{round(4.4 + (i % 3) * 0.6, 2)}s" begin="-{delay}s" repeatCount="indefinite"/></ellipse>',
+        f'<path class="cardArc" d="M{x + 26},{y + 180} Q{x + CELL_W / 2:.0f},{y + 214} {x + CELL_W - 26},{y + 150}" fill="none" stroke="{aura}" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="46 34">'
+        f'<animate attributeName="stroke-dashoffset" from="0" to="-140" dur="{round(3.1 + (i % 4) * 0.45, 2)}s" begin="-{delay}s" repeatCount="indefinite"/></path>',
+        f'<g class="floaty"><animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="{round(5.8 + (i % 4) * 0.35, 2)}s" begin="-{delay}s" repeatCount="indefinite"/>'
+        f'<image href="{url}" x="{x + 10}" y="{y + 2}" width="256" height="206" preserveAspectRatio="xMidYMid meet"/></g>',
         # small foreground shard: character passes behind this edge (depth cue)
         f'<rect x="{x + 16 + (i % 2) * 196}" y="{y + 8}" width="32" height="{14 if i % 2 else 9}" fill="{PANEL2}" stroke="{aura}" stroke-opacity="0.8" stroke-width="1.5"/>',
         f'<rect x="{x}" y="{y + CELL_H - 60}" width="{CELL_W}" height="60" fill="{PANEL2}"/>',
