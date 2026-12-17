@@ -30,7 +30,7 @@ STYLE = {
     508: {"kind": "kinetic", "aura": "#58a6ff", "secondary": "#d7f0ff", "glow": "#247bff", "phase": 0.0, "float": 5.5, "tilt": 0.22},
     495: {"kind": "eruption", "aura": "#86efac", "secondary": "#c084fc", "glow": "#35d878", "phase": 0.7, "float": 3.5, "tilt": 0.12},
     586: {"kind": "flow", "aura": "#e6f1ff", "secondary": "#9edcff", "glow": "#a8dfff", "phase": 1.4, "float": 4.8, "tilt": 0.18},
-    656: {"kind": "flare", "aura": "#c4a5ff", "secondary": "#f0a6ff", "glow": "#925bff", "phase": 2.1, "float": 3.2, "tilt": 0.1},
+    680: {"kind": "eruption", "aura": "#ffc83d", "secondary": "#fff0a8", "glow": "#ff8c1a", "phase": 2.1, "float": 3.6, "tilt": 0.12},
     730: {"kind": "eruption", "aura": "#86efac", "secondary": "#d8a6ff", "glow": "#39d98a", "phase": 2.8, "float": 6.0, "tilt": 0.28},
     748: {"kind": "electric", "aura": "#39c5ff", "secondary": "#b9f3ff", "glow": "#138fff", "phase": 3.5, "float": 4.2, "tilt": 0.16},
     754: {"kind": "electric", "aura": "#fbbf24", "secondary": "#fff0a8", "glow": "#e59b16", "phase": 4.2, "float": 3.8, "tilt": 0.12},
