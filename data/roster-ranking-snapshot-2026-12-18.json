@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-18",
+  "source": {
+    "publisher": "Dragon Ball Legends Management Team via Dragon Ball Legends Database",
+    "url": "https://www.dblegends.net/news/5906",
+    "tier_list_updated": "2026-12-16",
+    "season_window": "2026-12-16 15:00 JST to 2026-12-23 15:00 JST",
+    "tier_method": "Official Rating Match tiers use character usage rates from the previous two seasons and update each season.",
+    "important_distinction": "Featured status is assigned to new/recently updated units and is not based on usage rates; do not compare Featured as if it were a usage tier."
+  },
+  "scope": "Audit of the eight supporting characters currently shown in the profile; main hero DBL61-01U is recorded separately.",
+  "main_hero": {
+    "name": "Super Saiyan God SS Vegito",
+    "dbl_id": "DBL61-01U",
+    "rarity": "ULTRA",
+    "official_rating_match_tier": "C"
+  },
+  "supporting_roster": [
+    {
+      "name": "Super Saiyan God SS Gogeta",
+      "dbl_id": "DBL54-05U",
+      "rarity": "ULTRA",
+      "element": "PUR",
+      "official_rating_match_tier": "A"
+    },
+    {
+      "name": "Legendary Super Saiyan Broly",
+      "dbl_id": "DBL51-03U",
+      "rarity": "ULTRA",
+      "element": "PUR",
+      "official_rating_match_tier": "A"
+    },
+    {
+      "name": "Ultra Instinct -Sign- Goku",
+      "dbl_id": "DBL66-04U",
+      "rarity": "ULTRA",
+      "element": "YEL",
+      "official_rating_match_tier": "C"
+    },
+    {
+      "name": "Super Saiyan Goku",
+      "dbl_id": "DBL85-01U",
+      "rarity": "ULTRA",
+      "element": "YEL",
+      "official_rating_match_tier": "B"
+    },
+    {
+      "name": "Broly: Fury",
+      "dbl_id": "DBL95-02L",
+      "rarity": "LEGEND",
+      "element": "GRN+",
+      "official_rating_match_tier": "C"
+    },
+    {
+      "name": "Super Saiyan God SS Vegeta",
+      "dbl_id": "DBL100-01L",
+      "rarity": "LEGEND",
+      "element": "YEL+",
+      "official_rating_match_tier": "C"
+    },
+    {
+      "name": "Majin Vegeta",
+      "dbl_id": "DBL102-02L",
+      "rarity": "LEGEND",
+      "element": "RED+",
+      "official_rating_match_tier": "Featured",
+      "featured_is_usage_tier": false
+    },
+    {
+      "name": "Super Vegito",
+      "dbl_id": "DBL92-01L",
+      "rarity": "LEGEND",
+      "element": "PUR+",
+      "official_rating_match_tier": "C"
+    }
+  ],
+  "audit_result": {
+    "tier_A": [
+      "DBL54-05U",
+      "DBL51-03U"
+    ],
+    "tier_B": [
+      "DBL85-01U"
+    ],
+    "tier_C": [
+      "DBL66-04U",
+      "DBL95-02L",
+      "DBL100-01L",
+      "DBL92-01L"
+    ],
+    "featured_not_usage_rank": [
+      "DBL102-02L"
+    ],
+    "conclusion": "The current eight are valid ULTRA/LEGEND records but not the eight strongest by official usage tier. The snapshot identifies seven Tier A eligible units and a Tier B pool; the official source does not rank units within each tier, so an exact top-eight order cannot be inferred from this source alone.",
+    "release_action": "Use Tier A as the first selection pool; select the eighth from Tier B using a declared secondary rule (e.g. user preference, tag/team synergy, usage/popularity source or visual balance). Preserve the main hero separately. Do not silently relabel the current set as the strongest eight."
+  },
+  "eligible_candidates_from_official_usage_tiers": {
+    "tier_A": [
+      {
+        "name": "Bardock",
+        "dbl_id": "DBL94-01L",
+        "rarity": "LEGEND",
+        "element": "YEL+"
+      },
+      {
+        "name": "Super Janemba",
+        "dbl_id": "DBL64-01U",
+        "rarity": "ULTRA",
+        "element": "BLU"
+      },
+      {
+        "name": "Super Saiyan Rosé Goku Black",
+        "dbl_id": "DBL57-01U",
+        "rarity": "ULTRA",
+        "element": "GRN"
+      },
+      {
+        "name": "Hit",
+        "dbl_id": "DBL55-03U",
+        "rarity": "ULTRA",
+        "element": "RED"
+      },
+      {
+        "name": "Super Saiyan God SS Gogeta",
+        "dbl_id": "DBL54-05U",
+        "rarity": "ULTRA",
+        "element": "PUR"
+      },
+      {
+        "name": "Legendary Super Saiyan Broly",
+        "dbl_id": "DBL51-03U",
+        "rarity": "ULTRA",
+        "element": "PUR"
+      },
+      {
+        "name": "Super Saiyan God SS Kaioken Goku",
+        "dbl_id": "DBL45-01U",
+        "rarity": "ULTRA",
+        "element": "YEL"
+      }
+    ],
+    "tier_B": [
+      {
+        "name": "Super Saiyan God SS Kaioken Goku",
+        "dbl_id": "DBL98-01L",
+        "rarity": "LEGEND",
+        "element": "PUR+"
+      },
+      {
+        "name": "Super Saiyan 3 Goku (Mini)",
+        "dbl_id": "DBL93-02L",
+        "rarity": "LEGEND",
+        "element": "PUR+"
+      },
+      {
+        "name": "Fused with Kami Piccolo",
+        "dbl_id": "DBL92-03L",
+        "rarity": "LEGEND",
+        "element": "BLU+"
+      },
+      {
+        "name": "Ultimate Gohan Absorbed Buu: Super",
+        "dbl_id": "DBL91-03U",
+        "rarity": "ULTRA",
+        "element": "RED"
+      },
+      {
+        "name": "Half-Corrupted Fusion Zamasu",
+        "dbl_id": "DBL88-01U",
+        "rarity": "ULTRA",
+        "element": "PUR"
+      },
+      {
+        "name": "Super Saiyan 4 Vegeta",
+        "dbl_id": "DBL86-03U",
+        "rarity": "ULTRA",
+        "element": "RED"
+      },
+      {
+        "name": "Final Form Frieza: Full Power",
+        "dbl_id": "DBL85-03U",
+        "rarity": "ULTRA",
+        "element": "GRN"
+      },
+      {
+        "name": "Super Saiyan Goku",
+        "dbl_id": "DBL85-01U",
+        "rarity": "ULTRA",
+        "element": "YEL"
+      },
+      {
+        "name": "Perfect Cell",
+        "dbl_id": "DBL81-01U",
+        "rarity": "ULTRA",
+        "element": "RED"
+      },
+      {
+        "name": "Beast Gohan",
+        "dbl_id": "DBL78-05U",
+        "rarity": "ULTRA",
+        "element": "YEL"
+      },
+      {
+        "name": "Majin Vegeta",
+        "dbl_id": "DBL76-04U",
+        "rarity": "ULTRA",
+        "element": "YEL"
+      },
+      {
+        "name": "Turles",
+        "dbl_id": "DBL75-06U",
+        "rarity": "ULTRA",
+        "element": "BLU"
+      },
+      {
+        "name": "Super Saiyan 4 Gogeta",
+        "dbl_id": "DBL73-01U",
+        "rarity": "ULTRA",
+        "element": "PUR"
+      },
+      {
+        "name": "Buu: Kid",
+        "dbl_id": "DBL58-03U",
+        "rarity": "ULTRA",
+        "element": "YEL"
+      },
+      {
+        "name": "Super Vegito",
+        "dbl_id": "DBL49-01U",
+        "rarity": "ULTRA",
+        "element": "YEL"
+      }
+    ]
+  }
+}
