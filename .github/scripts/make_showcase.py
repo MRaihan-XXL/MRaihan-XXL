@@ -203,8 +203,7 @@ def main() -> None:
     for c in supports:
         aura_path = ART / f"aura_{c['id']}.webp"
         if not aura_path.is_file():
-            raise FileNotFoundError(f"Missing color-graded aura variant: {aura_path}")
-        aura_uri = data_uri(aura_path)
+            raise FileNotFoundError(f"Missing character-specific aura plate: {aura_path}")
         art_path = ROOT / c["art"]
         if not art_path.is_file():
             raise FileNotFoundError(f"Missing character artwork: {art_path}")
@@ -216,6 +215,10 @@ def main() -> None:
         row, col = divmod(i, 4)
         x, y = X0 + col * (CELL_W + GAP), Y0 + row * (CELL_H + GAP)
         style = STYLE[c["id"]]
+        aura_path = ART / f"aura_{c['id']}.webp"
+        if not aura_path.is_file():
+            raise FileNotFoundError(f"Missing character-specific aura plate: {aura_path}")
+        aura_uri = data_uri(aura_path)
         aura, secondary, glow = style["aura"], style["secondary"], style["glow"]
         kind, delay = style["kind"], style["phase"]
         code, rarity_color = RARITY[c["rarity"]]
@@ -243,10 +246,10 @@ def main() -> None:
           f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="3" fill="{PANEL}" stroke="#29496d" stroke-width="1.2"/>',
           f'<rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{ART_H}" fill="url(#atmo-{c["id"]})"/>',
           f'<path d="M{x+12},{y+ART_H-12} L{x+12},{y+12} L{x+CELL_W-12},{y+12} L{x+CELL_W-12},{y+ART_H-12}" fill="none" stroke="{aura}" stroke-opacity=".12" stroke-width="1"/>',
-          f'<image class="db-aura" href="{aura_uri}" x="{art_x-62}" y="{art_y-60}" width="420" height="414" preserveAspectRatio="none" opacity=".88"/>',
+          f'<image class="db-aura" data-aura-character="{c["id"]}" href="{aura_uri}" x="{art_x-62}" y="{art_y-60}" width="420" height="414" preserveAspectRatio="none" opacity=".88"/>',
           f'<path class="energy-current" d="{lightning_path(x,y,2)}" fill="none" stroke="{secondary}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".62" stroke-dasharray="14 24 3 22"/>',
           f'<g clip-path="url(#{clip_id})">',
-          f'<use href="#art-{c["id"]}" x="{art_x+3}" y="{art_y+5}" opacity=".12" filter="url(#charDepth)"/>',
+
           (svg_rig_layers(rig, art_x, art_y, delay) if rig else
            f'<use class="motion-static" href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/>'
            f'<g class="character-hover motion-layer"><animateTransform attributeName="transform" type="translate" values="0 0;0 -{style["float"]:.1f};0 0" dur="6.2s" begin="-{delay:.2f}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" values="-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f}" dur="7.8s" begin="-{delay+0.4:.2f}s" additive="sum" repeatCount="indefinite"/><use href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/></g>'),
