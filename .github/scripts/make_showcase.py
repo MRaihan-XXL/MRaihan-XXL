@@ -27,14 +27,14 @@ NAVY, PANEL, PANEL2 = "#070b13", "#0b1423", "#08111e"
 RARITY = {"ULTRA": ("UL", BLUE), "LEGEND": ("LR", CYAN)}
 
 STYLE = {
-    508: {"kind": "kinetic", "aura": "#58a6ff", "secondary": "#d7f0ff", "glow": "#247bff", "phase": 0.0},
-    495: {"kind": "eruption", "aura": "#86efac", "secondary": "#c084fc", "glow": "#35d878", "phase": 0.7},
-    586: {"kind": "flow", "aura": "#e6f1ff", "secondary": "#9edcff", "glow": "#a8dfff", "phase": 1.4},
-    656: {"kind": "flare", "aura": "#c4a5ff", "secondary": "#f0a6ff", "glow": "#925bff", "phase": 2.1},
-    730: {"kind": "eruption", "aura": "#86efac", "secondary": "#d8a6ff", "glow": "#39d98a", "phase": 2.8},
-    748: {"kind": "electric", "aura": "#39c5ff", "secondary": "#b9f3ff", "glow": "#138fff", "phase": 3.5},
-    754: {"kind": "electric", "aura": "#fbbf24", "secondary": "#fff0a8", "glow": "#e59b16", "phase": 4.2},
-    717: {"kind": "impact", "aura": "#79c0ff", "secondary": "#f5d58c", "glow": "#347fff", "phase": 4.9},
+    508: {"kind": "kinetic", "aura": "#58a6ff", "secondary": "#d7f0ff", "glow": "#247bff", "phase": 0.0, "float": 5.5, "tilt": 0.22},
+    495: {"kind": "eruption", "aura": "#86efac", "secondary": "#c084fc", "glow": "#35d878", "phase": 0.7, "float": 3.5, "tilt": 0.12},
+    586: {"kind": "flow", "aura": "#e6f1ff", "secondary": "#9edcff", "glow": "#a8dfff", "phase": 1.4, "float": 4.8, "tilt": 0.18},
+    656: {"kind": "flare", "aura": "#c4a5ff", "secondary": "#f0a6ff", "glow": "#925bff", "phase": 2.1, "float": 3.2, "tilt": 0.1},
+    730: {"kind": "eruption", "aura": "#86efac", "secondary": "#d8a6ff", "glow": "#39d98a", "phase": 2.8, "float": 6.0, "tilt": 0.28},
+    748: {"kind": "electric", "aura": "#39c5ff", "secondary": "#b9f3ff", "glow": "#138fff", "phase": 3.5, "float": 4.2, "tilt": 0.16},
+    754: {"kind": "electric", "aura": "#fbbf24", "secondary": "#fff0a8", "glow": "#e59b16", "phase": 4.2, "float": 3.8, "tilt": 0.12},
+    717: {"kind": "impact", "aura": "#79c0ff", "secondary": "#f5d58c", "glow": "#347fff", "phase": 4.9, "float": 5.0, "tilt": 0.2},
 }
 
 def data_uri(path: Path) -> str:
@@ -114,7 +114,7 @@ DEFS = r"""<defs>
 @keyframes auraPulse{0%,100%{opacity:.36;transform:scale(.97)}50%{opacity:.78;transform:scale(1.045)}}
 @keyframes currentFlow{to{stroke-dashoffset:-260}}
 @keyframes reverseFlow{to{stroke-dashoffset:230}}
-@keyframes characterHover{0%,100%{transform:translate3d(0,0,0) rotate(-.12deg)}50%{transform:translate3d(0,-4px,0) rotate(.16deg)}}
+@keyframes characterHover{0%,100%{transform:translate3d(0,0,0) rotate(calc(var(--tilt,.16deg) * -1))}50%{transform:translate3d(0,calc(var(--float,4px) * -1),0) rotate(var(--tilt,.16deg))}}
 @keyframes depthShift{0%,100%{opacity:.28;transform:translate(3px,5px)}50%{opacity:.46;transform:translate(7px,9px)}}
 @keyframes particleDrift{0%{opacity:0;transform:translate(0,10px) scale(.6)}20%,78%{opacity:.9}100%{opacity:0;transform:translate(7px,-24px) scale(1.15)}}
 @keyframes lightningFlash{0%,86%,100%{opacity:.08}89%{opacity:.95}92%{opacity:.25}95%{opacity:.82}}
@@ -214,7 +214,7 @@ def main() -> None:
             rigged_count += 1
 
         parts += [
-          f'<clipPath id="{clip_id}"><rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{ART_H-1}"/></clipPath>',
+          f'<clipPath id="{clip_id}"><rect x="{x+1}" y="{y-30}" width="{CELL_W-2}" height="{ART_H+30}"/></clipPath>',
           f'<radialGradient id="atmo-{c["id"]}" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="{glow}" stop-opacity=".40"/><stop offset=".42" stop-color="{aura}" stop-opacity=".14"/><stop offset="1" stop-color="{NAVY}" stop-opacity="0"/></radialGradient>',
           f'<linearGradient id="bolt-{c["id"]}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{secondary}"/><stop offset="1" stop-color="{aura}"/></linearGradient>',
           f'<g class="character-card" data-character="{c["id"]}" data-rarity="{c["rarity"]}">',
@@ -235,7 +235,7 @@ def main() -> None:
           f'<use href="#art-{c["id"]}" x="{art_x+9}" y="{art_y+11}" class="depth-layer" opacity=".16" filter="url(#auraSoft)"/>',
           f'<use href="#art-{c["id"]}" x="{art_x+4}" y="{art_y+6}" opacity=".42" filter="url(#charDepth)"/>',
           (svg_rig_layers(rig, art_x, art_y, delay) if rig else
-           f'<g class="character-hover" style="animation-delay:-{delay:.2f}s"><use href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#charDepth)"/></g>'),
+           f'<g class="character-hover" style="--float:{style["float"]}px;--tilt:{style["tilt"]}deg;animation-delay:-{delay:.2f}s"><use href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#charDepth)"/></g>'),
           '</g>',
           f'<path class="energy-current" d="M{x+8},{y+208} Q{x+72},{y+172} {x+118},{y+196} T{x+CELL_W-8},{y+154}" fill="none" stroke="{secondary}" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="34 45" opacity=".76"/>',
           f'<path d="M{x+18},{y+225} Q{x+74},{y+204} {x+100},{y+217}" fill="none" stroke="{aura}" stroke-width="5" stroke-opacity=".34" filter="url(#auraBloom)"/>',
