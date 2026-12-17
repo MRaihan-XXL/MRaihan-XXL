@@ -30,9 +30,9 @@ ICE, SKY, CYAN, BLUE, BRIGHT, SLATE = "#e6f1ff", "#79c0ff", "#39c5ff", "#1f6feb"
 NAVY, PANEL, PANEL2 = "#080b12", "#0d1424", "#0a1220"
 
 # full original artwork geometry inside the hero canvas
-SX, SY, SW = 530, 10, 500
+SX, SY, SW = 556, 40, 381
 S = SW / 629  # source cutout width
-AURA_X, AURA_Y, AURA_W = 520, 15, 520
+AURA_X, AURA_Y, AURA_W = 560, 30, 420
 
 part_defs = []
 for name, meta in LAYOUT.items():
@@ -52,8 +52,8 @@ DEFS = f"""<defs>
 <filter id="auraglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <radialGradient id="aurag" cx="50%" cy="42%" r="60%"><stop offset="0%" stop-color="#1f6feb" stop-opacity="0.55"/><stop offset="55%" stop-color="#12305f" stop-opacity="0.26"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
 <linearGradient id="shard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6feb"/><stop offset="100%" stop-color="#0a1220"/></linearGradient>
-<clipPath id="inFrame"><rect x="648" y="112" width="292" height="348"/></clipPath>
-<clipPath id="outFrame"><path clip-rule="evenodd" d="M0,0 H1200 V560 H0 Z M648,112 H940 V460 H648 Z"/></clipPath>
+<clipPath id="inFrame"><rect x="570" y="70" width="380" height="400"/></clipPath>
+<clipPath id="outFrame"><path clip-rule="evenodd" d="M0,0 H1200 V560 H0 Z M570,70 H950 V470 H570 Z"/></clipPath>
 {''.join(part_defs)}
 <style><![CDATA[
 @keyframes flicker {{ 0%,100% {{ opacity:1; }} 48% {{ opacity:0.82; }} 52% {{ opacity:1; }} }}
@@ -71,30 +71,30 @@ particles = "\n".join(
     f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" '
     f'dur="6.4s" begin="-{d}s" repeatCount="indefinite"/></circle>'
     for i, (cx, cy, r, d) in enumerate([
-        (520, 90, 2.0, 0.0), (590, 40, 1.6, 1.1), (1060, 84, 2.2, 0.5),
-        (1110, 250, 1.7, 2.0), (520, 360, 1.8, 3.1), (1080, 400, 2.1, 1.6),
-        (620, 460, 1.5, 2.5), (1020, 28, 1.7, 0.9), (760, 24, 1.9, 1.8),
-        (1140, 460, 1.4, 2.2), (560, 210, 1.5, 3.0), (1040, 480, 1.6, 1.3)
+        (520, 110, 2.0, 0.0), (548, 52, 1.6, 1.1), (995, 96, 2.2, 0.5),
+        (1040, 250, 1.7, 2.0), (528, 340, 1.8, 3.1), (1002, 388, 2.1, 1.6),
+        (618, 450, 1.5, 2.5), (972, 28, 1.7, 0.9), (705, 30, 1.9, 1.8),
     ])
 )
 bolts = "\n".join(
     f'<path class="flick" d="{p}" fill="none" stroke="{CYAN}" stroke-width="2" stroke-opacity="0.72">'
     f'<animate attributeName="opacity" values="1;0.8;1;0.86;1" dur="6.4s" begin="-{d}s" repeatCount="indefinite"/></path>'
     for p, d in [
-        ("M590,26 L610,72 L594,82 L616,124", 0.0),
-        ("M1090,30 L1074,78 L1090,90 L1072,132", 0.5),
-        ("M520,190 L540,230 L526,242 L546,280", 1.1)
+        ("M505,40 L521,88 L507,96 L527,138", 0.0),
+        ("M1010,44 L998,88 L1012,96 L996,136", 0.5),
+        ("M462,196 L478,230 L466,238 L484,268", 1.1),
     ]
 )
 
 # articulated body: each <use> is one registered original-alpha layer
 CHAR = f'''<g filter="url(#hardshadow)">
-<g><animateTransform attributeName="transform" type="translate" values="0 0;-1 0;-2 1;-1 0;0 0" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="6.4s" begin="-0.3s" repeatCount="indefinite"/><use href="#veg_legs"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;1 -1;2 -2;1 -1;0 0" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="6.4s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 -4;0 -2;0 0" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="6.4s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" values="0 790 330;-0.45 790 330;0.8 790 330;0.3 790 330;0 790 330" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" additive="sum" dur="6.4s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="0 695 120;-1.1 695 120;1.5 695 120;0.5 695 120;0 695 120" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="6.4s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;3 -2;6 -4;3 -2;0 0" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="6.4s" begin="-0.6s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" values="0 900 300;-0.8 900 300;1.6 900 300;0.5 900 300;0 900 300" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" additive="sum" dur="6.4s" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="0 860 190;-0.9 860 190;1.2 860 190;0.4 860 190;0 860 190" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="6.4s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
+<use href="#veg_legs"/>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0.8 0;0 0" dur="6.4s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.5;0 0" dur="6.4s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="-0.8 725 131;0.8 725 131;-0.8 725 131" dur="6.4s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;2 -1;0 0" dur="6.4s" begin="-0.6s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="-0.4 871 355;0.4 871 355;-0.4 871 355" dur="6.4s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="-0.5 829 222;0.5 829 222;-0.5 829 222" dur="6.4s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
 </g>'''
 
 LIVE = f'''<g id="live-bar">
@@ -123,12 +123,13 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 </g>
 
 <!-- L2 environment + L3 rear frame -->
-<path d="M648,112 L910,112 L940,142 L940,430 L910,460 L648,460 Z" fill="{PANEL2}"/>
-<path d="M656,120 L902,120 L932,150 L932,422 L902,452 L656,452 Z" fill="none" stroke="{CYAN}" stroke-opacity="0.7" stroke-width="1.5"/>
+<rect x="570" y="70" width="380" height="400" fill="{PANEL2}"/>
+<rect x="576" y="76" width="368" height="388" fill="none" stroke="{CYAN}" stroke-opacity="0.7" stroke-width="1.5"/>
 <text x="1170" y="170" text-anchor="end" font-family="{DISPLAY}" font-size="140" fill="none" stroke="{CYAN}" stroke-opacity="0.3" stroke-width="2">VEGITO</text>
-<ellipse cx="790" cy="275" rx="310" ry="270" fill="url(#aurag)" opacity="0.7">
+<ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" opacity="0.7">
 <animate attributeName="opacity" values="0.7;1;0.7" dur="6.4s" repeatCount="indefinite"/></ellipse>
-<g transform="translate(790 275)"><g><animateTransform attributeName="transform" type="scale" values="0.90;1.04;1.10;1.02;0.90" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="6.4s" repeatCount="indefinite"/><image href="{aura_uri}" x="-260" y="-260" width="520" height="520" opacity="0.45" filter="url(#auraglow)"><animate attributeName="opacity" values="0.30;0.56;0.72;0.50;0.30" keyTimes="0;0.25;0.5;0.75;1" dur="6.4s" repeatCount="indefinite"/></image></g></g>
+<image href="{aura_uri}" x="{AURA_X}" y="{AURA_Y}" width="{AURA_W}" height="{AURA_W}" opacity="0.45" filter="url(#auraglow)">
+<animate attributeName="opacity" values="0.28;0.6;0.28" dur="6.4s" repeatCount="indefinite"/></image>
 {bolts}
 <path class="arc" d="M588,340 C650,438 900,438 962,296" fill="none" stroke="{CYAN}" stroke-width="3" stroke-opacity="0.5" stroke-dasharray="80 40">
 <animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.2s" repeatCount="indefinite"/></path>
@@ -142,19 +143,18 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <g clip-path="url(#outFrame)">{CHAR}</g>
 
 <!-- L7 cast/contact shadows -->
-<path d="M590,448 L920,448 L972,500 L552,500 Z" fill="#000000" opacity="0.60" filter="url(#softshadow)"/>
-<path d="M930,365 L1040,338 L1062,396 L954,430 Z" fill="#000000" opacity="0.52" filter="url(#softshadow)"/>
+<path d="M600,452 L900,452 L930,484 L560,484 Z" fill="#000000" opacity="0.55" filter="url(#softshadow)"/>
+<path d="M884,384 L950,360 L962,396 L900,420 Z" fill="#000000" opacity="0.45" filter="url(#softshadow)"/>
 
 <!-- L6 extreme foreground frame fragments occluding the character -->
-<path d="M648,112 H780 L762,128 H648 Z" fill="url(#shard)" stroke="{CYAN}" stroke-width="2"/>
-<path d="M910,112 H940 V252 L924,236 L930,192 Z" fill="url(#shard)" stroke="{CYAN}" stroke-width="2"/>
-<path d="M648,424 L668,444 H810 L792,460 H648 Z" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.8"/>
-<path d="M882,460 L904,440 L940,452 V460 Z" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5"/>
-<path d="M648,112 H660 V188 L648,176 Z" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5"/>
-<path d="M648,286 H724 L712,298 H648 Z" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5" opacity="0.95"/>
-<path d="M888,420 H940 L926,434 H888 Z" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5" opacity="0.95"/>
-<path d="M648,120 L940,120 M648,452 L812,452 M940,252 L940,452" fill="none" stroke="{ICE}" stroke-opacity="0.35" stroke-width="1"/>
-<path d="M648,98 L648,112 L676,112 M940,112 L940,140 M648,460 L648,432" fill="none" stroke="{CYAN}" stroke-width="4"/>
+<rect x="570" y="70" width="380" height="12" fill="url(#shard)" stroke="{CYAN}" stroke-width="2"/>
+<rect x="570" y="461" width="210" height="9" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5"/>
+<rect x="941" y="70" width="9" height="150" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5"/>
+<rect x="570" y="70" width="11" height="46" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5"/>
+<rect x="570" y="300" width="54" height="7" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5" opacity="0.9"/>
+<rect x="906" y="430" width="44" height="8" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5" opacity="0.9"/>
+<path d="M570,79 L950,79 M570,470 L780,470 M950,220 L950,470" fill="none" stroke="{ICE}" stroke-opacity="0.35" stroke-width="1"/>
+<path d="M570,64 L570,70 L596,70 M950,70 L950,96 M570,470 L570,444" fill="none" stroke="{CYAN}" stroke-width="4"/>
 <path class="arc" d="M556,392 C620,470 880,472 968,380" fill="none" stroke="{ICE}" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="48 62">
 <animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.2s" begin="-2.3s" repeatCount="indefinite"/></path>
 {particles}
