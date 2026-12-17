@@ -66,12 +66,16 @@
   "last_change": "Fix false-positive source-resolution acceptance and persist SHA-256 provenance.",
   "last_verified_commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
   "pipeline_fix": {
-    "status": "workflow passed; production source gate correctly blocked",
-    "commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
-    "workflow_run": 50072515869,
-    "artifact_id": 17124792480,
-    "artifact_name": "broly-segmentation-review-12",
+    "status": "verified by GitHub Actions",
+    "commit": "dd7b34f9f15cbc3603c5f430054e6bd9a891c22b",
+    "workflow_run": 50072785546,
+    "workflow_result": "success",
+    "artifact_id": 17124629612,
+    "artifact_name": "broly-segmentation-review-13",
     "artifact_expires": "2027-01-16",
+    "resolution_gate_result": "BLOCKED as intended",
+    "verified_source_sha256": "50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0",
+    "source_role": "pose_proof_fallback",
     "resolution_threshold_px": {
       "short_edge": 900,
       "long_edge": 1400
@@ -94,6 +98,14 @@
     ],
     "fallback": "assets/characters/cut_730.webp",
     "requirements_doc": "docs/visual/BROLY-SOURCE-INTAKE.md",
-    "automatic_selection": "first existing preferred source, otherwise pose-proof fallback"
+    "automatic_selection": "first existing preferred source, otherwise pose-proof fallback",
+    "workflow_trigger": "push to source path runs segmentation review pack"
+  },
+  "external_source_research": {
+    "db_legends_hub_page": "https://dblegendshub.com/characters/base/730",
+    "download_endpoint": "https://dblegendshub.com/download_assets.php?character_asset_name=0730_BrolyB_730",
+    "page_confirms_animation_3d_model_and_assets_sections": true,
+    "download_endpoint_status": "not accessible via web retrieval; package contents and terms unverified",
+    "production_dependency": false
   }
 }

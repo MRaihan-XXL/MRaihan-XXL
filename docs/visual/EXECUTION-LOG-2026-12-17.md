@@ -46,3 +46,13 @@ Every new issue must include: root cause, impact, primary solution, files/archit
 - Never claim exact in-game animation reproduction without verified original animation source and frame-by-frame comparison.
 - Do not use generated substitute anatomy or guessed joints to imitate exact character artwork.
 - Keep all phase data, source provenance, checksums, masks, rig, rendered previews, QA results, and approvals in the repository.
+
+
+## Stage 1 source gate and intake verification
+- Commit: `dd7b34f9f15cbc3603c5f430054e6bd9a891c22b`.
+- GitHub Actions run #13: https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50072785546 — completed successfully.
+- Artifact: `broly-segmentation-review-13`, ID `17124629612`, retained until 2027-01-16.
+- Verified report: source `assets/characters/cut_730.webp`, role `pose_proof_fallback`, dimensions 320 × 400, SHA-256 `50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0`.
+- Production resolution gate: BLOCKED (short edge 320 < 900; long edge 400 < 1400). This is the expected correct outcome, not a workflow failure.
+- Source intake path is now prepared: `assets/prototypes/broly/source/master.png`, `master.webp`, or `master.tif`; the workflow prefers these exact-pose candidates and falls back to the old low-resolution preview only for annotation preparation.
+- Added candidate eight-character roster document: `docs/visual/SHOWCASE-ROSTER-CANDIDATES.md`. It preserves four ULTRA + four LEGEND entries from the repository dataset; the final roster still requires live database revalidation and art QA.

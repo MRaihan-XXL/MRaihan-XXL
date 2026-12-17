@@ -140,3 +140,16 @@ Every discovered issue must include: root cause, impact, primary solution, imple
 - Added `docs/visual/BROLY-STAGE-2-MOTION-BRIEF.md` with a 2.4-second loop proposal, separate FX/body layers, source handling and acceptance gates.
 - Motion timings are design proposals, not claimed to be measured from official footage.
 - Production animation remains blocked until a higher-resolution approved master and reviewed anatomical rig are available.
+
+
+### Stage 1 execution update — source gate and intake (2026-12-17)
+- Corrected the source-preparation logic: the previous 300 × 400 minimum could mark the 320 × 400 pose proof as eligible for review even though it was not production-grade.
+- Added a production source threshold of at least 900 px on the short edge and 1400 px on the long edge.
+- Added SHA-256 source fingerprinting.
+- Added automatic preferred source intake paths under `assets/prototypes/broly/source/` for PNG, WebP, and TIFF masters; legacy cutout remains a pose-proof fallback only.
+- Extended the review artifact retention to 30 days.
+- GitHub Actions run #13 succeeded: https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50072785546
+- Artifact `broly-segmentation-review-13` confirms the current 320 × 400 source is classified as `pose_proof_fallback` and production resolution gate is `BLOCKED`, as intended.
+- Verified source SHA-256: `50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0`.
+- DB Legends Hub page was inspected and shows Animation, 3D model, and Download assets sections. Its download endpoint was not accessible through the available retrieval path; archive contents and usage terms remain unverified. Do not treat it as a production source yet.
+- Current blocker remains exact-pose high-resolution Broly master with documented provenance and permitted use. Masks, pivots, rest-pose reconstruction, pop-out still, and body/aura animation remain not created.
