@@ -17,7 +17,7 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 180,
-        "pattern": "^frames/(?!.*(?:^|/)\\.\\.?/)[A-Za-z0-9._/-]+\\.(?:webp|png|jpe?g)$"
+        "pattern": "^frames/(?!.*\\.\\.)(?!.*//)[A-Za-z0-9._/-]+\\.(?:webp|png|jpe?g)$"
       }
     }
   }
