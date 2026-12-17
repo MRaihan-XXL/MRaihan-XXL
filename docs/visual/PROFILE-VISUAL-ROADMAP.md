@@ -122,3 +122,11 @@ Every discovered issue must include: root cause, impact, primary solution, imple
 - Semi-transparent pixels: 9.2372% of visible pixels.
 - Decision: preserve this as pose proof and low-resolution preview only. Do not upscale it as a substitute for a higher-resolution master.
 - Permanent source measurements and annotation template are stored under `assets/prototypes/broly/`.
+
+
+### External source lead discovered
+- DB Legends Hub character page: https://dblegendshub.com/characters/base/730
+- The page exposes an Animation section, an interactive 3D model, and a Download assets link.
+- Download endpoint: https://dblegendshub.com/download_assets.php?character_asset_name=0730_BrolyB_730
+- The endpoint could not be downloaded from this execution environment. No claim is made that the archive has been acquired, that it contains a specific rig/animation format, or that its terms permit reuse.
+- Next: acquire the pack through the public page if permitted, inspect archive contents and usage terms, then determine whether original source layers/animation can be used. Otherwise use reference-guided reconstruction and clearly label it.
