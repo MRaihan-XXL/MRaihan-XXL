@@ -1,0 +1,48 @@
+# Visual pipeline execution log — 2026-12-17
+
+## Current checkpoint
+- Working branch: `feat/broly-visual-quality-gate-v1`
+- Parent checkpoint: `125bd4ba0cd16009c0c3ffabf67dc927d2ac15e2`
+- Baseline: `main` at `20897d9f9fb9a1e667ff006c5b3248a2d98b3bf4`
+- Scope: Broly prototype first; then SSB Vegito; eight-card Legends Showcase; Developer Intelligence animation; integration QA.
+- Production assets and README have not been replaced. Nothing is merged to `main`.
+
+## Confirmed progress
+- Stage 0 audit/specification: complete.
+- Broly identity/pose: verified as Broly: Fury, LEGEND, DBL95-02L, character ID 730. The forward-fist pose matches the user's supplied reference.
+- Source inspection: successful; source alpha is valid.
+- Preparation workflow: completed successfully in GitHub Actions run [50070205033](https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50070205033).
+- Review artifact: `broly-segmentation-review-1`, artifact ID `17122693769`, expires 2026-12-31.
+- Persistent records: `PROFILE-VISUAL-ROADMAP.md`, `BROLY-PROTOTYPE-QUALITY-GATE.md`, `BROLY-SEGMENTATION-STAGE.md`, `BROLY-STAGE-2-MOTION-BRIEF.md`, `asset-manifest.json`, `source-inspection.json`, `segmentation-annotations.template.json`, and `rig.json`.
+
+## Evidence and blockers
+- Source master currently in repo: `assets/characters/cut_730.webp`, 320 × 400 px.
+- Alpha extrema: 0–255; visible bbox: [5, 52, 311, 346]; visible occupancy: 0.419836; semi-transparent visible fraction: 0.092372.
+- The source is acceptable for pose proof / preview only, not a large hero master.
+- Anatomical masks: not created.
+- Pivots: not measured.
+- Rig: unrigged schema template only.
+- Frame-crossing composition: not built.
+- Body animation and character-specific aura: not built.
+- Repository metadata references candidate animation files under `assets/animatedarts/730`, but those paths are absent from the checked-in repository tree. Do not treat them as acquired source files.
+- A third-party download lead exists at DBLegendsHub, but package contents and reuse terms have not been verified. It is not an approved pipeline dependency.
+- Official Bandai Namco Broly character page and character spotlight are verified as factual/visual references, not reusable extracted art assets.
+
+## Next actions — ordered, with exit gates
+1. **Acquire a usable source master**: locate an exact-pose, higher-resolution transparent Broly: Fury DBL95-02L asset with source provenance and usage review. Preserve original bytes and checksum. Do not upscale the 320 × 400 preview as a replacement.
+2. **Segment and register**: create full-canvas masks for hair/head, forward fist/hand, near forearm, far arm, torso, waist fur, lower body, and legs. Record pivots from visible anatomy, z-order, occlusion, and any hidden-pixel reconstruction separately.
+3. **Rest-pose reconstruction gate**: recomposite all masks at rest and compare against the untouched master. Fail if there are seams, missing pixels, halos, incorrect silhouette, or guessed anatomy.
+4. **2.5D still gate**: build rear frame, character body, and foreground frame occluders. Require at least two measurable silhouette crossings (hair and forward fist/forearm), contact shadows, and controlled rim light. Review desktop and mobile crops.
+5. **Aura reference study**: document flame silhouette, direction, color, lightning cadence, intensity, and timing from lawful references. Keep body and aura animation tracks independent. Label any recreation as reference-guided unless original animation data and permissions are verified.
+6. **Motion gate**: animate only reviewed layers and pivots; render at least 24 meaningful frames; inspect contact sheet and loop seam; verify character motion and aura motion independently; retain static fallback.
+7. **Only after Broly approval**: port the proven pipeline to SSB Vegito DBL61-01U / ID 554; then redesign eight supporting cards; then animate verified developer metrics.
+8. **Release gate**: run automated checks plus human visual review at actual GitHub README desktop/mobile widths. Do not promote to `main` until all gates pass and the user approves the visual proof.
+
+## Mandatory problem-solving record
+Every new issue must include: root cause, impact, primary solution, files/architecture to change, fallback if blocked, and objective validation. No problem-only reports.
+
+## Accuracy and integrity
+- 100% fidelity is the user's desired acceptance target, not a promise that can be made before source comparison and approval.
+- Never claim exact in-game animation reproduction without verified original animation source and frame-by-frame comparison.
+- Do not use generated substitute anatomy or guessed joints to imitate exact character artwork.
+- Keep all phase data, source provenance, checksums, masks, rig, rendered previews, QA results, and approvals in the repository.
