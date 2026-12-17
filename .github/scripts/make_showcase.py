@@ -278,7 +278,7 @@ def main() -> None:
           f'<g class="popout-layer" data-popout="{c["id"]}" clip-path="url(#popout-clip-{c["id"]})">',
           (svg_rig_layers(rig, art_x, art_y, delay) if rig else
            f'<image class="motion-static" href="{art_uri}" x="{art_x}" y="{art_y}" width="296" height="294" preserveAspectRatio="xMidYMax meet" filter="url(#char-fx-{c["id"]})"/>'
-           f'<g class="character-hover motion-layer" style="--float:{style["float"]:.1f}px;--tilt:{style["tilt"]:.2f}deg;--duration:{6.2 + (i % 3) * .35:.2f}s;animation-delay:-{delay:.2f}s"><image href="{art_uri}" x="{art_x}" y="{art_y}" width="296" height="294" preserveAspectRatio="xMidYMax meet" filter="url(#char-fx-{c["id"]})"/></g>'),
+           f'<g class="character-hover motion-layer" style="--float:{style["float"]:.1f}px;--tilt:{style["tilt"]:.2f}deg;--duration:{6.2 + (i % 3) * .35:.2f}s;animation-delay:-{delay:.2f}s"><image class="body-breathe" href="{art_uri}" x="{art_x}" y="{art_y}" width="296" height="294" preserveAspectRatio="xMidYMax meet" filter="url(#char-fx-{c["id"]})"/></g>'),
           '</g>',
           f'<rect x="{x}" y="{y+ART_H}" width="{CELL_W}" height="{CELL_H-ART_H}" fill="{PANEL2}" stroke="#29496d" stroke-width="1"/>',
           f'<path d="M{x},{y+ART_H} H{x+CELL_W}" stroke="{aura}" stroke-width="1.8" stroke-opacity=".9"/>',
