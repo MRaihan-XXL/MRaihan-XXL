@@ -82,8 +82,8 @@
   },
   "invariants": {
     "eight_supporting_units": true,
-    "four_ultra": true,
-    "four_legend": true,
+    "all_rarities_allowed": true,
+    "unique_dbl_ids": true,
     "main_hero_not_in_supporting_roster": true,
     "roster_gif_referenced_in_readme": true,
     "legacy_duplicate_showcase_removed": true
