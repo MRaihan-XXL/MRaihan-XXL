@@ -5,7 +5,7 @@ on:
     - cron: '*/5 * * * *'   # poll every 5 minutes (GitHub's minimum reliable interval)
   workflow_dispatch:
   push:
-    branches: [main]        # instant refresh whenever you push to the profile repo
+    branches: [main, 'feat/**'] # build main and feature branches
   pull_request:
     branches: [main]
 
