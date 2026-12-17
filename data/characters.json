@@ -1,6 +1,6 @@
 {
-  "dataset_version": 4,
-  "generated_on": "2026-12-16",
+  "dataset_version": 5,
+  "generated_on": "2026-12-17",
   "source_site": "https://dblegends.net",
   "license_note": "Dragon Ball Legends artwork (c) Bandai Namco Entertainment. Fan-use on a personal developer profile with visible credit; no watermark removal, no commercial distribution claim.",
   "filter": "Exactly four verified ULTRA + four verified LEGEND supporters; main hero 554 is separate. Rarity terminology follows the live source's data script (ULTRA / LEGEND); 'LR' on badges is the owner's shorthand for the source's LEGEND category.",
@@ -8,7 +8,7 @@
     "ULTRA": 4,
     "LEGEND": 4
   },
-  "provenance_note": "ULTRA cutouts come from original transparent _Character.png files in card_arts View Assets. LEGEND cutouts come from original transparent *_Chara_*.webp sprite layers in animatedarts/<id>/img/ scene assets, because the LEGEND card-art folders expose no transparent _Character.png. Transformations applied only: alpha bounding-box crop, proportional fit to 320x400, WebP q84. Original pixels preserved; source assets retained outside the repo cache.",
+  "provenance_note": "ULTRA cutouts come from original transparent _Character.png files in card_arts View Assets. LEGEND cutouts come from original transparent *_Chara_*.webp sprite layers in animatedarts/<id>/img/ scene assets, because the LEGEND card-art folders expose no transparent _Character.png. Transformations applied only: alpha bounding-box crop, proportional fit to 320x400, WebP q84. Original pixels preserved; source assets retained outside the repo cache. Super Saiyan Goku DBL85-01U uses its matching character artwork reference; the CI fetcher isolates the figure from the card-art image and fails if the cutout quality checks do not pass.",
   "characters": [
     {
       "id": 554,
@@ -74,20 +74,20 @@
       "aura_secondary": "#ffffff"
     },
     {
-      "id": 656,
-      "name": "Beast Gohan",
-      "display": "BEAST GOHAN",
-      "code": "DBL78-05U",
+      "id": 680,
+      "name": "Super Saiyan Goku",
+      "display": "SSJ GOKU",
+      "code": "DBL85-01U",
       "rarity": "ULTRA",
       "element": "YEL",
       "role": "support",
-      "art": "assets/characters/cut_656.webp",
+      "art": "assets/characters/cut_680.webp",
       "art_style": "cutout",
-      "aura": "#a78bfa",
-      "source": "https://dblegends.net/character/656",
-      "asset_source": "card_arts/0656_GohanSHB_656/0656_GohanSHB_656_Character.png",
-      "animation": "spine: assets/animatedarts/656/base/scene.json",
-      "aura_secondary": "#c4b5fd"
+      "aura": "#ffc83d",
+      "source": "https://dblegends.net/character/680",
+      "asset_source": "https://x.com/Zerk98k/status/1942892128788783553 (DBL85-01U official card-art reference; fetched from the linked image)",
+      "animation": "no animated art is published for this card; use carefully authored idle motion and layered aura effects",
+      "aura_secondary": "#fff0a8"
     },
     {
       "id": 730,
