@@ -55,11 +55,11 @@
     "minimum_frames": 24
   },
   "next_actions": [
-    "Verify roster showcase workflow and all eight card crops",
-    "Review profile README render on desktop and mobile",
-    "Check branch divergence and sync with main safely",
-    "Continue source acquisition for Broly and other high-resolution masters",
-    "Build final integration QA before merge"
+    "Verify updated ULTRA/LEGEND label contrast on roster cards",
+    "Review the complete README on desktop and mobile after workflow output is persisted",
+    "Sync the feature branch with main safely (currently one commit behind)",
+    "Continue lawful source acquisition for large hero masters",
+    "Perform final integration QA before merge"
   ],
   "last_change": "Fix false-positive source-resolution acceptance and persist SHA-256 provenance.",
   "last_verified_commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
@@ -107,7 +107,7 @@
     "production_dependency": false
   },
   "stage_2_popout_concept": {
-    "status": "rendered; first visual QA inspected; layout refinement committed next",
+    "status": "rendered, visually reviewed and persisted",
     "script": ".github/scripts/render_broly_popout_concept.py",
     "first_artifact": "broly-segmentation-review-14",
     "first_artifact_id": 17125068560,
@@ -137,30 +137,40 @@
       "broad silhouette mask, not anatomical segmentation",
       "no independent body rig",
       "not production approved"
-    ]
+    ],
+    "latest_workflow_run": 50076047093,
+    "latest_artifact_id": 17126937193,
+    "latest_artifact": "broly-segmentation-review-20",
+    "latest_loop_frames": 24,
+    "latest_loop_frame_ms": 100,
+    "latest_preview": "assets/prototypes/broly/preview/broly-popout-concept-poster.png"
   },
   "stage_3_roster_asset_audit": {
-    "status": "completed; all eight sources audited",
-    "workflow_run": 50074677408,
-    "artifact_id": 17125429297,
-    "artifact_name": "broly-segmentation-review-16",
+    "status": "completed; all nine art sources including main hero audited",
+    "workflow_run": 50076047093,
+    "artifact_id": 17126937193,
+    "artifact_name": "broly-segmentation-review-20",
     "expires": "2027-01-16",
     "report": "generated/broly-segmentation/showcase-artwork-audit.json",
     "summary": {
-      "total": 8,
-      "alpha_pass": 8,
+      "total_artworks": 9,
+      "supporting_cards": 8,
+      "main_hero": 1,
+      "alpha_pass": 9,
       "resolution_pass": 0,
       "source_dimensions": {
         "320x400": 7,
-        "505x1053": 1
+        "505x1053": 1,
+        "629x1353": 1
       },
-      "sha256_recorded": 8
+      "sha256_recorded": 9
     },
-    "finding": "All candidate art assets are transparent but none meets the current large-hero resolution gate. Super Saiyan Goku ID 680 is the largest at 505x1053 but its short edge is still below 900px."
+    "finding": "All nine repository art sources have valid alpha but none meets the 900px short-edge and 1400px long-edge large-hero threshold. SSB Vegito (ID554) is the largest at 629x1353; Super Saiyan Goku (ID680) is 505x1053. The 320x400 sources are suitable only for compact card display."
   },
   "verified_source_sha256s": {
     "495": "324d8746089177166ae757d8a11826b0b7a1f55fe5619a30985d0a6b9d7d0260",
     "508": "a5c180e6b4616d46cb6d70b21b9705384031322713b6f17cecda163ee3bd9d59",
+    "554": "134af864b22694040cbc9b9f5331aec2608bc087cf93b1c5577d88fd50356281",
     "586": "6cdcb8678cc20b070cf28b66ec3446955308af6bc61836e3b1e535c3595b2db1",
     "680": "29b936b2b2b20c0c137d40c24d13646ccc7dd8ee3a8d35f1206b80c927de1cd6",
     "717": "8efa0a059e9f3d943b6a6ec39377ee096cb5e87e7e469fbd5fd6a83f00da0503",
@@ -169,7 +179,7 @@
     "754": "41fb0de21b1b1b9d17b86e7430ba0445d16a97f2b02588a816ee8cd2532f8cde"
   },
   "stage_4_ssb_hero_concept": {
-    "status": "rendered and visually reviewed; persisted to repository",
+    "status": "rendered, visually reviewed and persisted",
     "character": "Super Saiyan God SS Vegito",
     "character_id": 554,
     "dbl_id": "DBL61-01U",
@@ -200,19 +210,21 @@
     "review": "cyan hero treatment, hair and lower boot cross frame; preserve current cover as primary until integrated QA"
   },
   "workflow_persistence": {
-    "status": "enabled",
+    "status": "verified by successful workflow run #20",
     "workflow": ".github/workflows/broly-segmentation-review.yml",
     "persisted_broly_preview": "assets/prototypes/broly/preview/",
     "persisted_ssb_hero_preview": "assets/prototypes/ssb-hero/preview/",
     "persisted_files": [
-      "poster PNG",
-      "render report JSON",
-      "eight-character source audit JSON/Markdown"
+      "Broly poster and report",
+      "SSB Vegito poster and report",
+      "roster poster, GIF and report",
+      "nine-source artwork audit JSON/Markdown"
     ],
-    "gif_retention_days": 30
+    "gif_retention_days": 30,
+    "persisted_roster_preview": "assets/prototypes/roster/preview/"
   },
   "stage_5_roster_showcase": {
-    "status": "script and workflow added; render pending",
+    "status": "rendered, visually reviewed and persisted",
     "script": ".github/scripts/render_roster_showcase.py",
     "outputs": [
       "generated/roster-showcase/roster-showcase.gif",
@@ -232,6 +244,15 @@
     "layout": "4 columns × 2 rows",
     "motion": "character-specific aura pulse and particles",
     "source_scale": "native or downscaled; no upscaling",
-    "readme_integration": "Legends Roster section added on feature branch"
+    "readme_integration": "Legends Roster section added on feature branch",
+    "workflow_run": 50076047093,
+    "artifact_id": 17126937193,
+    "artifact_name": "broly-segmentation-review-20",
+    "source_audit_includes_main_hero": true,
+    "poster": "assets/prototypes/roster/preview/roster-showcase-poster.png",
+    "gif": "assets/prototypes/roster/preview/roster-showcase.gif",
+    "report": "assets/prototypes/roster/preview/roster-showcase-report.json",
+    "readme_section": "Legends Roster",
+    "review": "All eight compact cards legible; art is downscaled/native, no low-resolution upscaling; ULTRA/LEGEND labels improved in next render"
   }
 }

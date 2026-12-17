@@ -69,8 +69,8 @@ def render():
    d=ImageDraw.Draw(canvas)
    tag=c["rarity"]
    tag_color=(*accent,245)
-   d.rounded_rectangle((x+17,y+15,x+17+(70 if tag=="ULTRA" else 78),y+39),radius=8,fill=(*accent,32),outline=tag_color,width=1)
-   d.text((x+25,y+19),tag,font=font(11,True),fill=tag_color)
+   d.rounded_rectangle((x+17,y+15,x+17+(70 if tag=="ULTRA" else 78),y+39),radius=8,fill=(*accent,225),outline=tag_color,width=1)
+   d.text((x+24,y+17),tag,font=font(13,True),fill=(5,12,24,255))
    f=fit_name(d,c["name"],CARD_W-32)
    d.text((x+16,y+222),c["name"],font=f,fill=(239,246,252,255))
    d.text((x+16,y+250),c["dbl_id"],font=font(12,True),fill=(*accent,245))
