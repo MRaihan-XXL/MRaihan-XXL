@@ -29,6 +29,18 @@ def aura(im,phase):
   rx=int((155+i*17)*pulse); ry=int((205+i*17)*pulse); c=GREEN if i%2==0 else PURPLE
   d.ellipse((535-rx,365-ry,535+rx,365+ry),outline=(*c,max(9,43-i*6)),width=5 if i<2 else 3)
  im.alpha_composite(a.filter(ImageFilter.GaussianBlur(12)))
+ # Bright, irregular green/purple plasma ribbons orbit the cutout without repainting it.
+ ribbons=Image.new("RGBA",(W,H),(0,0,0,0)); rd=ImageDraw.Draw(ribbons)
+ for band,c in enumerate((GREEN,PURPLE,GREEN)):
+  pts=[]
+  for step in range(49):
+   t=step/48*math.tau
+   rx=176+band*13+11*math.sin(3*t+phase*math.tau+band)
+   ry=222+band*12+13*math.cos(2*t-phase*math.tau+band*.7)
+   angle=t+phase*math.tau*.12+band*.18
+   pts.append((int(535+rx*math.cos(angle)),int(365+ry*math.sin(angle))))
+  rd.line(pts,fill=(*c,145 if band==0 else 105),width=4 if band==0 else 3,joint="curve")
+ im.alpha_composite(ribbons.filter(ImageFilter.GaussianBlur(1.2)))
  b=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(b)
  for side,c in [(-1,GREEN),(1,PURPLE)]:
   x0=535+side*(180+int(8*math.sin(phase*math.tau)))
