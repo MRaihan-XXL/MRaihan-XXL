@@ -207,40 +207,38 @@ def render_intel_languages(snapshot: dict) -> str:
 
 
 def render_intel_insights(snapshot: dict) -> str:
-    """Wide two-column insight cards; the fifth note spans the full width."""
+    """Five evidence cards with a consistent display/mono/body type system."""
     notes = snapshot.get("insights") or []
     cards = []
+    card_h = 148
+    row_step = 160
     for i, note in enumerate(notes[:5]):
         last = i == 4
-        x = 28
-        w = 1044
-        if not last:
-            x = 28 + (i % 2) * 532
-            w = 520
-        y = 78 + (i // 2) * 146
-        h = 132 if last else 134
+        x = 28 if last else 28 + (i % 2) * 532
+        w = 1044 if last else 520
+        y = 78 + (i // 2) * row_step
         color = CYAN if note.get("status") == "available" else SLATE
-        lines = wrap(note.get("text", ""), width=38, limit=3)
+        lines = wrap(note.get("text", ""), width=42, limit=3)
         text_lines = "".join(
-            f'<text x="{x + 18}" y="{y + 58 + j * 26}" font-family="{FONT}" font-size="20" fill="{ICE}">{esc(line)}</text>'
+            f'<text x="{x + 18}" y="{y + 58 + j * 24}" font-family="{FONT}" font-size="18" fill="{ICE}">{esc(line)}</text>'
             for j, line in enumerate(lines)
         )
         cards.append(f'''
-<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PANEL}" stroke="{color}" stroke-width="2"/>
-<rect x="{x}" y="{y}" width="4" height="{h}" fill="{color}"/>
-<text x="{x + 18}" y="{y + 28}" font-family="{MONO}" font-size="10" fill="{color}">{esc(note.get("period", ""))[:24]} &#183; {esc(note.get("method", ""))[:30]}</text>
+<rect x="{x}" y="{y}" width="{w}" height="{card_h}" fill="{PANEL}" stroke="{color}" stroke-width="2"/>
+<rect x="{x}" y="{y}" width="4" height="{card_h}" fill="{color}"/>
+<text x="{x + 18}" y="{y + 27}" font-family="{MONO}" font-size="10" letter-spacing="1" fill="{color}">{esc(note.get("period", ""))[:24]} &#183; {esc(note.get("method", ""))[:30]}</text>
 {text_lines}
-<text x="{x + 18}" y="{y + h - 14}" font-family="{MONO}" font-size="10" fill="{SLATE}">{esc(note.get("metric", ""))[:60]} &#183; {esc(_short_date(note.get("timestamp")))}</text>
+<line x1="{x + 18}" y1="{y + card_h - 27}" x2="{x + w - 18}" y2="{y + card_h - 27}" stroke="{BLUE}" stroke-opacity="0.35"/>
+<text x="{x + 18}" y="{y + card_h - 10}" font-family="{MONO}" font-size="9" fill="{SLATE}">{esc(note.get("metric", ""))[:60]} &#183; {esc(_short_date(note.get("timestamp")))}</text>
 ''')
-    height = 94 + ((len(notes[:5]) + 1) // 2) * 146 + 12
+    rows = (len(notes[:5]) + 1) // 2
+    height = 78 + max(1, rows) * row_step + 12
     body = f'''
 <text x="28" y="40" font-family="{DISPLAY}" font-size="32" fill="{ICE}">AUTOMATED INSIGHTS</text>
-<text x="28" y="62" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{CYAN}">EVIDENCE-BASED &#183; PERIOD + METHOD + SOURCE METRIC + TIMESTAMP</text>
+<text x="28" y="62" font-family="{MONO}" font-size="11" letter-spacing="1" fill="{CYAN}">EVIDENCE-BASED &#183; PERIOD + METHOD + SOURCE METRIC + TIMESTAMP</text>
 {"".join(cards)}
 '''
-    return _shell(1100, height, "Wide evidence-based developer insight cards", body)
-
-
+    return _shell(1100, height, "Evidence-based developer insights with consistent typography and spacing", body)
 
 
 def render_dev_journey(snapshot: dict) -> str:

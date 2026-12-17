@@ -88,9 +88,9 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 ## Legends Showcase
 
-<img src="generated/character-showcase.svg" width="100%" alt="SSB Vegito hero above exactly eight supporting ULTRA and LEGEND characters arranged in four columns and two rows, each with name, rarity and DBL code" />
+<img src="generated/character-showcase.svg" width="100%" alt="Exactly eight Dragon Ball Legends supporting characters, four ULTRA and four LEGEND, in an animated 2.5D four-column by two-row showcase" />
 
-<p align="center"><sub>One Vegito identity, eight re-curated supporting units in an equal 4 &#215; 2 collection (<a href="generated/character-showcase-static.svg">static version</a>): four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=ULTRA%2CLEGEND">live source</a>. ULTRA cutouts come from transparent <code>_Character.png</code> View Assets; LEGEND cutouts come from transparent <code>_Chara_*.webp</code> sprite layers inside their animated scene assets. Original aura colors stay intact — Broly keeps green, Beast keeps violet.</sub></p>
+<p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=ULTRA%2CLEGEND">live source</a>. ULTRA cutouts come from transparent <code>_Character.png</code> View Assets; LEGEND cutouts come from transparent <code>_Chara_*.webp</code> sprite layers inside their animated scene assets. Existing character cutouts retain their original colors; custom 2.5D depth, character idle motion and character-colored energy layers are composed around them.</sub></p>
 
 <details>
 <summary>Roster metadata — names, rarity and verified DBL IDs</summary>
@@ -107,20 +107,6 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 | Super Vegito (717) | LEGEND | DBL92-01L | PUR |
 
 Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
-
-</details>
-
-## Contribution Universe
-
-<img src="profile-3d-contrib/profile-custom-ssb.svg" width="100%" alt="Animated 3D isometric contribution calendar in the SSB palette" />
-
-<details>
-<summary>Alternate views — night sky &amp; snake</summary>
-
-<p align="center">
-  <img src="https://gitshine.com/card/MRaihan-XXL?layout=sky&theme=night" alt="Contribution year as a night sky, one star per active day" />
-  <img src="https://gitshine.com/card/MRaihan-XXL?layout=snake&theme=night" alt="Contribution year played as a snake" />
-</p>
 
 </details>
 
