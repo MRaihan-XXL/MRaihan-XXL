@@ -89,12 +89,12 @@ bolts = "\n".join(
 # articulated body: each <use> is one registered original-alpha layer
 CHAR = f'''<g filter="url(#hardshadow)">
 <use href="#veg_legs"/>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0.8 0;0 0" dur="6.4s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.5;0 0" dur="6.4s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="-0.8 725 131;0.8 725 131;-0.8 725 131" dur="6.4s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;2 -1;0 0" dur="6.4s" begin="-0.6s" repeatCount="indefinite"/>
-<animateTransform attributeName="transform" type="rotate" values="-0.4 871 355;0.4 871 355;-0.4 871 355" dur="6.4s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="-0.5 829 222;0.5 829 222;-0.5 829 222" dur="6.4s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;1.5 0;0 0" dur="6.4s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.5;0 0" dur="6.4s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="-1.1 725 131;1.1 725 131;-1.1 725 131" dur="6.4s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;3 -1;0 0" dur="6.4s" begin="-0.6s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="-0.7 871 355;0.7 871 355;-0.7 871 355" dur="6.4s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="-0.9 829 222;0.9 829 222;-0.9 829 222" dur="6.4s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
 </g>'''
 
 LIVE = f'''<g id="live-bar">
@@ -128,8 +128,12 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <text x="1170" y="170" text-anchor="end" font-family="{DISPLAY}" font-size="140" fill="none" stroke="{CYAN}" stroke-opacity="0.3" stroke-width="2">VEGITO</text>
 <ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" opacity="0.7">
 <animate attributeName="opacity" values="0.7;1;0.7" dur="6.4s" repeatCount="indefinite"/></ellipse>
-<image href="{aura_uri}" x="{AURA_X}" y="{AURA_Y}" width="{AURA_W}" height="{AURA_W}" opacity="0.45" filter="url(#auraglow)">
-<animate attributeName="opacity" values="0.28;0.6;0.28" dur="6.4s" repeatCount="indefinite"/></image>
+<image href="{aura_uri}" x="{AURA_X - 14}" y="{AURA_Y - 10}" width="{AURA_W + 28}" height="{AURA_W + 28}" opacity="0.3" filter="url(#auraglow)">
+<animate attributeName="opacity" values="0.18;0.48;0.18" dur="5.2s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="-1 755 255;1 755 255;-1 755 255" dur="8.4s" repeatCount="indefinite"/></image>
+<path d="M548,330 C570,250 548,170 608,98 L594,155 L646,92 L633,164 C700,72 820,54 898,110 L865,120 L948,188 L906,178 C970,245 964,326 930,382" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.38" stroke-dasharray="18 26" filter="url(#auraglow)">
+<animate attributeName="stroke-dashoffset" from="0" to="-176" dur="3.6s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0.18;0.55;0.18" dur="4.8s" repeatCount="indefinite"/></path>
 {bolts}
 <path class="arc" d="M588,340 C650,438 900,438 962,296" fill="none" stroke="{CYAN}" stroke-width="3" stroke-opacity="0.5" stroke-dasharray="80 40">
 <animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.2s" repeatCount="indefinite"/></path>
