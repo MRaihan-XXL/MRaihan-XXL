@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "status": "native-web-display-ready-pending-visual-QA; large-hero-master-blocked; anatomical-rig-pending",
+  "status": "native-web-showcase-visual-QA-passed; large-hero-master-blocked; anatomical-rig-pending",
   "character": {
     "name": "Broly: Fury",
     "display": "BROLY: FURY",
@@ -142,7 +142,11 @@
     "aura_approved": false,
     "body_motion_approved": false,
     "loop_approved": false,
-    "desktop_mobile_approved": false
+    "desktop_mobile_approved": false,
+    "web_display_concept": "PASS",
+    "profile_asset_validation": "PASS",
+    "large_hero_master": false,
+    "anatomical_body_rig": false
   },
   "external_asset_research": {
     "source_page": "https://dblegendshub.com/characters/base/730",
@@ -192,6 +196,15 @@
       "layered frame occlusion"
     ],
     "body_motion": "none; 1px whole-cutout drift",
-    "status": "workflow pending"
+    "status": "visual-QA-passed",
+    "workflow_run": 50080493430,
+    "artifact_id": 17130385911,
+    "source_scale": 1,
+    "frames": 24,
+    "render_dimensions": [
+      960,
+      720
+    ],
+    "readme_integrated": true
   }
 }
