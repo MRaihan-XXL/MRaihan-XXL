@@ -10,7 +10,7 @@
       320,
       400
     ],
-    "sha256": "generated-at-runtime",
+    "sha256": "50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0",
     "use": "pose proof and annotation preview only",
     "production_approved": false
   },
@@ -66,9 +66,12 @@
   "last_change": "Fix false-positive source-resolution acceptance and persist SHA-256 provenance.",
   "last_verified_commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
   "pipeline_fix": {
-    "status": "committed; workflow queued at last check",
+    "status": "workflow passed; production source gate correctly blocked",
     "commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
-    "script": ".github/scripts/prepare_broly_segmentation.py",
+    "workflow_run": 50072515869,
+    "artifact_id": 17124792480,
+    "artifact_name": "broly-segmentation-review-12",
+    "artifact_expires": "2027-01-16",
     "resolution_threshold_px": {
       "short_edge": 900,
       "long_edge": 1400
@@ -82,5 +85,15 @@
     "ultra": 4,
     "legend": 4,
     "main_hero_separate": "DBL61-01U"
+  },
+  "source_intake": {
+    "preferred_paths": [
+      "assets/prototypes/broly/source/master.png",
+      "assets/prototypes/broly/source/master.webp",
+      "assets/prototypes/broly/source/master.tif"
+    ],
+    "fallback": "assets/characters/cut_730.webp",
+    "requirements_doc": "docs/visual/BROLY-SOURCE-INTAKE.md",
+    "automatic_selection": "first existing preferred source, otherwise pose-proof fallback"
   }
 }

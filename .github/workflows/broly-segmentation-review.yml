@@ -8,6 +8,7 @@ on:
       - '.github/scripts/prepare_broly_segmentation.py'
       - '.github/workflows/broly-segmentation-review.yml'
       - 'assets/characters/cut_730.webp'
+      - 'assets/prototypes/broly/source/**'
       - 'assets/prototypes/broly/asset-manifest.json'
 
 permissions:

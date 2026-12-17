@@ -12,7 +12,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "assets/characters/cut_730.webp"
+SOURCE_CANDIDATES = [
+    ROOT / "assets/prototypes/broly/source/master.png",
+    ROOT / "assets/prototypes/broly/source/master.webp",
+    ROOT / "assets/prototypes/broly/source/master.tif",
+    ROOT / "assets/characters/cut_730.webp",  # pose-proof fallback only
+]
+SOURCE = next((candidate for candidate in SOURCE_CANDIDATES if candidate.is_file()), SOURCE_CANDIDATES[-1])
 OUT = ROOT / "generated/broly-segmentation"
 GRID_SPACING = 64
 MIN_SOURCE_SHORT_EDGE = 900
@@ -104,7 +110,7 @@ def main() -> None:
         "schema_version": 1,
         "status": "annotation-required",
         "character": {"name": "Broly: Fury", "character_id": 730, "dbl_id": "DBL95-02L"},
-        "source": "assets/characters/cut_730.webp",
+        "source": str(SOURCE.relative_to(ROOT)),
         "source_sha256": source_sha256,
         "canvas": [width, height],
         "coordinate_system": "source-master-pixels; origin top-left",
@@ -132,6 +138,7 @@ def main() -> None:
     template_path.write_text(json.dumps(template, indent=2) + "\n", encoding="utf-8")
     report = {
         "source": str(SOURCE.relative_to(ROOT)),
+        "source_role": "production_candidate" if "prototypes/broly/source/" in str(SOURCE) else "pose_proof_fallback",
         "dimensions": [width, height],
         "source_sha256": source_sha256,
         "resolution_gate": {
