@@ -149,12 +149,30 @@ def render_showcase(characters: list[dict]):
             tilt = math.sin(phase*.72 + index) * .45
             art = art.rotate(tilt, resample=Image.Resampling.BICUBIC, expand=True)
             ax = x + (276-art.width)//2
-            ay = int(y + 4 + bob + (264-art.height)*.48)
-            # Re-compose character above the energy plate.
-            canvas.alpha_composite(art, (ax, ay))
-            # Foreground frame corners create restrained depth without covering feet.
+            ay = int(y + 4 + bob + (248-art.height)*.48)
+            # Rear body stays inside the card. The upper silhouette is re-layered
+            # through a dedicated mask so feet cannot cross the frame.
+            art_layer = Image.new("RGBA", canvas.size, (0,0,0,0))
+            art_layer.alpha_composite(art, (ax, ay))
+            card_mask = Image.new("L", canvas.size, 0)
+            ImageDraw.Draw(card_mask).rectangle((x+2,y+4,x+274,y+255), fill=255)
+            transparent = Image.new("RGBA", canvas.size, (0,0,0,0))
+            canvas.alpha_composite(Image.composite(art_layer, transparent, card_mask))
+            # Top rail sits between the rear cutout and the selected foreground.
             fd = ImageDraw.Draw(canvas)
             aura = tuple(bytes.fromhex(character["aura"].lstrip("#")))
+            fd.line((x+3,y+4,x+273,y+4), fill=(*aura,235), width=4)
+            # Character-specific upper pop-out window: it never reaches the legs.
+            pop_mask = Image.new("L", canvas.size, 0)
+            ImageDraw.Draw(pop_mask).polygon([
+                (x+34,y+18),(x+58,y-8),(x+112,y-12),(x+174,y-7),
+                (x+225,y+22),(x+248,y+70),(x+236,y+116),(x+211,y+145),
+                (x+177,y+151),(x+140,y+132),(x+103,y+151),(x+70,y+132),
+                (x+43,y+96),(x+28,y+55)
+            ], fill=255)
+            canvas.alpha_composite(Image.composite(art_layer, transparent, pop_mask))
+            # Corner brackets remain in the foreground as a separate depth plane.
+            fd = ImageDraw.Draw(canvas)
             fd.line((x+3,y+4,x+48,y+4,x+3,y+4,x+3,y+42), fill=(*aura,235), width=3)
             fd.line((x+228,y+4,x+273,y+4,x+273,y+42), fill=(*aura,235), width=3)
         d = ImageDraw.Draw(canvas)
