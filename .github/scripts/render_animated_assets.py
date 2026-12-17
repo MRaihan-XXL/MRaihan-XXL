@@ -35,60 +35,71 @@ def load_art(path: Path) -> Image.Image:
     return im.crop(bbox)
 
 def aura_ribbons(size,primary,secondary,phase,strength=1.0,style="swirl"):
-    """Render bold, separated flame ribbons with transparent negative space."""
+    """Draw a few separated, character-colored aura flames with transparent gaps."""
     w,h=size
     out=Image.new("RGBA",size,(0,0,0,0))
-    # Asymmetric open strokes inspired by the supplied Broly aura reference.
-    # No closed rings, radar geometry, debris, sparks, or explosion base.
-    paths=[
-        (primary,(-.045,.82),(.015,.58),(.105,.29),(.345,.075),0.0,1.12),
-        (primary,(.265,.12),(.325,-.045),(.435,.005),(.525,.205),1.25,.86),
-        (primary,(.785,.035),(.945,.17),(1.025,.365),(1.045,.535),2.35,.92),
-        (secondary,(1.045,.79),(.895,.68),(.925,.455),(.995,.245),3.25,1.08),
-        (secondary,(.015,.675),(.13,.805),(.245,.925),(.395,1.045),4.35,.96),
-        (secondary,(.985,.91),(.835,1.025),(.705,.925),(.615,.785),5.35,.82),
-    ]
-    if style=="mist":
-        paths=paths[:4]
-    if style=="electric":
-        paths[0]=(primary,(-.045,.82),(.025,.565),(.095,.31),(.345,.075),0.0,1.05)
-        paths[3]=(secondary,(1.045,.79),(.895,.66),(.945,.405),(.995,.245),3.25,1.0)
+    # Each profile uses short open strokes, deliberately leaving large gaps.
+    profiles={
+      "fire":[
+        (primary,(-.035,.72),(.015,.48),(.105,.25),(.315,.105),0.0,1.12),
+        (primary,(.615,.015),(.755,.075),(.905,.205),(1.035,.435),1.7,.92),
+        (secondary,(1.035,.715),(.905,.775),(.795,.895),(.655,.985),3.1,1.05),
+        (secondary,(.035,.925),(.155,.805),(.245,.745),(.345,.695),4.5,.86),
+      ],
+      "electric":[
+        (primary,(-.035,.76),(.035,.52),(.145,.30),(.325,.095),0.0,1.12),
+        (secondary,(.635,.005),(.765,.105),(.905,.245),(1.035,.465),1.8,.96),
+        (primary,(1.035,.72),(.935,.785),(.855,.885),(.745,.985),3.4,.92),
+        (secondary,(.035,.925),(.145,.835),(.235,.745),(.315,.635),5.0,.78),
+      ],
+      "mist":[
+        (primary,(-.025,.73),(.045,.52),(.145,.34),(.295,.19),0.0,.86),
+        (secondary,(.685,.055),(.805,.155),(.905,.285),(1.025,.465),2.2,.78),
+        (primary,(.985,.82),(.855,.885),(.755,.945),(.655,1.015),4.1,.72),
+      ],
+      "swirl":[
+        (primary,(-.035,.77),(.015,.53),(.145,.31),(.345,.105),0.0,1.0),
+        (secondary,(.665,.015),(.805,.105),(.925,.275),(1.035,.505),1.9,.9),
+        (secondary,(1.035,.78),(.905,.855),(.775,.935),(.635,1.025),3.7,.9),
+        (primary,(.035,.925),(.155,.825),(.255,.745),(.365,.685),5.2,.76),
+      ],
+    }
+    paths=profiles.get(style,profiles["swirl"])
     for idx,(color,p0,p1,p2,p3,offset,weight) in enumerate(paths):
         points=[]
-        steps=88
+        steps=72
         for k in range(steps):
             u=k/(steps-1); v=1-u
             x=(v**3*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u**3*p3[0])*w
             y=(v**3*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u**3*p3[1])*h
-            envelope=math.sin(math.pi*u)**.68
+            envelope=math.sin(math.pi*u)**.62
             if style=="fire":
-                wave=(math.sin(u*8.0-math.tau*phase+offset)*.034
-                      +math.sin(u*18.0+math.tau*phase*.8+offset)*.016)
+                wave=(math.sin(u*9.0-math.tau*phase+offset)*.045
+                      +math.sin(u*21.0+math.tau*phase*.8+offset)*.018)
             elif style=="electric":
-                wave=math.sin(u*13.0-math.tau*phase+offset)*.027
-                wave=round(wave*8)/8
+                wave=math.sin(u*16.0-math.tau*phase+offset)*.036
+                wave=round(wave*7)/7
             elif style=="mist":
-                wave=math.sin(u*6.0-math.tau*phase*.65+offset)*.019
+                wave=math.sin(u*6.0-math.tau*phase*.65+offset)*.016
             else:
-                wave=(math.sin(u*7.0-math.tau*phase+offset)*.029
-                      +math.sin(u*15.0+math.tau*phase*.55+offset)*.012)
+                wave=(math.sin(u*7.5-math.tau*phase+offset)*.032
+                      +math.sin(u*16.0+math.tau*phase*.55+offset)*.012)
             x+=wave*w*envelope
-            y+=math.cos(u*6.0-math.tau*phase*.82+offset)*h*.020*envelope
+            y+=math.cos(u*7.0-math.tau*phase*.82+offset)*h*.022*envelope
             points.append((int(x),int(y)))
-        alpha_scale=.78 if style=="mist" else 1.0
+        alpha_scale=.72 if style=="mist" else 1.0
         glow=Image.new("RGBA",size,(0,0,0,0))
-        ImageDraw.Draw(glow).line(points,fill=(*color,int(118*strength*alpha_scale)),width=max(10,int(17*weight)))
-        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(7.0)))
+        ImageDraw.Draw(glow).line(points,fill=(*color,int(112*strength*alpha_scale)),width=max(9,int(15*weight)))
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(6.5)))
         draw=ImageDraw.Draw(out)
-        hot=tuple(min(255,c+48) for c in color)
-        # Segment widths taper at both ends and swell through the flame body.
+        hot=tuple(min(255,c+50) for c in color)
         for k in range(len(points)-1):
             u=k/(len(points)-1)
-            taper=max(.025,math.sin(math.pi*u)**.58)
-            width=max(1,int((1.2+7.2*taper)*weight*strength))
-            alpha=int((112+138*taper)*strength*alpha_scale)
+            taper=max(.02,math.sin(math.pi*u)**.56)
+            width=max(1,int((1.1+7.8*taper)*weight*strength))
+            alpha=int((108+142*taper)*strength*alpha_scale)
             draw.line((points[k],points[k+1]),fill=(*color,alpha),width=width)
-        draw.line(points,fill=(*hot,int(138*strength*alpha_scale)),width=2)
+        draw.line(points,fill=(*hot,int(142*strength*alpha_scale)),width=2)
     return out
 
 def portrait_art(character,target=(254,252),fill=False):
