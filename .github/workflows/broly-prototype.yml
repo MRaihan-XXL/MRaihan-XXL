@@ -1,0 +1,41 @@
+name: Broly hybrid prototype
+on:
+  push:
+    branches: [feat/prototype-broly-hybrid]
+    paths:
+      - ".github/scripts/prototype_broly.py"
+      - ".github/workflows/broly-prototype.yml"
+      - "assets/characters/cut_730.webp"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check Pillow==11.1.0
+      - name: Render Broly preview
+        run: |
+          python -m py_compile .github/scripts/prototype_broly.py
+          python .github/scripts/prototype_broly.py
+      - name: Validate both GIFs
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for p in (Path("prototype/out/broly-transparent-prototype.gif"), Path("prototype/out/broly-popout-prototype.gif")):
+              im=Image.open(p)
+              assert im.format=="GIF" and im.n_frames==18
+              assert "transparency" in im.info
+              print(p, im.size, im.n_frames, p.stat().st_size)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: broly-hybrid-prototype
+          path: prototype/out/
+          if-no-files-found: error
+          retention-days: 14
