@@ -55,55 +55,57 @@ def crop_hero_portrait(path: Path) -> Image.Image:
     l,t,r,b = im.getchannel("A").getbbox()
     # This source pose is tall. A manually chosen 64% vertical crop lands around
     # the waist/upper-thigh area while preserving the raised hands and full head.
-    cut = t + int((b-t)*0.64)
+    cut = t + int((b-t)*0.52)
     im = im.crop((l,t,r,cut))
-    im.thumbnail((455,475), Image.Resampling.LANCZOS)
+    im.thumbnail((410,410), Image.Resampling.LANCZOS)
     return im
 
 def aura_ribbons(size: tuple[int,int], primary: tuple[int,int,int], secondary: tuple[int,int,int], phase: float, strength: float=1.0) -> Image.Image:
-    """Broly-reference energy: smooth, broken flame ribbons orbiting the cutout.
-    No impact burst, target rings, random lightning zigzags, or moving character."""
-    w,h = size
-    out = Image.new("RGBA", size, (0,0,0,0))
-    glow = Image.new("RGBA", size, (0,0,0,0))
-    gd = ImageDraw.Draw(glow)
-    cx,cy=w*.5,h*.51
-    # Soft local glow only; transparent canvas remains transparent outside energy.
-    gd.ellipse((w*.20,h*.16,w*.80,h*.86), fill=(*primary,34))
-    out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(max(8,w//24))))
-    def ribbon(color, start, span, rx, ry, phase_shift, width):
+    """Open, flame-like DBL energy sweeps. Never draw closed rings or impact bursts."""
+    w,h=size
+    out=Image.new("RGBA",size,(0,0,0,0))
+    def cubic(p0,p1,p2,p3,u):
+        v=1-u
+        return (v**3*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u**3*p3[0],
+                v**3*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u**3*p3[1])
+    def sweep(color, anchors, shift, width):
+        # Each sweep is an open cubic flame current with gently moving control points.
+        p0,p1,p2,p3=anchors
+        sway=math.sin(phase+shift)*.035
+        p1=(p1[0]+sway,p1[1]-sway*.7)
+        p2=(p2[0]-sway*.6,p2[1]+sway)
         pts=[]
-        for k in range(65):
-            u=k/64
-            a=start+span*u
-            wobble=1 + .055*math.sin(a*3.0+phase*1.2+phase_shift) + .025*math.sin(a*6.0-phase*.7)
-            x=cx+math.cos(a+phase*.10+phase_shift*.2)*rx*wobble
-            y=cy+math.sin(a+phase*.10+phase_shift*.2)*ry*wobble
-            pts.append((int(x),int(y)))
-        # Two layered strokes create a luminous edge without a circular target look.
+        for k in range(70):
+            u=k/69
+            x,y=cubic(p0,p1,p2,p3,u)
+            # A travelling wave changes the ribbon's contour, not the character.
+            wave=math.sin(u*math.pi*3+phase*1.25+shift)*.012
+            x+=wave*math.cos(u*math.pi*2)
+            y+=wave*math.sin(u*math.pi*2)
+            pts.append((int(x*w),int(y*h)))
+        glow=Image.new("RGBA",size,(0,0,0,0))
+        gd=ImageDraw.Draw(glow)
+        gd.line(pts,fill=(*color,int(95*strength)),width=width+10,joint="curve")
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(7)))
         d=ImageDraw.Draw(out)
-        alpha=int(145*strength)
-        d.line(pts, fill=(*color,int(alpha*.30)), width=width+7, joint="curve")
-        d.line(pts, fill=(*color,alpha), width=width, joint="curve")
-        # Fine bright core.
-        core=tuple(min(255,int(c*.78+255*.22)) for c in color)
-        d.line(pts, fill=(*core,int(alpha*.68)), width=max(1,width//2), joint="curve")
-    # Uneven arc lengths and off-centre radii create the loose DBL-like flame orbit.
-    ribbon(primary, -2.35, 3.95, w*.39, h*.39, .2, 5)
-    ribbon(secondary, .35, 2.75, w*.43, h*.34, 1.7, 3)
-    ribbon(primary, 2.65, 2.25, w*.35, h*.44, 3.1, 3)
-    # Small tapered flame tongues are attached to the ribbons, not random floating debris.
-    d=ImageDraw.Draw(out)
-    for i in range(7):
-        a=phase*.22+i*math.tau/7
-        x=cx+math.cos(a)*w*.40
-        y=cy+math.sin(a)*h*.40
-        length=10+4*math.sin(phase+i)
-        tip=(int(x+math.cos(a+.28)*length),int(y+math.sin(a+.28)*length))
-        base=(int(x-math.cos(a)*4),int(y-math.sin(a)*4))
-        color=primary if i%2==0 else secondary
-        d.line((base,(int(x+math.cos(a)*5),int(y+math.sin(a)*5)),tip),fill=(*color,190),width=3)
+        d.line(pts,fill=(*color,int(165*strength)),width=width,joint="curve")
+        core=tuple(min(255,int(c*.72+255*.28)) for c in color)
+        d.line(pts,fill=(*core,int(115*strength)),width=max(1,width//2),joint="curve")
+        # Tapered tips at both ends make the line read as a flame, not a UI stroke.
+        for u,sign in ((.03,-1),(.97,1)):
+            x,y=pts[int(u*69)]
+            prev=pts[max(0,min(69,int(u*69)-sign*2))]
+            dx=x-prev[0]; dy=y-prev[1]
+            length=max(1,math.hypot(dx,dy))
+            tip=(int(x+dx/length*13),int(y+dy/length*13))
+            d.line((pts[int(u*69)],tip),fill=(*core,int(175*strength)),width=max(1,width//2))
+    # Left rising flame, right descending flame, and a low sweeping current.
+    sweep(primary,((.22,.78),(.02,.48),(.16,.16),(.52,.07)),.2,5)
+    sweep(secondary,((.55,.05),(.91,.14),(.98,.48),(.79,.77)),1.7,4)
+    sweep(primary,((.12,.67),(.24,.98),(.62,1.02),(.88,.76)),3.1,4)
+    sweep(secondary,((.84,.31),(.96,.50),(.91,.69),(.73,.88)),4.2,2)
     return out
+
 
 def tilted_plate(size: tuple[int,int], fill=(10,18,31,248), outline=(74,135,190,220), angle=-2.2) -> Image.Image:
     w,h=size
@@ -188,7 +190,7 @@ def render_hero(hero):
         canvas.alpha_composite(energy,(px-5,py-5))
         # Character pixels are identical in every frame; only the aura changes.
         ax=px+(490-art.width)//2
-        ay=py+12+(455-art.height)//2
+        ay=py+26+(410-art.height)//2
         layer=Image.new("RGBA",canvas.size,(0,0,0,0))
         layer.alpha_composite(art,(ax,ay))
         shadow=Image.new("RGBA",canvas.size,(0,0,0,0))
