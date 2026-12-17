@@ -101,3 +101,5 @@ The official source says usage tiers use the previous two seasons and update onc
 - This is structural CI evidence only. It does not approve the aesthetics, prove anatomical body animation, clear copyright permissions or provide a real player scene.
 - A new workflow run is queued for the latest commit containing the official Rating Match roster snapshot. Check that run before treating the latest branch head as green.
 - The official current tier audit is stored in `data/roster-ranking-snapshot-2026-12-18.json`; it proves the existing roster is not the top eight by official usage tiers. Do not silently call it top eight.
+
+The same roster snapshot also stores the full eligible pool from the current official usage tiers: seven ULTRA/LEGEND candidates in Tier A and fifteen in Tier B. The official source groups units by tier but does not publish an ordering within each tier. Therefore, a defensible “top eight” can begin with the seven Tier A units, while the eighth requires a declared secondary selection rule rather than an invented rank.
