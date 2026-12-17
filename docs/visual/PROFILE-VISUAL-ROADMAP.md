@@ -31,14 +31,15 @@ The requested 100% match is the acceptance aspiration. It cannot honestly be gua
 - Added `docs/visual/BROLY-PROTOTYPE-QUALITY-GATE.md`.
 
 ### Stage 1 — Broly source, segmentation and rig (current)
-Candidate unit: Legendary Super Saiyan Broly, ULTRA, DBL51-03U, character ID 495.
+Verified prototype unit: Broly: Fury, LEGEND, DBL95-02L, character ID 730.
 Existing repository metadata points to:
-- Character page: https://dblegends.net/character/495
-- Original cutout path: `assets/characters/cut_495.webp`
-- Animation scene path: `assets/animatedarts/495/base/scene.json`
+- Character page: https://dblegends.net/character/730
+- Original cutout path: `assets/characters/cut_730.webp`
+- Animation scene candidate: `assets/animatedarts/730/base/scene.json`
+- Transparent sprite layer candidate: `assets/animatedarts/730/img/0730_BrolyB_730_Chara_02.webp`
 - Existing source metadata is in `data/characters.json`.
 
-Important: these are candidate source references, not yet proof that the exact supplied reference pose/animation has been validated. Compare the actual source art and scene before locking the prototype. If DBL51-03U is not the same desired Broly pose, select the exact matching Broly unit from the DBLegends database and update this manifest before proceeding.
+The repository cutout `cut_730.webp` has now been visually inspected and its forward-fist pose matches the user's supplied Broly reference. DBL51-03U / character 495 was rejected because it is a different standing pose. Source pose is confirmed; animation scene availability, provenance, and sprite-layer composition remain to be inspected.
 
 Deliverables:
 - Immutable source and provenance manifest.
@@ -87,7 +88,8 @@ Deliverables:
 - Audit/specification: complete.
 - Dedicated working branch: created.
 - Broly quality gate: saved.
-- Master roadmap and asset/rig manifests: being persisted in this branch.
+- Master roadmap and asset/rig manifests: saved in this branch.
+- Broly source pose: verified against user reference (DBL95-02L / character 730).
 - Actual Broly layer extraction / rigging / final animation: not yet complete.
 - Vegito, Showcase and dashboard redesign: not yet complete.
 - No production README assets have been replaced and no changes have been merged to main.
