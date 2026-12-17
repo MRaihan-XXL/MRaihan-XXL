@@ -30,7 +30,7 @@ STYLE = {
     508: {"kind": "kinetic", "aura": "#58a6ff", "secondary": "#d7f0ff", "glow": "#247bff", "phase": 0.0, "float": 5.5, "tilt": 0.22},
     495: {"kind": "eruption", "aura": "#86efac", "secondary": "#c084fc", "glow": "#35d878", "phase": 0.7, "float": 3.5, "tilt": 0.12},
     586: {"kind": "flow", "aura": "#e6f1ff", "secondary": "#9edcff", "glow": "#a8dfff", "phase": 1.4, "float": 4.8, "tilt": 0.18},
-    680: {"kind": "eruption", "aura": "#ffc83d", "secondary": "#fff0a8", "glow": "#ff8c1a", "phase": 2.1, "float": 3.6, "tilt": 0.12},
+    680: {"kind": "flare", "aura": "#ffc83d", "secondary": "#fff0a8", "glow": "#ff8c1a", "phase": 2.1, "float": 3.6, "tilt": 0.12},
     730: {"kind": "eruption", "aura": "#86efac", "secondary": "#d8a6ff", "glow": "#39d98a", "phase": 2.8, "float": 6.0, "tilt": 0.28},
     748: {"kind": "electric", "aura": "#39c5ff", "secondary": "#b9f3ff", "glow": "#138fff", "phase": 3.5, "float": 4.2, "tilt": 0.16},
     754: {"kind": "electric", "aura": "#fbbf24", "secondary": "#fff0a8", "glow": "#e59b16", "phase": 4.2, "float": 3.8, "tilt": 0.12},
@@ -109,6 +109,12 @@ DEFS = r"""<defs>
 <filter id="edgeLight" x="-70%" y="-70%" width="240%" height="240%">
  <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
 </filter>
+<filter id="plasmaEdge" x="-85%" y="-85%" width="270%" height="270%">
+ <feTurbulence type="fractalNoise" baseFrequency="0.018 0.065" numOctaves="2" seed="13" result="plasmaNoise"/>
+ <feDisplacementMap in="SourceGraphic" in2="plasmaNoise" scale="6" xChannelSelector="R" yChannelSelector="G" result="plasmaDistorted"/>
+ <feGaussianBlur in="plasmaDistorted" stdDeviation=".65" result="plasmaSoft"/>
+ <feMerge><feMergeNode in="plasmaSoft"/><feMergeNode in="plasmaDistorted"/></feMerge>
+</filter>
 </defs>
 <style><![CDATA[
 @keyframes auraPulse{0%,100%{opacity:.36;transform:scale(.97)}50%{opacity:.78;transform:scale(1.045)}}
@@ -119,7 +125,7 @@ DEFS = r"""<defs>
 @keyframes particleDrift{0%{opacity:0;transform:translate(0,10px) scale(.6)}20%,78%{opacity:.9}100%{opacity:0;transform:translate(7px,-24px) scale(1.15)}}
 @keyframes lightningFlash{0%,86%,100%{opacity:.08}89%{opacity:.95}92%{opacity:.25}95%{opacity:.82}}
 @keyframes frameScan{to{stroke-dashoffset:-180}}
-@keyframes shockwave{0%{opacity:0;transform:scale(.82)}22%{opacity:.5}100%{opacity:0;transform:scale(1.12)}}
+@keyframes shockwave{0%{opacity:0;transform:scale(.82)}22%{opacity:.5}100%{opacity:0;transform:scale(1.12)}}\n@keyframes plasmaFlicker{0%,100%{opacity:.48;stroke-dashoffset:0}50%{opacity:1;stroke-dashoffset:-42}}\n.plasma-flicker{animation:plasmaFlicker 2.2s ease-in-out infinite}
 .character-hover{transform-box:fill-box;transform-origin:center 72%;animation:characterHover 6.2s ease-in-out infinite}
 .depth-layer{transform-box:fill-box;transform-origin:center;animation:depthShift 5.6s ease-in-out infinite}
 .aura-core{transform-box:fill-box;transform-origin:center;animation:auraPulse 4.8s ease-in-out infinite}
@@ -129,7 +135,7 @@ DEFS = r"""<defs>
 .lightning{animation:lightningFlash 4.4s steps(1,end) infinite}
 .frame-scan{animation:frameScan 5.2s linear infinite}
 .shockwave{transform-box:fill-box;transform-origin:center;animation:shockwave 4.8s ease-out infinite}
-@media(prefers-reduced-motion:reduce){.character-hover,.depth-layer,.aura-core,.energy-current,.energy-current-reverse,.particle,.lightning,.frame-scan,.shockwave{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.character-hover,.depth-layer,.aura-core,.energy-current,.energy-current-reverse,.particle,.lightning,.frame-scan,.shockwave,.plasma-flicker{animation:none!important}}
 ]]></style>"""
 
 CELL_W, CELL_H, GAP, X0, Y0 = 276, 318, 12, 28, 92
@@ -232,7 +238,7 @@ def main() -> None:
           f'<g class="aura-core" style="animation-delay:-{delay:.2f}s">',
           f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="48" stroke-linecap="round" stroke-opacity=".18" filter="url(#auraBloom)"/>',
           f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="25" stroke-linecap="round" stroke-opacity=".42" filter="url(#auraBloom)"/>',
-          f'<path d="{g1}" fill="none" stroke="{aura}" stroke-width="10" stroke-linecap="round" stroke-opacity=".62" filter="url(#auraSoft)"/>',
+          f'<path class="plasma-flicker" d="{g1}" fill="none" stroke="{aura}" stroke-width="10" stroke-linecap="round" stroke-opacity=".78" stroke-dasharray="26 8 18 11 5 17" filter="url(#plasmaEdge)"/>',
           f'<path d="{g1}" fill="none" stroke="{secondary}" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>',
           f'<path d="{g1}" fill="none" stroke="{aura}" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>',
           f'<path d="{g2}" fill="none" stroke="{secondary}" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>',
