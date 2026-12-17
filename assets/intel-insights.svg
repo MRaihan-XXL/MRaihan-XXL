@@ -8,8 +8,8 @@
 <rect x="28" y="78" width="520" height="134" fill="#0d1424" stroke="#39c5ff" stroke-width="2"/>
 <rect x="28" y="78" width="4" height="134" fill="#39c5ff"/>
 <text x="46" y="106" font-family="'Courier New', Courier, monospace" font-size="10" fill="#39c5ff">30 days vs previous 30 d &#183; GraphQL contribution calendar,</text>
-<text x="46" y="136" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="20" fill="#e6f1ff">Contributions in the last 30 days (40)</text><text x="46" y="162" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="20" fill="#e6f1ff">are higher than the previous 30 days</text><text x="46" y="188" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="20" fill="#e6f1ff">(19): +110.5%.</text>
-<text x="46" y="198" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">contributions_30d=40; prev_30d=19 &#183; Dec 17, 2026</text>
+<text x="46" y="136" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="20" fill="#e6f1ff">Contributions in the last 30 days (45)</text><text x="46" y="162" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="20" fill="#e6f1ff">are higher than the previous 30 days</text><text x="46" y="188" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="20" fill="#e6f1ff">(19): +136.8%.</text>
+<text x="46" y="198" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">contributions_30d=45; prev_30d=19 &#183; Dec 17, 2026</text>
 
 <rect x="560" y="78" width="520" height="134" fill="#0d1424" stroke="#39c5ff" stroke-width="2"/>
 <rect x="560" y="78" width="4" height="134" fill="#39c5ff"/>
