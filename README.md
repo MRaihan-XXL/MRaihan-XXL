@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/cover-animated.gif?v=20261217g" width="100%" alt="Upper-body Super Saiyan God SS Vegito portrait with selected hair, head and shoulder elements popping beyond an open frame" />
+  <img src="assets/cover-animated.gif?v=20261217h" width="100%" alt="Super Saiyan God SS Vegito waist-up portrait with a static character cutout, animated aura ribbons and a tilted pop-out card" />
 </p>
 
-<p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. Upper-body portrait composition, selective 3D pop-out layers and restrained original energy.</sub></p>
+<p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. Static waist-up character artwork, smooth animated aura ribbons and a tilted 3D pop-out card.</sub></p>
 <p align="center">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
   <img src="https://img.shields.io/github/followers/MRaihan-XXL?style=flat-square&label=followers&color=1f6feb&labelColor=161b22" alt="Followers" />
@@ -79,9 +79,9 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 ## Legends Showcase
 
-<img src="assets/character-showcase-animated.gif?v=20261217g" width="100%" alt="Eight upper-body Dragon Ball Legends portraits with selective 3D pop-out hair, heads, shoulders and raised arms" />
+<img src="assets/character-showcase-animated.gif?v=20261217g" width="100%" alt="Eight original Dragon Ball Legends character cutouts with animated aura ribbons and tilted out-of-bounds card layering" />
 
-<p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Each support unit has a distinct energy profile, a CSS-driven idle sway, breathing motion, and a separately animated foreground pop-out layer. True limb-by-limb articulation is enabled only for manually segmented, registered rigs; the other source cutouts are kept intact until their anatomical layers and hidden joint pixels can be reconstructed safely. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U).</sub></p>
+<p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in a 4 &#215; 2 collection: four ULTRA and four LEGEND. Original character cutouts remain still and undistorted; only smooth, broken aura ribbons animate around them. The artwork is layered above a slightly tilted card so the silhouette crosses its border for an out-of-bounds 3D pop-up effect. No radar rings, random lightning, impact explosions, grid, or play controls are baked into the character artwork. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U).</sub></p>
 
 <details>
 <summary>Roster metadata — names, rarity and verified DBL IDs</summary>
