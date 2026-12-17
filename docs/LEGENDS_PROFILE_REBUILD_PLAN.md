@@ -69,3 +69,16 @@ Stage 1 is partial. The README's published GIFs freeze the character artwork: `r
 A direct review of DBLegends.net Terms of Service introduced a mandatory A8 rights/provenance gate. Its terms prohibit automated scraping/bulk downloads and republishing database content, renders or animations to build another app/dataset; they also state that game art and raw game data remain the rights holders' property. Existing repository assets with DBLegends/extracted-game provenance are not automatically cleared for public redistribution. Before production work proceeds, each asset must have a documented permission basis or be replaced with user-provided/commissioned/original rights-cleared artwork. Do not scrape, mirror, hotlink or bulk-copy DBLegends.net assets. A single manually viewed page or user-provided screenshot may guide personal visual discussion with attribution, but not become a copied asset/data library.
 
 **Updated progress:** Stage 0 complete. Stage 1 audit of renderer/metadata/rig/validator is substantially documented but the stage remains partial pending binary-frame inspection, source permission/provenance review and user asset/rights decision. Stage 2–7 not started. No production code or main branch changed. See A8 in `LEGENDS_ASSET_AUDIT.md`.
+
+
+## Progress update — 2026-12-18 (Stage 1 implementation)
+
+The audit has been converted into repository-backed controls:
+- Added `data/asset-provenance.json` with nine character records (Vegito hero + eight supporters), local artwork paths, source references, animation availability notes and conservative `review_required` rights status.
+- Added `.github/scripts/validate_asset_provenance.py`. Default mode verifies that every profile character has a matching provenance record and an existing local art path, then reports unresolved permissions. `--strict` is the release gate and fails while any asset lacks documented permission evidence.
+- Added `docs/LEGENDS_CHARACTER_READINESS.md` with per-character animation and rights readiness.
+- Added a report-only provenance audit step to the feature-branch profile workflow. This does not block exploratory builds, while the strict release gate remains available for final deployment.
+
+**Validation performed:** all four files were committed and fetched back from the feature branch with matching Git blob SHAs. The workflow run for this commit has not yet been returned by GitHub Actions at the time of this update; do not claim CI passed.
+
+**Stage 1 status:** renderer/metadata/rig/validator audit documented; provenance manifest and gate implemented. Still partial because binary GIF frame analysis, rights evidence/asset replacement, source animation availability, and visual reference breakdown remain outstanding. No production art was changed and `main` remains untouched.

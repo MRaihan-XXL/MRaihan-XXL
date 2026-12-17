@@ -129,3 +129,16 @@ The current dataset labels its LEGEND group as `LEGEND`; any `LR` shorthand is n
 - Stage 7 — release to main: **not started**.
 
 No production code, character artwork, README or main branch was changed during this Stage 1 audit.
+
+
+## Progress update — 2026-12-18 (Stage 1 implementation)
+
+The audit has been converted into repository-backed controls:
+- Added `data/asset-provenance.json` with nine character records (Vegito hero + eight supporters), local artwork paths, source references, animation availability notes and conservative `review_required` rights status.
+- Added `.github/scripts/validate_asset_provenance.py`. Default mode verifies that every profile character has a matching provenance record and an existing local art path, then reports unresolved permissions. `--strict` is the release gate and fails while any asset lacks documented permission evidence.
+- Added `docs/LEGENDS_CHARACTER_READINESS.md` with per-character animation and rights readiness.
+- Added a report-only provenance audit step to the feature-branch profile workflow. This does not block exploratory builds, while the strict release gate remains available for final deployment.
+
+**Validation performed:** all four files were committed and fetched back from the feature branch with matching Git blob SHAs. The workflow run for this commit has not yet been returned by GitHub Actions at the time of this update; do not claim CI passed.
+
+**Stage 1 status:** renderer/metadata/rig/validator audit documented; provenance manifest and gate implemented. Still partial because binary GIF frame analysis, rights evidence/asset replacement, source animation availability, and visual reference breakdown remain outstanding. No production art was changed and `main` remains untouched.
