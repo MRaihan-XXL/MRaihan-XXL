@@ -104,10 +104,17 @@ jobs:
           fi
           git commit -m "chore(live): refresh profile telemetry & developer intelligence"
           if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
-            git fetch origin main
-            git rebase origin/main
+            # A newer scheduled/manual run may update telemetry while this job is rendering.
+            # Do not rebase generated SVG/JSON snapshots over newer generated snapshots:
+            # that creates content conflicts. A rejected push is safely superseded by the
+            # next scheduled run, which checks out the latest main and regenerates everything.
+            if ! git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "::warning::main advanced during telemetry rendering; this snapshot is superseded and the next scheduled run will regenerate from the latest main."
+              exit 0
+            fi
+          else
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
-          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Commit generated visual assets on feature branch
         if: github.ref != 'refs/heads/main' && github.event_name == 'push'
