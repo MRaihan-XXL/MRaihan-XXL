@@ -151,3 +151,21 @@ References reviewed:
 - DBL61-01U character record: https://www.dblegends.net/character/554.
 - Community announcement describing Revision 4.0 animated card art: https://www.reddit.com/r/DragonballLegends/comments/1xojnf0/dragon_ball_legends_database_revision_40_now_live/.
 - Public asset-database leads: https://github.com/GodkuHacking/DragonBallLegends and https://github.com/GodkuHacking/DBLA-official. These are research leads only, not pre-approved asset sources.
+
+
+## Compliance gate — DBLegends.net Terms of Service review (2026-12-18)
+
+A direct review of DBLegends.net's current Terms of Service changes the asset acquisition plan materially. The terms cover the website, underlying database, API, data compilations, card renders, tier lists and asset previews. They prohibit automated access/scraping/crawling/bulk downloading/mirroring; prohibit copying or republishing database content in bulk (including art renders and animations) to build another wiki, database, app, bot or dataset; and prohibit using the site's content/API for AI training, validation or testing. They permit personal use of the site as intended and sharing an individual page, screenshot or gameplay clip with a clear link back. The terms also state that Dragon Ball artwork, models, raw game data and other franchise content remain owned by their respective rights holders, and DBLegends.net's availability does not grant redistribution rights.
+
+**Mandatory project decision:**
+- Do not scrape or automate requests to DBLegends.net.
+- Do not bulk-download, mirror, hotlink, bundle or republish DBLegends.net's card renders, animation files, database records or proprietary UI assets in this GitHub profile.
+- Do not use DBLegends.net content as a training, validation or testing dataset for AI/ML systems.
+- A single manually viewed character page or user-provided screenshot may be used as a personal visual reference with a clear link, but not mined into a replacement data/asset library.
+- Existing repository files whose provenance notes point to DBLegends.net or extracted `animatedarts` files are **not automatically cleared for redistribution**. Flag them for an explicit rights/provenance review before release. Do not expand their use until the user confirms permission or a rights-cleared alternative is supplied.
+- The closest lawful/robust path is: use artwork/animation supplied by the user or separately licensed/commissioned assets; otherwise create original visual treatment inspired by broad design principles (energy color, dynamic composition, layered depth), not copied frames, renders, animation data or proprietary site design. Link to the individual DBLegends page as a reference where appropriate.
+- Exact 98% reproduction of copyrighted game animation cannot be promised. The project can target high visual quality and similar broad motion language using authorized/original material.
+
+**Critical risk register addition — A8:** Existing repository asset provenance is incomplete for public redistribution. Root cause: local WebP cutouts and aura plates are committed with a license note that asserts "fan-use" but does not itself grant permission from the rights holders or DBLegends.net. Impact: the final public profile could redistribute assets beyond the permissions actually available. Primary solution: asset-by-asset provenance and rights gate; remove/replace any asset without an adequate permission basis before main release. Fallback: user-provided assets for private prototyping and original/commissioned art for public deployment. Acceptance: every shipped visual has documented source, owner, license/permission basis and allowed distribution scope; unresolved assets are excluded.
+
+Official terms reviewed: https://jp.dblegends.net/terms (English content served by the site). Search-indexed terms page: https://fr.dblegends.net/terms.
