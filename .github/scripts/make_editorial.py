@@ -30,9 +30,9 @@ ICE, SKY, CYAN, BLUE, BRIGHT, SLATE = "#e6f1ff", "#79c0ff", "#39c5ff", "#1f6feb"
 NAVY, PANEL, PANEL2 = "#080b12", "#0d1424", "#0a1220"
 
 # full original artwork geometry inside the hero canvas
-SX, SY, SW = 525, 60, 420
+SX, SY, SW = 535, 42, 430
 S = SW / 629  # source cutout width
-AURA_X, AURA_Y, AURA_W = 520, 28, 470
+AURA_X, AURA_Y, AURA_W = 500, 5, 510
 
 part_defs = []
 for name, meta in LAYOUT.items():
@@ -53,16 +53,16 @@ DEFS = f"""<defs>
 <radialGradient id="aurag" cx="50%" cy="42%" r="60%"><stop offset="0%" stop-color="#1f6feb" stop-opacity="0.68"/><stop offset="55%" stop-color="#12305f" stop-opacity="0.26"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
 <linearGradient id="shard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6feb"/><stop offset="100%" stop-color="#0a1220"/></linearGradient>
 <clipPath id="inFrame"><rect x="570" y="70" width="380" height="400"/></clipPath>
-<clipPath id="outFrame"><path clip-rule="evenodd" d="M0,0 H1200 V560 H0 Z M570,70 H950 V470 H570 Z"/></clipPath>
+<clipPath id="outFrame"><path clip-rule="evenodd" d="M0,0 H1200 V560 H0 Z M570,70 H950 V470 H570 Z"/></clipPath>\n<clipPath id="heroPopout"><path d="M520,24 H990 V422 L930,450 H650 L520,350 Z"/></clipPath>
 {''.join(part_defs)}
 <style><![CDATA[
 @keyframes flicker {{ 0%,100% {{ opacity:1; }} 48% {{ opacity:0.82; }} 52% {{ opacity:1; }} }}
-@keyframes floaty {{ 0%,100% {{ transform:translateY(0); }} 50% {{ transform:translateY(-9px); }} }}
+@keyframes floaty {{ 0%,100% {{ transform:translateY(0); }} 50% {{ transform:translateY(-9px); }} }}\n.hero-motion {{ display:inline; }}\n.hero-static {{ display:none; }}
 @keyframes dash {{ to {{ stroke-dashoffset:-160; }} }}
 .flick {{ animation:flicker 4.2s ease-in-out infinite; }}
 .floaty {{ animation:floaty 7s ease-in-out infinite; }}
 .arc {{ animation:dash 3.2s linear infinite; }}
-@media (prefers-reduced-motion: reduce) {{ .flick,.floaty,.arc {{ animation:none !important; }} }}
+@media (prefers-reduced-motion: reduce) {{ .hero-motion {{ display:none !important; }} .hero-static {{ display:inline !important; }} .flick,.floaty,.arc {{ animation:none !important; }} }}
 ]]></style>
 </defs>"""
 
@@ -87,15 +87,15 @@ bolts = "\n".join(
 )
 
 # articulated body: each <use> is one registered original-alpha layer
-CHAR = f'''<g class="hero-depth-echo" transform="translate(7 11)" opacity="0.24" filter="url(#softshadow)">{''.join(part_defs)}</g>
+CHAR = f'''<g class="hero-depth-echo" transform="translate(7 11)" opacity="0.34" filter="url(#softshadow)">{''.join(part_defs)}</g>
 <g filter="url(#hardshadow)">
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 2.8;0 0" dur="5.6s" begin="-1.1s" repeatCount="indefinite"/><use href="#veg_legs"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;2.2 0;0 0" dur="5.4s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3.2;0 0" dur="5.8s" begin="-0.8s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="-2.2 725 131;2.2 725 131;-2.2 725 131" dur="5.2s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;4.5 -2.5;0 0" dur="5.6s" begin="-0.6s" repeatCount="indefinite"/>
-<animateTransform attributeName="transform" type="rotate" values="-1.8 871 355;1.8 871 355;-1.8 871 355" dur="5.6s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="-1.6 829 222;1.6 829 222;-1.6 829 222" dur="5.8s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 4.2;0 0" dur="5.6s" begin="-1.1s" repeatCount="indefinite"/><use href="#veg_legs"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;3.4 0;0 0" dur="5.4s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4.4;0 0" dur="5.8s" begin="-0.8s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="-3.0 725 131;3.0 725 131;-3.0 725 131" dur="5.2s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;6.0 -3.5;0 0" dur="5.6s" begin="-0.6s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="-2.6 871 355;2.6 871 355;-2.6 871 355" dur="5.6s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="-2.4 829 222;2.4 829 222;-2.4 829 222" dur="5.8s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
 </g>'''
 
 LIVE = f'''<g id="live-bar">
@@ -133,7 +133,7 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <animate attributeName="opacity" values="0.20;0.48;0.20" dur="4.8s" repeatCount="indefinite"/>
 <animateTransform attributeName="transform" type="rotate" values="-0.8 755 255;0.8 755 255;-0.8 755 255" dur="5.6s" repeatCount="indefinite"/></image>
 <image href="{aura_uri}" x="{AURA_X - 14}" y="{AURA_Y - 10}" width="{AURA_W + 28}" height="{AURA_W + 28}" opacity="0.48" filter="url(#auraglow)">
-<animate attributeName="opacity" values="0.28;0.72;0.28" dur="5.2s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0.42;0.78;0.42" dur="5.2s" repeatCount="indefinite"/>
 <animateTransform attributeName="transform" type="rotate" values="-1 755 255;1 755 255;-1 755 255" dur="8.4s" repeatCount="indefinite"/></image>
 <path d="M550,250 C605,82 890,32 965,220 C1002,312 930,430 798,462 C660,494 546,390 550,250Z" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.25" stroke-dasharray="26 18 5 30" filter="url(#auraglow)">
 <animate attributeName="stroke-dashoffset" from="0" to="-158" dur="4.2s" repeatCount="indefinite"/>
@@ -150,8 +150,10 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <animateTransform attributeName="transform" type="translate" values="0 70;0 470" dur="6.4s" repeatCount="indefinite"/></rect>
 
 <!-- L4/L5 registered articulated character: inside + outside frame -->
-<g clip-path="url(#inFrame)">{CHAR}</g>
-<g clip-path="url(#outFrame)">{CHAR}</g>
+<g class="hero-motion" clip-path="url(#inFrame)">{CHAR}</g>
+<g class="hero-motion" clip-path="url(#outFrame)">{CHAR}</g>
+<g class="hero-static" clip-path="url(#inFrame)"><image href="{uri(ROOT / "assets" / "characters" / "cut_554.webp")}" x="{SX}" y="{SY}" width="{SW}" height="{SW * 1353 / 629:.1f}" preserveAspectRatio="none"/></g>
+<g class="hero-static" clip-path="url(#outFrame)"><image href="{uri(ROOT / "assets" / "characters" / "cut_554.webp")}" x="{SX}" y="{SY}" width="{SW}" height="{SW * 1353 / 629:.1f}" preserveAspectRatio="none"/></g>
 
 <!-- L7 cast/contact shadows -->
 <path d="M600,452 L900,452 L930,484 L560,484 Z" fill="#000000" opacity="0.55" filter="url(#softshadow)"/>
@@ -166,6 +168,9 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <rect x="906" y="430" width="44" height="8" fill="url(#shard)" stroke="{CYAN}" stroke-width="1.5" opacity="0.9"/>
 <path d="M570,79 L950,79 M570,470 L780,470 M950,220 L950,470" fill="none" stroke="{ICE}" stroke-opacity="0.35" stroke-width="1"/>
 <path d="M570,64 L570,70 L596,70 M950,70 L950,96 M570,470 L570,444" fill="none" stroke="{CYAN}" stroke-width="4"/>
+<!-- Foreground pop-out: selected head/shoulder/hand pixels sit above the frame. -->
+<g class="hero-motion" clip-path="url(#heroPopout)">{CHAR}</g>
+<g class="hero-static" clip-path="url(#heroPopout)"><image href="{uri(ROOT / "assets" / "characters" / "cut_554.webp")}" x="{SX}" y="{SY}" width="{SW}" height="{SW * 1353 / 629:.1f}" preserveAspectRatio="none"/></g>
 <path class="arc" d="M556,392 C620,470 880,472 968,380" fill="none" stroke="{ICE}" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="48 62">
 <animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.2s" begin="-2.3s" repeatCount="indefinite"/></path>
 {particles}
