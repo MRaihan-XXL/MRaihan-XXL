@@ -159,5 +159,18 @@ jobs:
             exit 0
           fi
           git commit -m "chore(art): refresh character aura and visual showcase"
-          # Feature branch was synced before generation; telemetry remains uncommitted.
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          # The branch can advance while generation runs (e.g. a visual-QA commit).
+          # Rebase only this generated-artwork commit onto the latest branch head.
+          if ! git push origin "HEAD:${GITHUB_REF_NAME}"; then
+            echo "::warning::branch advanced during rendering; attempting a safe rebase of generated assets"
+            git fetch origin "${GITHUB_REF_NAME}"
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              git rebase --abort || true
+              echo "::warning::generated artwork could not be rebased cleanly; the next scheduled run will regenerate it"
+              exit 0
+            fi
+            if ! git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "::warning::branch advanced again during retry; the next scheduled run will regenerate from the latest branch"
+              exit 0
+            fi
+          fi

@@ -357,5 +357,15 @@
     "pull_request_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/pull/13",
     "draft": true,
     "merged": false
+  },
+  "workflow_race_fix": {
+    "status": "patch prepared; awaiting scheduled workflow verification",
+    "workflow": ".github/workflows/live-profile.yml",
+    "failed_run": 50077899981,
+    "root_cause": "The branch advanced after the workflow's initial sync and before its final push.",
+    "impact": "Generated visual assets passed validation but the final bot push was rejected as non-fast-forward.",
+    "primary_solution": "On push rejection, fetch the latest branch, rebase the generated-artwork commit, and retry once.",
+    "fallback": "If rebase conflicts or the retry loses another race, exit safely; the next scheduled run regenerates from the latest branch.",
+    "validation": "A subsequent feature-branch Live profile cards run should finish with success and push any generated updates."
   }
 }
