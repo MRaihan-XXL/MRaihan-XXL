@@ -131,7 +131,7 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <animate attributeName="opacity" values="0.7;1;0.7" dur="6.4s" repeatCount="indefinite"/></ellipse>
 <image href="{aura_uri}" x="{AURA_X - 28}" y="{AURA_Y - 24}" width="{AURA_W + 56}" height="{AURA_W + 56}" opacity="0.20" filter="url(#softshadow)">
 <animate attributeName="opacity" values="0.10;0.34;0.10" dur="4.8s" repeatCount="indefinite"/>
-<animateTransform attributeName="transform" type="scale" values="0.98;1.045;0.98" dur="5.6s" additive="sum" repeatCount="indefinite"/></image>
+<animateTransform attributeName="transform" type="rotate" values="-0.8 755 255;0.8 755 255;-0.8 755 255" dur="5.6s" repeatCount="indefinite"/></image>
 <image href="{aura_uri}" x="{AURA_X - 14}" y="{AURA_Y - 10}" width="{AURA_W + 28}" height="{AURA_W + 28}" opacity="0.34" filter="url(#auraglow)">
 <animate attributeName="opacity" values="0.16;0.58;0.16" dur="5.2s" repeatCount="indefinite"/>
 <animateTransform attributeName="transform" type="rotate" values="-1 755 255;1 755 255;-1 755 255" dur="8.4s" repeatCount="indefinite"/></image>
