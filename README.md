@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover-animated.gif?v=20261217j" width="100%" alt="Super Saiyan God SS Vegito waist-up portrait with a static character cutout, animated aura ribbons and a tilted pop-out card" />
+  <img src="assets/cover-animated.gif?v=20261217k" width="100%" alt="Super Saiyan God SS Vegito waist-up portrait with a static character cutout, animated aura ribbons and a tilted pop-out card" />
 </p>
 
 <p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. Original still character artwork, irregular animated flame aura and a selective 3D out-of-bounds portrait card.</sub></p>
@@ -43,7 +43,7 @@ Everything else is in [my repositories](https://github.com/MRaihan-XXL?tab=repos
 
 Four views of the same verified GitHub snapshot: contribution trend, byte-based language distribution, daily activity rhythm, and owned-repository performance. The animated dashboard reveals the real snapshot values progressively; it does not invent or alter metrics.
 
-<img src="assets/intel-dashboard-animated.gif?v=20261217j" width="100%" alt="Animated developer dashboard showing verified contribution trend, language byte shares, activity heatmap and repository performance" />
+<img src="assets/intel-dashboard-animated.gif?v=20261217k" width="100%" alt="Animated developer dashboard showing verified contribution trend, language byte shares, activity heatmap and repository performance" />
 
 <img src="assets/intel-insights.svg" width="100%" alt="Automated developer insights with period, source metrics and generation timestamp" />
 
@@ -79,7 +79,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 ## Legends Showcase
 
-<img src="assets/character-showcase-animated.gif?v=20261217j" width="100%" alt="Eight individually framed Dragon Ball Legends upper-body portraits with Broly-reference animated energy and selective 3D pop-out silhouettes" />
+<img src="assets/character-showcase-animated.gif?v=20261217k" width="100%" alt="Eight individually framed Dragon Ball Legends upper-body portraits with Broly-reference animated energy and selective 3D pop-out silhouettes" />
 
 <p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in a 4 &#215; 2 collection: four ULTRA and four LEGEND. Original character cutouts remain still and undistorted; only smooth, broken aura ribbons animate around them. Each character uses a pose-aware upper-body crop; the head, hair, shoulders or forward arm selectively cross the photo-card edge. Character pixels remain still while irregular flame-like energy currents and small aura fragments animate on a transparent background. No radar rings, random lightning, impact explosions, grid, or play controls are baked into the artwork. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U).</sub></p>
 
