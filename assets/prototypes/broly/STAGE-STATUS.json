@@ -3,7 +3,7 @@
   "updated_at": "2026-12-17",
   "branch": "feat/broly-visual-quality-gate-v1",
   "stage": "stage-1-broly-source-segmentation-rig",
-  "state": "ACTIVE_WITH_PRODUCTION_SOURCE_LIMITATION",
+  "state": "NATIVE_WEB_SHOWCASE_IMPLEMENTED_PENDING_QA; LARGE_HERO_MASTER_BLOCKED",
   "source": {
     "path": "assets/characters/cut_730.webp",
     "dimensions": [
@@ -55,10 +55,12 @@
     "minimum_frames": 24
   },
   "next_actions": [
-    "Inspect final README in GitHub desktop and mobile clients",
-    "Obtain lawful high-resolution Broly source and provenance before production rig",
-    "Complete anatomical masks, pivots and rest-pose reconstruction after source approval",
-    "Review draft PR and only merge after final visual acceptance"
+    "Run full GitHub Actions visual pipeline",
+    "Inspect native-scale Broly poster and GIF",
+    "Inspect SSB hero and roster outputs",
+    "Fix visual QA issues",
+    "Approve README integration after review",
+    "Keep high-resolution master and anatomical rig as separate stretch goals"
   ],
   "last_change": "Main branch synchronized; draft PR #13 is mergeable and remains unmerged. The scheduled live-profile workflow and profile artwork validation both passed after the branch-race fix.",
   "last_verified_commit": "5204f590f2a059754595cc53a6df9d5b41ce78c1",
@@ -388,5 +390,25 @@
     "note": "The scheduled run produced no generated-file changes, so the retry-on-push-conflict branch was not exercised; the safe rebase-and-retry code is now present for future concurrent updates.",
     "previous_failed_run": 50077899981,
     "previous_failure": "non-fast-forward push after branch advanced during generation"
+  },
+  "web_showcase": {
+    "renderer": ".github/scripts/render_broly_web_showcase.py",
+    "source": "assets/characters/cut_730.webp",
+    "dimensions": [
+      320,
+      400
+    ],
+    "scale": 1,
+    "web_display_gate": "PASS",
+    "large_hero_master_gate": "BLOCKED",
+    "body_rig": "not-created",
+    "effects": [
+      "green-purple aura",
+      "perimeter lightning",
+      "particles",
+      "2.5D frame occlusion"
+    ],
+    "readme_target": "assets/prototypes/broly/preview/broly-web-showcase.gif",
+    "workflow_validation": "pending"
   }
 }
