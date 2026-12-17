@@ -87,6 +87,8 @@ jobs:
             exit 0
           fi
           git commit -m "chore(live): refresh profile telemetry & developer intelligence"
-          git fetch origin main
-          git rebase origin/main
-          git push
+          if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
+            git fetch origin main
+            git rebase origin/main
+          fi
+          git push origin "HEAD:${GITHUB_REF_NAME}"
