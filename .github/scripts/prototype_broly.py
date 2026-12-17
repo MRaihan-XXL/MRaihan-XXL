@@ -47,7 +47,7 @@ def flame_ribbon(draw, control, color, width, phase, opacity=220, samples=64):
         right.append((x-nx*half,y-ny*half))
     draw.polygon(left+right[::-1],fill=(*color,opacity))
     # Fine, broken hot edge—not a continuous white neon tube.
-    if samples>20:
+    if samples>60:
         for k in (range(5,22),range(37,57)):
             line=[(pts[j][0],pts[j][1]) for j in k]
             if len(line)>2:
