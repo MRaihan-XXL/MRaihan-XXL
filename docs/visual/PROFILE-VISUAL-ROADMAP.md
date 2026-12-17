@@ -153,3 +153,7 @@ Every discovered issue must include: root cause, impact, primary solution, imple
 - Verified source SHA-256: `50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0`.
 - DB Legends Hub page was inspected and shows Animation, 3D model, and Download assets sections. Its download endpoint was not accessible through the available retrieval path; archive contents and usage terms remain unverified. Do not treat it as a production source yet.
 - Current blocker remains exact-pose high-resolution Broly master with documented provenance and permitted use. Masks, pivots, rest-pose reconstruction, pop-out still, and body/aura animation remain not created.
+
+
+### QA checkpoint — 2026-12-17
+The native-scale Broly web showcase and the eight-card roster have passed the latest automated pipeline. README-local asset validation reports 9 checked images, no missing files and no oversized files. SSB Vegito hero concept is also rendered. Remaining stretch goals are a larger Broly master, reviewed anatomical segmentation/body rig, detailed mobile/desktop visual review, and final approval before merging to `main`.
