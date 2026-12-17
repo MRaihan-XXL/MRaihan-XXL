@@ -134,6 +134,12 @@ def main() -> None:
     style = "\n".join(node.text or "" for node in root.findall(".//svg:style", NS))
     if "prefers-reduced-motion:reduce" not in style:
         fail("reduced-motion accessibility fallback is missing")
+    if ".fx-motion{display:none!important}" in style:
+        fail("reduced-motion fallback must not hide all animated aura layers")
+    if ".fx-static{display:inline!important;opacity:1!important}" not in style:
+        fail("static aura fallback must remain fully visible")
+    if ".motion-layer{display:inline!important" not in style:
+        fail("reduced-motion mode must preserve character artwork")
     for required in ("aura-core", "character-hover", "depth-layer", "energy-current", "shockwave", "fx-motion", "fx-static", "animation:characterHover", "animation-name:characterPopout"):
         if required not in style:
             fail(f"expected animation class {required!r} is missing")
