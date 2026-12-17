@@ -51,8 +51,8 @@ DEFS = """<defs>
 parts = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Legends Showcase: SSB Vegito hero with eight rarity-verified supporting characters in a four-by-two grid">',
     DEFS,
-    f'<rect width="1200" height="830" fill="{NAVY}"/>',
-    f'<rect width="1200" height="830" fill="url(#halftone)"/>',
+    f'<rect width="1200" height="900" fill="{NAVY}"/>',
+    f'<rect width="1200" height="900" fill="url(#halftone)"/>',
     f'<text x="28" y="42" font-family="{DISPLAY}" font-size="34" fill="{ICE}">LEGENDS SHOWCASE</text>',
     f'<text x="28" y="62" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{CYAN}">1 HERO &#183; 8 SUPPORTS &#183; 4 x 2 &#183; DBL CODE VERIFIED</text>',
     f'<text x="1172" y="42" text-anchor="end" font-family="{SERIF}" font-style="italic" font-size="18" fill="{SKY}">the chosen eight</text>',
