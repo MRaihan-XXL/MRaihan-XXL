@@ -131,7 +131,7 @@ def add_popout_card(canvas,character,x,y,phase,index):
     # Pose-aware crop: the image itself does not bob, rotate, breathe or distort.
     art=portrait_art(character,(254,245))
     ax=x+(card_w-art.width)//2
-    ay=y+42
+    ay=y-18
     layer=Image.new("RGBA",canvas.size,(0,0,0,0))
     layer.alpha_composite(art,(ax,ay))
     # Crop only at the portrait window's lower edge; top silhouette is allowed to break out.
@@ -201,7 +201,7 @@ def render_hero(hero):
         d.line((x1,y2,x2,y2),fill=CYAN,width=3)
         # Character artwork remains pixel-static; only aura ribbons animate.
         ax=x1+(x2-x1-art.width)//2
-        ay=y1+22
+        ay=y1-32
         layer=Image.new("RGBA",canvas.size,(0,0,0,0))
         layer.alpha_composite(art,(ax,ay))
         clip=Image.new("L",canvas.size,0)
