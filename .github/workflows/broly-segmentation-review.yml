@@ -2,6 +2,8 @@ name: Broly segmentation review pack
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/broly-visual-quality-gate-v1]
 
 permissions:
   contents: read
