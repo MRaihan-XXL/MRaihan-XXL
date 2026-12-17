@@ -44,14 +44,16 @@ DEFS = """<defs>
 @keyframes particleRise { 0% { opacity:0; transform:translateY(12px) scale(.7); } 20%,80% { opacity:.9; } 100% { opacity:0; transform:translateY(-24px) scale(1.15); } }
 @keyframes characterFloat { 0%,100% { transform:translateY(0) rotate(-.15deg); } 50% { transform:translateY(-5px) rotate(.2deg); } }
 @keyframes depthPulse { 0%,100% { opacity:.24; } 50% { opacity:.42; } }
+@keyframes frameGlint { to { stroke-dashoffset:-120; } }
 .aura-field { transform-box:fill-box; transform-origin:center; animation:auraBreathe 5.8s ease-in-out infinite; }
 .ribbon-a { animation:ribbonTravel 8s linear infinite; }
 .ribbon-b { animation:ribbonReverse 11s linear infinite; }
 .character-motion { transform-box:fill-box; transform-origin:center bottom; animation:characterFloat 6.2s ease-in-out infinite; }
 .depth-echo { animation:depthPulse 5s ease-in-out infinite; }
+.frame-glint { animation:frameGlint 4.6s linear infinite; }
 .particle { animation:particleRise 3.8s ease-in-out infinite; }
 @media (prefers-reduced-motion:reduce) {
- .aura-field,.ribbon-a,.ribbon-b,.character-motion,.depth-echo,.particle { animation:none !important; }
+ .aura-field,.ribbon-a,.ribbon-b,.character-motion,.depth-echo,.particle,.frame-glint { animation:none !important; }
 }
 ]]></style>"""
 
@@ -92,7 +94,7 @@ for i, c in enumerate(supports):
     # The asymmetric ribbons are deliberately different from the character cutout.
     parts += [
         f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="2" fill="{PANEL}" stroke="{BLUE}" stroke-opacity=".58" stroke-width="1.4"/>',
-        f'<ellipse cx="{cx}" cy="{y+135}" rx="124" ry="142" fill="url(#field)"/>',
+        f'<rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{CELL_H-64}" fill="url(#field)" opacity=".78"/>',
         f'<g class="aura-field" style="animation-delay:-{delay}s">',
         f'<path d="{aura_paths[0]}" fill="none" stroke="{aura}" stroke-width="22" stroke-linecap="round" stroke-opacity=".22" filter="url(#auraBlur)"/>',
         f'<path d="{aura_paths[0]}" fill="none" stroke="{aura}" stroke-width="5" stroke-linecap="round" stroke-opacity=".86"/>',
@@ -109,6 +111,8 @@ for i, c in enumerate(supports):
         f'<path d="M{x+CELL_W-42},{y+3} H{x+CELL_W-2} V{y+14}" fill="none" stroke="{CYAN}" stroke-width="3"/>',
         f'<path d="M{x+2},{y+202} V{y+231}" fill="none" stroke="{aura}" stroke-width="3" stroke-opacity=".9"/>',
         f'<path d="M{x+CELL_W-2},{y+202} V{y+231}" fill="none" stroke="{aura}" stroke-width="3" stroke-opacity=".9"/>',
+        f'<path class="frame-glint" d="M{x+4},{y+218} C{x+24},{y+211} {x+46},{y+211} {x+68},{y+218}" fill="none" stroke="{ICE}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="24 48" opacity=".92" style="animation-delay:-{delay}s"/>',
+        f'<path d="M{x+CELL_W-68},{y+186} Q{x+CELL_W-38},{y+174} {x+CELL_W-4},{y+186}" fill="none" stroke="{aura}" stroke-width="2" stroke-opacity=".9"/>',
         f'<circle class="particle" cx="{x+48}" cy="{y+170}" r="2.2" fill="{ICE}" style="animation-delay:-{delay}s"/>',
         f'<circle class="particle" cx="{x+220}" cy="{y+92}" r="1.7" fill="{aura}" style="animation-delay:-{delay+1.1}s"/>',
         f'<rect x="{x}" y="{y+CELL_H-62}" width="{CELL_W}" height="62" fill="{PANEL2}" fill-opacity=".98"/>',
