@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "PASS",
-  "readme_local_images_checked": 9,
+  "readme_local_images_checked": 8,
   "checked_images": [
     {
       "path": "assets/cover-animated.gif",
@@ -66,17 +66,6 @@
       ],
       "format": "GIF",
       "frames": 12
-    },
-    {
-      "path": "assets/character-showcase-animated.gif",
-      "size_bytes": 5459617,
-      "status": "PASS",
-      "dimensions": [
-        1200,
-        780
-      ],
-      "format": "GIF",
-      "frames": 12
     }
   ],
   "missing_paths": [],
@@ -90,6 +79,7 @@
     "four_ultra": true,
     "four_legend": true,
     "main_hero_not_in_supporting_roster": true,
-    "roster_gif_referenced_in_readme": true
+    "roster_gif_referenced_in_readme": true,
+    "legacy_duplicate_showcase_removed": true
   }
 }
