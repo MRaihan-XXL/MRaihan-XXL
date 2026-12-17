@@ -219,6 +219,66 @@ def save_gif(frames, path: Path):
                       loop=0, optimize=True, disposal=2)
     print(f"{path.relative_to(ROOT)}: {path.stat().st_size/1024:.1f} KiB, {len(frames)} frames")
 
+def render_dashboard():
+    snap = json.loads((ROOT / "generated" / "snapshot.json").read_text(encoding="utf-8"))
+    light, heavy = snap.get("light", {}), snap.get("heavy", {})
+    daily = light.get("daily_90d", [])[-90:]
+    languages = heavy.get("languages", [])[:8]
+    repos = light.get("repos", [])[:6]
+    frames = []
+    for frame in range(FRAMES):
+        progress = (frame + 1) / FRAMES
+        canvas = Image.new("RGB", (1200, 660), NAVY)
+        d = ImageDraw.Draw(canvas)
+        for yy in range(8, 660, 22):
+            for xx in range(8, 1200, 22):
+                d.point((xx, yy), fill=(35, 83, 126))
+        d.text((28, 24), "DEVELOPER INTELLIGENCE", font=FONT_TITLE, fill=ICE)
+        d.text((29, 64), "LIVE SNAPSHOT  ·  VERIFIED GITHUB DATA  ·  UTC", font=FONT_SMALL, fill=CYAN)
+        d.line((28, 82, 1172, 82), fill=(31, 111, 235), width=2)
+        panels = [(28,104,570,350),(602,104,1172,350),(28,374,570,620),(602,374,1172,620)]
+        titles = ["CONTRIBUTION TREND","LANGUAGE BYTES","PUSH ACTIVITY · 90 DAYS","REPOSITORY PERFORMANCE"]
+        for box, title in zip(panels, titles):
+            d.rounded_rectangle(box, radius=4, fill=(11,20,35), outline=(41,73,109), width=2)
+            d.text((box[0]+18,box[1]+14), title, font=FONT_NAME, fill=ICE)
+            d.line((box[0]+18,box[1]+44,box[2]-18,box[1]+44), fill=CYAN, width=1)
+        # Actual contribution counts, progressively revealed.
+        vals = [max(0, int(x.get("count",0))) for x in daily]
+        vmax = max(vals or [1]) or 1
+        n = max(2, int(len(vals)*progress))
+        pts = [(int(54+494*i/max(1,len(vals)-1)), int(308-130*v/vmax)) for i,v in enumerate(vals[:n])]
+        if len(pts)>1: d.line(pts, fill=CYAN, width=3)
+        d.text((54,148), f"30D CONTRIBUTIONS  {light.get('contributions_30d','—')}", font=FONT_META, fill=SKY)
+        # Language shares from GitHub's byte totals.
+        colors = [(255,220,88),(88,166,255),(57,197,255),(255,130,80),(80,205,180),(208,120,220),(180,190,210),(120,150,180)]
+        max_share = max([float(x.get("share",0)) for x in languages] or [1]) or 1
+        for i,item in enumerate(languages):
+            yy=164+i*21; share=float(item.get("share",0))
+            d.text((622,yy),str(item.get("name",""))[:14],font=FONT_SMALL,fill=ICE)
+            bw=int(340*(share/max_share)*progress)
+            d.rounded_rectangle((742,yy+2,742+max(1,bw),yy+13),radius=3,fill=colors[i%len(colors)])
+            d.text((1100,yy),f"{share*100:.1f}%",font=FONT_SMALL,fill=SKY)
+        # Real daily activity values; only brightness pulses.
+        cells=light.get("days",[])[-90:]
+        vmax=max([int(x.get("count",0)) for x in cells] or [1]) or 1
+        for i,item in enumerate(cells):
+            col=i%18; row=i//18; value=int(item.get("count",0))
+            alpha=.22+.72*(value/vmax); pulse=.88+.12*math.sin(frame*.55+i*.31)
+            shade=int(25+180*alpha*pulse); xx=54+col*26; yy=438+row*30
+            d.rounded_rectangle((xx,yy,xx+17,yy+17),radius=2,fill=(20,shade//2,min(255,shade+30)))
+        d.text((54,592),f"ACTIVE DAYS  {light.get('active_days_365','—')}  ·  STREAK  {light.get('current_streak','—')} DAYS",font=FONT_META,fill=SKY)
+        # Current repository ranking; values are never fabricated.
+        max_stars=max([int(x.get("stars",0)) for x in repos] or [1]) or 1
+        for i,item in enumerate(repos):
+            yy=440+i*27; stars=int(item.get("stars",0))
+            d.text((622,yy),str(item.get("name",""))[:21],font=FONT_SMALL,fill=ICE)
+            bw=int(285*(stars/max_stars)*progress)
+            d.rectangle((825,yy+3,825+max(2,bw),yy+14),fill=CYAN)
+            d.text((1120,yy),f"★ {stars}",font=FONT_SMALL,fill=SKY)
+        d.text((28,642),"SOURCE: GENERATED/SNAPSHOT.JSON  ·  METRICS ARE NOT SYNTHETIC",font=FONT_SMALL,fill=(139,148,158))
+        frames.append(canvas)
+    return frames
+
 def main():
     data = json.loads((ROOT / "data" / "characters.json").read_text(encoding="utf-8"))
     supports = [c for c in data["characters"] if c["role"] == "support"]
@@ -227,6 +287,7 @@ def main():
         raise SystemExit(f"Expected eight support characters, found {len(supports)}")
     save_gif(render_showcase(supports), OUT / "character-showcase-animated.gif")
     save_gif(render_hero(hero), OUT / "cover-animated.gif")
+    save_gif(render_dashboard(), OUT / "intel-dashboard-animated.gif")
 
 if __name__ == "__main__":
     main()
