@@ -50,6 +50,11 @@ def main() -> None:
         raise SystemExit("Hero SVG must not embed extracted third-party aura animation assets")
     if 'class="hero-static"' not in cover_raw or 'class="hero-motion"' not in cover_raw:
         raise SystemExit("Hero SVG must include reduced-motion static fallback and animated layers")
+    part_nodes = root.findall('.//svg:image[@data-part]', {"svg": "http://www.w3.org/2000/svg"})
+    if len(part_nodes) < 18:
+        raise SystemExit(f"Hero SVG must render direct registered part images in all depth passes; found {len(part_nodes)}")
+    if "hardshadow" in cover_raw:
+        raise SystemExit("Hero SVG must not use the blur-inducing hardshadow filter")
     if cover_raw.count("<animateTransform") < 18:
         raise SystemExit("Hero SVG does not contain enough independently animated body-part layers")
 
