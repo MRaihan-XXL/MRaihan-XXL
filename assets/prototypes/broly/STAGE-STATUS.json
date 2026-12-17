@@ -62,7 +62,7 @@
     "Review feature-branch README in actual GitHub desktop/mobile clients",
     "Sync the one new main-branch telemetry commit safely before opening a final PR"
   ],
-  "last_change": "Completed Broly pop-out concept, SSB hero concept, eight-card animated roster, README integration and automated local-asset/roster validation. Production master remains blocked by source resolution.",
+  "last_change": "Embedded the optimized Broly 2.5D loop in the README, passed all nine local image and roster checks, and opened draft PR #13.",
   "last_verified_commit": "5204f590f2a059754595cc53a6df9d5b41ce78c1",
   "pipeline_fix": {
     "status": "verified by GitHub Actions",
@@ -292,8 +292,8 @@
       "roster GIF is referenced in README"
     ],
     "output": "generated/profile-qa/profile-asset-validation.json",
-    "workflow_run": 50076917739,
-    "artifact_id": 17127926870,
+    "workflow_run": 50077254233,
+    "artifact_id": 17127013092,
     "report": "assets/prototypes/roster/preview/profile-asset-validation.json",
     "readme_local_images_checked": 9,
     "missing_paths": 0,
@@ -331,7 +331,11 @@
       "Legends Roster",
       "Featured character study — Broly: Fury"
     ],
-    "final_desktop_mobile_review": "pending actual GitHub client rendering"
+    "final_desktop_mobile_review": "pending actual GitHub client rendering",
+    "pr_number": 13,
+    "pr_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/pull/13",
+    "pr_state": "open-draft",
+    "pr_merged": false
   },
   "blockers": [
     {
