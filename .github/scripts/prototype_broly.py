@@ -54,48 +54,91 @@ def flame_ribbon(draw, control, color, width, phase, opacity=220, samples=64):
                 draw.line(line,fill=(*WHITE,int(opacity*.30)),width=max(1,int(width*.10)))
 
 def aura_layer(phase):
+    """Reference-led, broken flame tongues; no loops, radar geometry or neon tubes."""
     w=h=SIZE[0]*S
-    aura=Image.new("RGBA",(w,h),(0,0,0,0))
-    # Very restrained colored bloom, kept behind the flame shapes.
-    bloom=Image.new("RGBA",(w,h),(0,0,0,0))
-    ImageDraw.Draw(bloom).ellipse((105*S,100*S,545*S,555*S),fill=(90,255,55,18))
-    aura.alpha_composite(bloom.filter(ImageFilter.GaussianBlur(42*S)))
-    # Broken, asymmetrical strokes positioned around the original pose.
-    ribbons=[
-      (GREEN,((105,390),(45,305),(65,170),(165,112)),11,0.0),
-      (LIME,((205,120),(235,42),(300,38),(340,88)),8,1.3),
-      (GREEN,((390,92),(490,42),(555,145),(520,260)),13,2.1),
-      (PURPLE,((92,240),(22,320),(62,420),(145,470)),8,3.0),
-      (PURPLE,((520,315),(580,380),(515,470),(430,525)),9,4.2),
-      (GREEN,((155,495),(105,565),(190,590),(255,530)),7,5.1),
-      (LIME,((385,520),(450,585),(535,535),(535,465)),7,5.9),
+    out=Image.new("RGBA",(w,h),(0,0,0,0))
+    # Each stroke is an independent energy flame, not a continuous orbit.
+    specs=[
+      # color, anchor, direction, length, width, phase offset
+      (GREEN,(115,340),(-.48,-.88),118,12,.1),
+      (LIME,(215,104),(.20,-.98),78,9,1.2),
+      (GREEN,(455,110),(.56,-.82),130,15,2.0),
+      (GREEN,(535,260),(.35,.94),105,11,2.8),
+      (PURPLE,(88,255),(-.48,.88),120,9,3.4),
+      (PURPLE,(505,390),(-.58,.82),116,10,4.3),
+      (GREEN,(155,490),(-.72,.69),92,8,5.0),
+      (LIME,(420,520),(.75,.66),80,8,5.7),
     ]
-    for i,(color,base,width,offset) in enumerate(ribbons):
-        control=[]
-        for j,(x,y) in enumerate(base):
-            a=phase*(1.45+(i%3)*.13)+offset+j*.82
-            control.append((x+math.sin(a)*5.5,y+math.cos(a*1.17)*6.5))
-        # Soft outer light is subtle; the solid flame body carries the shape.
-        glow=Image.new("RGBA",(w,h),(0,0,0,0))
-        flame_ribbon(ImageDraw.Draw(glow),[(x*S,y*S) for x,y in control],color,width*S*1.5,phase+offset,58)
-        aura.alpha_composite(glow.filter(ImageFilter.GaussianBlur(5*S)))
-        flame_ribbon(ImageDraw.Draw(aura),[(x*S,y*S) for x,y in control],color,width*S,phase+offset,205)
-    # Detached shards are sparse, directional, and phase-shifted.
-    shards=[
-      (72,170,-1,-1,GREEN),(500,115,1,-1,LIME),(52,365,-1,1,PURPLE),
-      (565,390,1,1,GREEN),(180,555,-1,1,PURPLE),(430,60,1,-1,GREEN),
-      (315,55,0,-1,LIME),(330,585,0,1,PURPLE),(550,245,1,0,LIME)
+    def flame_points(anchor,direction,length,width,offset,index):
+        x,y=anchor; dx,dy=direction
+        # Drift and bend change independently for every strand.
+        sway=math.sin(phase*2.0+offset)*13
+        stretch=.78+.22*(.5+.5*math.sin(phase*2.6+offset*1.7))
+        length*=stretch
+        nx,ny=-dy,dx
+        start=(x+nx*sway*.35,y+ny*sway*.35)
+        end=(x+dx*length+nx*math.sin(phase*1.8+offset)*12,
+             y+dy*length+ny*math.cos(phase*2.1+offset)*10)
+        mid=(x+dx*length*.52+nx*(sway+math.sin(phase*2.9+index)*8),
+             y+dy*length*.52+ny*(sway+math.sin(phase*2.9+index)*8))
+        tip=(end[0]+dx*width*.9,end[1]+dy*width*.9)
+        return [start,mid,tip]
+    def paint_flame(layer,anchor,direction,length,width,color,offset,index,alpha):
+        p0,pm,pt=flame_points(anchor,direction,length,width,offset,index)
+        # A short curved flame built from a tapered body and two uneven edges.
+        pts=[]
+        for j in range(25):
+            t=j/24
+            u=1-t
+            x=u*u*p0[0]+2*u*t*pm[0]+t*t*pt[0]
+            y=u*u*p0[1]+2*u*t*pm[1]+t*t*pt[1]
+            envelope=math.sin(math.pi*t)**.72
+            dx=pt[0]-p0[0]; dy=pt[1]-p0[1]
+            n=max(1e-4,math.hypot(dx,dy))
+            nx,ny=-dy/n,dx/n
+            rough=(math.sin(j*1.6+phase+offset)*1.6+math.sin(j*.63-offset)*.9)*envelope
+            half=width*(.035+.965*envelope)*(.88+.12*math.sin(j*.9+offset))
+            pts.append((x+nx*(half+rough),y+ny*(half+rough)))
+        right=[]
+        p0,pm,pt=flame_points(anchor,direction,length,width,offset,index)
+        for j in range(24,-1,-1):
+            t=j/24; u=1-t
+            x=u*u*p0[0]+2*u*t*pm[0]+t*t*pt[0]
+            y=u*u*p0[1]+2*u*t*pm[1]+t*t*pt[1]
+            envelope=math.sin(math.pi*t)**.72
+            dx=pt[0]-p0[0]; dy=pt[1]-p0[1]
+            n=max(1e-4,math.hypot(dx,dy)); nx,ny=-dy/n,dx/n
+            rough=(math.sin(j*1.4+phase+offset+1)*1.4)*envelope
+            half=width*(.035+.965*envelope)*(.82+.18*math.sin(j*.77+offset+1))
+            right.append((x-nx*(half+rough),y-ny*(half+rough)))
+        ImageDraw.Draw(layer).polygon([(x*S,y*S) for x,y in pts+right],fill=(*color,alpha))
+    for i,(color,anchor,direction,length,width,offset) in enumerate(specs):
+        # Different onset and opacity create independent energy flicker.
+        pulse=.66+.34*(.5+.5*math.sin(phase*2.4+i*1.83))
+        layer=Image.new("RGBA",(w,h),(0,0,0,0))
+        paint_flame(layer,anchor,direction,length,width,color,offset,i,int(190*pulse))
+        # A tiny colored halo, never a broad circular glow.
+        soft=layer.filter(ImageFilter.GaussianBlur(3*S))
+        soft.putalpha(soft.getchannel("A").point(lambda a:int(a*.20)))
+        out.alpha_composite(soft)
+        out.alpha_composite(layer)
+    # Sparse, short-lived sparks and torn energy flecks.
+    d=ImageDraw.Draw(out)
+    flecks=[
+      (75,170,-1,-1,GREEN),(270,52,1,-1,LIME),(520,170,1,-1,GREEN),
+      (570,345,1,1,PURPLE),(110,430,-1,1,PURPLE),(210,565,-1,1,GREEN),
+      (450,585,1,1,LIME),(335,75,0,-1,GREEN),(55,300,-1,0,PURPLE),
     ]
-    d=ImageDraw.Draw(aura)
-    for i,(x,y,dx,dy,color) in enumerate(shards):
-        pulse=.70+.30*(.5+.5*math.sin(phase*2.0+i*1.61))
-        drift=math.sin(phase*1.7+i)*5
-        length=(17+13*pulse)*S
-        x0=(x+drift)*S; y0=(y+math.cos(phase+i)*4)*S
-        x1=x0+dx*length*.58; y1=y0+dy*length*.58
-        x2=x0+dx*length; y2=y0+dy*length
-        flame_ribbon(d,[(x0,y0),(x1,y1),(x1+dx*3*S,y1+dy*3*S),(x2,y2)],color,3.0*S,phase+i,185,22)
-    return aura.resize(SIZE,Image.Resampling.LANCZOS)
+    for i,(x,y,dx,dy,color) in enumerate(flecks):
+        pulse=.45+.55*(.5+.5*math.sin(phase*2.8+i*2.2))
+        drift=math.sin(phase*2+i*1.4)*9
+        length=(9+11*pulse)*S
+        x0=(x+drift)*S; y0=(y+math.cos(phase+i)*5)*S
+        d.polygon([(x0,y0),(x0+dx*length*.65,y0+dy*length*.65),
+                   (x0+dx*length,y0+dy*length),
+                   (x0+dx*length*.42+2*S,y0+dy*length*.42-2*S)],
+                  fill=(*color,int(175*pulse)))
+    return out.resize(SIZE,Image.Resampling.LANCZOS)
 
 def source_art():
     im=Image.open(ART).convert("RGBA")
@@ -105,8 +148,8 @@ def source_art():
 
 def body_micro_motion(art,phase):
     # A controlled breathing/tension cue; no arbitrary rotation of the complete pose.
-    sx=1.0+0.0018*math.sin(phase*2)
-    sy=1.0-0.0035*(.5+.5*math.sin(phase*2))
+    sx=1.0+0.0030*math.sin(phase*2)
+    sy=1.0-0.0060*(.5+.5*math.sin(phase*2))
     w=max(1,round(art.width*sx)); h=max(1,round(art.height*sy))
     return art.resize((w,h),Image.Resampling.BICUBIC)
 
@@ -136,9 +179,9 @@ def render():
     x=(640-full.width)//2; y=(640-full.height)//2+3
     # Card output intentionally presents the upper-body portrait, not a tiny full-body sticker.
     upper=original.crop((0,0,original.width,round(original.height*.78)))
-    factor=min(475/upper.width,440/upper.height)
+    factor=min(500/upper.width,485/upper.height)
     upper=upper.resize((round(upper.width*factor),round(upper.height*factor)),Image.Resampling.LANCZOS)
-    ux=(640-upper.width)//2+3; uy=115
+    ux=(640-upper.width)//2+3; uy=82
     transparent=[]; cards=[]
     for i in range(FRAMES):
         phase=math.tau*i/FRAMES
@@ -155,11 +198,11 @@ def render():
         card.alpha_composite(aura)
         # Frame sits behind the art. Open top and right where the head and forward hand break out.
         d=ImageDraw.Draw(card)
-        d.line((112,150,235,150),fill=(57,197,255,245),width=4)
-        d.line((420,150,520,150),fill=(57,197,255,245),width=4)
+        d.line((112,150,225,150),fill=(57,197,255,245),width=4)
+        d.line((430,150,520,150),fill=(57,197,255,245),width=4)
         d.line((112,150,112,525),fill=(83,166,255,220),width=3)
-        d.line((520,150,520,310),fill=(83,166,255,220),width=3)
-        d.line((520,425,520,525),fill=(83,166,255,220),width=3)
+        d.line((520,150,520,285),fill=(83,166,255,220),width=3)
+        d.line((520,435,520,525),fill=(83,166,255,220),width=3)
         d.line((112,525,245,525),fill=(57,197,255,245),width=4)
         d.line((390,525,520,525),fill=(57,197,255,245),width=4)
         layer=Image.new("RGBA",SIZE,(0,0,0,0)); layer.alpha_composite(body_micro_motion(upper,phase),(ux,uy))
