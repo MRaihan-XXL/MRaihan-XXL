@@ -69,13 +69,14 @@ DEFS = f"""<defs>
 {hero_energy_defs}
 <style><![CDATA[
 @keyframes flicker {{ 0%,100% {{ opacity:1; }} 48% {{ opacity:0.82; }} 52% {{ opacity:1; }} }}
-@keyframes floaty {{ 0%,100% {{ transform:translateY(0); }} 50% {{ transform:translateY(-9px); }} }}\n.hero-motion {{ display:inline; }}\n.hero-static {{ display:none; }}
+@keyframes floaty {{ 0%,100% {{ transform:translateY(0); }} 50% {{ transform:translateY(-9px); }} }}\n.hero-motion {{ display:inline; }}\n.hero-static {{ display:none; }}\n.vegito-breath {{ transform-box:fill-box; transform-origin:center 78%; animation:vegitoBreath 5.2s ease-in-out infinite; }}
 @keyframes dash {{ to {{ stroke-dashoffset:-160; }} }}
+@keyframes vegitoBreath {{ 0%,100% {{ transform:scale(1,1); }} 48% {{ transform:scale(1.012,.994); }} 68% {{ transform:scale(1.006,.998); }} }}
 .flick {{ animation:flicker 4.2s ease-in-out infinite; }}
 .floaty {{ animation:floaty 7s ease-in-out infinite; }}
 .arc {{ animation:dash 3.2s linear infinite; }}
 {energy_styles()}
-@media (prefers-reduced-motion: reduce) {{ .hero-motion {{ display:none !important; }} .hero-static {{ display:inline !important; }} .flick,.floaty,.arc {{ animation:none !important; }} }}
+@media (prefers-reduced-motion: reduce) {{ .hero-motion {{ display:none !important; }} .hero-static {{ display:inline !important; }} .flick,.floaty,.arc,.vegito-breath {{ animation:none !important; }} }}
 ]]></style>
 </defs>"""
 
@@ -103,7 +104,7 @@ bolts = "\n".join(
 CHAR = f'''<g>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 1.2;0 0" dur="5.8s" begin="-1.1s" repeatCount="indefinite"/>{part_images["legs"]}</g>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;1.2 0;0 0" dur="5.6s" begin="-0.4s" repeatCount="indefinite"/>{part_images["lower_body"]}</g>
-  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.8;0 0" dur="5.4s" begin="-0.8s" repeatCount="indefinite"/>{part_images["torso"]}</g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.8;0 0" dur="5.4s" begin="-0.8s" repeatCount="indefinite"/>{part_images["torso"].replace('<image data-part="torso"', '<image class="vegito-breath" data-part="torso"')}</g>
   <g><animateTransform attributeName="transform" type="rotate" values="-0.9 725 131;0.9 725 131;-0.9 725 131" dur="5.2s" begin="-0.2s" repeatCount="indefinite"/>{part_images["arm_left"]}</g>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;2.0 -1.2;0 0" dur="5.6s" begin="-0.6s" repeatCount="indefinite"/>
      <animateTransform attributeName="transform" type="rotate" values="-0.9 871 355;0.9 871 355;-0.9 871 355" dur="5.6s" additive="sum" repeatCount="indefinite"/>{part_images["arm_hands"]}</g>
