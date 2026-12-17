@@ -27,7 +27,7 @@ jobs:
 
       - name: Compile profile generators
         run: |
-          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_animated_assets.py .github/scripts/analytics/renderer.py .github/scripts/validate_asset_provenance.py
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_animated_assets.py .github/scripts/analytics/renderer.py .github/scripts/validate_asset_provenance.py .github/scripts/validate_player_contract.py
 
       - name: Audit character asset provenance
         run: python .github/scripts/validate_asset_provenance.py
@@ -39,6 +39,11 @@ jobs:
           test -s player/player.css
           grep -q 'player.js' player/index.html
           grep -q 'player.css' player/index.html
+
+      - name: Validate standalone player contract
+        run: |
+          python .github/scripts/validate_player_contract.py
+          node --check player/player.js
 
       - name: Generate artwork
         run: |
