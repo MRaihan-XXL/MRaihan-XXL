@@ -260,8 +260,7 @@ def main():
     save_gif(render_hero(hero), OUT / "cover-animated.gif")
     save_gif(render_dashboard(), OUT / "intel-dashboard-animated.gif")
 
-if __name__ == "__main__":
-    main()def aura_ribbons(size: tuple[int,int], primary: tuple[int,int,int], secondary: tuple[int,int,int], phase: float, strength: float=1.0) -> Image.Image:
+def aura_ribbons(size: tuple[int,int], primary: tuple[int,int,int], secondary: tuple[int,int,int], phase: float, strength: float=1.0) -> Image.Image:
     """Broly-reference energy: irregular flame tongues and moving broken arcs, never UI rings."""
     w,h=size
     out=Image.new("RGBA",size,(0,0,0,0))
@@ -506,6 +505,10 @@ def main():
     save_gif(render_showcase(supports), OUT / "character-showcase-animated.gif")
     save_gif(render_hero(hero), OUT / "cover-animated.gif")
     save_gif(render_dashboard(), OUT / "intel-dashboard-animated.gif")
+
+if __name__ == "__main__":
+    main()
+
 
 if __name__ == "__main__":
     main()
