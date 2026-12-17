@@ -90,7 +90,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 <img src="generated/character-showcase.svg" width="100%" alt="Exactly eight Dragon Ball Legends supporting characters, four ULTRA and four LEGEND, with character-specific animated energy and layered 2.5D pop-out depth" />
 
-<p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). undefined</sub></p>
+<p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Character motion remains intentionally restrained until each source has a verified articulated rig; the current build uses intact transparent cutouts with layered depth and individual idle movement.</sub></p>
 
 <details>
 <summary>Roster metadata — names, rarity and verified DBL IDs</summary>
