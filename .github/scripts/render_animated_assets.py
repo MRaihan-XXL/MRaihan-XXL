@@ -156,12 +156,21 @@ def render_hero(hero: dict):
         d.rectangle((570,70,950,470), outline=CYAN, width=3)
         d.line((570,70,950,70), fill=ICE, width=4)
         d.line((570,470,780,470), fill=CYAN, width=7)
-        bob = math.sin(phase) * 2.0
-        hero_art = art_src.rotate(math.sin(phase*.8)*.25, resample=Image.Resampling.BICUBIC, expand=True)
+        bob = math.sin(phase) * 1.6
+        hero_art = art_src.rotate(math.sin(phase*.8)*.18, resample=Image.Resampling.BICUBIC, expand=True)
         px = 748 - hero_art.width//2
-        py = int(40 + bob + (500-hero_art.height)*.45)
-        canvas.alpha_composite(hero_art, (px,py))
-        # Foreground frame segments intentionally occlude the lower silhouette.
+        py = int(34 + bob + (460-hero_art.height)*.45)
+        # Rear body is clipped to the frame so legs cannot spill into the footer.
+        body_layer = Image.new("RGBA", canvas.size, (0,0,0,0))
+        body_layer.alpha_composite(hero_art, (px,py))
+        frame_mask = Image.new("L", canvas.size, 0)
+        ImageDraw.Draw(frame_mask).rectangle((570,70,950,470), fill=255)
+        canvas.alpha_composite(Image.composite(body_layer, Image.new("RGBA", canvas.size, (0,0,0,0)), frame_mask))
+        # Only the upper silhouette is allowed to cross the top/sides as a pop-out.
+        popout_mask = Image.new("L", canvas.size, 0)
+        ImageDraw.Draw(popout_mask).polygon([(625,70),(650,48),(715,43),(785,50),(840,82),(884,142),(916,225),(900,300),(880,354),(850,374),(820,355),(790,335),(750,360),(710,344),(680,312),(650,270),(630,210)], fill=255)
+        canvas.alpha_composite(Image.composite(body_layer, Image.new("RGBA", canvas.size, (0,0,0,0)), popout_mask))
+        # Foreground frame fragments are redrawn above the body; lower legs remain behind it.
         d = ImageDraw.Draw(canvas)
         d.line((570,70,950,70), fill=(57,197,255,255), width=10)
         d.line((570,470,780,470), fill=(57,197,255,255), width=8)
