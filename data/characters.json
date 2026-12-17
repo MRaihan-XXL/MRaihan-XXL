@@ -1,5 +1,5 @@
 {
-  "dataset_version": 5,
+  "dataset_version": 6,
   "generated_on": "2026-12-17",
   "source_site": "https://dblegends.net",
   "license_note": "Dragon Ball Legends artwork (c) Bandai Namco Entertainment. Fan-use on a personal developer profile with visible credit; no watermark removal, no commercial distribution claim.",
@@ -8,7 +8,7 @@
     "ULTRA": 4,
     "LEGEND": 4
   },
-  "provenance_note": "ULTRA cutouts come from original transparent _Character.png files in card_arts View Assets. LEGEND cutouts come from original transparent *_Chara_*.webp sprite layers in animatedarts/<id>/img/ scene assets, because the LEGEND card-art folders expose no transparent _Character.png. Transformations applied only: alpha bounding-box crop, proportional fit to 320x400, WebP q84. Original pixels preserved; source assets retained outside the repo cache. Super Saiyan Goku DBL85-01U uses its matching character artwork reference; the CI fetcher isolates the figure from the card-art image and fails if the cutout quality checks do not pass. Portrait framing is character-specific; it must not use one shared crop ratio across different poses.",
+  "provenance_note": "ULTRA cutouts come from original transparent _Character.png files in card_arts View Assets. LEGEND cutouts come from original transparent *_Chara_*.webp sprite layers in animatedarts/<id>/img/ scene assets, because the LEGEND card-art folders expose no transparent _Character.png. Transformations applied only: alpha bounding-box crop, proportional fit to 320x400, WebP q84. Original pixels preserved; source assets retained outside the repo cache. Super Saiyan Goku DBL85-01U uses its matching character artwork reference; the CI fetcher isolates the figure from the card-art image and fails if the cutout quality checks do not pass. Portrait framing is character-specific; it must not use one shared crop ratio across different poses. Version 6 uses individually tuned upper-body portrait crop ratios and horizontal focus points; the GIF renderer cover-fits each portrait to its frame while preserving the alpha silhouette.",
   "characters": [
     {
       "id": 554,
@@ -24,8 +24,10 @@
       "source": "https://dblegends.net/character/554",
       "asset_source": "card_arts/0554_VegitoSSGSS_554/0554_VegitoSSGSS_554_Character.png",
       "animation": "spine: assets/animatedarts/554/base/scene.json (card_second loop)",
-      "portrait_crop": 0.56,
-      "aura_motion": "electric"
+      "portrait_crop": 0.68,
+      "aura_motion": "electric",
+      "portrait_focus_x": 0.5,
+      "aura_secondary": "#dff8ff"
     },
     {
       "id": 508,
@@ -37,13 +39,14 @@
       "role": "support",
       "art": "assets/characters/cut_508.webp",
       "art_style": "cutout",
-      "aura": "#58a6ff",
+      "aura": "#48a7ff",
       "source": "https://dblegends.net/character/508",
       "asset_source": "card_arts/0508_GogetaSSGSS_508/0508_GogetaSSGSS_508_Character.png",
       "animation": "spine: assets/animatedarts/508/base/scene.json",
-      "aura_secondary": "#b7e3ff",
-      "portrait_crop": 0.62,
-      "aura_motion": "electric"
+      "aura_secondary": "#d7f0ff",
+      "portrait_crop": 0.74,
+      "aura_motion": "electric",
+      "portrait_focus_x": 0.5
     },
     {
       "id": 495,
@@ -60,8 +63,9 @@
       "asset_source": "card_arts/0495_BrolySS1_495/0495_BrolySS1_495_Character.png",
       "animation": "spine: assets/animatedarts/495/base/scene.json; green swirl motion referenced from supplied Broly GIFs",
       "aura_secondary": "#c084fc",
-      "portrait_crop": 0.58,
-      "aura_motion": "fire"
+      "portrait_crop": 0.73,
+      "aura_motion": "fire",
+      "portrait_focus_x": 0.5
     },
     {
       "id": 586,
@@ -77,9 +81,10 @@
       "source": "https://dblegends.net/character/586",
       "asset_source": "card_arts/0586_GokuUIS_586/0586_GokuUIS_586_Character.png",
       "animation": "spine: assets/animatedarts/586/base/scene.json",
-      "aura_secondary": "#ffffff",
-      "portrait_crop": 0.62,
-      "aura_motion": "mist"
+      "aura_secondary": "#9edcff",
+      "portrait_crop": 0.8,
+      "aura_motion": "mist",
+      "portrait_focus_x": 0.5
     },
     {
       "id": 680,
@@ -96,8 +101,9 @@
       "asset_source": "https://x.com/Zerk98k/status/1942892128788783553 (DBL85-01U full-body card-art reference; anime-aware transparent cutout generated in CI)",
       "animation": "no animated art is published for this card; use carefully authored idle motion and layered aura effects",
       "aura_secondary": "#fff0a8",
-      "portrait_crop": 0.58,
-      "aura_motion": "fire"
+      "portrait_crop": 0.76,
+      "aura_motion": "fire",
+      "portrait_focus_x": 0.5
     },
     {
       "id": 730,
@@ -114,8 +120,9 @@
       "asset_source": "animatedarts/730/img/0730_BrolyB_730_Chara_02.webp (transparent sprite layer, alpha 0-255)",
       "animation": "layers: assets/animatedarts/730/base/scene.json (48 sprite layers, 9 clips)",
       "aura_secondary": "#c084fc",
-      "portrait_crop": 0.6,
-      "aura_motion": "fire"
+      "portrait_crop": 0.75,
+      "aura_motion": "fire",
+      "portrait_focus_x": 0.56
     },
     {
       "id": 748,
@@ -131,9 +138,10 @@
       "source": "https://dblegends.net/character/748",
       "asset_source": "animatedarts/748/img/0748_VegetaSSGSS_748_Chara_00.webp (transparent sprite layer)",
       "animation": "layers: assets/animatedarts/748/base/scene.json",
-      "aura_secondary": "#9be7ff",
-      "portrait_crop": 0.6,
-      "aura_motion": "electric"
+      "aura_secondary": "#b9f3ff",
+      "portrait_crop": 0.76,
+      "aura_motion": "electric",
+      "portrait_focus_x": 0.52
     },
     {
       "id": 754,
@@ -145,13 +153,14 @@
       "role": "support",
       "art": "assets/characters/cut_754.webp",
       "art_style": "cutout",
-      "aura": "#58a6ff",
+      "aura": "#fbbf24",
       "source": "https://dblegends.net/character/754",
       "asset_source": "animatedarts/754/img/0754_VegetaM_754_Chara_00.webp (transparent sprite layer)",
       "animation": "layers: assets/animatedarts/754/base/scene.json",
-      "aura_secondary": "#fbbf24",
-      "portrait_crop": 0.58,
-      "aura_motion": "fire"
+      "aura_secondary": "#fff0a8",
+      "portrait_crop": 0.76,
+      "aura_motion": "fire",
+      "portrait_focus_x": 0.5
     },
     {
       "id": 717,
@@ -163,13 +172,14 @@
       "role": "support",
       "art": "assets/characters/cut_717.webp",
       "art_style": "cutout",
-      "aura": "#79c0ff",
+      "aura": "#f6c85f",
       "source": "https://dblegends.net/character/717",
       "asset_source": "animatedarts/717/img/0717_VegitoSV_717_Chara_00.webp (transparent sprite layer)",
       "animation": "layers: assets/animatedarts/717/base/scene.json",
       "aura_secondary": "#93c5fd",
-      "portrait_crop": 0.56,
-      "aura_motion": "electric"
+      "portrait_crop": 0.77,
+      "aura_motion": "swirl",
+      "portrait_focus_x": 0.5
     }
   ]
 }

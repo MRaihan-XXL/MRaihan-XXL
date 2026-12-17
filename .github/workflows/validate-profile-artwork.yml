@@ -27,12 +27,13 @@ jobs:
 
       - name: Compile profile generators
         run: |
-          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/analytics/renderer.py
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_animated_assets.py .github/scripts/analytics/renderer.py
 
       - name: Generate artwork
         run: |
           python .github/scripts/make_editorial.py
           python .github/scripts/make_showcase.py
+          python .github/scripts/render_animated_assets.py
 
       - name: Validate SVG and showcase invariants
         run: |
@@ -56,3 +57,14 @@ jobs:
           print("SVG valid; eight verified units and motion fallbacks confirmed.")
           PY
           python .github/scripts/validate_showcase.py
+          python - <<'PY'
+          from PIL import Image
+          for path in ('assets/cover-animated.gif', 'assets/character-showcase-animated.gif', 'assets/intel-dashboard-animated.gif'):
+              im = Image.open(path)
+              assert im.format == 'GIF' and im.n_frames == 12, (path, im.format, im.n_frames)
+              assert im.info.get('loop') == 0 and 'transparency' in im.info if 'intel-dashboard' not in path else im.info.get('loop') == 0
+              if 'intel-dashboard' not in path:
+                  im.seek(0)
+                  assert im.convert('RGBA').getpixel((0, 0))[3] == 0, path
+              print('ANIMATED QA PASS:', path, im.size, im.n_frames)
+          PY

@@ -35,115 +35,128 @@ def load_art(path: Path) -> Image.Image:
     return im.crop(bbox)
 
 def aura_ribbons(size,primary,secondary,phase,strength=1.0,style="swirl"):
-    """Organic DBL-inspired aura ribbons; the character remains pixel-static."""
+    """Render separated, tapered energy flames; never a closed radar ring or debris field."""
     w,h=size
     out=Image.new("RGBA",size,(0,0,0,0))
-    # Hand-shaped open curves sit outside the silhouette. They never form radar rings.
+    # Independent open strokes loosely orbit the silhouette. Their endpoints never join.
     paths=[
-        (primary,(-.02,.80),(.02,.58),(.08,.25),(.34,.08),0.0),
-        (secondary,(1.02,.72),(.96,.52),(.91,.25),(.72,.06),2.1),
-        (primary,(.12,.94),(.28,1.02),(.40,.86),(.52,.82),4.2),
-        (secondary,(.86,.96),(.70,1.02),(.62,.88),(.54,.84),5.1),
+        (primary,(-.035,.78),(.015,.54),(.115,.24),(.355,.055),0.0,1.00),
+        (primary,(.655,.015),(.855,.115),(.955,.355),(1.035,.665),1.45,.88),
+        (secondary,(1.025,.825),(.865,.955),(.715,.895),(.585,.735),2.8,.92),
+        (secondary,(.015,.895),(.155,.755),(.155,.555),(.005,.405),4.1,.82),
+        (primary,(.365,-.025),(.425,.105),(.505,.165),(.575,.285),5.35,.62),
     ]
+    if style=="mist":
+        paths=paths[:4]
     if style=="electric":
-        paths[0]=(primary,(-.02,.82),(.10,.56),(.02,.36),(.32,.08),0.0)
-        paths[1]=(secondary,(1.02,.78),(.90,.58),(1.00,.32),(.72,.05),2.1)
-    elif style=="mist":
-        paths=paths[:3]
-    elif style=="fire":
-        paths[0]=(primary,(-.02,.86),(.10,.60),(.02,.30),(.36,.04),0.0)
-        paths[1]=(secondary,(1.02,.82),(.88,.56),(.98,.28),(.70,.04),2.1)
-    for idx,(color,p0,p1,p2,p3,offset) in enumerate(paths):
+        paths[0]=(primary,(-.04,.80),(.035,.56),(.09,.30),(.33,.06),0.0,1.0)
+        paths[1]=(secondary,(1.04,.78),(.92,.59),(.96,.34),(.73,.07),2.0,.88)
+    for idx,(color,p0,p1,p2,p3,offset,weight) in enumerate(paths):
         points=[]
-        steps=88
+        steps=96
         for k in range(steps):
             u=k/(steps-1); v=1-u
             x=(v**3*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u**3*p3[0])*w
             y=(v**3*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u**3*p3[1])*h
-            # Traveling displacement makes the ribbon flow like flame, not a rotating ring.
-            envelope=math.sin(math.pi*u)**.7
-            wave=(math.sin(u*9.0-math.tau*phase+offset)*.020
-                  +math.sin(u*17.0+math.tau*phase*.55+offset)*.008)*envelope
-            if style=="electric":
-                wave=round(wave*5)/5
-            x+=wave*w
-            y+=math.cos(u*7.0-math.tau*phase*.8+offset)*h*.012*envelope
+            envelope=math.sin(math.pi*u)**.72
+            if style=="fire":
+                wave=(math.sin(u*8.5-math.tau*phase+offset)*.030
+                      +math.sin(u*19.0+math.tau*phase*.72+offset)*.013)
+            elif style=="electric":
+                wave=math.sin(u*12.0-math.tau*phase+offset)*.022
+                wave=round(wave*9)/9
+            elif style=="mist":
+                wave=math.sin(u*6.0-math.tau*phase*.7+offset)*.014
+            else:
+                wave=(math.sin(u*7.5-math.tau*phase+offset)*.024
+                      +math.sin(u*15.0+math.tau*phase*.5+offset)*.008)
+            x+=wave*w*envelope
+            y+=math.cos(u*6.5-math.tau*phase*.82+offset)*h*.016*envelope
             points.append((int(x),int(y)))
+        alpha_scale=.66 if style=="mist" else 1.0
         glow=Image.new("RGBA",size,(0,0,0,0))
-        ImageDraw.Draw(glow).line(points,fill=(*color,int(92*strength)),width=10,joint="curve")
-        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(6)))
+        ImageDraw.Draw(glow).line(points,fill=(*color,int(78*strength*alpha_scale)),width=max(5,int(9*weight)))
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(5.5)))
         draw=ImageDraw.Draw(out)
-        # Short tapered segments preserve sharp, flame-like tips.
+        hot=tuple(min(255,c+38) for c in color)
         for k in range(len(points)-1):
             u=k/(len(points)-1)
-            taper=max(.06,math.sin(math.pi*u)**.72)
-            width=max(1,int((1.0+3.1*taper)*strength))
-            alpha=int((52+155*taper)*strength)
+            taper=max(.035,math.sin(math.pi*u)**.62)
+            width=max(1,int((.8+4.0*taper)*weight*strength))
+            alpha=int((70+165*taper)*strength*alpha_scale)
             draw.line((points[k],points[k+1]),fill=(*color,alpha),width=width)
-        hot=tuple(min(255,c+42) for c in color)
-        draw.line(points,fill=(*hot,int(76*strength)),width=1)
+        draw.line(points,fill=(*hot,int(74*strength*alpha_scale)),width=1)
     return out
 
-def portrait_art(character,target=(254,252)):
-    """Character-specific upper-body crop; preserves original art and transparent silhouette."""
+
+def portrait_art(character,target=(254,252),fill=False):
+    """Use per-character upper-body framing and a pose-aware horizontal focus."""
     art=load_art(ROOT/character["art"])
-    ratio=float(character.get("portrait_crop",.62))
-    ratio=max(.42,min(.96,ratio))
+    ratio=float(character.get("portrait_crop",.74))
+    ratio=max(.48,min(.94,ratio))
     l,t,r,b=art.getchannel("A").getbbox()
     crop_bottom=min(b,t+max(1,int((b-t)*ratio)))
-    # Preserve the original pose width; trim only below the authored portrait boundary.
     art=art.crop((l,t,r,crop_bottom))
     tw,th=target
-    scale=min(tw/art.width,th/art.height)
-    return art.resize((max(1,int(art.width*scale)),max(1,int(art.height*scale))),Image.Resampling.LANCZOS)
+    scale=max(tw/art.width,th/art.height) if fill else min(tw/art.width,th/art.height)
+    nw,nh=max(1,int(round(art.width*scale))),max(1,int(round(art.height*scale)))
+    art=art.resize((nw,nh),Image.Resampling.LANCZOS)
+    if fill:
+        focus=max(0.0,min(1.0,float(character.get("portrait_focus_x",.5))))
+        left=int(round(max(0,nw-tw)*focus))
+        top=0
+        if nh<th:
+            top=max(0,(nh-th)//2)
+        return art.crop((left,top,left+tw,top+th))
+    return art
 
 
 def add_popout_card(canvas,character,x,y,phase,index):
-    """Minimal photo-card: aura behind, still upper-body art in front, open top pop-out."""
+    """Transparent aura + still upper-body cutout crossing a genuinely open card frame."""
     card_w,card_h=276,314
     primary=tuple(bytes.fromhex(character["aura"].lstrip("#")))
     secondary=tuple(bytes.fromhex(character.get("aura_secondary","#ffffff").lstrip("#")))
-    # Soft card shadow and dark photo surface; all outside pixels remain transparent.
     shadow=Image.new("RGBA",canvas.size,(0,0,0,0))
     ImageDraw.Draw(shadow).rounded_rectangle((x+7,y+9,x+card_w+7,y+card_h+9),radius=7,fill=(0,0,0,105))
     canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(8)))
     d=ImageDraw.Draw(canvas)
-    d.rounded_rectangle((x,y,x+card_w,y+card_h),radius=6,fill=(7,12,22,238),outline=(220,235,255,225),width=3)
-    # The aura is isolated behind the character and animates independently.
+    # Photo surface has no complete outline: the top edge is physically interrupted.
+    d.rounded_rectangle((x,y,x+card_w,y+card_h),radius=6,fill=(7,12,22,238))
     style=character.get("aura_motion","swirl")
-    aura=aura_ribbons((card_w+48,card_h+10),primary,secondary,phase+index*.23,.88,style)
-    canvas.alpha_composite(aura,(x-24,y-2))
-    # A simple inner photo window and small header; no radar, grid or fake controls.
+    aura=aura_ribbons((card_w+64,card_h+42),primary,secondary,phase+index*.19,.98,style)
+    canvas.alpha_composite(aura,(x-32,y-20))
+    # Under-frame rails; the center top opening is reserved for the pop-out silhouette.
     d=ImageDraw.Draw(canvas)
-    d.rounded_rectangle((x+7,y+7,x+card_w-7,y+card_h-47),radius=3,outline=(105,145,185,120),width=1)
-    d.text((x+12,y+12),character.get("display",character["name"]).upper()[:18],font=FONT_META,fill=(180,207,235,225))
-    d.line((x+12,y+29,x+card_w-12,y+29),fill=(110,150,195,90),width=1)
-    # Pose-aware crop: the image itself does not bob, rotate, breathe or distort.
-    art=portrait_art(character,(270,286))
+    d.line((x+7,y+38,x+7,y+card_h-46),fill=(130,174,220,190),width=2)
+    d.line((x+card_w-7,y+38,x+card_w-7,y+card_h-46),fill=(130,174,220,190),width=2)
+    d.line((x+7,y+card_h-46,x+card_w-7,y+card_h-46),fill=(220,235,255,205),width=2)
+    d.line((x+7,y+38,x+70,y+38),fill=(*primary,235),width=3)
+    d.line((x+card_w-70,y+38,x+card_w-7,y+38),fill=(*primary,235),width=3)
+    d.line((x+12,y+29,x+card_w-12,y+29),fill=(110,150,195,75),width=1)
+    # The portrait is cover-fitted individually; its upper silhouette exits the frame.
+    art=portrait_art(character,(270,286),fill=True)
     ax=x+(card_w-art.width)//2
     ay=y-34
     layer=Image.new("RGBA",canvas.size,(0,0,0,0))
     layer.alpha_composite(art,(ax,ay))
-    # Crop only at the portrait window's lower edge; top silhouette is allowed to break out.
     visible=Image.new("L",canvas.size,0)
-    ImageDraw.Draw(visible).rectangle((x-22,y-52,x+card_w+22,y+card_h-48),fill=255)
+    ImageDraw.Draw(visible).rectangle((x-24,y-58,x+card_w+24,y+card_h-48),fill=255)
     transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
-    # Depth shadow follows the same alpha silhouette and sits behind the foreground cutout.
-    shadow_alpha=layer.getchannel("A").filter(ImageFilter.GaussianBlur(5))
+    shadow_alpha=layer.getchannel("A").filter(ImageFilter.GaussianBlur(6))
     shadow_rgba=Image.new("RGBA",canvas.size,(0,0,0,0))
-    shadow_rgba.paste((0,0,0,120),(0,0,canvas.width,canvas.height))
+    shadow_rgba.paste((0,0,0,132),(0,0,canvas.width,canvas.height))
     shadow_rgba.putalpha(shadow_alpha)
-    canvas.alpha_composite(ImageChops.offset(Image.composite(shadow_rgba,transparent,visible),4,6))
+    canvas.alpha_composite(ImageChops.offset(Image.composite(shadow_rgba,transparent,visible),5,7))
     canvas.alpha_composite(Image.composite(layer,transparent,visible))
-    # Restore only the bottom footer after the portrait; no play button or fake UI.
+    # Footer remains crisp and is never covered by the portrait.
     d=ImageDraw.Draw(canvas)
     d.rectangle((x+2,y+card_h-45,x+card_w-2,y+card_h-2),fill=(5,10,18,250))
     d.text((x+12,y+card_h-31),character.get("display",character["name"]).upper()[:18],font=FONT_NAME,fill=ICE)
     d.text((x+12,y+card_h-13),character.get("code",""),font=FONT_META,fill=SKY)
-    # Selective out-of-bounds card edge: leave a visible break behind the head/shoulders.
-    d.line((x,y+38,x,y+card_h-46),fill=(*primary,225),width=2)
-    d.line((x+card_w,y+38,x+card_w,y+card_h-46),fill=(*primary,225),width=2)
-    d.line((x,y+card_h-46,x+card_w,y+card_h-46),fill=(220,235,255,205),width=2)
+    d.line((x,y+card_h-46,x+card_w,y+card_h-46),fill=(220,235,255,210),width=2)
+
+
+def render_showcase(characters):
 
 def render_showcase(characters):
     frames=[]
@@ -161,7 +174,7 @@ def render_hero(hero):
     frames=[]
     primary=tuple(bytes.fromhex(hero["aura"].lstrip("#")))
     secondary=tuple(bytes.fromhex(hero.get("aura_secondary","#b9eaff").lstrip("#")))
-    art=portrait_art(hero,(490,470))
+    art=portrait_art(hero,(490,470),fill=True)
     for frame in range(FRAMES):
         phase=math.tau*frame/FRAMES
         canvas=Image.new("RGBA",(1200,560),(0,0,0,0))
@@ -179,13 +192,13 @@ def render_hero(hero):
         card_shadow=Image.new("RGBA",canvas.size,(0,0,0,0))
         ImageDraw.Draw(card_shadow).rounded_rectangle((x1+9,y1+12,x2+9,y2+12),radius=8,fill=(0,0,0,125))
         canvas.alpha_composite(card_shadow.filter(ImageFilter.GaussianBlur(10)))
-        d.rounded_rectangle((x1,y1,x2,y2),radius=6,fill=(6,12,22,238),outline=(225,239,255,235),width=4)
+        d.rounded_rectangle((x1,y1,x2,y2),radius=6,fill=(6,12,22,238))
         aura=aura_ribbons((x2-x1+70,y2-y1+58),primary,secondary,phase,.95,hero.get("aura_motion","swirl"))
         canvas.alpha_composite(aura,(x1-35,y1-24))
         # Open top rail creates a real out-of-bounds silhouette break.
         d=ImageDraw.Draw(canvas)
-        d.line((x1,y1,x1+112,y1),fill=CYAN,width=5)
-        d.line((x1+370,y1,x2,y1),fill=CYAN,width=5)
+        d.line((x1,y1,x1+92,y1),fill=CYAN,width=5)
+        d.line((x1+408,y1,x2,y1),fill=CYAN,width=5)
         d.line((x1,y1,x1,y2),fill=(135,190,245,230),width=3)
         d.line((x2,y1,x2,y2),fill=(135,190,245,230),width=3)
         d.line((x1,y2,x2,y2),fill=CYAN,width=3)
