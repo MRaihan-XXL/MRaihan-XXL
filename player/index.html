@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b13">
+  <meta name="description" content="Accessible frame-sequence player for the Legends profile animation system.">
+  <title>Legends Motion Player</title>
+  <link rel="stylesheet" href="./player.css">
+</head>
+<body>
+  <main class="player-shell" aria-labelledby="player-title">
+    <header class="player-header">
+      <div><p class="eyebrow">MRaihan-XXL · MOTION SYSTEM</p><h1 id="player-title">Legends Motion Player</h1></div>
+      <span id="status" class="status" role="status">Loading scene…</span>
+    </header>
+    <section class="stage" aria-label="Animation viewport">
+      <img id="frame" alt="Animated character scene" draggable="false">
+      <div id="empty" class="empty" hidden>
+        <strong>No animation loaded</strong>
+        <span>Add a valid <code>scene.json</code> frame manifest to start playback.</span>
+      </div>
+    </section>
+    <section class="controls" aria-label="Animation controls">
+      <div class="control-row">
+        <button id="play" type="button" disabled aria-label="Play animation">Play</button>
+        <label class="seek-label" for="seek">Timeline <output id="time">0 / 0</output></label>
+        <input id="seek" type="range" min="0" max="0" value="0" step="1" disabled>
+      </div>
+      <div class="control-row secondary">
+        <label class="inline-control"><input id="loop" type="checkbox" checked> Loop</label>
+        <label class="inline-control">Speed
+          <select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+        </label>
+        <span class="hint">Space: play/pause · ←/→: step frame</span>
+      </div>
+    </section>
+    <p class="note" id="motion-note">Reduced-motion preference is respected. The player does not autoplay.</p>
+  </main>
+  <script src="./player.js" defer></script>
+</body>
+</html>
