@@ -35,64 +35,54 @@ def load_art(path: Path) -> Image.Image:
     return im.crop(bbox)
 
 def aura_ribbons(size,primary,secondary,phase,strength=1.0,style="swirl"):
-    """Broly-reference aura: still character, moving irregular flame ribbons, transparent canvas."""
+    """Organic DBL-inspired aura ribbons; the character remains pixel-static."""
     w,h=size
     out=Image.new("RGBA",size,(0,0,0,0))
-    # Each entry is a broken arc around the silhouette, not a complete ring.
-    specs=[
-        (primary,-2.55,-.35,.43,.47,0.0),
-        (secondary,-.25,1.45,.49,.43,1.8),
-        (primary,1.55,3.45,.45,.50,3.2),
-        (secondary,3.35,4.75,.50,.42,4.4),
-        (primary,4.85,6.10,.46,.48,5.3),
+    # Hand-shaped open curves sit outside the silhouette. They never form radar rings.
+    paths=[
+        (primary,(-.02,.80),(.02,.58),(.08,.25),(.34,.08),0.0),
+        (secondary,(1.02,.72),(.96,.52),(.91,.25),(.72,.06),2.1),
+        (primary,(.12,.94),(.28,1.02),(.40,.86),(.52,.82),4.2),
+        (secondary,(.86,.96),(.70,1.02),(.62,.88),(.54,.84),5.1),
     ]
-    if style=="fire":
-        specs=[(c,a,b,rx,ry,o) for c,a,b,rx,ry,o in specs]
-    for idx,(color,start,end,rx,ry,offset) in enumerate(specs):
-        shift=phase*(.62 if idx%2==0 else -.48)+offset
-        pts=[]
-        steps=76
+    if style=="electric":
+        paths[0]=(primary,(-.02,.82),(.10,.56),(.02,.36),(.32,.08),0.0)
+        paths[1]=(secondary,(1.02,.78),(.90,.58),(1.00,.32),(.72,.05),2.1)
+    elif style=="mist":
+        paths=paths[:3]
+    elif style=="fire":
+        paths[0]=(primary,(-.02,.86),(.10,.60),(.02,.30),(.36,.04),0.0)
+        paths[1]=(secondary,(1.02,.82),(.88,.56),(.98,.28),(.70,.04),2.1)
+    for idx,(color,p0,p1,p2,p3,offset) in enumerate(paths):
+        points=[]
+        steps=88
         for k in range(steps):
-            u=k/(steps-1)
-            angle=start+(end-start)*u+shift*.10
-            ripple=(.018*math.sin(phase*1.3+u*8+offset)
-                    +.010*math.sin(phase*2.1+u*17+idx))
-            radius=1+ripple
-            x=w*(.5+math.cos(angle)*rx*radius)
-            y=h*(.5+math.sin(angle)*ry*radius)
-            # A slow traveling wave makes the ribbon itself flow rather than pulse in place.
-            x+=math.sin(u*math.pi*2-phase*1.25+offset)*w*.012
-            y+=math.cos(u*math.pi*2-phase*1.05+offset)*h*.010
-            pts.append((int(x),int(y)))
+            u=k/(steps-1); v=1-u
+            x=(v**3*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u**3*p3[0])*w
+            y=(v**3*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u**3*p3[1])*h
+            # Traveling displacement makes the ribbon flow like flame, not a rotating ring.
+            envelope=math.sin(math.pi*u)**.7
+            wave=(math.sin(u*9.0-math.tau*phase+offset)*.020
+                  +math.sin(u*17.0+math.tau*phase*.55+offset)*.008)*envelope
+            if style=="electric":
+                wave=round(wave*5)/5
+            x+=wave*w
+            y+=math.cos(u*7.0-math.tau*phase*.8+offset)*h*.012*envelope
+            points.append((int(x),int(y)))
         glow=Image.new("RGBA",size,(0,0,0,0))
-        gd=ImageDraw.Draw(glow)
-        gd.line(pts,fill=(*color,int(115*strength)),width=12,joint="curve")
-        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(7)))
-        d=ImageDraw.Draw(out)
-        for k in range(len(pts)-1):
-            u=k/(len(pts)-1)
-            taper=max(.08,math.sin(math.pi*u)**.65)
-            width=max(1,int((1.2+4.2*taper)*strength))
-            alpha=int((80+150*taper)*strength)
-            d.line((pts[k],pts[k+1]),fill=(*color,alpha),width=width)
-        # One bright inner filament keeps the energy crisp at small GitHub display sizes.
-        hot=tuple(min(255,c+48) for c in color)
-        d.line(pts,fill=(*hot,int(90*strength)),width=1)
-    # Detached flame tips are attached to the flow direction, not random debris.
-    for i in range(6):
-        angle=(i*math.tau/6)+phase*(.35 if i%2==0 else -.28)
-        cx=w*.5+math.cos(angle)*w*.43
-        cy=h*.5+math.sin(angle)*h*.43
-        tangent=(-math.sin(angle),math.cos(angle))
-        length=h*(.045+.018*(.5+.5*math.sin(phase*1.4+i)))
-        p0=(int(cx-tangent[0]*length*.45),int(cy-tangent[1]*length*.45))
-        p1=(int(cx+tangent[0]*length*.15),int(cy+tangent[1]*length*.15))
-        p2=(int(cx+tangent[0]*length*.65+math.cos(angle)*7),
-            int(cy+tangent[1]*length*.65+math.sin(angle)*7))
-        d=ImageDraw.Draw(out)
-        d.line((p0,p1,p2),fill=(*secondary,190),width=3)
+        ImageDraw.Draw(glow).line(points,fill=(*color,int(92*strength)),width=10,joint="curve")
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(6)))
+        draw=ImageDraw.Draw(out)
+        # Short tapered segments preserve sharp, flame-like tips.
+        for k in range(len(points)-1):
+            u=k/(len(points)-1)
+            taper=max(.06,math.sin(math.pi*u)**.72)
+            width=max(1,int((1.0+3.1*taper)*strength))
+            alpha=int((52+155*taper)*strength)
+            draw.line((points[k],points[k+1]),fill=(*color,alpha),width=width)
+        hot=tuple(min(255,c+42) for c in color)
+        draw.line(points,fill=(*hot,int(76*strength)),width=1)
     return out
-
 
 def portrait_art(character,target=(254,252)):
     """Character-specific upper-body crop; preserves original art and transparent silhouette."""
@@ -121,22 +111,22 @@ def add_popout_card(canvas,character,x,y,phase,index):
     d.rounded_rectangle((x,y,x+card_w,y+card_h),radius=6,fill=(7,12,22,238),outline=(220,235,255,225),width=3)
     # The aura is isolated behind the character and animates independently.
     style=character.get("aura_motion","swirl")
-    aura=aura_ribbons((card_w+34,card_h-48),primary,secondary,phase+index*.31,.92,style)
-    canvas.alpha_composite(aura,(x-17,y+8))
+    aura=aura_ribbons((card_w+48,card_h+10),primary,secondary,phase+index*.23,.88,style)
+    canvas.alpha_composite(aura,(x-24,y-2))
     # A simple inner photo window and small header; no radar, grid or fake controls.
     d=ImageDraw.Draw(canvas)
     d.rounded_rectangle((x+7,y+7,x+card_w-7,y+card_h-47),radius=3,outline=(105,145,185,120),width=1)
     d.text((x+12,y+12),character.get("display",character["name"]).upper()[:18],font=FONT_META,fill=(180,207,235,225))
     d.line((x+12,y+29,x+card_w-12,y+29),fill=(110,150,195,90),width=1)
     # Pose-aware crop: the image itself does not bob, rotate, breathe or distort.
-    art=portrait_art(character,(254,245))
+    art=portrait_art(character,(270,286))
     ax=x+(card_w-art.width)//2
-    ay=y-18
+    ay=y-34
     layer=Image.new("RGBA",canvas.size,(0,0,0,0))
     layer.alpha_composite(art,(ax,ay))
     # Crop only at the portrait window's lower edge; top silhouette is allowed to break out.
     visible=Image.new("L",canvas.size,0)
-    ImageDraw.Draw(visible).rectangle((x-16,y-28,x+card_w+16,y+card_h-48),fill=255)
+    ImageDraw.Draw(visible).rectangle((x-22,y-52,x+card_w+22,y+card_h-48),fill=255)
     transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
     # Depth shadow follows the same alpha silhouette and sits behind the foreground cutout.
     shadow_alpha=layer.getchannel("A").filter(ImageFilter.GaussianBlur(5))
@@ -171,7 +161,7 @@ def render_hero(hero):
     frames=[]
     primary=tuple(bytes.fromhex(hero["aura"].lstrip("#")))
     secondary=tuple(bytes.fromhex(hero.get("aura_secondary","#b9eaff").lstrip("#")))
-    art=portrait_art(hero,(470,438))
+    art=portrait_art(hero,(490,470))
     for frame in range(FRAMES):
         phase=math.tau*frame/FRAMES
         canvas=Image.new("RGBA",(1200,560),(0,0,0,0))
@@ -190,8 +180,8 @@ def render_hero(hero):
         ImageDraw.Draw(card_shadow).rounded_rectangle((x1+9,y1+12,x2+9,y2+12),radius=8,fill=(0,0,0,125))
         canvas.alpha_composite(card_shadow.filter(ImageFilter.GaussianBlur(10)))
         d.rounded_rectangle((x1,y1,x2,y2),radius=6,fill=(6,12,22,238),outline=(225,239,255,235),width=4)
-        aura=aura_ribbons((x2-x1+54,y2-y1+42),primary,secondary,phase,1.0,hero.get("aura_motion","swirl"))
-        canvas.alpha_composite(aura,(x1-27,y1-16))
+        aura=aura_ribbons((x2-x1+70,y2-y1+58),primary,secondary,phase,.95,hero.get("aura_motion","swirl"))
+        canvas.alpha_composite(aura,(x1-35,y1-24))
         # Open top rail creates a real out-of-bounds silhouette break.
         d=ImageDraw.Draw(canvas)
         d.line((x1,y1,x1+112,y1),fill=CYAN,width=5)
@@ -201,11 +191,11 @@ def render_hero(hero):
         d.line((x1,y2,x2,y2),fill=CYAN,width=3)
         # Character artwork remains pixel-static; only aura ribbons animate.
         ax=x1+(x2-x1-art.width)//2
-        ay=y1-32
+        ay=y1-52
         layer=Image.new("RGBA",canvas.size,(0,0,0,0))
         layer.alpha_composite(art,(ax,ay))
         clip=Image.new("L",canvas.size,0)
-        ImageDraw.Draw(clip).rectangle((x1-20,y1-38,x2+20,y2-3),fill=255)
+        ImageDraw.Draw(clip).rectangle((x1-26,y1-62,x2+26,y2-3),fill=255)
         transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
         sh=layer.getchannel("A").filter(ImageFilter.GaussianBlur(7))
         shadow=Image.new("RGBA",canvas.size,(0,0,0,0))

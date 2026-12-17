@@ -8,7 +8,7 @@
     "ULTRA": 4,
     "LEGEND": 4
   },
-  "provenance_note": "ULTRA cutouts come from original transparent _Character.png files in card_arts View Assets. LEGEND cutouts come from original transparent *_Chara_*.webp sprite layers in animatedarts/<id>/img/ scene assets, because the LEGEND card-art folders expose no transparent _Character.png. Transformations applied only: alpha bounding-box crop, proportional fit to 320x400, WebP q84. Original pixels preserved; source assets retained outside the repo cache. Super Saiyan Goku DBL85-01U uses its matching character artwork reference; the CI fetcher isolates the figure from the card-art image and fails if the cutout quality checks do not pass.",
+  "provenance_note": "ULTRA cutouts come from original transparent _Character.png files in card_arts View Assets. LEGEND cutouts come from original transparent *_Chara_*.webp sprite layers in animatedarts/<id>/img/ scene assets, because the LEGEND card-art folders expose no transparent _Character.png. Transformations applied only: alpha bounding-box crop, proportional fit to 320x400, WebP q84. Original pixels preserved; source assets retained outside the repo cache. Super Saiyan Goku DBL85-01U uses its matching character artwork reference; the CI fetcher isolates the figure from the card-art image and fails if the cutout quality checks do not pass. Portrait framing is character-specific; it must not use one shared crop ratio across different poses.",
   "characters": [
     {
       "id": 554,
@@ -114,7 +114,7 @@
       "asset_source": "animatedarts/730/img/0730_BrolyB_730_Chara_02.webp (transparent sprite layer, alpha 0-255)",
       "animation": "layers: assets/animatedarts/730/base/scene.json (48 sprite layers, 9 clips)",
       "aura_secondary": "#c084fc",
-      "portrait_crop": 0.82,
+      "portrait_crop": 0.6,
       "aura_motion": "fire"
     },
     {
