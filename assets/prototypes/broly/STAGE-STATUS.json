@@ -60,7 +60,7 @@
     "Complete anatomical masks, pivots and rest-pose reconstruction after source approval",
     "Review draft PR and only merge after final visual acceptance"
   ],
-  "last_change": "Synchronized the feature branch with latest main telemetry using a two-parent merge commit; draft PR #13 is open and mergeable but intentionally unmerged.",
+  "last_change": "Main branch synchronized; draft PR #13 is mergeable and remains unmerged. The scheduled live-profile workflow and profile artwork validation both passed after the branch-race fix.",
   "last_verified_commit": "5204f590f2a059754595cc53a6df9d5b41ce78c1",
   "pipeline_fix": {
     "status": "verified by GitHub Actions",
@@ -290,7 +290,7 @@
       "roster GIF is referenced in README"
     ],
     "output": "generated/profile-qa/profile-asset-validation.json",
-    "workflow_run": 50077254233,
+    "workflow_run": 50078395734,
     "artifact_id": 17127013092,
     "report": "assets/prototypes/roster/preview/profile-asset-validation.json",
     "readme_local_images_checked": 9,
@@ -307,15 +307,29 @@
     "roster_counts": {
       "ULTRA": 4,
       "LEGEND": 4
-    }
+    },
+    "validator_run_number": 130,
+    "conclusion": "success"
   },
   "latest_workflow": {
-    "run": 50077254233,
-    "run_number": 23,
-    "conclusion": "success",
-    "artifact_id": 17127013092,
-    "artifact_name": "broly-segmentation-review-23",
-    "expires": "2027-01-16"
+    "broly_review": {
+      "run": 50077254233,
+      "run_number": 23,
+      "conclusion": "success",
+      "artifact_id": 17127013092,
+      "artifact_name": "broly-segmentation-review-23",
+      "expires": "2027-01-16"
+    },
+    "live_profile": {
+      "run": 50078395579,
+      "run_number": 276,
+      "conclusion": "success"
+    },
+    "profile_artwork_validation": {
+      "run": 50078395734,
+      "run_number": 130,
+      "conclusion": "success"
+    }
   },
   "latest_branch_head": "778a5ac12d473caa823ddf4b10acf5db70f40330",
   "integration": {
@@ -353,19 +367,28 @@
     "status": "complete",
     "main_commit": "80ca6df70d286f96bb8bcc9f76f09b0ec45b1634",
     "merge_commit": "45bfb6fa839ce96edf3ece5a7c09447ec72b562b",
+    "latest_branch_head": "7ae7fde5b13a3c374fa171a778efb969680c55a3",
     "pull_request": 13,
     "pull_request_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/pull/13",
     "draft": true,
-    "merged": false
+    "mergeable": true,
+    "merged": false,
+    "behind_main": 0
   },
   "workflow_race_fix": {
-    "status": "patch prepared; awaiting scheduled workflow verification",
+    "status": "fix committed; subsequent scheduled Live profile run #276 succeeded",
     "workflow": ".github/workflows/live-profile.yml",
     "failed_run": 50077899981,
     "root_cause": "The branch advanced after the workflow's initial sync and before its final push.",
     "impact": "Generated visual assets passed validation but the final bot push was rejected as non-fast-forward.",
     "primary_solution": "On push rejection, fetch the latest branch, rebase the generated-artwork commit, and retry once.",
     "fallback": "If rebase conflicts or the retry loses another race, exit safely; the next scheduled run regenerates from the latest branch.",
-    "validation": "A subsequent feature-branch Live profile cards run should finish with success and push any generated updates."
+    "validation": "A subsequent feature-branch Live profile cards run should finish with success and push any generated updates.",
+    "fix_commit": "7ae7fde5b13a3c374fa171a778efb969680c55a3",
+    "verification_run": 50078395579,
+    "verification_conclusion": "success",
+    "note": "The scheduled run produced no generated-file changes, so the retry-on-push-conflict branch was not exercised; the safe rebase-and-retry code is now present for future concurrent updates.",
+    "previous_failed_run": 50077899981,
+    "previous_failure": "non-fast-forward push after branch advanced during generation"
   }
 }
