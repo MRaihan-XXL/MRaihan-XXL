@@ -1,10 +1,20 @@
-<p align="center">
-  <img src="assets/cover-editorial.svg" alt="Rey — SSB Vegito breaking the frame with layered blue energy and live GitHub status" width="100%" />
-</p>
+<table width="100%">
+  <tr>
+    <td width="54%" valign="middle">
+      <h1>REY</h1>
+      <p><strong>SUPER SAIYAN GOD SS VEGITO</strong><br /><strong>ULTRA</strong> · DBL61-01U</p>
+      <p>MAIN IDENTITY · SSB</p>
+      <p><sub>Original character artwork is kept as one complete image so the full pose, blue aura, light bursts and background remain intact. No character cutout, artificial crop or replacement aura.</sub></p>
+    </td>
+    <td width="46%" align="center" valign="middle">
+      <a href="https://en.dragon-ball-official.com/news/01_1996.html">
+        <img src="https://en.dragon-ball-official.com/dragonball/jp/news/2023/07/SSGSSVegetto_554_UL.jpg?_=1774783620" alt="Official Super Saiyan God SS Vegito DBL61-01U artwork with the original blue energy background" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
 
-<p align="center"><sub><strong>MAIN IDENTITY</strong> · SUPER SAIYAN GOD SS VEGITO · <strong>ULTRA</strong> · DBL61-01U · artwork: Dragon Ball Legends / dblegends.net</sub></p>
-
-<p align="center"><sub>The hero SVG carries its own looping aura, energy arcs, lightning and subtle character motion — no separate media block, no player, no JavaScript. <a href="assets/cover-editorial-static.svg">Static no-motion version</a> for reduced-motion readers; the animated composition is also complete with motion disabled.</sub></p>
+<p align="center"><sub>Artwork source: <a href="https://en.dragon-ball-official.com/news/01_1996.html">DRAGON BALL OFFICIAL SITE — ULTRA Super Saiyan God SS Vegito</a>. The animated cutout composition is being treated as a separate prototype until its source artwork and full-scene layers can be validated.</sub></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
