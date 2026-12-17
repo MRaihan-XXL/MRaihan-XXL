@@ -39,22 +39,26 @@
     {
       "path": "assets/dev-status.svg",
       "size_bytes": 4040,
-      "status": "PASS"
+      "status": "PASS",
+      "format": "SVG"
     },
     {
       "path": "assets/live-repos.svg",
       "size_bytes": 8025,
-      "status": "PASS"
+      "status": "PASS",
+      "format": "SVG"
     },
     {
       "path": "assets/intel-insights.svg",
       "size_bytes": 7217,
-      "status": "PASS"
+      "status": "PASS",
+      "format": "SVG"
     },
     {
       "path": "assets/dev-journey.svg",
       "size_bytes": 5500,
-      "status": "PASS"
+      "status": "PASS",
+      "format": "SVG"
     },
     {
       "path": "assets/intel-dashboard-animated.gif",
@@ -70,6 +74,8 @@
   ],
   "missing_paths": [],
   "oversized_paths": [],
+  "escaped_paths": [],
+  "unreadable_paths": [],
   "roster_counts": {
     "ULTRA": 4,
     "LEGEND": 4
