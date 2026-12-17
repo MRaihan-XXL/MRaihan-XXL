@@ -16,7 +16,7 @@
     },
     {
       "path": "assets/prototypes/roster/preview/roster-showcase.gif",
-      "size_bytes": 4949761,
+      "size_bytes": 4426118,
       "status": "PASS",
       "dimensions": [
         1280,
@@ -27,7 +27,7 @@
     },
     {
       "path": "assets/prototypes/broly/preview/broly-web-showcase.gif",
-      "size_bytes": 3062346,
+      "size_bytes": 2885886,
       "status": "PASS",
       "dimensions": [
         960,
