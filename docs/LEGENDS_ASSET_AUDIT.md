@@ -142,3 +142,17 @@ The audit has been converted into repository-backed controls:
 **Validation performed:** all four files were committed and fetched back from the feature branch with matching Git blob SHAs. The workflow run for this commit has not yet been returned by GitHub Actions at the time of this update; do not claim CI passed.
 
 **Stage 1 status:** renderer/metadata/rig/validator audit documented; provenance manifest and gate implemented. Still partial because binary GIF frame analysis, rights evidence/asset replacement, source animation availability, and visual reference breakdown remain outstanding. No production art was changed and `main` remains untouched.
+
+
+## Stage 2 progress update — 2026-12-18
+
+Stage 2 visual direction and Stage 3–4 technical architecture have now been written and committed:
+- `docs/LEGENDS_VISUAL_SPEC.md`: half-body hero composition, layered 3D pop-out stack, character/aura motion hierarchy, aura direction, larger responsive showcase, visual QA and Vegito prototype acceptance criteria.
+- `docs/LEGENDS_ANIMATION_PLAYER_ARCHITECTURE.md`: scene JSON contract, renderer responsibilities, browser player controls, test gates and the authorized-art blocker.
+
+**Stage 2:** specification drafted and saved; visual reference review against the actual supplied Broly pixels and a rendered moodboard remains outstanding. Therefore Stage 2 is not yet fully complete.
+**Stage 3:** not started; waiting on a rights-cleared/user-provided hero art pack before rendering the actual Vegito prototype.
+**Stage 4:** architecture specified; implementation not started.
+**Stages 5–7:** not started.
+
+No production character art, README embeds or main-branch code has been changed. Do not treat a design document as a finished visual prototype.
