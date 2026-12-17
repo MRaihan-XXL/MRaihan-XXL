@@ -2,7 +2,7 @@
 """Render an eight-card ULTRA/LEGEND supporting roster as an editorial motion board."""
 import hashlib, json, math
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 ROOT=Path(__file__).resolve().parents[2]
 DATA=ROOT/"data/characters.json"
 OUT=ROOT/"generated/roster-showcase"
@@ -43,7 +43,9 @@ def render():
  roster=load_roster(); OUT.mkdir(parents=True,exist_ok=True)
  fitted=[]
  for c in roster:
-  thumb=ImageOps.contain(c["art"],(226,180),method=Image.Resampling.LANCZOS)
+  alpha_bbox=c["art"].getchannel("A").getbbox()
+  trimmed=c["art"].crop(alpha_bbox) if alpha_bbox else c["art"]
+  thumb=ImageOps.contain(trimmed,(236,198),method=Image.Resampling.LANCZOS)
   fitted.append((c,thumb))
  frames=[]
  for fi in range(FRAMES):
@@ -63,9 +65,20 @@ def render():
    cx=x+CARD_W//2; cy=y+132
    gd.ellipse((cx-80*pulse,cy-78*pulse,cx+80*pulse,cy+78*pulse),fill=(*c["aura"],40),outline=(*c["aura_secondary"],95),width=3)
    canvas.alpha_composite(glow.filter(ImageFilter.GaussianBlur(22)))
-   # Render source cutout at or below its native resolution.
-   tw,th=thumb.size; tx=x+(CARD_W-tw)//2; ty=y+30+(180-th)//2
+   # Render trimmed transparent cutout at or below native source scale.
+   tw,th=thumb.size; tx=x+(CARD_W-tw)//2; ty=y+14+(200-th)//2
    canvas.alpha_composite(thumb,(tx,ty))
+   # Foreground frame is redrawn over the character, then the upper 56% of
+   # the real alpha silhouette is restored above it for a controlled pop-out.
+   edge=Image.new("RGBA",(W,H),(0,0,0,0)); ed=ImageDraw.Draw(edge)
+   ed.rounded_rectangle((x+8,y+28,x+CARD_W-8,y+CARD_H-8),radius=17,outline=(220,238,248,220),width=2)
+   ed.line((x+18,y+29,x+CARD_W-18,y+29),fill=(*accent,225),width=3)
+   canvas.alpha_composite(edge)
+   alpha=thumb.getchannel("A")
+   upper_region=Image.new("L",thumb.size,0); ImageDraw.Draw(upper_region).rectangle((0,0,tw,int(th*.56)),fill=255)
+   upper_mask=ImageChops.multiply(alpha,upper_region)
+   upper=Image.new("RGBA",thumb.size,(0,0,0,0)); upper.paste(thumb,(0,0),upper_mask)
+   canvas.alpha_composite(upper,(tx,ty))
    d=ImageDraw.Draw(canvas)
    tag=c["rarity"]
    tag_color=(*accent,245)
