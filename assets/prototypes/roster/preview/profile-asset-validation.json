@@ -26,15 +26,15 @@
       "frames": 20
     },
     {
-      "path": "assets/prototypes/broly/preview/broly-popout-concept.gif",
-      "size_bytes": 2812061,
+      "path": "assets/prototypes/broly/preview/broly-web-showcase.gif",
+      "size_bytes": 2754686,
       "status": "PASS",
       "dimensions": [
         960,
         720
       ],
       "format": "GIF",
-      "frames": 20
+      "frames": 24
     },
     {
       "path": "assets/dev-status.svg",

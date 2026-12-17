@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "WEB_SHOWCASE_CONCEPT_READY_FOR_VISUAL_QA",
+  "character": "Broly: Fury",
+  "character_id": 730,
+  "dbl_id": "DBL95-02L",
+  "source": "assets/characters/cut_730.webp",
+  "source_dimensions": [
+    320,
+    400
+  ],
+  "source_sha256": "50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0",
+  "source_scale": 1.0,
+  "render_dimensions": [
+    960,
+    720
+  ],
+  "frame_count": 24,
+  "frame_duration_ms": 100,
+  "loop": true,
+  "web_display_gate": "PASS",
+  "large_hero_master_gate": "BLOCKED",
+  "body_motion": "none; 1px whole-cutout idle drift",
+  "effects": [
+    "green/purple aura",
+    "perimeter lightning",
+    "particles",
+    "layered frame occlusion"
+  ],
+  "popout_mask": "upper-silhouette display cue, not anatomical segmentation",
+  "official_game_animation_claim": false,
+  "limitations": [
+    "320x400 source is not suitable for a large hero or print master",
+    "no hidden anatomy or independent body rig was fabricated",
+    "original reference-guided motion, not official game animation"
+  ],
+  "outputs": [
+    "generated/broly-web-showcase/broly-web-showcase.gif",
+    "generated/broly-web-showcase/broly-web-showcase-poster.png"
+  ]
+}
