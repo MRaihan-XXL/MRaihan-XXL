@@ -92,7 +92,7 @@ for i, c in enumerate(supports):
     # The asymmetric ribbons are deliberately different from the character cutout.
     parts += [
         f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="2" fill="{PANEL}" stroke="{BLUE}" stroke-opacity=".58" stroke-width="1.4"/>',
-        f'<ellipse cx="{cx}" cy="{y+135}" rx="124" ry="142" fill="url(#field)"/>',
+        f'<rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{CELL_H-64}" fill="url(#field)" opacity=".78"/>',
         f'<g class="aura-field" style="animation-delay:-{delay}s">',
         f'<path d="{aura_paths[0]}" fill="none" stroke="{aura}" stroke-width="22" stroke-linecap="round" stroke-opacity=".22" filter="url(#auraBlur)"/>',
         f'<path d="{aura_paths[0]}" fill="none" stroke="{aura}" stroke-width="5" stroke-linecap="round" stroke-opacity=".86"/>',
