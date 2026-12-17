@@ -85,7 +85,23 @@ def draw_energy(profile: str, bounds: tuple[int, int, int, int], seed: int,
                     points.append((base_x + side * jitter, y))
                 color = primary if index % 3 else secondary
                 width = rng.choice((2, 3, 4, 5)) if profile != "electric" else rng.choice((2, 3, 3))
-                draw.line(points, fill=color + (rng.randint(100, 205),), width=width, joint="curve")
+                draw.line(points, fill=color + (rng.randint(150, 235),), width=width, joint="curve")
+                if profile == "electric":
+                    draw.line(points, fill=secondary + (230,), width=1, joint="curve")
+
+        if profile in ("eruption", "flame"):
+            for side in (-1, 1):
+                for index in range(8):
+                    y = y0 + height * (0.16 + index / 9 * 0.72)
+                    base_x = x0 - 5 if side < 0 else x1 + 5
+                    tip_x = base_x + side * rng.uniform(18, 43)
+                    tip_y = y - rng.uniform(12, 31)
+                    width = rng.uniform(5, 12)
+                    points = [(base_x, y + 12), (tip_x, tip_y),
+                              (base_x + side * width, y - 8)]
+                    draw.polygon(points, fill=primary + (rng.randint(65, 125),))
+                    draw.line([(base_x, y + 8), (tip_x, tip_y)],
+                              fill=secondary + (rng.randint(150, 225),), width=2)
 
         # Flame tips rise above the character silhouette; electric profiles use short forks.
         for index in range(13):
@@ -94,12 +110,12 @@ def draw_energy(profile: str, bounds: tuple[int, int, int, int], seed: int,
             if profile == "electric":
                 points = [(x, y0 + 10), (x + rng.uniform(-12, 12), top + 15),
                           (x + rng.uniform(-20, 20), top), (x + rng.uniform(-12, 12), top - 7)]
-                draw.line(points, fill=secondary + (rng.randint(110, 210),), width=2)
+                draw.line(points, fill=secondary + (rng.randint(150, 230),), width=2)
             else:
                 width = rng.uniform(5, 13)
                 draw.polygon([(x - width, y0 + 12), (x, top),
                               (x + width * 0.55, y0 + rng.uniform(15, 40))],
-                             fill=primary + (rng.randint(35, 100),))
+                             fill=primary + (rng.randint(85, 155),))
 
     elif profile == "flow":
         for side in (-1, 1):
@@ -113,7 +129,7 @@ def draw_energy(profile: str, bounds: tuple[int, int, int, int], seed: int,
                     x += side * (12 + 23 * t) + math.sin(t * 8 + phase) * 10
                     points.append((x, y))
                 draw.line(points, fill=(secondary if index % 3 == 0 else primary) +
-                          (rng.randint(65, 145),), width=rng.choice((2, 3, 4)), joint="curve")
+                          (rng.randint(110, 190),), width=rng.choice((2, 3, 4)), joint="curve")
 
     elif profile == "impact":
         for index in range(24):
@@ -125,7 +141,7 @@ def draw_energy(profile: str, bounds: tuple[int, int, int, int], seed: int,
                   cy + math.sin(angle) * ry * inner)
             p2 = ((x0 + x1) / 2 + math.cos(angle) * rx * outer,
                   cy + math.sin(angle) * ry * outer)
-            draw.line([p1, p2], fill=primary + (rng.randint(45, 130),),
+            draw.line([p1, p2], fill=primary + (rng.randint(90, 175),),
                       width=rng.choice((1, 2, 3)))
 
     # Sparse sparks sit outside the body; no decorative oval ring around the card.
@@ -147,16 +163,17 @@ def build_aura(character_id: int, art_path: Path, output: Path) -> None:
         raise SystemExit(f"Character {character_id} has an empty alpha mask")
 
     # The aura is generated from this character's own silhouette, not another unit's aura art.
-    near = alpha.filter(ImageFilter.MaxFilter(35))
-    far = alpha.filter(ImageFilter.MaxFilter(81))
+    near = alpha.filter(ImageFilter.MaxFilter(21))
+    far = alpha.filter(ImageFilter.MaxFilter(91))
     near_ring = ImageChops.subtract(near, alpha)
     far_ring = ImageChops.subtract(far, near)
-    glow_near = near_ring.filter(ImageFilter.GaussianBlur(8))
-    glow_far = far_ring.filter(ImageFilter.GaussianBlur(17))
+    glow_near = near_ring.filter(ImageFilter.GaussianBlur(4))
+    glow_far = far_ring.filter(ImageFilter.GaussianBlur(8))
 
     aura = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
-    aura.alpha_composite(rgba_layer(primary, glow_far, 0.52))
-    aura.alpha_composite(rgba_layer(secondary, glow_near, 0.76))
+    # A restrained silhouette rim is only the energy core; flame tongues and arcs do the rest.
+    aura.alpha_composite(rgba_layer(primary, glow_far, 0.13))
+    aura.alpha_composite(rgba_layer(secondary, glow_near, 0.34))
 
     bounds = alpha.getbbox()
     energy = draw_energy(profile, bounds, seed, primary, secondary)
@@ -168,7 +185,7 @@ def build_aura(character_id: int, art_path: Path, output: Path) -> None:
     aura.alpha_composite(energy)
 
     # Preserve a crisp empty interior: the character itself is rendered above this plate.
-    aura.putalpha(ImageChops.multiply(aura.getchannel("A"), envelope.filter(ImageFilter.GaussianBlur(1.2))))
+    aura.putalpha(ImageChops.multiply(aura.getchannel("A"), envelope.filter(ImageFilter.GaussianBlur(0.6))))
     output.parent.mkdir(parents=True, exist_ok=True)
     aura.save(output, "WEBP", quality=94, method=6, exact=True)
 
