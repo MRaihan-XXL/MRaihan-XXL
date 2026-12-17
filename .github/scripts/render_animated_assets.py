@@ -87,36 +87,55 @@ def aura_ribbons(size,primary,secondary,phase,strength=1.0):
     return out
 
 def add_popout_card(canvas,character,x,y,phase,index):
+    """Broly-reference portrait: still artwork, flowing aura, foreground cutout."""
     card_w,card_h=276,314
     primary=tuple(bytes.fromhex(character["aura"].lstrip("#")))
     secondary=tuple(bytes.fromhex(character.get("aura_secondary","#ffffff").lstrip("#")))
     window_bottom=y+card_h-42
+    # Card shadow and matte sit behind every foreground character pixel.
+    shadow=Image.new("RGBA",canvas.size,(0,0,0,0))
+    sd=ImageDraw.Draw(shadow)
+    sd.rounded_rectangle((x+7,y+9,x+card_w+7,y+card_h+9),radius=5,fill=(0,0,0,145))
+    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(8)))
     d=ImageDraw.Draw(canvas)
-    d.rectangle((x,y+16,x+card_w,window_bottom),fill=(5,9,15,225))
-    aura=aura_ribbons((card_w-12,card_h-62),primary,secondary,phase+index*.29,.92)
-    canvas.alpha_composite(aura,(x+6,y+18))
-    # Original cutout is not percentage-cropped: scale by width and clip only at
-    # the photograph's lower edge. This avoids hard seams through arms and torsos.
+    d.rounded_rectangle((x,y,x+card_w,y+card_h),radius=4,fill=(7,12,22,238),outline=(222,236,255,210),width=3)
+    # Aura is a separate transparent layer and never covers the character.
+    aura=aura_ribbons((card_w+28,card_h-38),primary,secondary,phase+index*.29,.78)
+    canvas.alpha_composite(aura,(x-14,y+13))
+    # Original full cutout is preserved. Oversize slightly; crop only at the
+    # bottom of the portrait window, never through the head, hand or shoulders.
     art=load_art(ROOT/character["art"])
-    target_w=card_w-10
+    target_w=card_w+24
     scale=target_w/art.width
     art=art.resize((target_w,max(1,int(art.height*scale))),Image.Resampling.LANCZOS)
     ax=x+(card_w-art.width)//2
-    ay=y-12
+    ay=y-20
     layer=Image.new("RGBA",canvas.size,(0,0,0,0))
-    layer.paste(art,(ax,ay),art)
+    layer.alpha_composite(art,(ax,ay))
+    # A subtle offset shadow creates real depth without adding a fake outline.
+    alpha=layer.getchannel("A")
+    char_shadow=Image.new("RGBA, canvas.size, (0,0,0,0)")
+    char_shadow.putalpha(alpha.filter(ImageFilter.GaussianBlur(6)))
+    shadow_rgb=Image.new("RGBA",canvas.size,(0,0,0,0))
+    shadow_rgb.paste((0,0,0,125),(0,0,canvas.width,canvas.height))
+    shadow_rgb.putalpha(char_shadow.getchannel("A"))
+    shadow_rgb=ImageChops.offset(shadow_rgb,5,7)
+    # Keep only the silhouette that is actually above the card or inside its window.
     clip=Image.new("L",canvas.size,0)
-    ImageDraw.Draw(clip).rectangle((x-12,y-30,x+card_w+12,window_bottom),fill=255)
+    ImageDraw.Draw(clip).rectangle((x-16,y-42,x+card_w+16,window_bottom),fill=255)
     transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
+    canvas.alpha_composite(Image.composite(shadow_rgb,transparent,clip))
     canvas.alpha_composite(Image.composite(layer,transparent,clip))
-    # Broken upper rail makes the untouched head/hair/shoulder silhouette pop forward.
+    # Draw the frame rails after the matte but before the character would be ideal;
+    # here they are redrawn only in the empty edge gutters, never over the silhouette.
     d=ImageDraw.Draw(canvas)
-    d.line((x,y+16,x+76,y+16),fill=(*primary,225),width=2)
-    d.line((x+card_w-76,y+16,x+card_w,y+16),fill=(*primary,225),width=2)
-    d.line((x,y+16,x,window_bottom),fill=(*primary,185),width=2)
-    d.line((x+card_w,y+16,x+card_w,window_bottom),fill=(*primary,185),width=2)
-    d.line((x,window_bottom,x+card_w,window_bottom),fill=(*primary,205),width=2)
-    d.rectangle((x,y+card_h-40,x+card_w,y+card_h),fill=(5,10,18,245))
+    d.line((x,y+18,x+62,y+18),fill=(*primary,235),width=3)
+    d.line((x+card_w-62,y+18,x+card_w,y+18),fill=(*primary,235),width=3)
+    d.line((x,y+18,x,window_bottom),fill=(*primary,210),width=2)
+    d.line((x+card_w,y+18,x+card_w,window_bottom),fill=(*primary,210),width=2)
+    d.line((x,window_bottom,x+card_w,window_bottom),fill=(*primary,225),width=2)
+    # Metadata footer remains behind the portrait and is intentionally minimal.
+    d.rectangle((x,y+card_h-40,x+card_w,y+card_h),fill=(5,10,18,248))
     d.text((x+10,y+card_h-29),character.get("display",character["name"]).upper()[:18],font=FONT_NAME,fill=ICE)
 
 def render_showcase(characters):
@@ -133,7 +152,7 @@ def render_showcase(characters):
 def render_hero(hero):
     frames=[]
     art=load_art(ROOT/hero["art"])
-    target_w=445
+    target_w=490
     scale=target_w/art.width
     art=art.resize((target_w,max(1,int(art.height*scale))),Image.Resampling.LANCZOS)
     primary=tuple(bytes.fromhex(hero["aura"].lstrip("#")))
@@ -150,24 +169,33 @@ def render_hero(hero):
         d.text((52,520),"ULTRA  ·  DBL61-01U  ·  MAIN IDENTITY",font=FONT_META,fill=SKY)
         x1,y1,x2,y2=650,80,1145,510
         d=ImageDraw.Draw(canvas)
-        d.rectangle((x1,y1,x2,y2),fill=(5,9,15,220))
-        aura=aura_ribbons((x2-x1-12,y2-y1-12),primary,secondary,phase,1.0)
-        canvas.alpha_composite(aura,(x1+6,y1+6))
-        ax=x1+(x2-x1-art.width)//2
-        ay=y1-42
-        layer=Image.new("RGBA",canvas.size,(0,0,0,0))
-        layer.paste(art,(ax,ay),art)
-        clip=Image.new("L",canvas.size,0)
-        ImageDraw.Draw(clip).rectangle((x1-14,y1-48,x2+14,y2),fill=255)
-        transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
-        canvas.alpha_composite(Image.composite(layer,transparent,clip))
-        # Frame remains behind the silhouette except for the visible broken rails.
+        # Photo-card shadow, matte and aura are placed first.
+        d.rounded_rectangle((x1+8,y1+9,x2+8,y2+9),radius=5,fill=(0,0,0,145))
+        d.rectangle((x1,y1,x2,y2),fill=(5,9,15,220),outline=(222,236,255,220),width=3)
+        aura=aura_ribbons((x2-x1+24,y2-y1+24),primary,secondary,phase,.82)
+        canvas.alpha_composite(aura,(x1-12,y1-12))
+        # Open frame: the top rail has a deliberate gap for Vegito's hair.
         d=ImageDraw.Draw(canvas)
-        d.line((x1,y1,x1+128,y1),fill=CYAN,width=4)
-        d.line((x1+350,y1,x2,y1),fill=CYAN,width=4)
+        d.line((x1,y1,x1+118,y1),fill=CYAN,width=4)
+        d.line((x1+365,y1,x2,y1),fill=CYAN,width=4)
         d.line((x1,y1,x1,y2),fill=(105,180,255,220),width=3)
         d.line((x2,y1,x2,y2),fill=(105,180,255,220),width=3)
         d.line((x1,y2,x2,y2),fill=CYAN,width=3)
+        # Character is the foreground plane, drawn AFTER the frame.
+        ax=x1+(x2-x1-art.width)//2
+        ay=y1-50
+        layer=Image.new("RGBA",canvas.size,(0,0,0,0))
+        layer.alpha_composite(art,(ax,ay))
+        clip=Image.new("L",canvas.size,0)
+        ImageDraw.Draw(clip).rectangle((x1-18,y1-58,x2+18,y2),fill=255)
+        transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
+        alpha=layer.getchannel("A")
+        sh=Image.new("RGBA",canvas.size,(0,0,0,0))
+        sh.paste((0,0,0,125),(0,0,canvas.width,canvas.height))
+        sh.putalpha(alpha.filter(ImageFilter.GaussianBlur(7)))
+        sh=ImageChops.offset(sh,6,8)
+        canvas.alpha_composite(Image.composite(sh,transparent,clip))
+        canvas.alpha_composite(Image.composite(layer,transparent,clip))
         frames.append(canvas)
     return frames
 
