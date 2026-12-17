@@ -102,8 +102,7 @@ def add_popout_card(canvas,character,x,y,phase,index):
     # Aura is a separate transparent layer and never covers the character.
     aura=aura_ribbons((card_w+28,card_h-38),primary,secondary,phase+index*.29,.78)
     canvas.alpha_composite(aura,(x-14,y+13))
-    # Original full cutout is preserved. Oversize slightly; crop only at the
-    # bottom of the portrait window, never through the head, hand or shoulders.
+    # Preserve the full cutout and crop only at the lower portrait window.
     art=load_art(ROOT/character["art"])
     target_w=card_w+24
     scale=target_w/art.width
@@ -112,28 +111,23 @@ def add_popout_card(canvas,character,x,y,phase,index):
     ay=y-20
     layer=Image.new("RGBA",canvas.size,(0,0,0,0))
     layer.alpha_composite(art,(ax,ay))
-    # A subtle offset shadow creates real depth without adding a fake outline.
-    alpha=layer.getchannel("A")
-    char_shadow=Image.new("RGBA, canvas.size, (0,0,0,0)")
-    char_shadow.putalpha(alpha.filter(ImageFilter.GaussianBlur(6)))
-    shadow_rgb=Image.new("RGBA",canvas.size,(0,0,0,0))
-    shadow_rgb.paste((0,0,0,125),(0,0,canvas.width,canvas.height))
-    shadow_rgb.putalpha(char_shadow.getchannel("A"))
-    shadow_rgb=ImageChops.offset(shadow_rgb,5,7)
-    # Keep only the silhouette that is actually above the card or inside its window.
     clip=Image.new("L",canvas.size,0)
     ImageDraw.Draw(clip).rectangle((x-16,y-42,x+card_w+16,window_bottom),fill=255)
     transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
-    canvas.alpha_composite(Image.composite(shadow_rgb,transparent,clip))
-    canvas.alpha_composite(Image.composite(layer,transparent,clip))
-    # Draw the frame rails after the matte but before the character would be ideal;
-    # here they are redrawn only in the empty edge gutters, never over the silhouette.
+    # Frame rails go behind the cutout, allowing hair/head/arms to overlap them.
     d=ImageDraw.Draw(canvas)
     d.line((x,y+18,x+62,y+18),fill=(*primary,235),width=3)
     d.line((x+card_w-62,y+18,x+card_w,y+18),fill=(*primary,235),width=3)
     d.line((x,y+18,x,window_bottom),fill=(*primary,210),width=2)
     d.line((x+card_w,y+18,x+card_w,window_bottom),fill=(*primary,210),width=2)
     d.line((x,window_bottom,x+card_w,window_bottom),fill=(*primary,225),width=2)
+    shadow_alpha=layer.getchannel("A").filter(ImageFilter.GaussianBlur(6))
+    shadow_rgb=Image.new("RGBA",canvas.size,(0,0,0,0))
+    shadow_rgb.paste((0,0,0,125),(0,0,canvas.width,canvas.height))
+    shadow_rgb.putalpha(shadow_alpha)
+    shadow_rgb=ImageChops.offset(shadow_rgb,5,7)
+    canvas.alpha_composite(Image.composite(shadow_rgb,transparent,clip))
+    canvas.alpha_composite(Image.composite(layer,transparent,clip))
     # Metadata footer remains behind the portrait and is intentionally minimal.
     d.rectangle((x,y+card_h-40,x+card_w,y+card_h),fill=(5,10,18,248))
     d.text((x+10,y+card_h-29),character.get("display",character["name"]).upper()[:18],font=FONT_NAME,fill=ICE)
