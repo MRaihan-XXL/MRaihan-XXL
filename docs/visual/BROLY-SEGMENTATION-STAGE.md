@@ -50,3 +50,7 @@ The DB Legends Hub page for character 730 exposes an Animation section, an inter
 - Download endpoint: https://dblegendshub.com/download_assets.php?character_asset_name=0730_BrolyB_730
 
 The download endpoint could not be retrieved in this execution environment. The asset archive, formats, provenance, and reuse terms are therefore unverified. Do not build a rig from guessed or unverified assets. If the pack is obtained and its terms permit the intended use, inspect the exact source layers and animation before proceeding.
+
+
+## Official reference and next-stage motion brief
+See `docs/visual/BROLY-STAGE-2-MOTION-BRIEF.md`. The official Bandai Namco reference confirms the two transformation sequence and Full Power Guard Action. The proposed 2.4-second loop is a design target, not a claim about the exact original game's timing.
