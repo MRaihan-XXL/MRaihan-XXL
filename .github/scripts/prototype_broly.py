@@ -1,228 +1,206 @@
 #!/usr/bin/env python3
-"""Broly Fury motion prototype — original layered aura reconstruction.
-
-This is a preview-only renderer. It does not alter production profile assets.
-The supplied Dragon Ball Legends animation is used as a visual motion reference;
-all generated aura shapes are original procedural artwork.
-"""
+"""Broly Fury prototype v2: reference-led flame aura + clean portrait pop-out."""
 from __future__ import annotations
-import json, math, random
+import json, math
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageEnhance
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
 ROOT=Path(__file__).resolve().parents[2]
 ART=ROOT/"assets/characters/cut_730.webp"
 OUT=ROOT/"prototype/out"
 OUT.mkdir(parents=True,exist_ok=True)
+SIZE=(640,640)
 S=2
-SIZE=(600,600)
 FRAMES=18
 DURATION=100
-GREEN=(154,255,75)
-LIME=(207,255,115)
+GREEN=(160,255,74)
+LIME=(218,255,132)
 PURPLE=(190,105,255)
-WHITE=(238,255,220)
+WHITE=(242,255,224)
 
-def bezier(p0,p1,p2,p3,t):
+def cubic(p0,p1,p2,p3,t):
     u=1-t
     return (u**3*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t**3*p3[0],
             u**3*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t**3*p3[1])
 
-def tapered_ribbon(draw, points, color, width, phase, opacity=220, samples=72):
-    """Draw a filled tapered, slightly turbulent energy ribbon."""
-    curve=[]
+def flame_ribbon(draw, control, color, width, phase, opacity=220, samples=64):
+    """Irregular filled energy tongue with needle tips and a moving turbulent edge."""
+    pts=[]
     for i in range(samples):
         t=i/(samples-1)
-        x,y=bezier(*points,t)
-        envelope=math.sin(math.pi*t)**.72
-        wobble=math.sin(t*math.pi*5+phase)*3.2*envelope
+        x,y=cubic(*control,t)
+        envelope=math.sin(math.pi*t)**0.78
+        wobble=(math.sin(t*math.pi*5+phase)*2.4+
+                math.sin(t*math.pi*11-phase*.7)*.9)*envelope
         x+=wobble
-        y+=math.cos(t*math.pi*4+phase*.83)*2.4*envelope
-        curve.append((x,y,envelope))
+        y+=math.cos(t*math.pi*4+phase*1.13)*1.7*envelope
+        pts.append((x,y,envelope))
     left=[]; right=[]
-    for i,(x,y,e) in enumerate(curve):
-        prev=curve[max(0,i-1)]; nxt=curve[min(samples-1,i+1)]
-        dx=nxt[0]-prev[0]; dy=nxt[1]-prev[1]
-        length=max(1e-4,math.hypot(dx,dy))
+    for i,(x,y,e) in enumerate(pts):
+        p=pts[max(0,i-1)]; n=pts[min(samples-1,i+1)]
+        dx=n[0]-p[0]; dy=n[1]-p[1]
+        length=max(1e-5,math.hypot(dx,dy))
         nx,ny=-dy/length,dx/length
-        local=width*(.10+.90*(e**.7))*(.90+.10*math.sin(i*.31+phase))
-        left.append((x+nx*local,y+ny*local))
-        right.append((x-nx*local,y-ny*local))
-    poly=left+right[::-1]
-    draw.polygon(poly,fill=(*color,opacity))
-    # hot inner filament, deliberately thinner than the broad colored body
-    inner=[(x,y) for x,y,_ in curve[4:-4]]
-    if len(inner)>2:
-        draw.line(inner,fill=(*WHITE,int(opacity*.52)),width=max(1,int(width*.18)),joint="curve")
+        irregular=.82+.18*math.sin(i*.73+phase)+.10*math.sin(i*1.91-phase)
+        half=width*(.035+.965*e)*max(.55,irregular)
+        left.append((x+nx*half,y+ny*half))
+        right.append((x-nx*half,y-ny*half))
+    draw.polygon(left+right[::-1],fill=(*color,opacity))
+    # Fine, broken hot edge—not a continuous white neon tube.
+    if samples>20:
+        for k in (range(5,22),range(37,57)):
+            line=[(pts[j][0],pts[j][1]) for j in k]
+            if len(line)>2:
+                draw.line(line,fill=(*WHITE,int(opacity*.30)),width=max(1,int(width*.10)))
 
-def aura_frame(phase, scale=1):
+def aura_layer(phase):
     w=h=SIZE[0]*S
     aura=Image.new("RGBA",(w,h),(0,0,0,0))
-    # Broad soft bloom, localized around the silhouette rather than a radial ring.
+    # Very restrained colored bloom, kept behind the flame shapes.
     bloom=Image.new("RGBA",(w,h),(0,0,0,0))
-    bd=ImageDraw.Draw(bloom)
-    bd.ellipse((90*S,95*S,515*S,520*S),fill=(80,255,60,27))
-    aura.alpha_composite(bloom.filter(ImageFilter.GaussianBlur(38*S)))
-    # Irregular, broken flame ribbons, each with its own phase and trajectory.
+    ImageDraw.Draw(bloom).ellipse((105*S,100*S,545*S,555*S),fill=(90,255,55,18))
+    aura.alpha_composite(bloom.filter(ImageFilter.GaussianBlur(42*S)))
+    # Broken, asymmetrical strokes positioned around the original pose.
     ribbons=[
-      (GREEN,((92,350),(42,275),(67,155),(170,105)),13,0.0),
-      (LIME,((205,115),(235,28),(300,36),(332,76)),10,1.4),
-      (GREEN,((385,95),(485,50),(540,155),(510,250)),15,2.3),
-      (PURPLE,((88,240),(18,305),(54,410),(130,455)),9,3.1),
-      (PURPLE,((505,300),(560,360),(505,445),(430,490)),11,4.2),
-      (GREEN,((165,485),(110,545),(185,560),(245,515)),8,5.0),
-      (LIME,((370,500),(430,560),(500,520),(510,465)),8,5.8),
+      (GREEN,((105,390),(45,305),(65,170),(165,112)),11,0.0),
+      (LIME,((205,120),(235,42),(300,38),(340,88)),8,1.3),
+      (GREEN,((390,92),(490,42),(555,145),(520,260)),13,2.1),
+      (PURPLE,((92,240),(22,320),(62,420),(145,470)),8,3.0),
+      (PURPLE,((520,315),(580,380),(515,470),(430,525)),9,4.2),
+      (GREEN,((155,495),(105,565),(190,590),(255,530)),7,5.1),
+      (LIME,((385,520),(450,585),(535,535),(535,465)),7,5.9),
     ]
-    for idx,(color,coords,width,offset) in enumerate(ribbons):
-        moved=[]
-        for j,(x,y) in enumerate(coords):
-            angle=phase*2+offset+j*.9
-            moved.append((x+math.sin(angle)*5,y+math.cos(angle*1.13)*6))
+    for i,(color,base,width,offset) in enumerate(ribbons):
+        control=[]
+        for j,(x,y) in enumerate(base):
+            a=phase*(1.45+(i%3)*.13)+offset+j*.82
+            control.append((x+math.sin(a)*5.5,y+math.cos(a*1.17)*6.5))
+        # Soft outer light is subtle; the solid flame body carries the shape.
         glow=Image.new("RGBA",(w,h),(0,0,0,0))
-        tapered_ribbon(ImageDraw.Draw(glow),[(x*S,y*S) for x,y in moved],color,width*S*1.9,phase+offset,90)
-        aura.alpha_composite(glow.filter(ImageFilter.GaussianBlur(9*S)))
-        tapered_ribbon(ImageDraw.Draw(aura),[(x*S,y*S) for x,y in moved],color,width*S,phase+offset,205)
-    # Short flame tongues point outward and vary in length over time.
-    tongues=[
-      (120,175,-1,-1,GREEN),(475,155,1,-1,LIME),(75,375,-1,1,PURPLE),
-      (515,385,1,1,GREEN),(210,520,-1,1,PURPLE),(410,70,1,-1,GREEN),
-      (300,55,0,-1,LIME),(305,545,0,1,PURPLE)
+        flame_ribbon(ImageDraw.Draw(glow),[(x*S,y*S) for x,y in control],color,width*S*1.5,phase+offset,58)
+        aura.alpha_composite(glow.filter(ImageFilter.GaussianBlur(5*S)))
+        flame_ribbon(ImageDraw.Draw(aura),[(x*S,y*S) for x,y in control],color,width*S,phase+offset,205)
+    # Detached shards are sparse, directional, and phase-shifted.
+    shards=[
+      (72,170,-1,-1,GREEN),(500,115,1,-1,LIME),(52,365,-1,1,PURPLE),
+      (565,390,1,1,GREEN),(180,555,-1,1,PURPLE),(430,60,1,-1,GREEN),
+      (315,55,0,-1,LIME),(330,585,0,1,PURPLE),(550,245,1,0,LIME)
     ]
-    for i,(x,y,dx,dy,color) in enumerate(tongues):
-        pulse=.72+.28*(.5+.5*math.sin(phase*2.1+i*1.7))
-        length=(28+18*pulse)*S
-        start=(x*S,y*S)
-        mid=((x+dx*length*.36/S+math.sin(phase+i)*5)*S,(y+dy*length*.36/S+math.cos(phase+i)*4)*S)
-        end=((x+dx*length/S)*S,(y+dy*length/S)*S)
-        tip=((x+dx*length*1.18/S)*S,(y+dy*length*1.18/S)*S)
-        tapered_ribbon(ImageDraw.Draw(aura),[start,mid,((mid[0]+end[0])/2-4*S,(mid[1]+end[1])/2),tip],color,5*S,phase+i,175)
-    # Sparse detached fragments drift along curved paths; no random explosion cloud.
     d=ImageDraw.Draw(aura)
-    for i in range(14):
-        angle=phase*1.2+i*2.399
-        radius=185+18*math.sin(phase*1.7+i)
-        cx=300+math.cos(angle)*radius
-        cy=300+math.sin(angle)*radius*.86
-        length=(8+7*(.5+.5*math.sin(phase*2+i*1.3)))*S
-        dx=math.cos(angle+.8)*length; dy=math.sin(angle+.8)*length
-        col=PURPLE if i%4==0 else (LIME if i%3==0 else GREEN)
-        d.line((cx*S,cy*S,(cx*S)+dx,(cy*S)+dy),fill=(*col,185),width=2*S)
+    for i,(x,y,dx,dy,color) in enumerate(shards):
+        pulse=.70+.30*(.5+.5*math.sin(phase*2.0+i*1.61))
+        drift=math.sin(phase*1.7+i)*5
+        length=(17+13*pulse)*S
+        x0=(x+drift)*S; y0=(y+math.cos(phase+i)*4)*S
+        x1=x0+dx*length*.58; y1=y0+dy*length*.58
+        x2=x0+dx*length; y2=y0+dy*length
+        flame_ribbon(d,[(x0,y0),(x1,y1),(x1+dx*3*S,y1+dy*3*S),(x2,y2)],color,3.0*S,phase+i,185,22)
     return aura.resize(SIZE,Image.Resampling.LANCZOS)
 
-def prepare_art():
+def source_art():
     im=Image.open(ART).convert("RGBA")
     bbox=im.getchannel("A").getbbox()
-    if not bbox: raise RuntimeError("Broly cutout is empty")
-    im=im.crop(bbox)
-    # Preserve source proportions and avoid shrinking below native resolution.
-    maxw,maxh=430,490
-    factor=min(maxw/im.width,maxh/im.height)
-    target=(round(im.width*factor),round(im.height*factor))
-    im=im.resize(target,Image.Resampling.LANCZOS)
-    return im
+    if not bbox: raise RuntimeError("Broly source cutout has no alpha")
+    return im.crop(bbox)
 
-def composite_character(art,phase):
-    # Hybrid phase-1 body tension: extremely small vertical compression/return.
-    # No free-floating whole-character bob and no arbitrary joint rotations.
-    sy=1.0-0.004*(.5+.5*math.sin(phase*2))
-    sw=art.width
-    sh=max(1,round(art.height*sy))
-    moved=art.resize((sw,sh),Image.Resampling.BICUBIC)
-    return moved
+def body_micro_motion(art,phase):
+    # A controlled breathing/tension cue; no arbitrary rotation of the complete pose.
+    sx=1.0+0.0018*math.sin(phase*2)
+    sy=1.0-0.0035*(.5+.5*math.sin(phase*2))
+    w=max(1,round(art.width*sx)); h=max(1,round(art.height*sy))
+    return art.resize((w,h),Image.Resampling.BICUBIC)
 
-def save_gif(frames,path):
-    # Reserve a palette index for binary transparency and keep one shared palette.
+def gif(frames,path):
     rgba=[f.convert("RGBA") for f in frames]
     base=Image.new("RGB",rgba[0].size,(0,0,0))
     base.paste(rgba[0].convert("RGB"),mask=rgba[0].getchannel("A"))
     pal=base.quantize(colors=255,method=Image.Quantize.MEDIANCUT)
-    palette=pal.getpalette()[:768]
-    palette += [0]*max(0,768-len(palette))
-    palette[765:768]=[0,0,0]
-    indexed=[]
-    for fr in rgba:
-        rgb=Image.new("RGB",fr.size,(0,0,0))
-        rgb.paste(fr.convert("RGB"),mask=fr.getchannel("A"))
-        q=rgb.quantize(palette=pal,dither=Image.Dither.FLOYDSTEINBERG)
-        q.putpalette(palette)
-        mask=fr.getchannel("A").point(lambda a:255 if a<96 else 0)
-        q.paste(255,mask=mask)
-        indexed.append(q)
-    indexed[0].save(path,save_all=True,append_images=indexed[1:],duration=DURATION,loop=0,
-                     disposal=2,transparency=255,optimize=False)
+    pdata=pal.getpalette()[:768]; pdata += [0]*max(0,768-len(pdata)); pdata[765:768]=[0,0,0]
+    encoded=[]
+    for frame in rgba:
+        rgb=Image.new("RGB",frame.size,(0,0,0))
+        rgb.paste(frame.convert("RGB"),mask=frame.getchannel("A"))
+        q=rgb.quantize(palette=pal,dither=Image.Dither.FLOYDSTEINBERG); q.putpalette(pdata)
+        q.paste(255,mask=frame.getchannel("A").point(lambda a:255 if a<96 else 0))
+        encoded.append(q)
+    encoded[0].save(path,save_all=True,append_images=encoded[1:],duration=DURATION,loop=0,
+                    disposal=2,transparency=255,optimize=False)
     check=Image.open(path)
-    if check.n_frames!=len(frames) or "transparency" not in check.info:
-        raise RuntimeError("GIF validation failed")
+    assert check.format=="GIF" and check.n_frames==len(frames) and "transparency" in check.info
 
-def main():
-    art=prepare_art()
-    # Center the artwork with breathing room for the energy strokes.
-    x=(600-art.width)//2
-    y=(600-art.height)//2+4
-    transparent_frames=[]
-    card_frames=[]
+def render():
+    original=source_art()
+    # Transparent output keeps the complete source pose and original proportions.
+    factor=min(480/original.width,520/original.height)
+    full=original.resize((round(original.width*factor),round(original.height*factor)),Image.Resampling.LANCZOS)
+    x=(640-full.width)//2; y=(640-full.height)//2+3
+    # Card output intentionally presents the upper-body portrait, not a tiny full-body sticker.
+    upper=original.crop((0,0,original.width,round(original.height*.78)))
+    factor=min(475/upper.width,440/upper.height)
+    upper=upper.resize((round(upper.width*factor),round(upper.height*factor)),Image.Resampling.LANCZOS)
+    ux=(640-upper.width)//2+3; uy=115
+    transparent=[]; cards=[]
     for i in range(FRAMES):
         phase=math.tau*i/FRAMES
-        aura=aura_frame(phase)
-        body=composite_character(art,phase)
-        # Transparent output: energy behind the character, no decorative background.
+        aura=aura_layer(phase)
+        body=body_micro_motion(full,phase)
         frame=Image.new("RGBA",SIZE,(0,0,0,0))
         frame.alpha_composite(aura)
-        frame.alpha_composite(body,(x,y))
-        transparent_frames.append(frame)
-        # Card output: only frame and depth are added; no labels or UI.
-        card=Image.new("RGBA",SIZE,(7,12,20,255))
-        # faint vignette is confined to the card background, not the transparent output
-        bg=Image.new("RGBA",SIZE,(0,0,0,0))
-        ImageDraw.Draw(bg).ellipse((80,55,530,555),fill=(15,42,67,150))
-        card.alpha_composite(bg.filter(ImageFilter.GaussianBlur(52)))
+        frame.alpha_composite(body,(x+(full.width-body.width)//2,y+(full.height-body.height)//2))
+        transparent.append(frame)
+        card=Image.new("RGBA",SIZE,(6,10,17,255))
+        wash=Image.new("RGBA",SIZE,(0,0,0,0))
+        ImageDraw.Draw(wash).ellipse((75,45,570,600),fill=(16,47,72,110))
+        card.alpha_composite(wash.filter(ImageFilter.GaussianBlur(65)))
         card.alpha_composite(aura)
-        # Frame behind art, intentionally broken at the top and bottom.
-        fd=ImageDraw.Draw(card)
-        fd.line((82,92,220,92),fill=(57,197,255,255),width=5)
-        fd.line((380,92,518,92),fill=(57,197,255,255),width=5)
-        fd.line((82,92,82,515),fill=(75,163,255,235),width=4)
-        fd.line((518,92,518,515),fill=(75,163,255,235),width=4)
-        fd.line((82,515,220,515),fill=(57,197,255,255),width=5)
-        fd.line((380,515,518,515),fill=(57,197,255,255),width=5)
-        # Body is rendered in full; upper silhouette is layered forward with its own shadow.
-        card.alpha_composite(body,(x,y))
-        # Conservative top silhouette mask is a preview-only depth test; refined after review.
-        mask=Image.new("L",SIZE,0)
-        md=ImageDraw.Draw(mask)
-        md.polygon([(x+20,y+5),(x+55,y-8),(x+art.width*.50,y-10),
-                    (x+art.width-24,y+28),(x+art.width-8,y+art.height*.43),
-                    (x+art.width*.70,y+art.height*.50),(x+art.width*.32,y+art.height*.47),
-                    (x+14,y+art.height*.35)],fill=255)
-        shadow=Image.new("RGBA",SIZE,(0,0,0,0))
-        shadow.alpha_composite(body,(x+5,y+7))
+        # Frame sits behind the art. Open top and right where the head and forward hand break out.
+        d=ImageDraw.Draw(card)
+        d.line((112,150,235,150),fill=(57,197,255,245),width=4)
+        d.line((420,150,520,150),fill=(57,197,255,245),width=4)
+        d.line((112,150,112,525),fill=(83,166,255,220),width=3)
+        d.line((520,150,520,310),fill=(83,166,255,220),width=3)
+        d.line((520,425,520,525),fill=(83,166,255,220),width=3)
+        d.line((112,525,245,525),fill=(57,197,255,245),width=4)
+        d.line((390,525,520,525),fill=(57,197,255,245),width=4)
+        layer=Image.new("RGBA",SIZE,(0,0,0,0)); layer.alpha_composite(body_micro_motion(upper,phase),(ux,uy))
+        blank=Image.new("RGBA",SIZE,(0,0,0,0))
+        # Main portrait remains inside the card window.
+        clip=Image.new("L",SIZE,0); ImageDraw.Draw(clip).rectangle((116,154,516,521),fill=255)
+        card.alpha_composite(Image.composite(layer,blank,clip))
+        # Selective foreground: head/hair and forward arm/hand only.
+        pop=Image.new("L",SIZE,0); pd=ImageDraw.Draw(pop)
+        pd.polygon([(ux+18,uy+58),(ux+58,uy+5),(ux+135,uy-10),(ux+220,uy+3),
+                    (ux+300,uy+35),(ux+355,uy+92),(ux+360,uy+165),
+                    (ux+325,uy+210),(ux+270,uy+195),(ux+220,uy+225),
+                    (ux+155,uy+205),(ux+90,uy+170),(ux+38,uy+125)],fill=255)
+        # Forward hand is a separate pop-out island connected to the arm.
+        pd.polygon([(ux+285,uy+110),(ux+355,uy+105),(ux+420,uy+150),
+                    (ux+445,uy+215),(ux+420,uy+265),(ux+365,uy+250),
+                    (ux+330,uy+205)],fill=255)
+        fg=Image.new("RGBA",SIZE,(0,0,0,0)); fg.alpha_composite(layer)
+        shadow=Image.new("RGBA",SIZE,(0,0,0,0)); shadow.alpha_composite(layer,(5,7))
         shadow=shadow.filter(ImageFilter.GaussianBlur(8))
-        shadow.putalpha(ImageChops.multiply(shadow.getchannel("A"),mask))
+        shadow.putalpha(ImageChops.multiply(shadow.getchannel("A"),pop))
         card.alpha_composite(shadow)
-        # Reapply foreground pixels with a feathered mask to create a shallow pop-out plane.
-        fg=Image.new("RGBA",SIZE,(0,0,0,0))
-        fg.alpha_composite(body,(x,y))
-        soft=mask.filter(ImageFilter.GaussianBlur(1.2))
-        card.alpha_composite(Image.composite(fg,Image.new("RGBA",SIZE,(0,0,0,0)),soft))
-        card_frames.append(card)
-    save_gif(transparent_frames,OUT/"broly-transparent-prototype.gif")
-    save_gif(card_frames,OUT/"broly-popout-prototype.gif")
-    # Contact sheet of representative frames for fast visual inspection.
-    sheet=Image.new("RGBA",(1200,620),(15,20,30,255))
+        card.alpha_composite(Image.composite(fg,blank,pop.filter(ImageFilter.GaussianBlur(1.1))))
+        cards.append(card)
+    gif(transparent,OUT/"broly-transparent-prototype.gif")
+    gif(cards,OUT/"broly-popout-prototype.gif")
+    sheet=Image.new("RGB",(1200,620),(17,21,29))
     for j,idx in enumerate((0,4,8,12,16)):
-        f=transparent_frames[idx].copy(); f.thumbnail((220,220))
-        sheet.alpha_composite(f,(j*240+10,15))
-        f2=card_frames[idx].copy(); f2.thumbnail((220,220))
-        sheet.alpha_composite(f2,(j*240+10,285))
-    sheet.convert("RGB").save(OUT/"broly-prototype-contact.png")
-    # Include source art and metadata in the private QA artifact, not in the repo.
+        a=transparent[idx].copy(); a.thumbnail((220,220))
+        bg=Image.new("RGBA",(220,220),(22,25,31,255)); bg.alpha_composite(a)
+        sheet.paste(bg.convert("RGB"),(j*240+10,10))
+        b=cards[idx].copy(); b.thumbnail((220,220))
+        sheet.paste(b.convert("RGB"),(j*240+10,280))
+    sheet.save(OUT/"broly-prototype-contact.png")
     Image.open(ART).convert("RGBA").save(OUT/"broly-source.png")
     (OUT/"prototype-report.json").write_text(json.dumps({
-        "source":str(ART.relative_to(ROOT)),"source_dimensions":Image.open(ART).size,
-        "frames":FRAMES,"duration_ms":DURATION,
-        "motion":"phase-1 body tension only; articulated joints require hand-authored segmentation",
-        "outputs":["broly-transparent-prototype.gif","broly-popout-prototype.gif"],
-        "notes":"Preview only. Pop-out mask is intentionally provisional and must be visually reviewed."
+      "source":"assets/characters/cut_730.webp","source_dimensions":Image.open(ART).size,
+      "frames":FRAMES,"duration_ms":DURATION,
+      "motion":"hybrid phase 1: subtle body tension plus animated aura; independent joints require authored segmentation",
+      "outputs":["broly-transparent-prototype.gif","broly-popout-prototype.gif"],
+      "note":"Prototype v2. Review image quality, aura shape and frame occlusion before production."
     },indent=2),encoding="utf-8")
 
-if __name__=="__main__": main()
+if __name__=="__main__": render()
