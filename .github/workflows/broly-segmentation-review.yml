@@ -15,7 +15,7 @@ on:
       - 'data/characters.json'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: broly-segmentation-review-${{ github.ref }}-${{ github.sha }}
@@ -46,6 +46,21 @@ jobs:
 
       - name: Audit showcase artwork sources
         run: python .github/scripts/audit_showcase_artwork.py
+
+      - name: Persist visual QA evidence in repository
+        run: |
+          mkdir -p assets/prototypes/broly/preview
+          cp generated/broly-segmentation/broly-popout-concept-poster.png assets/prototypes/broly/preview/broly-popout-concept-poster.png
+          cp generated/broly-segmentation/broly-popout-concept-report.json assets/prototypes/broly/preview/broly-popout-concept-report.json
+          cp generated/broly-segmentation/showcase-artwork-audit.json assets/prototypes/broly/preview/showcase-artwork-audit.json
+          cp generated/broly-segmentation/showcase-artwork-audit.md assets/prototypes/broly/preview/showcase-artwork-audit.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/prototypes/broly/preview/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(art): persist Broly visual QA evidence"
+            git push
+          fi
 
       - name: Upload review pack
         uses: actions/upload-artifact@v4

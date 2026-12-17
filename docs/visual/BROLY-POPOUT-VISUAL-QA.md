@@ -22,3 +22,7 @@ Workflow run 16 inspected all eight supporting-card source files:
 - SHA-256 fingerprints are stored in `assets/prototypes/broly/STAGE-STATUS.json`.
 
 This is a repository-source limitation, not a reason to stop visual prototyping. The small transparent art can still be used for compact editorial cards and concept QA, but final large hero use requires a better source or a separately licensed high-resolution render.
+
+
+## Durable repository evidence
+The poster, render report and eight-character artwork audit are now persisted under `assets/prototypes/broly/preview/` by the GitHub Actions workflow. The animated GIF remains in the 30-day workflow artifact until the loop is approved for production integration. Generated preview commits are intentionally outside the workflow path filters to avoid recursive runs.
