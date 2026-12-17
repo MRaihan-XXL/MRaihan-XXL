@@ -22,7 +22,7 @@ The SSB Vegito hero stays at the center; these eight ULTRA and LEGEND units form
 <summary>Featured character study — Broly: Fury (2.5D pop-out)</summary>
 
 <p align="center">
-  <img src="assets/prototypes/broly/preview/broly-popout-concept.gif?v=20261217" width="100%" alt="Broly Fury with green and purple aura, lightning and a silhouette crossing the frame in a 2.5D visual study" />
+  <img src="assets/prototypes/broly/preview/broly-web-showcase.gif?v=20261217-native" width="100%" alt="Broly Fury at native artwork scale with green and purple aura, lightning and a layered 2.5D frame crossing" />
 </p>
 
 </details>
