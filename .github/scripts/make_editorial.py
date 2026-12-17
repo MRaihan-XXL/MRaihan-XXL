@@ -50,7 +50,7 @@ DEFS = f"""<defs>
 <filter id="hardshadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="10" dy="12" stdDeviation="0" flood-color="#000000" flood-opacity="0.88"/></filter>
 <filter id="softshadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
 <filter id="auraglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<radialGradient id="aurag" cx="50%" cy="42%" r="60%"><stop offset="0%" stop-color="#1f6feb" stop-opacity="0.55"/><stop offset="55%" stop-color="#12305f" stop-opacity="0.26"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
+<radialGradient id="aurag" cx="50%" cy="42%" r="60%"><stop offset="0%" stop-color="#1f6feb" stop-opacity="0.68"/><stop offset="55%" stop-color="#12305f" stop-opacity="0.26"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
 <linearGradient id="shard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6feb"/><stop offset="100%" stop-color="#0a1220"/></linearGradient>
 <clipPath id="inFrame"><rect x="570" y="70" width="380" height="400"/></clipPath>
 <clipPath id="outFrame"><path clip-rule="evenodd" d="M0,0 H1200 V560 H0 Z M570,70 H950 V470 H570 Z"/></clipPath>
@@ -129,11 +129,11 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <text x="1170" y="170" text-anchor="end" font-family="{DISPLAY}" font-size="140" fill="none" stroke="{CYAN}" stroke-opacity="0.3" stroke-width="2">VEGITO</text>
 <ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" opacity="0.7">
 <animate attributeName="opacity" values="0.7;1;0.7" dur="6.4s" repeatCount="indefinite"/></ellipse>
-<image href="{aura_uri}" x="{AURA_X - 28}" y="{AURA_Y - 24}" width="{AURA_W + 56}" height="{AURA_W + 56}" opacity="0.20" filter="url(#softshadow)">
-<animate attributeName="opacity" values="0.10;0.34;0.10" dur="4.8s" repeatCount="indefinite"/>
+<image href="{aura_uri}" x="{AURA_X - 28}" y="{AURA_Y - 24}" width="{AURA_W + 56}" height="{AURA_W + 56}" opacity="0.34" filter="url(#softshadow)">
+<animate attributeName="opacity" values="0.20;0.48;0.20" dur="4.8s" repeatCount="indefinite"/>
 <animateTransform attributeName="transform" type="rotate" values="-0.8 755 255;0.8 755 255;-0.8 755 255" dur="5.6s" repeatCount="indefinite"/></image>
-<image href="{aura_uri}" x="{AURA_X - 14}" y="{AURA_Y - 10}" width="{AURA_W + 28}" height="{AURA_W + 28}" opacity="0.34" filter="url(#auraglow)">
-<animate attributeName="opacity" values="0.16;0.58;0.16" dur="5.2s" repeatCount="indefinite"/>
+<image href="{aura_uri}" x="{AURA_X - 14}" y="{AURA_Y - 10}" width="{AURA_W + 28}" height="{AURA_W + 28}" opacity="0.48" filter="url(#auraglow)">
+<animate attributeName="opacity" values="0.28;0.72;0.28" dur="5.2s" repeatCount="indefinite"/>
 <animateTransform attributeName="transform" type="rotate" values="-1 755 255;1 755 255;-1 755 255" dur="8.4s" repeatCount="indefinite"/></image>
 <path d="M550,250 C605,82 890,32 965,220 C1002,312 930,430 798,462 C660,494 546,390 550,250Z" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.25" stroke-dasharray="26 18 5 30" filter="url(#auraglow)">
 <animate attributeName="stroke-dashoffset" from="0" to="-158" dur="4.2s" repeatCount="indefinite"/>
