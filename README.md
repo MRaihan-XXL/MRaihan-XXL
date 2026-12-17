@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover-animated.gif?v=20261217o" width="100%" alt="Super Saiyan God SS Vegito upper-body portrait with a static original cutout, smooth animated aura ribbons and an open-frame 3D pop-out" />
+  <img src="assets/cover-animated.gif?v=20261217r" width="100%" alt="Super Saiyan God SS Vegito upper-body portrait with a static original cutout, smooth animated aura ribbons and an open-frame 3D pop-out" />
 </p>
 
 <p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. Original still character artwork, irregular animated flame aura and a selective 3D out-of-bounds portrait card.</sub></p>
@@ -43,7 +43,7 @@ Everything else is in [my repositories](https://github.com/MRaihan-XXL?tab=repos
 
 Four views of the same verified GitHub snapshot: contribution trend, byte-based language distribution, daily activity rhythm, and owned-repository performance. The animated dashboard reveals the real snapshot values progressively; it does not invent or alter metrics.
 
-![Animated developer dashboard with verified contribution trend, language byte shares, activity heatmap and repository performance](assets/intel-dashboard-animated.gif?v=20261217p)
+![Animated developer dashboard with verified contribution trend, language byte shares, activity heatmap and repository performance](assets/intel-dashboard-animated.gif?v=20261217r)
 
 <img src="assets/intel-insights.svg" width="100%" alt="Automated developer insights with period, source metrics and generation timestamp" />
 
@@ -79,7 +79,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 ## Legends Showcase
 
-![Eight Dragon Ball Legends portrait cards with still character artwork, flowing animated aura ribbons and selective 3D pop-out](assets/character-showcase-animated.gif?v=20261217p)
+![Eight Dragon Ball Legends portrait cards with still character artwork, flowing animated aura ribbons and selective 3D pop-out](assets/character-showcase-animated.gif?v=20261217r)
 
 <p align="center"><sub>The main Vegito identity appears only in the cover. This 4 × 2 collection contains four ULTRA and four LEGEND supporting units. Character artwork remains pixel-static; only irregular, character-colored aura ribbons flow around each transparent cutout, following the supplied Broly animation references. Portrait crops are configured individually to preserve each pose. Hair, head, shoulders or forward arms cross the photo-card edge to create selective out-of-bounds depth. No radar rings, random debris, impact explosions, grid, or playback controls are drawn into the artwork. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U).</sub></p>
 
