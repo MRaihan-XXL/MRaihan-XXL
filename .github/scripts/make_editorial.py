@@ -1,11 +1,10 @@
-"""Vegito hero: articulated original parts + extreme out-of-bounds compositing.
+"""SSB Vegito hero with original procedural energy and layered 2.5D depth.
 
-All character pixels come from the original transparent DBL61-01U cutout,
-partitioned into six registered alpha layers (assets/characters/parts/).
-The aura is the original scene5_oura_01 Spine sprite. Layer registration is
-exact: every part is placed by its source-alpha bounding box with the same
-scale as the original artwork. SMIL drives subtle independent motion; CSS
-keyframes remain only as a fallback for inline SVG viewing.
+The existing transparent cutout and registered image partitions are retained.
+Small, independent motions are deliberately restrained because these six
+registered regions are not a full reconstructed skeletal rig. All aura,
+lightning, particles, and shockwave choreography is authored as original SVG;
+no Spine scene, third-party animation atlas, or extracted animation frames are used.
 
 Live strip markers are injected by render_hero.py and must survive regeneration.
 """
@@ -15,6 +14,8 @@ import json
 from pathlib import Path
 
 from PIL import Image
+
+from original_energy import energy_defs, energy_group, energy_styles
 
 ROOT = Path(__file__).resolve().parents[2]
 A = ROOT / "assets"
@@ -44,7 +45,6 @@ NAVY, PANEL, PANEL2 = "#080b12", "#0d1424", "#0a1220"
 # full original artwork geometry inside the hero canvas
 SX, SY, SW = 535, 42, 430
 S = SW / 629  # source cutout width
-AURA_X, AURA_Y, AURA_W = 500, 5, 510
 
 part_defs = []
 for name, meta in LAYOUT.items():
@@ -54,7 +54,8 @@ for name, meta in LAYOUT.items():
         f'x="{SX + l * S:.1f}" y="{SY + t * S:.1f}" '
         f'width="{(r - l) * S:.1f}" height="{(b - t) * S:.1f}" preserveAspectRatio="none"/>'
     )
-aura_uri = uri(PARTS / "veg_aura.webp")
+hero_energy_defs = energy_defs("hero-energy", "#39c5ff", "#dff8ff")
+hero_energy = energy_group("hero-energy", 770, 245, 205, 230, "#39c5ff", "#dff8ff", seed=554, phase=.4, kind="electric", data_id="VEGITO")
 
 DEFS = f"""<defs>
 <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#39c5ff" opacity="0.16"/></pattern>
@@ -67,6 +68,7 @@ DEFS = f"""<defs>
 <clipPath id="inFrame"><rect x="570" y="70" width="380" height="400"/></clipPath>
 <clipPath id="outFrame"><path clip-rule="evenodd" d="M0,0 H1200 V560 H0 Z M570,70 H950 V470 H570 Z"/></clipPath>\n<clipPath id="heroPopout"><path d="M520,24 H990 V422 L930,450 H650 L520,350 Z"/></clipPath>
 {''.join(part_defs)}
+{hero_energy_defs}
 <style><![CDATA[
 @keyframes flicker {{ 0%,100% {{ opacity:1; }} 48% {{ opacity:0.82; }} 52% {{ opacity:1; }} }}
 @keyframes floaty {{ 0%,100% {{ transform:translateY(0); }} 50% {{ transform:translateY(-9px); }} }}\n.hero-motion {{ display:inline; }}\n.hero-static {{ display:none; }}
@@ -74,6 +76,7 @@ DEFS = f"""<defs>
 .flick {{ animation:flicker 4.2s ease-in-out infinite; }}
 .floaty {{ animation:floaty 7s ease-in-out infinite; }}
 .arc {{ animation:dash 3.2s linear infinite; }}
+{energy_styles()}
 @media (prefers-reduced-motion: reduce) {{ .hero-motion {{ display:none !important; }} .hero-static {{ display:inline !important; }} .flick,.floaty,.arc {{ animation:none !important; }} }}
 ]]></style>
 </defs>"""
@@ -99,15 +102,15 @@ bolts = "\n".join(
 )
 
 # articulated body: each <use> is one registered original-alpha layer
-CHAR = f'''<g class="hero-depth-echo" transform="translate(7 11)" opacity="0.34" filter="url(#softshadow)">{''.join(part_defs)}</g>
+CHAR = f'''<g class="hero-depth-echo" transform="translate(9 13)" opacity="0.18" filter="url(#softshadow)">{''.join(part_defs)}</g>
 <g filter="url(#hardshadow)">
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 4.2;0 0" dur="5.6s" begin="-1.1s" repeatCount="indefinite"/><use href="#veg_legs"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;3.4 0;0 0" dur="5.4s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4.4;0 0" dur="5.8s" begin="-0.8s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="-3.0 725 131;3.0 725 131;-3.0 725 131" dur="5.2s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;6.0 -3.5;0 0" dur="5.6s" begin="-0.6s" repeatCount="indefinite"/>
-<animateTransform attributeName="transform" type="rotate" values="-2.6 871 355;2.6 871 355;-2.6 871 355" dur="5.6s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="-2.4 829 222;2.4 829 222;-2.4 829 222" dur="5.8s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 1.2;0 0" dur="5.8s" begin="-1.1s" repeatCount="indefinite"/><use href="#veg_legs"/></g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;1.2 0;0 0" dur="5.6s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.8;0 0" dur="5.4s" begin="-0.8s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
+  <g><animateTransform attributeName="transform" type="rotate" values="-0.9 725 131;0.9 725 131;-0.9 725 131" dur="5.2s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;2.0 -1.2;0 0" dur="5.6s" begin="-0.6s" repeatCount="indefinite"/>
+     <animateTransform attributeName="transform" type="rotate" values="-0.9 871 355;0.9 871 355;-0.9 871 355" dur="5.6s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
+  <g><animateTransform attributeName="transform" type="rotate" values="-0.7 829 222;0.7 829 222;-0.7 829 222" dur="5.8s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
 </g>'''
 
 LIVE = f'''<g id="live-bar">
@@ -141,12 +144,7 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <text x="1170" y="170" text-anchor="end" font-family="{DISPLAY}" font-size="140" fill="none" stroke="{CYAN}" stroke-opacity="0.3" stroke-width="2">VEGITO</text>
 <ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" opacity="0.7">
 <animate attributeName="opacity" values="0.7;1;0.7" dur="6.4s" repeatCount="indefinite"/></ellipse>
-<image href="{aura_uri}" x="{AURA_X - 28}" y="{AURA_Y - 24}" width="{AURA_W + 56}" height="{AURA_W + 56}" opacity="0.34" filter="url(#softshadow)">
-<animate attributeName="opacity" values="0.20;0.48;0.20" dur="4.8s" repeatCount="indefinite"/>
-<animateTransform attributeName="transform" type="rotate" values="-0.8 755 255;0.8 755 255;-0.8 755 255" dur="5.6s" repeatCount="indefinite"/></image>
-<image href="{aura_uri}" x="{AURA_X - 14}" y="{AURA_Y - 10}" width="{AURA_W + 28}" height="{AURA_W + 28}" opacity="0.48" filter="url(#auraglow)">
-<animate attributeName="opacity" values="0.42;0.78;0.42" dur="5.2s" repeatCount="indefinite"/>
-<animateTransform attributeName="transform" type="rotate" values="-1 755 255;1 755 255;-1 755 255" dur="8.4s" repeatCount="indefinite"/></image>
+{hero_energy}
 <path d="M550,250 C605,82 890,32 965,220 C1002,312 930,430 798,462 C660,494 546,390 550,250Z" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.25" stroke-dasharray="26 18 5 30" filter="url(#auraglow)">
 <animate attributeName="stroke-dashoffset" from="0" to="-158" dur="4.2s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values="0.12;0.46;0.12" dur="5.4s" repeatCount="indefinite"/></path>
@@ -181,6 +179,7 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <path d="M570,79 L950,79 M570,470 L780,470 M950,220 L950,470" fill="none" stroke="{ICE}" stroke-opacity="0.35" stroke-width="1"/>
 <path d="M570,64 L570,70 L596,70 M950,70 L950,96 M570,470 L570,444" fill="none" stroke="{CYAN}" stroke-width="4"/>
 <!-- Foreground pop-out: selected head/shoulder/hand pixels sit above the frame. -->
+<g class="hero-motion hero-popout-shadow" clip-path="url(#heroPopout)" transform="translate(9 12)" opacity="0.24" filter="url(#softshadow)">{CHAR}</g>
 <g class="hero-motion" clip-path="url(#heroPopout)">{CHAR}</g>
 <g class="hero-static" clip-path="url(#heroPopout)"><image href="{uri(ROOT / "assets" / "characters" / "cut_554.webp")}" x="{SX}" y="{SY}" width="{SW}" height="{SW * 1353 / 629:.1f}" preserveAspectRatio="none"/></g>
 <path class="arc" d="M556,392 C620,470 880,472 968,380" fill="none" stroke="{ICE}" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="48 62">
