@@ -75,11 +75,22 @@ def _shell(width: int, height: int, label: str, body: str) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
         f'width="{width}" height="{height}" role="img" aria-label="{esc(label)}">'
-        f"{DEFS}<rect width=\"{width}\" height=\"{height}\" fill=\"{NAVY}\"/>"
+        f"{DEFS}<style><![CDATA["
+        f"@keyframes telemetryPulse{{0%,100%{{opacity:.42}}50%{{opacity:.9}}}}"
+        f"@keyframes telemetryDash{{to{{stroke-dashoffset:-240}}}}"
+        f"@keyframes telemetryScan{{0%{{transform:translateX(-8px);opacity:0}}12%{{opacity:.18}}88%{{opacity:.18}}100%{{transform:translateX({width + 8}px);opacity:0}}}}"
+        f"@keyframes telemetryDraw{{to{{stroke-dashoffset:0}}}}"
+        f".telemetry-frame{{stroke-dasharray:18 12;animation:telemetryDash 18s linear infinite,telemetryPulse 5s ease-in-out infinite}}"
+        f".telemetry-scan{{animation:telemetryScan 9s ease-in-out infinite;pointer-events:none}}"
+        f".telemetry-value{{animation:telemetryPulse 4.8s ease-in-out infinite}}"
+        f".telemetry-trend{{stroke-dasharray:900;stroke-dashoffset:900;animation:telemetryDraw 3.2s ease-out forwards}}"
+        f"@media(prefers-reduced-motion:reduce){{.telemetry-frame,.telemetry-scan,.telemetry-value,.telemetry-trend{{animation:none!important;stroke-dashoffset:0}}}}"
+        f"]]></style><rect width=\"{width}\" height=\"{height}\" fill=\"{NAVY}\"/>"
         f'<rect width="{width}" height="{height}" fill="url(#halftone)"/>'
-        f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" fill="none" '
+        f'<rect class="telemetry-frame" x="1" y="1" width="{width - 2}" height="{height - 2}" fill="none" '
         f'stroke="{CYAN}" stroke-opacity="0.4" stroke-width="1.5"/>'
-        f"{body}</svg>"
+        f'{body}<rect class="telemetry-scan" x="0" y="0" width="3" height="{height}" fill="{CYAN}" opacity="0.12"/>'
+        f"</svg>"
     )
 
 
@@ -102,12 +113,12 @@ def render_dev_status(snapshot: dict) -> str:
 <g>
 <rect x="28" y="200" width="330" height="96" fill="{PANEL}" stroke="{BLUE}" stroke-width="1.5"/>
 <text x="44" y="226" font-family="{MONO}" font-size="13" letter-spacing="1" fill="{SLATE}">CURRENT STREAK</text>
-<text x="44" y="276" font-family="{DISPLAY}" font-size="42" fill="{CYAN}">{dash(streak)}{"d" if streak is not None else ""}</text>
+<text x="44" y="276" font-family="{DISPLAY}" class="telemetry-value" font-size="42" fill="{CYAN}">{dash(streak)}{"d" if streak is not None else ""}</text>
 </g>
 <g>
 <rect x="386" y="200" width="330" height="96" fill="{PANEL}" stroke="{BLUE}" stroke-width="1.5"/>
 <text x="402" y="226" font-family="{MONO}" font-size="13" letter-spacing="1" fill="{SLATE}">ACTIVE DAYS / 365</text>
-<text x="402" y="276" font-family="{DISPLAY}" font-size="42" fill="{BRIGHT}">{dash(light.get("active_days_365"))}</text>
+<text x="402" y="276" font-family="{DISPLAY}" class="telemetry-value" font-size="42" fill="{BRIGHT}">{dash(light.get("active_days_365"))}</text>
 </g>
 <g>
 <rect x="744" y="200" width="328" height="96" fill="{PANEL}" stroke="{BLUE}" stroke-width="1.5"/>
@@ -144,7 +155,7 @@ def render_intel_trend(snapshot: dict) -> str:
         area = f"{x0},{y1} {pts} {x1},{y1}"
         chart = f'''
 <polygon points="{area}" fill="url(#fillblue)"/>
-<polyline points="{pts}" fill="none" stroke="{CYAN}" stroke-width="2.5" stroke-linejoin="round"/>
+<polyline points="{pts}" fill="none" stroke="{CYAN}" stroke-width="2.5" stroke-linejoin="round" class="telemetry-trend"/>
 <line x1="{x0}" y1="{y1}" x2="{x1}" y2="{y1}" stroke="{BLUE}" stroke-opacity="0.6" stroke-width="1"/>
 <text x="{x0}" y="322" font-family="{MONO}" font-size="9" fill="{SLATE}">{esc(series[0]["date"])}</text>
 <text x="{x1}" y="322" text-anchor="end" font-family="{MONO}" font-size="9" fill="{SLATE}">{esc(series[-1]["date"])}</text>
@@ -185,7 +196,7 @@ def render_intel_languages(snapshot: dict) -> str:
             rows.append(f'''
 <text x="40" y="{y + 12}" font-family="{MONO}" font-size="11" fill="{ICE}">{esc(row["name"])}</text>
 <rect x="190" y="{y + 1}" width="240" height="15" fill="{PANEL}"/>
-<rect x="190" y="{y + 1}" width="{width}" height="15" fill="{color}"/>
+<rect x="190" y="{y + 1}" width="{width}" height="15" fill="{color}" class="telemetry-value"/>
 <text x="446" y="{y + 13}" font-family="{MONO}" font-size="11" fill="{SKY}">{pct}%</text>
 <text x="500" y="{y + 13}" text-anchor="end" font-family="{MONO}" font-size="9" fill="{SLATE}">{row["bytes"] // 1024}KB</text>
 ''')
@@ -289,7 +300,7 @@ def render_repo_ranking(snapshot: dict) -> str:
             rows.append(f'''
 <text x="28" y="{y + 12}" font-family="{MONO}" font-size="11" fill="{ICE}">{esc(r["name"][:22])}</text>
 <rect x="210" y="{y + 1}" width="220" height="14" fill="{PANEL}"/>
-<rect x="210" y="{y + 1}" width="{width}" height="14" fill="{color}"/>
+<rect x="210" y="{y + 1}" width="{width}" height="14" fill="{color}" class="telemetry-value"/>
 <text x="446" y="{y + 13}" font-family="{MONO}" font-size="11" fill="{SKY}">&#9733; {stars}</text>
 <text x="552" y="{y + 13}" text-anchor="end" font-family="{MONO}" font-size="9" fill="{SLATE}">{esc(dash(_short_date(r.get("pushed_at"))))}</text>
 ''')
