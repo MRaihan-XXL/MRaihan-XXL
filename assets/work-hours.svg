@@ -100,7 +100,7 @@
 <rect x="396" y="180" width="30" height="20" rx="4" fill="#161b22"/>
 <rect x="428" y="180" width="30" height="20" rx="4" fill="#161b22"/>
 <rect x="460" y="180" width="30" height="20" rx="4" fill="#161b22"/>
-<rect x="492" y="180" width="30" height="20" rx="4" fill="#58a6ff"/>
+<rect x="492" y="180" width="30" height="20" rx="4" fill="#79c0ff"/>
 <rect x="524" y="180" width="30" height="20" rx="4" fill="#161b22"/>
 <rect x="556" y="180" width="30" height="20" rx="4" fill="#161b22"/>
 <rect x="588" y="180" width="30" height="20" rx="4" fill="#161b22"/>
@@ -195,6 +195,6 @@
 <rect x="190" y="294" width="12" height="12" rx="3" fill="#58a6ff"/>
 <rect x="206" y="294" width="12" height="12" rx="3" fill="#79c0ff"/>
 <text x="228" y="305" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#484f58">more</text>
-<text x="460.0" y="306" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="600" fill="#79c0ff">peak: Thu 08:00&#8211;09:00 WIB &#183; 32 pushes in the window</text>
+<text x="460.0" y="306" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" font-weight="600" fill="#79c0ff">peak: Thu 08:00&#8211;09:00 WIB &#183; 33 pushes in the window</text>
 <text x="460.0" y="326" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="10" fill="#484f58">auto-generated from GitHub API &#183; github-actions[bot]</text>
 </svg>
