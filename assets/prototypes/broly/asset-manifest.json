@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "status": "source-pose-verified; animation-source-missing-from-repository; rig-pending",
+  "status": "native-web-display-ready-pending-visual-QA; large-hero-master-blocked; anatomical-rig-pending",
   "character": {
     "name": "Broly: Fury",
     "display": "BROLY: FURY",
@@ -43,7 +43,8 @@
     "resolution_assessment": "320x400 is too small for a large hero/showcase master. Obtain and verify the exact higher-resolution source from the linked asset pack or another permitted source; do not upscale this preview as if it were original quality.",
     "segmentation_prep": "GitHub Actions run 50070205033 succeeded; coordinate grid and nine-part annotation template exported",
     "anatomical_masks_reviewed": false,
-    "pivots_reviewed": false
+    "pivots_reviewed": false,
+    "web_display_gate": "PASS at native scale; large hero remains blocked"
   },
   "layer_plan": [
     {
@@ -132,7 +133,7 @@
     "loop": true,
     "reduced_motion_static_fallback": true,
     "reference_status": "official_character_video_reference_recorded; user_supplied_gifs_remain_motion_style_reference; exact_game_frame_equivalence_not_claimed",
-    "source_mode": "reference-guided-original-motion-reconstruction-until-licensed-original-rig-data-is-verified"
+    "source_mode": "original-reference-guided-web-motion; no official game animation claim"
   },
   "acceptance": {
     "source_identity_approved": true,
@@ -174,5 +175,23 @@
       "published": "2026-05-22",
       "use": "officially published wallpaper reference; page explicitly offers original wallpapers and social icons as gifts. Do not assume permission for extraction, redistribution, or derivative asset reuse beyond stated personal wallpaper use."
     }
-  ]
+  ],
+  "web_display": {
+    "renderer": ".github/scripts/render_broly_web_showcase.py",
+    "source": "assets/characters/cut_730.webp",
+    "source_dimensions": [
+      320,
+      400
+    ],
+    "maximum_scale": 1,
+    "output": "assets/prototypes/broly/preview/broly-web-showcase.gif",
+    "effects": [
+      "green-purple aura pulse",
+      "perimeter lightning",
+      "sparse particles",
+      "layered frame occlusion"
+    ],
+    "body_motion": "none; 1px whole-cutout drift",
+    "status": "workflow pending"
+  }
 }
