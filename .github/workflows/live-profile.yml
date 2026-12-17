@@ -31,6 +31,16 @@ jobs:
           python .github/scripts/make_editorial.py
           python .github/scripts/make_showcase.py
 
+      - name: Validate generated SVG and Python
+        run: |
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/render_live.py .github/scripts/render_hero.py
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse('assets/cover-editorial.svg')
+          ET.parse('generated/character-showcase.svg')
+          print('Generated SVG files are well-formed.')
+          PY
+
       - name: Render live SVG cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -52,7 +62,6 @@ jobs:
                   assets/work-hours.svg assets/live-repos.svg assets/about-print.svg \
                   assets/dev-status.svg assets/intel-trend.svg assets/intel-languages.svg \
                   assets/intel-insights.svg assets/dev-journey.svg assets/repo-ranking.svg \
-                  assets/cover-editorial.svg \
                   generated/snapshot.json
           if git diff --staged --quiet; then
             echo "No changes to commit"
