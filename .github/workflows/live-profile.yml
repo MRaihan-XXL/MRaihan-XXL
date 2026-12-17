@@ -45,6 +45,9 @@ jobs:
           python -m pip install --disable-pip-version-check Pillow==11.1.0
           python .github/scripts/make_aura_variants.py
 
+      - name: Install artwork generator dependencies
+        run: python -m pip install --disable-pip-version-check Pillow==11.1.0
+
       - name: Build cinematic hero and Legends Showcase
         run: |
           python .github/scripts/make_editorial.py
