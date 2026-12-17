@@ -157,8 +157,6 @@ def add_popout_card(canvas,character,x,y,phase,index):
 
 
 def render_showcase(characters):
-
-def render_showcase(characters):
     frames=[]
     positions=[(20+col*292,28+row*370) for row in range(2) for col in range(4)]
     for frame in range(FRAMES):
