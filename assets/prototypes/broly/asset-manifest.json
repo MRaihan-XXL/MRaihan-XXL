@@ -1,0 +1,116 @@
+{
+  "manifest_version": 1,
+  "status": "candidate-source-pending-visual-verification",
+  "character": {
+    "name": "Legendary Super Saiyan Broly",
+    "display": "LSS BROLY",
+    "character_id": 495,
+    "dbl_id": "DBL51-03U",
+    "rarity": "ULTRA",
+    "element": "PUR"
+  },
+  "source": {
+    "character_page": "https://dblegends.net/character/495",
+    "repository_cutout": "assets/characters/cut_495.webp",
+    "animation_scene": "assets/animatedarts/495/base/scene.json",
+    "metadata_file": "data/characters.json",
+    "asset_source_record": "card_arts/0495_BrolySS1_495/0495_BrolySS1_495_Character.png"
+  },
+  "verification": {
+    "exact_pose_matches_user_reference": null,
+    "source_dimensions": null,
+    "alpha_quality_reviewed": false,
+    "animation_scene_inspected": false,
+    "source_checksum_sha256": null,
+    "source_provenance_reviewed": false,
+    "review_notes": "Candidate selected from current repository metadata because it is an ULTRA Broly with a recorded animation scene and green aura direction. Must visually verify exact pose/unit against supplied reference before committing to it. If mismatch, replace candidate with exact matching Broly unit from DBLegends."
+  },
+  "layer_plan": [
+    {
+      "name": "hair_foreground",
+      "asset": null,
+      "pivot": null,
+      "z_index": 60,
+      "status": "not-created"
+    },
+    {
+      "name": "head_face",
+      "asset": null,
+      "pivot": null,
+      "z_index": 50,
+      "status": "not-created"
+    },
+    {
+      "name": "forward_hand_fist",
+      "asset": null,
+      "pivot": null,
+      "z_index": 70,
+      "status": "not-created"
+    },
+    {
+      "name": "near_forearm",
+      "asset": null,
+      "pivot": null,
+      "z_index": 55,
+      "status": "not-created"
+    },
+    {
+      "name": "far_arm",
+      "asset": null,
+      "pivot": null,
+      "z_index": 35,
+      "status": "not-created"
+    },
+    {
+      "name": "torso",
+      "asset": null,
+      "pivot": null,
+      "z_index": 40,
+      "status": "not-created"
+    },
+    {
+      "name": "lower_body",
+      "asset": null,
+      "pivot": null,
+      "z_index": 30,
+      "status": "not-created"
+    },
+    {
+      "name": "legs",
+      "asset": null,
+      "pivot": null,
+      "z_index": 20,
+      "status": "not-created"
+    }
+  ],
+  "frame_composition": {
+    "rear_frame": "planned",
+    "character_body": "planned",
+    "foreground_frame_occluders": "planned",
+    "required_silhouette_crossings": [
+      "hair_foreground",
+      "forward_hand_fist"
+    ],
+    "contact_shadow": "planned",
+    "rim_light": "planned"
+  },
+  "animation": {
+    "body_rig": "not-created",
+    "aura_reference": "user-supplied Broly GIFs; exact in-game frame equivalence not yet verified",
+    "aura_motion": "not-created",
+    "lightning": "not-created",
+    "target_fps": 24,
+    "target_duration_seconds": 2.4,
+    "loop": true,
+    "reduced_motion_static_fallback": true
+  },
+  "acceptance": {
+    "source_identity_approved": false,
+    "assembled_still_approved": false,
+    "frame_crossings_approved": false,
+    "aura_approved": false,
+    "body_motion_approved": false,
+    "loop_approved": false,
+    "desktop_mobile_approved": false
+  }
+}
