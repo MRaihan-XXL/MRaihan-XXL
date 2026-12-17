@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "status": "source-pose-verified; rig-and-animation-inspection-pending",
+  "status": "source-pose-verified; animation-source-missing-from-repository; rig-pending",
   "character": {
     "name": "Broly: Fury",
     "display": "BROLY: FURY",
@@ -26,7 +26,8 @@
     "animation_scene_inspected": false,
     "source_checksum_sha256": null,
     "source_provenance_reviewed": false,
-    "review_notes": "DBL51-03U / character 495 was rejected because its full-body standing pose does not match the user's forward-fist reference. Use DBL95-02L / character 730. This is a LEGEND unit, not ULTRA; the user permits UL/LEGEND. Verify original sprite and animation source availability and permitted use before reconstructing game animation."
+    "review_notes": "DBL51-03U / character 495 was rejected because its full-body standing pose does not match the user's forward-fist reference. Use DBL95-02L / character 730. This is a LEGEND unit, not ULTRA; the user permits UL/LEGEND. Verify original sprite and animation source availability and permitted use before reconstructing game animation. Repository API checks returned 404 for assets/animatedarts, assets/animatedarts/730/base, and the referenced Broly sprite layer. Do not claim original Spine animation is available until a lawful accessible source is located and verified. Fallback: build a clearly labeled reference-guided reconstruction from the verified cutout and user-supplied reference GIFs.",
+    "animation_scene_repository_check": "NOT FOUND: assets/animatedarts directory and referenced 730 scene/sprite paths are not present in the current GitHub repository tree. The metadata reference alone does not prove these files are available."
   },
   "layer_plan": [
     {
