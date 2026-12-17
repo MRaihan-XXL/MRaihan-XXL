@@ -32,6 +32,26 @@ def main() -> None:
     expected = [c for c in data["characters"] if c["role"] == "support"]
     if len(expected) != 8:
         fail(f"metadata must contain exactly eight support units, found {len(expected)}")
+    if any(c["id"] == 656 for c in expected):
+        fail("Beast Gohan (656) must not remain in the supporting roster")
+    goku = next((c for c in expected if c["id"] == 680), None)
+    if not goku or goku["code"] != "DBL85-01U" or goku["rarity"] != "ULTRA":
+        fail("Super Saiyan Goku DBL85-01U must replace Beast Gohan as an ULTRA")
+    goku_art = ROOT / goku["art"]
+    if not goku_art.is_file():
+        fail(f"DBL85-01U cutout is missing: {goku_art}")
+    try:
+        import cv2
+        goku_image = cv2.imdecode(
+            __import__("numpy").frombuffer(goku_art.read_bytes(), dtype=__import__("numpy").uint8),
+            cv2.IMREAD_UNCHANGED,
+        )
+    except Exception as exc:
+        fail(f"could not decode DBL85-01U cutout: {exc}")
+    if goku_image is None or goku_image.ndim != 3 or goku_image.shape[2] != 4:
+        fail("DBL85-01U artwork must be a transparent RGBA/WebP cutout")
+    if int(goku_image[:, :, 3].min()) == 255:
+        fail("DBL85-01U artwork has no transparent pixels")
 
     cards = root.findall(".//*[@data-character]")
     if len(cards) != 8:
