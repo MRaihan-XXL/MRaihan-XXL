@@ -209,7 +209,6 @@ def main() -> None:
         art_path = ROOT / c["art"]
         if not art_path.is_file():
             raise FileNotFoundError(f"Missing character artwork: {art_path}")
-        parts.append(f'<image id="art-{c["id"]}" href="{data_uri(art_path)}" x="0" y="0" width="296" height="294" preserveAspectRatio="xMidYMax meet"/>')
         style = STYLE[c["id"]]
         parts.append(energy_defs(f"support-{c['id']}", style["aura"], style["secondary"]))
     parts.append('</defs>')
@@ -227,6 +226,7 @@ def main() -> None:
         kind, delay = style["kind"], style["phase"]
         code, rarity_color = RARITY[c["rarity"]]
         art_x, art_y = x - 10, y - 25
+        art_uri = data_uri(ROOT / c["art"])
         clip_id = f"art-clip-{c['id']}"
         g1, g2, g3 = aura_paths(x, y, kind)
         rig = rig_manifest(c["id"])
@@ -261,8 +261,8 @@ def main() -> None:
           f'<g clip-path="url(#{clip_id})">',
 
           (svg_rig_layers(rig, art_x, art_y, delay) if rig else
-           f'<use class="motion-static" href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/>'
-           f'<g class="character-hover motion-layer"><animateTransform attributeName="transform" type="translate" values="0 0;0 -{style["float"]:.1f};0 0" dur="6.2s" begin="-{delay:.2f}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" values="-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f}" dur="7.8s" begin="-{delay+0.4:.2f}s" additive="sum" repeatCount="indefinite"/><use href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/></g>'),
+           f'<image class="motion-static" href="{art_uri}" x="{art_x}" y="{art_y}" width="296" height="294" preserveAspectRatio="xMidYMax meet" filter="url(#char-fx-{c["id"]})"/>'
+           f'<g class="character-hover motion-layer"><animateTransform attributeName="transform" type="translate" values="0 0;0 -{style["float"]:.1f};0 0" dur="6.2s" begin="-{delay:.2f}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" values="-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f}" dur="7.8s" begin="-{delay+0.4:.2f}s" additive="sum" repeatCount="indefinite"/><image href="{art_uri}" x="{art_x}" y="{art_y}" width="296" height="294" preserveAspectRatio="xMidYMax meet" filter="url(#char-fx-{c["id"]})"/></g>'),
           '</g>',
           f'<path class="lightning" d="{lightning_path(x,y,0)}" fill="none" stroke="url(#bolt-{c["id"]})" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#edgeLight)" style="animation-delay:-{delay:.2f}s"/>',
           f'<path class="lightning" d="{lightning_path(x,y,1)}" fill="none" stroke="{secondary}" stroke-width="1.8" stroke-linecap="round" style="animation-delay:-{delay+1.1:.2f}s"/>',
