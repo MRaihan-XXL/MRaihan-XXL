@@ -2,7 +2,7 @@
   <img src="assets/cover-editorial.svg?v=20261217b" width="100%" alt="Super Saiyan God SS Vegito bursting through a layered electric-blue frame, with original vector energy choreography, subtle articulated motion and live GitHub telemetry" />
 </p>
 
-<p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. The existing transparent character cutout is retained; aura, lightning, particles, frame lighting and motion are reconstructed with original procedural SVG.</sub></p>
+<p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. Original procedural SVG energy, registered body-part idle motion, torso breathing, layered depth and live GitHub telemetry.</sub></p>
 <p align="center">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
   <img src="https://img.shields.io/github/followers/MRaihan-XXL?style=flat-square&label=followers&color=1f6feb&labelColor=161b22" alt="Followers" />
@@ -41,7 +41,7 @@ Everything else is in [my repositories](https://github.com/MRaihan-XXL?tab=repos
 
 ## Developer Intelligence
 
-Four views of the same verified GitHub snapshot: contribution trend, byte-based language distribution, daily activity rhythm, and owned-repository performance. Blue scanning lines and technical borders keep the scouter-inspired feel without inventing combat statistics.
+Four views of the same verified GitHub snapshot: contribution trend, byte-based language distribution, daily activity rhythm, and owned-repository performance. Animated telemetry scans, chart drawing, pulsing values and technical borders add motion without inventing statistics.
 
 <table width="100%">
 <tr>
@@ -90,7 +90,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 <img src="generated/character-showcase.svg?v=20261217b" width="100%" alt="Exactly eight Dragon Ball Legends supporting characters, including ULTRA Super Saiyan Goku DBL85-01U, with character-specific animated energy and layered 2.5D pop-out depth" />
 
-<p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Character motion remains intentionally restrained until each source has a verified articulated rig; the current build uses transparent cutouts with layered depth and individual idle movement. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U); this unit has no published animated card art, so its movement is deliberately restrained.</sub></p>
+<p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Each support unit has a distinct energy profile, layered pop-out depth, and a restrained full-character idle loop with breathing motion. True limb-by-limb articulation is enabled only for manually segmented, registered rigs; the other source cutouts are kept intact to avoid artificial joints and broken anatomy. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U).</sub></p>
 
 <details>
 <summary>Roster metadata — names, rarity and verified DBL IDs</summary>
