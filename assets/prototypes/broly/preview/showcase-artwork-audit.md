@@ -1,9 +1,10 @@
 # Showcase artwork source audit
 
-Candidates inspected: 8
+Candidates inspected: 9
 
 | Character | DBL ID | Dimensions | Resolution | Alpha | Source |
 |---|---|---:|---|---|---|
+| Super Saiyan God SS Vegito | DBL61-01U | [629, 1353] | BLOCKED | PASS | assets/characters/cut_554.webp |
 | Super Saiyan God SS Gogeta | DBL54-05U | [320, 400] | BLOCKED | PASS | assets/characters/cut_508.webp |
 | Legendary Super Saiyan Broly | DBL51-03U | [320, 400] | BLOCKED | PASS | assets/characters/cut_495.webp |
 | Ultra Instinct -Sign- Goku | DBL66-04U | [320, 400] | BLOCKED | PASS | assets/characters/cut_586.webp |

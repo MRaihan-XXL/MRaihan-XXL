@@ -1,6 +1,8 @@
 {
   "schema_version": 1,
-  "roster_count": 8,
+  "artwork_count": 9,
+  "supporting_card_count": 8,
+  "main_hero_id": 554,
   "minimum_resolution_px": {
     "short_edge": 900,
     "long_edge": 1400
@@ -8,11 +10,40 @@
   "production_note": "Resolution alone does not approve rights, pose, crop, or final visual quality.",
   "characters": [
     {
+      "id": 554,
+      "name": "Super Saiyan God SS Vegito",
+      "dbl_id": "DBL61-01U",
+      "rarity": "ULTRA",
+      "element": "RED",
+      "role": "MAIN_HERO",
+      "art": "assets/characters/cut_554.webp",
+      "dimensions": [
+        629,
+        1353
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        629,
+        1353
+      ],
+      "visible_occupancy": 0.444929,
+      "sha256": "134af864b22694040cbc9b9f5331aec2608bc087cf93b1c5577d88fd50356281",
+      "resolution_gate": "BLOCKED",
+      "alpha_gate": "PASS",
+      "status": "POSE_OR_CARD_ART_ONLY"
+    },
+    {
       "id": 508,
       "name": "Super Saiyan God SS Gogeta",
       "dbl_id": "DBL54-05U",
       "rarity": "ULTRA",
       "element": "PUR",
+      "role": "SUPPORTING_CARD",
       "art": "assets/characters/cut_508.webp",
       "dimensions": [
         320,
@@ -40,6 +71,7 @@
       "dbl_id": "DBL51-03U",
       "rarity": "ULTRA",
       "element": "PUR",
+      "role": "SUPPORTING_CARD",
       "art": "assets/characters/cut_495.webp",
       "dimensions": [
         320,
@@ -67,6 +99,7 @@
       "dbl_id": "DBL66-04U",
       "rarity": "ULTRA",
       "element": "YEL",
+      "role": "SUPPORTING_CARD",
       "art": "assets/characters/cut_586.webp",
       "dimensions": [
         320,
@@ -94,6 +127,7 @@
       "dbl_id": "DBL85-01U",
       "rarity": "ULTRA",
       "element": "YEL",
+      "role": "SUPPORTING_CARD",
       "art": "assets/characters/cut_680.webp",
       "dimensions": [
         505,
@@ -121,6 +155,7 @@
       "dbl_id": "DBL95-02L",
       "rarity": "LEGEND",
       "element": "PUR",
+      "role": "SUPPORTING_CARD",
       "art": "assets/characters/cut_730.webp",
       "dimensions": [
         320,
@@ -148,6 +183,7 @@
       "dbl_id": "DBL100-01L",
       "rarity": "LEGEND",
       "element": "YEL",
+      "role": "SUPPORTING_CARD",
       "art": "assets/characters/cut_748.webp",
       "dimensions": [
         320,
@@ -175,6 +211,7 @@
       "dbl_id": "DBL102-02L",
       "rarity": "LEGEND",
       "element": "RED",
+      "role": "SUPPORTING_CARD",
       "art": "assets/characters/cut_754.webp",
       "dimensions": [
         320,
@@ -202,6 +239,7 @@
       "dbl_id": "DBL92-01L",
       "rarity": "LEGEND",
       "element": "PUR",
+      "role": "SUPPORTING_CARD",
       "art": "assets/characters/cut_717.webp",
       "dimensions": [
         320,
