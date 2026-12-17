@@ -246,8 +246,7 @@ def main() -> None:
           f'<image class="db-aura" href="{aura_uri}" x="{art_x-62}" y="{art_y-60}" width="420" height="414" preserveAspectRatio="none" opacity=".88"/>',
           f'<path class="energy-current" d="{lightning_path(x,y,2)}" fill="none" stroke="{secondary}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".62" stroke-dasharray="14 24 3 22"/>',
           f'<g clip-path="url(#{clip_id})">',
-          f'<use href="#art-{c["id"]}" x="{art_x+9}" y="{art_y+11}" class="depth-layer" opacity=".16" filter="url(#auraSoft)"/>',
-          f'<use href="#art-{c["id"]}" x="{art_x+4}" y="{art_y+6}" opacity=".42" filter="url(#charDepth)"/>',
+          f'<use href="#art-{c["id"]}" x="{art_x+3}" y="{art_y+5}" opacity=".12" filter="url(#charDepth)"/>',
           (svg_rig_layers(rig, art_x, art_y, delay) if rig else
            f'<use class="motion-static" href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/>'
            f'<g class="character-hover motion-layer"><animateTransform attributeName="transform" type="translate" values="0 0;0 -{style["float"]:.1f};0 0" dur="6.2s" begin="-{delay:.2f}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" values="-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f}" dur="7.8s" begin="-{delay+0.4:.2f}s" additive="sum" repeatCount="indefinite"/><use href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/></g>'),
