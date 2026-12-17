@@ -143,7 +143,15 @@ DEFS = r"""<defs>
 .frame-scan{animation:frameScan 5.2s linear infinite}
 .shockwave{transform-box:fill-box;transform-origin:center;animation:shockwave 4.8s ease-out infinite}
 .db-aura{transform-box:fill-box;transform-origin:center;animation:auraPulse 5.2s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.motion-layer{display:none!important}.motion-static{display:inline!important}.depth-layer,.aura-core,.energy-current,.energy-current-reverse,.particle,.lightning,.frame-scan,.shockwave,.plasma-flicker,.db-aura,.body-breathe{animation:none!important}}
+@media(prefers-reduced-motion:reduce){
+  /* Freeze character motion, but never remove the character or its aura. */
+  .motion-layer{display:inline!important;animation:none!important;transform:none!important}
+  .motion-static{display:none!important}
+  .depth-layer,.aura-core,.energy-current,.energy-current-reverse,.particle,.lightning,.frame-scan,.shockwave,.plasma-flicker,.db-aura,.body-breathe,.character-hover{animation:none!important;transition:none!important}
+  .fx-motion{display:inline!important;opacity:.9!important}
+  .fx-static{display:inline!important;opacity:1!important}
+  .aura-core,.db-aura{opacity:.9!important}
+}
 ]]></style>""" + "<style><![CDATA[" + energy_styles() + "]]></style>"
 
 CELL_W, CELL_H, GAP, X0, Y0 = 276, 318, 12, 28, 92
