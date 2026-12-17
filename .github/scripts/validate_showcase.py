@@ -41,16 +41,14 @@ def main() -> None:
     if not goku_art.is_file():
         fail(f"DBL85-01U cutout is missing: {goku_art}")
     try:
-        import cv2
-        goku_image = cv2.imdecode(
-            __import__("numpy").frombuffer(goku_art.read_bytes(), dtype=__import__("numpy").uint8),
-            cv2.IMREAD_UNCHANGED,
-        )
+        from PIL import Image
+        with Image.open(goku_art) as opened:
+            goku_image = opened.convert("RGBA")
     except Exception as exc:
         fail(f"could not decode DBL85-01U cutout: {exc}")
-    if goku_image is None or goku_image.ndim != 3 or goku_image.shape[2] != 4:
-        fail("DBL85-01U artwork must be a transparent RGBA/WebP cutout")
-    if int(goku_image[:, :, 3].min()) == 255:
+    if goku_image.width < 220 or goku_image.height < 300:
+        fail(f"DBL85-01U cutout is unexpectedly small: {goku_image.width}x{goku_image.height}")
+    if goku_image.getchannel("A").getextrema()[0] == 255:
         fail("DBL85-01U artwork has no transparent pixels")
 
     cards = root.findall(".//*[@data-character]")
