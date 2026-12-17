@@ -11,6 +11,7 @@ on:
       - 'assets/prototypes/broly/source/**'
       - 'assets/prototypes/broly/asset-manifest.json'
       - '.github/scripts/render_broly_popout_concept.py'
+      - '.github/scripts/render_broly_web_showcase.py'
       - '.github/scripts/audit_showcase_artwork.py'
       - '.github/scripts/render_ssb_hero_concept.py'
       - '.github/scripts/render_roster_showcase.py'
@@ -48,6 +49,9 @@ jobs:
       - name: Render 2.5D pop-out motion concept
         run: python .github/scripts/render_broly_popout_concept.py
 
+      - name: Render native-resolution Broly web showcase
+        run: python .github/scripts/render_broly_web_showcase.py
+
       - name: Audit showcase artwork sources
         run: python .github/scripts/audit_showcase_artwork.py
 
@@ -63,6 +67,9 @@ jobs:
           cp generated/broly-segmentation/broly-popout-concept-poster.png assets/prototypes/broly/preview/broly-popout-concept-poster.png
           cp generated/broly-segmentation/broly-popout-concept.gif assets/prototypes/broly/preview/broly-popout-concept.gif
           cp generated/broly-segmentation/broly-popout-concept-report.json assets/prototypes/broly/preview/broly-popout-concept-report.json
+          cp generated/broly-web-showcase/broly-web-showcase-poster.png assets/prototypes/broly/preview/broly-web-showcase-poster.png
+          cp generated/broly-web-showcase/broly-web-showcase.gif assets/prototypes/broly/preview/broly-web-showcase.gif
+          cp generated/broly-web-showcase/broly-web-showcase-report.json assets/prototypes/broly/preview/broly-web-showcase-report.json
           cp generated/broly-segmentation/showcase-artwork-audit.json assets/prototypes/broly/preview/showcase-artwork-audit.json
           cp generated/broly-segmentation/showcase-artwork-audit.md assets/prototypes/broly/preview/showcase-artwork-audit.md
           mkdir -p assets/prototypes/ssb-hero/preview
@@ -93,6 +100,7 @@ jobs:
           name: broly-segmentation-review-${{ github.run_number }}
           path: |
             generated/broly-segmentation/
+            generated/broly-web-showcase/
             generated/ssb-hero/
             generated/roster-showcase/
             generated/profile-qa/
