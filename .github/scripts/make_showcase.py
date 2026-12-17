@@ -128,7 +128,7 @@ DEFS = r"""<defs>
 @keyframes shockwave{0%{opacity:0;transform:scale(.82)}22%{opacity:.5}100%{opacity:0;transform:scale(1.12)}}
 @keyframes plasmaFlicker{0%,100%{opacity:.48;stroke-dashoffset:0}50%{opacity:1;stroke-dashoffset:-42}}
 .plasma-flicker{animation:plasmaFlicker 2.2s ease-in-out infinite}
-.character-hover{transform-box:fill-box;transform-origin:center 72%;animation:characterHover 6.2s ease-in-out infinite}
+.character-hover{transform-box:fill-box;transform-origin:center 72%}.motion-static{display:none}
 .depth-layer{transform-box:fill-box;transform-origin:center;animation:depthShift 5.6s ease-in-out infinite}
 .aura-core{transform-box:fill-box;transform-origin:center;animation:auraPulse 4.8s ease-in-out infinite}
 .energy-current{animation:currentFlow 7s linear infinite}
@@ -138,7 +138,7 @@ DEFS = r"""<defs>
 .frame-scan{animation:frameScan 5.2s linear infinite}
 .shockwave{transform-box:fill-box;transform-origin:center;animation:shockwave 4.8s ease-out infinite}
 .db-aura{transform-box:fill-box;transform-origin:center;animation:auraPulse 5.2s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.character-hover,.depth-layer,.aura-core,.energy-current,.energy-current-reverse,.particle,.lightning,.frame-scan,.shockwave,.plasma-flicker,.db-aura{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.motion-layer{display:none!important}.motion-static{display:inline!important}.depth-layer,.aura-core,.energy-current,.energy-current-reverse,.particle,.lightning,.frame-scan,.shockwave,.plasma-flicker,.db-aura{animation:none!important}}
 ]]></style>"""
 
 CELL_W, CELL_H, GAP, X0, Y0 = 276, 318, 12, 28, 92
@@ -227,7 +227,8 @@ def main() -> None:
             rigged_count += 1
 
         parts += [
-          f'<clipPath id="{clip_id}"><rect x="{x+1}" y="{y-30}" width="{CELL_W-2}" height="{ART_H+30}"/></clipPath>',
+          f'<clipPath id="{clip_id}"><rect x="{x-8}" y="{y-44}" width="{CELL_W+16}" height="{ART_H+48}"/></clipPath>',
+          f'<clipPath id="popout-clip-{c["id"]}"><path d="M{x-10},{y-44} H{x+CELL_W+10} V{y+int(ART_H*.42)} Q{x+CELL_W+4},{y+int(ART_H*.48)} {x+CELL_W-28},{y+int(ART_H*.44)} H{x+28} Q{x-4},{y+int(ART_H*.48)} {x-10},{y+int(ART_H*.42)} Z"/></clipPath>',
           f'<radialGradient id="atmo-{c["id"]}" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="{glow}" stop-opacity=".40"/><stop offset=".42" stop-color="{aura}" stop-opacity=".14"/><stop offset="1" stop-color="{NAVY}" stop-opacity="0"/></radialGradient>',
           f'<linearGradient id="bolt-{c["id"]}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{secondary}"/><stop offset="1" stop-color="{aura}"/></linearGradient>',
           f'<filter id="char-fx-{c["id"]}" x="-75%" y="-65%" width="250%" height="230%">'
@@ -242,27 +243,19 @@ def main() -> None:
           f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="3" fill="{PANEL}" stroke="#29496d" stroke-width="1.2"/>',
           f'<rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{ART_H}" fill="url(#atmo-{c["id"]})"/>',
           f'<path d="M{x+12},{y+ART_H-12} L{x+12},{y+12} L{x+CELL_W-12},{y+12} L{x+CELL_W-12},{y+ART_H-12}" fill="none" stroke="{aura}" stroke-opacity=".12" stroke-width="1"/>',
-          f'<image class="db-aura" href="{aura_uri}" x="{x+10}" y="{y+2}" width="{CELL_W-20}" height="{ART_H+2}" preserveAspectRatio="none" opacity=".76" style="animation-delay:-{delay:.2f}s"/>',
-          f'<g class="aura-core" style="animation-delay:-{delay:.2f}s">',
-          f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="48" stroke-linecap="round" stroke-opacity=".12" filter="url(#auraBloom)"/>',
-          f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="25" stroke-linecap="round" stroke-opacity=".28" filter="url(#auraBloom)"/>',
-          f'<path class="plasma-flicker" d="{g1}" fill="none" stroke="{aura}" stroke-width="10" stroke-linecap="round" stroke-opacity=".58" stroke-dasharray="26 8 18 11 5 17" filter="url(#plasmaEdge)"/>',
-          f'<path d="{g1}" fill="none" stroke="{secondary}" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>',
-          f'<path d="{g1}" fill="none" stroke="{aura}" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>',
-          f'<path d="{g2}" fill="none" stroke="{secondary}" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".66"/>',
-          f'<path d="{g3}" fill="none" stroke="{glow}" stroke-width="2" stroke-linecap="round" stroke-opacity=".5" stroke-dasharray="24 15 5 18"/>',
+          f'<image class="db-aura" href="{aura_uri}" x="{art_x-30}" y="{art_y-30}" width="356" height="354" preserveAspectRatio="none" opacity=".94"/>',
+          f'<g class="aura-core">',
+          f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="12" stroke-linecap="round" stroke-opacity=".12" filter="url(#auraBloom)"/>',
+          f'<path class="plasma-flicker" d="{g1}" fill="none" stroke="{secondary}" stroke-width="1.8" stroke-linecap="round" stroke-opacity=".48" stroke-dasharray="18 34 4 26"/>',
+          f'<path d="{g2}" fill="none" stroke="{aura}" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".32" stroke-dasharray="8 31 3 27"/>',
           '</g>',
-          f'<path class="energy-current" d="{g3}" fill="none" stroke="{secondary}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="18 34 4 28" opacity=".68" style="animation-delay:-{delay:.2f}s"/>',
-          f'<path class="energy-current-reverse" d="{g2}" fill="none" stroke="{aura}" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="8 27 3 31" opacity=".64" style="animation-delay:-{delay*1.3:.2f}s"/>',
-          f'<path class="shockwave" d="M{x+42},{y+180} C{x+74},{y+82} {x+202},{y+65} {x+239},{y+174}" fill="none" stroke="{secondary}" stroke-width="2" stroke-opacity=".56" style="animation-delay:-{delay:.2f}s"/>',
           f'<g clip-path="url(#{clip_id})">',
           f'<use href="#art-{c["id"]}" x="{art_x+9}" y="{art_y+11}" class="depth-layer" opacity=".16" filter="url(#auraSoft)"/>',
           f'<use href="#art-{c["id"]}" x="{art_x+4}" y="{art_y+6}" opacity=".42" filter="url(#charDepth)"/>',
           (svg_rig_layers(rig, art_x, art_y, delay) if rig else
-           f'<g class="character-hover" style="--float:{style["float"]}px;--tilt:{style["tilt"]}deg;animation-delay:-{delay:.2f}s"><use href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/></g>'),
+           f'<use class="motion-static" href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/>'
+           f'<g class="character-hover motion-layer"><animateTransform attributeName="transform" type="translate" values="0 0;0 -{style["float"]:.1f};0 0" dur="6.2s" begin="-{delay:.2f}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" values="-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f}" dur="7.8s" begin="-{delay+0.4:.2f}s" additive="sum" repeatCount="indefinite"/><use href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/></g>'),
           '</g>',
-          f'<path class="energy-current" d="M{x+8},{y+208} Q{x+72},{y+172} {x+118},{y+196} T{x+CELL_W-8},{y+154}" fill="none" stroke="{secondary}" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="34 45" opacity=".54"/>',
-          f'<path d="M{x+18},{y+225} Q{x+74},{y+204} {x+100},{y+217}" fill="none" stroke="{aura}" stroke-width="5" stroke-opacity=".34" filter="url(#auraBloom)"/>',
           f'<path class="lightning" d="{lightning_path(x,y,0)}" fill="none" stroke="url(#bolt-{c["id"]})" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#edgeLight)" style="animation-delay:-{delay:.2f}s"/>',
           f'<path class="lightning" d="{lightning_path(x,y,1)}" fill="none" stroke="{secondary}" stroke-width="1.8" stroke-linecap="round" style="animation-delay:-{delay+1.1:.2f}s"/>',
           f'<circle class="particle" cx="{x+48}" cy="{y+158}" r="2.1" fill="{ICE}" style="animation-delay:-{delay:.2f}s"/>',
@@ -271,6 +264,11 @@ def main() -> None:
           f'<path d="M{x+2},{y+4} H{x+48} M{x+CELL_W-48},{y+4} H{x+CELL_W-2} M{x+2},{y+4} V{y+42} M{x+CELL_W-2},{y+4} V{y+42}" fill="none" stroke="url(#frameMetal)" stroke-width="4"/>',
           f'<path d="M{x+2},{y+ART_H-34} V{y+ART_H-8} H{x+35} M{x+CELL_W-2},{y+ART_H-34} V{y+ART_H-8} H{x+CELL_W-35}" fill="none" stroke="{aura}" stroke-width="2.4" stroke-opacity=".9"/>',
           f'<path class="frame-scan" d="M{x+4},{y+12} H{x+CELL_W-4}" fill="none" stroke="{ICE}" stroke-width="1.4" stroke-dasharray="26 90" opacity=".85"/>',
+          f'<g class="popout-layer" data-popout="{c["id"]}" clip-path="url(#popout-clip-{c["id"]})">',
+          (svg_rig_layers(rig, art_x, art_y, delay) if rig else
+           f'<use class="motion-static" href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/>'
+           f'<g class="character-hover motion-layer"><animateTransform attributeName="transform" type="translate" values="0 0;0 -{style["float"]:.1f};0 0" dur="6.2s" begin="-{delay:.2f}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" values="-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f}" dur="7.8s" begin="-{delay+0.4:.2f}s" additive="sum" repeatCount="indefinite"/><use href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/></g>')),
+          '</g>',
           f'<rect x="{x}" y="{y+ART_H}" width="{CELL_W}" height="{CELL_H-ART_H}" fill="{PANEL2}" stroke="#29496d" stroke-width="1"/>',
           f'<path d="M{x},{y+ART_H} H{x+CELL_W}" stroke="{aura}" stroke-width="1.8" stroke-opacity=".9"/>',
           f'<text x="{x+12}" y="{y+ART_H+27}" font-family="{DISPLAY}" font-size="18" fill="{ICE}">{escape(c.get("display", c["name"]).upper()[:18])}</text>',
