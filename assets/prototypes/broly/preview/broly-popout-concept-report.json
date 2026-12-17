@@ -10,7 +10,15 @@
     1280,
     960
   ],
-  "frame_count": 24,
+  "gif_dimensions": [
+    960,
+    720
+  ],
+  "poster_dimensions": [
+    1280,
+    960
+  ],
+  "frame_count": 20,
   "frame_duration_ms": 100,
   "loop": true,
   "body_motion": "none; only 2px whole-cutout drift",
