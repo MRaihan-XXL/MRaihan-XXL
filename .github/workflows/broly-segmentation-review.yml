@@ -104,6 +104,14 @@ jobs:
           git add assets/prototypes/broly/preview/ assets/prototypes/ssb-hero/preview/ assets/prototypes/roster/preview/
           if ! git diff --cached --quiet; then
             git commit -m "chore(art): persist validated visual QA evidence"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin "${{ github.ref_name }}"
+              git rebase "origin/${{ github.ref_name }}"
+              if git push origin HEAD:"${{ github.ref_name }}"; then
+                exit 0
+              fi
+            done
+            echo "Could not persist visual QA evidence after three safe rebase attempts."
+            exit 1
           fi
 
