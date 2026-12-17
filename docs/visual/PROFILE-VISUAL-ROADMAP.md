@@ -130,3 +130,13 @@ Every discovered issue must include: root cause, impact, primary solution, imple
 - Download endpoint: https://dblegendshub.com/download_assets.php?character_asset_name=0730_BrolyB_730
 - The endpoint could not be downloaded from this execution environment. No claim is made that the archive has been acquired, that it contains a specific rig/animation format, or that its terms permit reuse.
 - Next: acquire the pack through the public page if permitted, inspect archive contents and usage terms, then determine whether original source layers/animation can be used. Otherwise use reference-guided reconstruction and clearly label it.
+
+
+### Stage 2 preparation update — official reference map
+- Preferred official identity/form source: https://dble.bn-ent.net/news/en/character/7262/ (published 2026-05-22).
+- Official embedded video: https://www.youtube-nocookie.com/embed/iaCCJK-lgpg. It is recorded as a visual reference, not an extracted asset source.
+- Official wallpaper-gift announcement: https://dble.bn-ent.net/news/en/other/7324/. The page offers original wallpapers/icons, but this is not treated as permission to extract/redistribute modified character layers.
+- Verified form sequence: Broly: Fury → Super Saiyan Broly → Super Saiyan Broly: Full Power, via two Autocounters. Full Power also has a Guard Action.
+- Added `docs/visual/BROLY-STAGE-2-MOTION-BRIEF.md` with a 2.4-second loop proposal, separate FX/body layers, source handling and acceptance gates.
+- Motion timings are design proposals, not claimed to be measured from official footage.
+- Production animation remains blocked until a higher-resolution approved master and reviewed anatomical rig are available.
