@@ -34,19 +34,15 @@ def font(size: int, bold: bool = False):
     return ImageFont.load_default()
 
 def make_background() -> Image.Image:
-    im = Image.new("RGB", (W, H))
-    px = im.load()
-    for y in range(H):
-        for x in range(W):
-            nx = (x - W * .52) / W
-            ny = (y - H * .46) / H
-            glow = max(0.0, 1.0 - math.sqrt((nx * 1.25) ** 2 + (ny * 1.2) ** 2))
-            px[x, y] = (
-                int(5 + 6 * glow),
-                int(8 + 23 * glow),
-                int(17 + 18 * glow),
-            )
-    return im.convert("RGBA")
+    im = Image.new("RGBA", (W, H), (5, 8, 17, 255))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse((300, 70, 1080, 850), fill=(18, 82, 54, 95))
+    gd.ellipse((440, 170, 970, 740), fill=(26, 34, 84, 80))
+    gd.ellipse((520, 250, 850, 660), fill=(55, 96, 42, 55))
+    glow = glow.filter(ImageFilter.GaussianBlur(125))
+    im.alpha_composite(glow)
+    return im
 
 def make_pop_mask(size: tuple[int, int]) -> Image.Image:
     # Source-space contour intentionally covers only the recognizable upper
