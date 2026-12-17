@@ -3,7 +3,7 @@
   "updated_at": "2026-12-17",
   "branch": "feat/broly-visual-quality-gate-v1",
   "stage": "stage-1-broly-source-segmentation-rig",
-  "state": "NATIVE_WEB_SHOWCASE_IMPLEMENTED_PENDING_QA; LARGE_HERO_MASTER_BLOCKED",
+  "state": "WEB_SHOWCASE_AND_PROFILE_QA_PASSED; LARGE_HERO_MASTER_AND_BODY_RIG_REMAIN_STRETCH_GOALS",
   "source": {
     "path": "assets/characters/cut_730.webp",
     "dimensions": [
@@ -55,15 +55,13 @@
     "minimum_frames": 24
   },
   "next_actions": [
-    "Run full GitHub Actions visual pipeline",
-    "Inspect native-scale Broly poster and GIF",
-    "Inspect SSB hero and roster outputs",
-    "Fix visual QA issues",
-    "Approve README integration after review",
-    "Keep high-resolution master and anatomical rig as separate stretch goals"
+    "Perform final README layout review at desktop and mobile widths",
+    "Check animation file weight and reduced-motion fallback",
+    "Complete per-character pop-out silhouette tuning if needed",
+    "Keep large hero master and anatomical Broly rig as separate optional quality upgrades"
   ],
   "last_change": "Main branch synchronized; draft PR #13 is mergeable and remains unmerged. The scheduled live-profile workflow and profile artwork validation both passed after the branch-race fix.",
-  "last_verified_commit": "5204f590f2a059754595cc53a6df9d5b41ce78c1",
+  "last_verified_commit": "fdaacb1fafca4d5fdd6f243fad1a0e7a6bcf2869",
   "pipeline_fix": {
     "status": "verified by GitHub Actions",
     "commit": "dd7b34f9f15cbc3603c5f430054e6bd9a891c22b",
@@ -409,6 +407,52 @@
       "2.5D frame occlusion"
     ],
     "readme_target": "assets/prototypes/broly/preview/broly-web-showcase.gif",
-    "workflow_validation": "pending"
+    "workflow_validation": "pending",
+    "visual_qa": "PASS",
+    "workflow_run": 50080493430,
+    "workflow_run_number": 28,
+    "workflow_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50080493430",
+    "artifact_id": 17130385911,
+    "artifact_name": "broly-segmentation-review-28",
+    "artifact_expires": "2027-01-16",
+    "poster": "assets/prototypes/broly/preview/broly-web-showcase-poster.png",
+    "gif": "assets/prototypes/broly/preview/broly-web-showcase.gif",
+    "frames": 24,
+    "canvas": [
+      960,
+      720
+    ],
+    "file_size_bytes": 2754686,
+    "profile_readme_integrated": true,
+    "profile_asset_validation": "PASS"
+  },
+  "roster_showcase": {
+    "visual_qa": "PASS",
+    "poster": "assets/prototypes/roster/preview/roster-showcase-poster.png",
+    "gif": "assets/prototypes/roster/preview/roster-showcase.gif",
+    "frames": 20,
+    "canvas": [
+      1280,
+      850
+    ],
+    "supporting_units": 8,
+    "popout": "trimmed alpha silhouette upper region overlays card frame"
+  },
+  "ssb_hero": {
+    "visual_qa": "PASS_CONCEPT_REVIEW",
+    "poster": "assets/prototypes/ssb-hero/preview/ssb-vegito-hero-poster.png",
+    "gif": "assets/prototypes/ssb-hero/preview/ssb-vegito-hero-concept.gif",
+    "frames": 24,
+    "canvas": [
+      1280,
+      960
+    ]
+  },
+  "profile_validation": {
+    "status": "PASS",
+    "local_images_checked": 9,
+    "missing_paths": [],
+    "oversized_paths": [],
+    "run": 50080493430
   }
 }
