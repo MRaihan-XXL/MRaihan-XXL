@@ -14,6 +14,8 @@ import json
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from original_energy import energy_defs, energy_group, energy_styles
+
 ROOT = Path(__file__).resolve().parents[2]
 GEN = ROOT / "generated"
 ART = ROOT / "assets" / "characters"
@@ -139,7 +141,7 @@ DEFS = r"""<defs>
 .shockwave{transform-box:fill-box;transform-origin:center;animation:shockwave 4.8s ease-out infinite}
 .db-aura{transform-box:fill-box;transform-origin:center;animation:auraPulse 5.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.motion-layer{display:none!important}.motion-static{display:inline!important}.depth-layer,.aura-core,.energy-current,.energy-current-reverse,.particle,.lightning,.frame-scan,.shockwave,.plasma-flicker,.db-aura{animation:none!important}}
-]]></style>"""
+]]></style>""" + "<style><![CDATA[" + energy_styles() + "]]></style>"
 
 CELL_W, CELL_H, GAP, X0, Y0 = 276, 318, 12, 28, 92
 ART_H = CELL_H - 62
@@ -208,6 +210,8 @@ def main() -> None:
         if not art_path.is_file():
             raise FileNotFoundError(f"Missing character artwork: {art_path}")
         parts.append(f'<image id="art-{c["id"]}" href="{data_uri(art_path)}" x="0" y="0" width="296" height="294" preserveAspectRatio="xMidYMax meet"/>')
+        style = STYLE[c["id"]]
+        parts.append(energy_defs(f"support-{c['id']}", style["aura"], style["secondary"]))
     parts.append('</defs>')
 
     rigged_count = 0
@@ -246,7 +250,13 @@ def main() -> None:
           f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="3" fill="{PANEL}" stroke="#29496d" stroke-width="1.2"/>',
           f'<rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{ART_H}" fill="url(#atmo-{c["id"]})"/>',
           f'<path d="M{x+12},{y+ART_H-12} L{x+12},{y+12} L{x+CELL_W-12},{y+12} L{x+CELL_W-12},{y+ART_H-12}" fill="none" stroke="{aura}" stroke-opacity=".12" stroke-width="1"/>',
-          f'<image class="db-aura" data-aura-character="{c["id"]}" href="{aura_uri}" x="{art_x-62}" y="{art_y-60}" width="420" height="414" preserveAspectRatio="none" opacity=".88"/>',
+
+          energy_group(
+              f"support-{c['id']}", x + CELL_W / 2, y + ART_H * .49,
+              CELL_W * .43, ART_H * .47, aura, secondary,
+              seed=c["id"], phase=delay, kind=kind, data_id=c["id"]
+          ),
+          f'<image class="db-aura" data-aura-character="{c["id"]}" href="{aura_uri}" x="{art_x-62}" y="{art_y-60}" width="420" height="414" preserveAspectRatio="none" opacity=".20"/>',
           f'<path class="energy-current" d="{lightning_path(x,y,2)}" fill="none" stroke="{secondary}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".62" stroke-dasharray="14 24 3 22"/>',
           f'<g clip-path="url(#{clip_id})">',
 
