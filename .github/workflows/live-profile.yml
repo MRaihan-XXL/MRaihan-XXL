@@ -52,7 +52,7 @@ jobs:
 
       - name: Validate generated SVG and Python
         run: |
-          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/fetch_character_art.py .github/scripts/make_aura_variants.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_live.py .github/scripts/render_hero.py
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/fetch_character_art.py .github/scripts/make_aura_variants.py .github/scripts/original_energy.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_live.py .github/scripts/render_hero.py
           python - <<'PY'
           import xml.etree.ElementTree as ET
           ET.parse('assets/cover-editorial.svg')
