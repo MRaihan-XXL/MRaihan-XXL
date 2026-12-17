@@ -35,9 +35,10 @@ Four files changed on the feature branch:
 - JavaScript syntax check passed on the first PR validation attempt.
 - Python compilation passed.
 - Asset provenance inventory passed and correctly reports 0/9 rights-cleared assets; this remains a release blocker, not a code failure.
-- First player contract run failed because the original JSON Schema regex did not reject a traversal in the first path segment. This was a real test finding.
-- The schema pattern was tightened to reject any double-dot segment and repeated slash; the updated commit is `07a3a5e20a9de8ff1a1e8db3fa07b7316252c55c`.
-- A fresh GitHub Actions run for that commit was queued/pending at checkpoint time. Do not mark player contract as passed until the new run completes successfully.
+- First player contract run failed because the original JSON Schema regex did not reject traversal in the first path segment. This was a real test finding.
+- Second run exposed a second regex edge case: `frames//...` was accepted because the regex began checking after the required `frames/` prefix. The runtime's explicit segment check already rejects it; the schema and test contract needed to agree.
+- Schema pattern was tightened again to reject a leading empty segment, repeated slashes and double-dot segments. Latest schema commit: `5e389d7125a041326a37777eb629f47df630205a`.
+- Latest GitHub Actions run is still pending/queued at the time of this checkpoint. Do not mark player contract as passed until that run completes successfully.
 - No browser-based visual/playback test has been run; there is still no `player/scene.json` or real frame sequence.
 
 ## Current progress
