@@ -44,7 +44,7 @@ def rgba_art(character: dict) -> Image.Image:
     im.thumbnail((250, 248), Image.Resampling.LANCZOS)
     return im
 
-def aura_layer(size: tuple[int, int], color: tuple[int, int, int], phase: float, strength: float = 1.0) -> Image.Image:
+def aura_layer(size: tuple[int, int], color: tuple[int, int, int], phase: float, strength: float = 1.0, kind: str = "electric") -> Image.Image:
     w, h = size
     layer = Image.new("RGBA", size, (0, 0, 0, 0))
     glow = Image.new("RGBA", size, (0, 0, 0, 0))
@@ -68,15 +68,45 @@ def aura_layer(size: tuple[int, int], color: tuple[int, int, int], phase: float,
         y2 = cy + math.sin(a + .045 * math.sin(phase+i)) * ry * outer
         d.line((x1, y1, x2, y2), fill=(*color, int((115 + 55*math.sin(phase+i)) * strength)), width=2 if i % 3 else 4)
     d.ellipse((cx-rx*.86, cy-ry*.9, cx+rx*.86, cy+ry*.9), outline=(*color, int(145*strength)), width=2)
+    # Distinct motion language for each character's energy signature.
+    if kind in ("eruption", "flare"):
+        spikes = 13 if kind == "eruption" else 21
+        for i in range(spikes):
+            xx = cx-rx + (2*rx*i/(spikes-1))
+            rise = ry*(.45 + .38*abs(math.sin(i*1.73+phase)))
+            sway = math.sin(phase*1.4+i*2.2)*9
+            d.line((xx,cy+ry*.62,xx+sway,cy-rise,xx+sway*1.5,cy-rise-ry*.12),
+                   fill=(*color,int((145+65*math.sin(phase+i))*strength)),width=4 if kind=="eruption" else 2)
+    elif kind == "flow":
+        for j in range(3):
+            box=(cx-rx*(.70+j*.09),cy-ry*(.78+j*.05),cx+rx*(.70+j*.09),cy+ry*(.78+j*.05))
+            start=int((phase*24+j*95)%360)
+            d.arc(box,start,start+205,fill=(*color,int(155*strength)),width=3)
+    elif kind == "impact":
+        for scale in (.52,.72,.94,1.12):
+            pulse_ring=scale*(.97+.05*math.sin(phase*1.8+scale*5))
+            d.ellipse((cx-rx*pulse_ring,cy-ry*pulse_ring,cx+rx*pulse_ring,cy+ry*pulse_ring),
+                      outline=(*color,int(135*strength)),width=2)
+    elif kind == "kinetic":
+        for j in range(7):
+            yy=cy-ry*.7+j*ry*.23
+            shift=math.sin(phase*1.5+j)*13
+            d.line((cx-rx*.95+shift,yy+18,cx-rx*.25+shift,yy-12),fill=(*color,int(165*strength)),width=3)
+            d.line((cx+rx*.35-shift,yy+12,cx+rx*.92-shift,yy-18),fill=(*color,int(145*strength)),width=2)
+    else:
+        for j in range(5):
+            xx=cx-rx*.7+j*rx*.35
+            d.line((xx,cy-ry*.35,xx+9,cy-ry*.1,xx-4,cy+ry*.06,xx+12,cy+ry*.25),
+                   fill=(*color,int(170*strength)),width=2)
     return layer
 
-def draw_card_background(canvas: Image.Image, character: dict, x: int, y: int, phase: float):
+def draw_card_background(canvas: Image.Image, character: dict, x: int, y: int, phase: float, kind: str):
     d = ImageDraw.Draw(canvas)
     w, h = 276, 318
     d.rounded_rectangle((x, y, x+w, y+h), radius=3, fill=(11,20,35), outline=(41,73,109), width=2)
     aura = tuple(bytes.fromhex(character["aura"].lstrip("#")))
     secondary = tuple(bytes.fromhex(character.get("aura_secondary", "#ffffff").lstrip("#")))
-    plate = aura_layer((w-8, 256), aura, phase, .95)
+    plate = aura_layer((w-8, 256), aura, phase, .95, kind)
     canvas.alpha_composite(plate, (x+4, y+3))
     # Secondary energy accents.
     d = ImageDraw.Draw(canvas)
@@ -111,7 +141,9 @@ def render_showcase(characters: list[dict]):
         d.text((1172, 32), "eight units. no duplicates.", font=font(14), fill=SKY, anchor="ra")
         d.line((28, 74, 1172, 74), fill=(31,111,235,190), width=2)
         for index, (character, (x,y)) in enumerate(zip(characters, positions)):
-            draw_card_background(canvas, character, x, y, phase + index*.47)
+            kinds = {508:"kinetic",495:"eruption",586:"flow",680:"flare",730:"eruption",748:"electric",754:"electric",717:"impact"}
+            kind = kinds.get(int(character["id"]), "electric")
+            draw_card_background(canvas, character, x, y, phase + index*.47, kind)
             art = rgba_art(character)
             bob = math.sin(phase + index*.63) * (2.2 + (index%3)*.5)
             tilt = math.sin(phase*.72 + index) * .45
@@ -150,7 +182,7 @@ def render_hero(hero: dict):
         d.text((76,312), "Still building.", font=font(20), fill=(159,183,216,255))
         d.text((76,348), "MRAIHAN-XXL  ·  PROFILE 2026", font=FONT_SMALL, fill=(139,148,158,255))
         # Aura and frame behind the hero.
-        aura_img = aura_layer((470,500), aura, phase, 1.35)
+        aura_img = aura_layer((470,500), aura, phase, 1.35, "electric")
         canvas.alpha_composite(aura_img, (540,34))
         d = ImageDraw.Draw(canvas)
         d.rectangle((570,70,950,470), outline=CYAN, width=3)
