@@ -20,14 +20,30 @@
   "verification": {
     "exact_pose_matches_user_reference": true,
     "visual_check": "confirmed against user-supplied reference and repository cut_730.webp",
-    "source_dimensions": "not yet recorded from binary inspection",
+    "source_dimensions": "320x400",
     "alpha_quality_reviewed": true,
     "alpha_note": "Transparent cutout preview confirmed; pixel-level edge/matte inspection remains pending.",
     "animation_scene_inspected": false,
     "source_checksum_sha256": null,
     "source_provenance_reviewed": false,
-    "review_notes": "DBL51-03U / character 495 was rejected because its full-body standing pose does not match the user's forward-fist reference. Use DBL95-02L / character 730. This is a LEGEND unit, not ULTRA; the user permits UL/LEGEND. Verify original sprite and animation source availability and permitted use before reconstructing game animation. Repository API checks returned 404 for assets/animatedarts, assets/animatedarts/730/base, and the referenced Broly sprite layer. Do not claim original Spine animation is available until a lawful accessible source is located and verified. Fallback: build a clearly labeled reference-guided reconstruction from the verified cutout and user-supplied reference GIFs.",
-    "animation_scene_repository_check": "NOT FOUND: assets/animatedarts directory and referenced 730 scene/sprite paths are not present in the current GitHub repository tree. The metadata reference alone does not prove these files are available."
+    "review_notes": "DBL51-03U / character 495 was rejected because its full-body standing pose does not match the user's forward-fist reference. Use DBL95-02L / character 730. This is a LEGEND unit, not ULTRA; the user permits UL/LEGEND. Verify original sprite and animation source availability and permitted use before reconstructing game animation. Repository API checks returned 404 for assets/animatedarts, assets/animatedarts/730/base, and the referenced Broly sprite layer. Do not claim original Spine animation is available until a lawful accessible source is located and verified. Fallback: build a clearly labeled reference-guided reconstruction from the verified cutout and user-supplied reference GIFs. Measured source is only 320x400 px. It is valid transparent art but too small for a large hero without a higher-resolution source. Keep this file as pose/reference proof, not the final master for large display.",
+    "animation_scene_repository_check": "NOT FOUND: assets/animatedarts directory and referenced 730 scene/sprite paths are not present in the current GitHub repository tree. The metadata reference alone does not prove these files are available.",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_bbox": [
+      5,
+      52,
+      311,
+      346
+    ],
+    "visible_occupancy": 0.419836,
+    "semi_transparent_fraction_of_visible": 0.092372,
+    "resolution_assessment": "too small for a large hero/showcase presentation without obtaining a higher-resolution source; do not upscale and call it original quality",
+    "segmentation_prep": "GitHub Actions run 50070205033 succeeded; coordinate grid and nine-part annotation template exported",
+    "anatomical_masks_reviewed": false,
+    "pivots_reviewed": false
   },
   "layer_plan": [
     {
