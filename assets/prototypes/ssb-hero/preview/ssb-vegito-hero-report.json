@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "CONCEPT_RENDERED_NOT_FINAL_APPROVED",
+  "character": "Super Saiyan God SS Vegito",
+  "character_id": 554,
+  "dbl_id": "DBL61-01U",
+  "rarity": "ULTRA",
+  "source": "assets/characters/cut_554.webp",
+  "source_dimensions": [
+    629,
+    1353
+  ],
+  "source_sha256": "134af864b22694040cbc9b9f5331aec2608bc087cf93b1c5577d88fd50356281",
+  "render_dimensions": [
+    1280,
+    960
+  ],
+  "frame_count": 24,
+  "frame_duration_ms": 100,
+  "loop": true,
+  "motion": [
+    "cyan aura pulse",
+    "perimeter lightning",
+    "moving particles",
+    "2px whole-cutout drift"
+  ],
+  "popout": "broad upper silhouette overlay; not anatomical segmentation",
+  "outputs": [
+    "generated/ssb-hero/ssb-vegito-hero-concept.gif",
+    "generated/ssb-hero/ssb-vegito-hero-poster.png"
+  ],
+  "limitations": [
+    "source art is a transparent repository cutout, not a high-resolution master",
+    "no skeletal body rig",
+    "not official in-game animation",
+    "concept requires visual review before profile integration"
+  ]
+}\n
