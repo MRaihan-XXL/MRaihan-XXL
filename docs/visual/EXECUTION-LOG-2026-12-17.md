@@ -77,3 +77,13 @@ Every new issue must include: root cause, impact, primary solution, files/archit
 - Artifact: `broly-segmentation-review-35` (ID `17129713024`), retained until 2027-01-16.
 - Visual inspection of the generated Broly, roster and SSB Vegito posters completed. The character art remains static; only aura/particles/lightning and subtle whole-cutout drift animate. No skeletal body motion is claimed.
 - Profile QA remains PASS: 9 local README images checked, no missing paths and no oversized files.
+
+
+## Final README structure and regression validation
+- Consolidated the eight-character roster and DBL metadata into one canonical `Legends Roster` section.
+- Removed the older duplicate `Legends Showcase` block and its redundant GIF reference so the profile does not present two competing roster treatments.
+- Updated the profile validator to require exactly one canonical roster GIF reference and to reject the legacy duplicate GIF reference.
+- Latest visual pipeline run #37 passed: https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50082288666.
+- Latest profile artwork validator run #148 passed: https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50082295356.
+- The README's local image references were validated with no missing or oversized files; the duplicate-section invariants also passed.
+- Branch remains an open draft PR (#13); it has not been merged into `main`.
