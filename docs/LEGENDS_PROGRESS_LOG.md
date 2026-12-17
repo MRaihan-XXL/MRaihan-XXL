@@ -94,3 +94,10 @@ The eight currently displayed supporters are all valid ULTRA/LEGEND records, but
 - Main hero SSB Vegito (DBL61-01U) is Tier C in the same snapshot.
 
 The official source says usage tiers use the previous two seasons and update once per season. It explicitly says Featured placement is not based on usage rates. Therefore, the roster cannot honestly be labelled “the best eight” from this source alone. A new roster should be curated from current Tier A/B eligible ULTRA/LEGEND characters using a clear rule; the existing eight remain visual candidates until that curation is complete. Source: https://www.dblegends.net/news/5906.
+
+## CI and ranking update — 2026-12-18
+
+- The read-only `Validate profile artwork` workflow passed on commit `f4b1a992c24b66e9da115dade37feaf751993dde` (run 50184867498). Confirmed passing steps: Python compilation, asset-provenance inventory, player JavaScript syntax, player contract, artwork generation, SVG/showcase invariants and GIF structure.
+- This is structural CI evidence only. It does not approve the aesthetics, prove anatomical body animation, clear copyright permissions or provide a real player scene.
+- A new workflow run is queued for the latest commit containing the official Rating Match roster snapshot. Check that run before treating the latest branch head as green.
+- The official current tier audit is stored in `data/roster-ranking-snapshot-2026-12-18.json`; it proves the existing roster is not the top eight by official usage tiers. Do not silently call it top eight.
