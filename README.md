@@ -88,9 +88,9 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 ## Legends Showcase
 
-<img src="generated/character-showcase.svg" width="100%" alt="Exactly eight Dragon Ball Legends supporting characters, four ULTRA and four LEGEND, with character-specific animated energy and layered 2.5D pop-out depth" />
+<img src="generated/character-showcase.svg" width="100%" alt="Exactly eight Dragon Ball Legends supporting characters, including ULTRA Super Saiyan Goku DBL85-01U, with character-specific animated energy and layered 2.5D pop-out depth" />
 
-<p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Character motion remains intentionally restrained until each source has a verified articulated rig; the current build uses intact transparent cutouts with layered depth and individual idle movement.</sub></p>
+<p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Character motion remains intentionally restrained until each source has a verified articulated rig; the current build uses transparent cutouts with layered depth and individual idle movement. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U); this unit has no published animated card art, so its movement is deliberately restrained.</sub></p>
 
 <details>
 <summary>Roster metadata — names, rarity and verified DBL IDs</summary>
@@ -100,7 +100,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 | SSB Gogeta (508) | ULTRA | DBL54-05U | PUR |
 | LSS Broly (495) | ULTRA | DBL51-03U | PUR |
 | UI Sign Goku (586) | ULTRA | DBL66-04U | YEL |
-| Beast Gohan (656) | ULTRA | DBL78-05U | YEL |
+| Super Saiyan Goku (680) | ULTRA | DBL85-01U | YEL |
 | Broly: Fury (730) | LEGEND | DBL95-02L | PUR |
 | SSGSS Vegeta (748) | LEGEND | DBL100-01L | YEL |
 | Majin Vegeta (754) | LEGEND | DBL102-02L | RED |
