@@ -36,10 +36,10 @@ Existing repository metadata points to:
 - Character page: https://dblegends.net/character/730
 - Original cutout path: `assets/characters/cut_730.webp`
 - Animation scene candidate: `assets/animatedarts/730/base/scene.json`
-- Transparent sprite layer candidate: `assets/animatedarts/730/img/0730_BrolyB_730_Chara_02.webp`
+- Transparent sprite layer candidate recorded in metadata: `assets/animatedarts/730/img/0730_BrolyB_730_Chara_02.webp` (not found in the current repository tree).
 - Existing source metadata is in `data/characters.json`.
 
-The repository cutout `cut_730.webp` has now been visually inspected and its forward-fist pose matches the user's supplied Broly reference. DBL51-03U / character 495 was rejected because it is a different standing pose. Source pose is confirmed; animation scene availability, provenance, and sprite-layer composition remain to be inspected.
+The repository cutout `cut_730.webp` has now been visually inspected and its forward-fist pose matches the user's supplied Broly reference. DBL51-03U / character 495 was rejected because it is a different standing pose. Source pose is confirmed. Important blocker: the referenced `assets/animatedarts` directory, scene JSON and Broly sprite layer return 404 in the current repository tree, despite being referenced in metadata. The original animation source is therefore not currently available in this repo. Locate and verify an accessible lawful source; otherwise create a clearly labeled reference-guided reconstruction from the verified cutout and user-supplied GIFs.
 
 Deliverables:
 - Immutable source and provenance manifest.
@@ -90,6 +90,7 @@ Deliverables:
 - Broly quality gate: saved.
 - Master roadmap and asset/rig manifests: saved in this branch.
 - Broly source pose: verified against user reference (DBL95-02L / character 730).
+- Animation-source blocker: metadata references `assets/animatedarts`, but the directory and Broly scene/layer files are absent from the repository tree.
 - Actual Broly layer extraction / rigging / final animation: not yet complete.
 - Vegito, Showcase and dashboard redesign: not yet complete.
 - No production README assets have been replaced and no changes have been merged to main.
