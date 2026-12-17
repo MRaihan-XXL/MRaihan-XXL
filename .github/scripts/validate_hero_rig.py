@@ -42,6 +42,8 @@ def main() -> None:
         raise SystemExit(f"Hero SVG is not valid XML: {exc}")
     if 'id="heroPopout"' not in cover_raw:
         raise SystemExit("Hero SVG is missing the foreground pop-out clip")
+    if "hero-body-idle" not in cover_raw or "@keyframes heroBodyIdle" not in cover_raw:
+        raise SystemExit("Hero SVG is missing coordinated full-body idle motion")
     if "hero-popout-shadow" not in cover_raw:
         raise SystemExit("Hero SVG is missing the separated foreground depth shadow")
     if 'data-original-energy="VEGITO"' not in cover_raw:
