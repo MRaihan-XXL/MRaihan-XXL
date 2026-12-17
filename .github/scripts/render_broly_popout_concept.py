@@ -13,12 +13,12 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "assets/characters/cut_730.webp"
 OUT = ROOT / "generated/broly-segmentation"
-W, H = 1280, 900
-FRAMES = 36
-FRAME_MS = 90
-CHAR_X, CHAR_Y = 365, 20
+W, H = 1280, 960
+FRAMES = 24
+FRAME_MS = 100
+CHAR_X, CHAR_Y = 365, 35
 CHAR_W, CHAR_H = 650, 812
-CARD = (300, 145, 980, 785)
+CARD = (300, 190, 980, 815)
 GREEN = (115, 255, 105)
 PURPLE = (174, 104, 255)
 WHITE = (230, 250, 255)
@@ -102,12 +102,12 @@ def draw_frame_plate(frame: Image.Image) -> None:
 
 def draw_typography(frame: Image.Image) -> None:
     d = ImageDraw.Draw(frame)
-    d.text((72, 80), "LEGENDS SHOWCASE  /  CHARACTER STUDY", font=font(19, True), fill=(175, 203, 220, 220))
-    d.text((72, 115), "BROLY: FURY", font=font(42, True), fill=(239, 248, 255, 255), stroke_width=1, stroke_fill=(14, 23, 33, 255))
-    d.text((76, 166), "DBL95-02L   •   LEGEND   •   GRN", font=font(16, True), fill=(*GREEN, 245))
-    d.text((CARD[0]+30, CARD[3]+34), "FURY UNLEASHED", font=font(18, True), fill=(225, 238, 246, 225))
-    d.text((CARD[2]-260, CARD[3]+36), "2.5D POP-OUT STUDY", font=font(13, True), fill=(160, 183, 202, 205))
-    d.text((72, 835), "REFERENCE-GUIDED CONCEPT  /  NOT OFFICIAL GAME ANIMATION", font=font(12, True), fill=(122, 145, 164, 180))
+    d.text((72, 70), "LEGENDS SHOWCASE  /  CHARACTER STUDY", font=font(19, True), fill=(175, 203, 220, 220))
+    d.text((72, 105), "BROLY: FURY", font=font(42, True), fill=(239, 248, 255, 255), stroke_width=1, stroke_fill=(14, 23, 33, 255))
+    d.text((76, 155), "DBL95-02L   •   LEGEND   •   GRN", font=font(16, True), fill=(*GREEN, 245))
+    d.text((72, 875), "FURY UNLEASHED", font=font(18, True), fill=(225, 238, 246, 225))
+    d.text((900, 875), "2.5D POP-OUT STUDY", font=font(13, True), fill=(160, 183, 202, 205))
+    d.text((72, 910), "REFERENCE-GUIDED CONCEPT  /  NOT OFFICIAL GAME ANIMATION", font=font(12, True), fill=(122, 145, 164, 180))
 
 def render() -> dict:
     if not SOURCE.is_file():
@@ -122,7 +122,7 @@ def render() -> dict:
     for i in range(FRAMES):
         phase = i / FRAMES
         canvas = make_background()
-        draw_energy(canvas, phase, 690, 445)
+        draw_energy(canvas, phase, 690, 465)
         draw_frame_plate(canvas)
 
         # A restrained 2 px idle drift gives life without implying a body rig.
@@ -154,7 +154,7 @@ def render() -> dict:
             radius_x = 340 + 25 * math.sin(phase * math.tau + k)
             radius_y = 365 + 18 * math.cos(phase * math.tau + k)
             x = int(690 + math.cos(angle) * radius_x)
-            y = int(450 + math.sin(angle) * radius_y)
+            y = int(465 + math.sin(angle) * radius_y)
             r = 2 + (k % 3)
             color = (* (GREEN if k % 2 == 0 else PURPLE), 170)
             sparks.ellipse((x-r, y-r, x+r, y+r), fill=color)

@@ -107,53 +107,65 @@
     "production_dependency": false
   },
   "stage_2_popout_concept": {
-    "status": "implemented; awaiting automated render and visual QA",
+    "status": "rendered; first visual QA inspected; layout refinement committed next",
     "script": ".github/scripts/render_broly_popout_concept.py",
-    "outputs": [
-      "generated/broly-segmentation/broly-popout-concept.gif",
-      "generated/broly-segmentation/broly-popout-concept-poster.png",
-      "generated/broly-segmentation/broly-popout-concept-report.json"
-    ],
-    "source": "assets/characters/cut_730.webp",
-    "source_dimensions": [
-      320,
-      400
-    ],
-    "frame_count": 36,
-    "fps": 11.11,
-    "frame_duration_ms": 90,
-    "body_motion": "none; only subtle whole-cutout drift",
-    "effects": [
-      "green/purple aura pulse",
-      "perimeter lightning",
-      "moving particles",
-      "silhouette-based hair/head and fist overlay"
-    ],
+    "first_artifact": "broly-segmentation-review-14",
+    "first_artifact_id": 17125068560,
+    "first_visual_review": "pop-out silhouette reads clearly; header and footer spacing need refinement; source is visibly soft at 2x display",
+    "next_render": {
+      "canvas": [
+        1280,
+        960
+      ],
+      "frames": 24,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "card_frame": [
+        300,
+        190,
+        980,
+        815
+      ],
+      "character_position": [
+        365,
+        35
+      ],
+      "purpose": "improve title/frame separation and reduce GIF size"
+    },
     "limitations": [
-      "not production approved",
-      "source resolution gate remains blocked",
-      "mask is a broad hand-authored silhouette region, not anatomical segmentation",
-      "no independent body rig or hidden anatomy reconstruction"
+      "source 320x400 only",
+      "broad silhouette mask, not anatomical segmentation",
+      "no independent body rig",
+      "not production approved"
     ]
   },
   "stage_3_roster_asset_audit": {
-    "status": "implemented; waiting for workflow run",
-    "script": ".github/scripts/audit_showcase_artwork.py",
-    "output": "generated/broly-segmentation/showcase-artwork-audit.json",
-    "candidate_ids": [
-      508,
-      495,
-      586,
-      680,
-      730,
-      748,
-      754,
-      717
-    ],
-    "minimum_resolution_px": {
-      "short_edge": 900,
-      "long_edge": 1400
+    "status": "completed; all eight sources audited",
+    "workflow_run": 50074677408,
+    "artifact_id": 17125429297,
+    "artifact_name": "broly-segmentation-review-16",
+    "expires": "2027-01-16",
+    "report": "generated/broly-segmentation/showcase-artwork-audit.json",
+    "summary": {
+      "total": 8,
+      "alpha_pass": 8,
+      "resolution_pass": 0,
+      "source_dimensions": {
+        "320x400": 7,
+        "505x1053": 1
+      },
+      "sha256_recorded": 8
     },
-    "purpose": "measure eight art sources and record SHA-256"
+    "finding": "All candidate art assets are transparent but none meets the current large-hero resolution gate. Super Saiyan Goku ID 680 is the largest at 505x1053 but its short edge is still below 900px."
+  },
+  "verified_source_sha256s": {
+    "495": "324d8746089177166ae757d8a11826b0b7a1f55fe5619a30985d0a6b9d7d0260",
+    "508": "a5c180e6b4616d46cb6d70b21b9705384031322713b6f17cecda163ee3bd9d59",
+    "586": "6cdcb8678cc20b070cf28b66ec3446955308af6bc61836e3b1e535c3595b2db1",
+    "680": "29b936b2b2b20c0c137d40c24d13646ccc7dd8ee3a8d35f1206b80c927de1cd6",
+    "717": "8efa0a059e9f3d943b6a6ec39377ee096cb5e87e7e469fbd5fd6a83f00da0503",
+    "730": "50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0",
+    "748": "ce5f89f14a9d338740c738382f7158ddf0c496c39975060054bcfb37f15db9f1",
+    "754": "41fb0de21b1b1b9d17b86e7430ba0445d16a97f2b02588a816ee8cd2532f8cde"
   }
 }
