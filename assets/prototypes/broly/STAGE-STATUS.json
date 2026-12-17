@@ -167,5 +167,37 @@
     "730": "50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0",
     "748": "ce5f89f14a9d338740c738382f7158ddf0c496c39975060054bcfb37f15db9f1",
     "754": "41fb0de21b1b1b9d17b86e7430ba0445d16a97f2b02588a816ee8cd2532f8cde"
+  },
+  "stage_4_ssb_hero_concept": {
+    "status": "script and workflow added; render pending",
+    "character": "Super Saiyan God SS Vegito",
+    "character_id": 554,
+    "dbl_id": "DBL61-01U",
+    "rarity": "ULTRA",
+    "role": "primary visual identity / main hero",
+    "script": ".github/scripts/render_ssb_hero_concept.py",
+    "outputs": [
+      "generated/ssb-hero/ssb-vegito-hero-concept.gif",
+      "generated/ssb-hero/ssb-vegito-hero-poster.png",
+      "generated/ssb-hero/ssb-vegito-hero-report.json"
+    ],
+    "visual_direction": "cyan plasma, electric arcs, cold rim light, editorial hero composition",
+    "limitations": [
+      "repository cutout is not a high-resolution master",
+      "no skeletal body rig",
+      "not official in-game animation"
+    ]
+  },
+  "workflow_persistence": {
+    "status": "enabled",
+    "workflow": ".github/workflows/broly-segmentation-review.yml",
+    "persisted_broly_preview": "assets/prototypes/broly/preview/",
+    "persisted_ssb_hero_preview": "assets/prototypes/ssb-hero/preview/",
+    "persisted_files": [
+      "poster PNG",
+      "render report JSON",
+      "eight-character source audit JSON/Markdown"
+    ],
+    "gif_retention_days": 30
   }
 }

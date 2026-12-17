@@ -12,6 +12,8 @@ on:
       - 'assets/prototypes/broly/asset-manifest.json'
       - '.github/scripts/render_broly_popout_concept.py'
       - '.github/scripts/audit_showcase_artwork.py'
+      - '.github/scripts/render_ssb_hero_concept.py'
+      - 'assets/characters/cut_554.webp'
       - 'data/characters.json'
 
 permissions:
@@ -47,6 +49,9 @@ jobs:
       - name: Audit showcase artwork sources
         run: python .github/scripts/audit_showcase_artwork.py
 
+      - name: Render SSB Vegito main hero concept
+        run: python .github/scripts/render_ssb_hero_concept.py
+
       - name: Persist visual QA evidence in repository
         run: |
           mkdir -p assets/prototypes/broly/preview
@@ -54,9 +59,12 @@ jobs:
           cp generated/broly-segmentation/broly-popout-concept-report.json assets/prototypes/broly/preview/broly-popout-concept-report.json
           cp generated/broly-segmentation/showcase-artwork-audit.json assets/prototypes/broly/preview/showcase-artwork-audit.json
           cp generated/broly-segmentation/showcase-artwork-audit.md assets/prototypes/broly/preview/showcase-artwork-audit.md
+          mkdir -p assets/prototypes/ssb-hero/preview
+          cp generated/ssb-hero/ssb-vegito-hero-poster.png assets/prototypes/ssb-hero/preview/ssb-vegito-hero-poster.png
+          cp generated/ssb-hero/ssb-vegito-hero-report.json assets/prototypes/ssb-hero/preview/ssb-vegito-hero-report.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/prototypes/broly/preview/
+          git add assets/prototypes/broly/preview/ assets/prototypes/ssb-hero/preview/
           if ! git diff --cached --quiet; then
             git commit -m "chore(art): persist Broly visual QA evidence"
             git push
@@ -66,6 +74,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: broly-segmentation-review-${{ github.run_number }}
-          path: generated/broly-segmentation/
+          path: |
+            generated/broly-segmentation/
+            generated/ssb-hero/
           if-no-files-found: error
           retention-days: 30
