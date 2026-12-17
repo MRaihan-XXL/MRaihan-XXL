@@ -73,7 +73,7 @@
 <clipPath id="art-clip-508"><rect x="29" y="62" width="274" height="286"/></clipPath>
 <radialGradient id="atmo-508" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="#247bff" stop-opacity=".40"/><stop offset=".42" stop-color="#58a6ff" stop-opacity=".14"/><stop offset="1" stop-color="#070b13" stop-opacity="0"/></radialGradient>
 <linearGradient id="bolt-508" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7f0ff"/><stop offset="1" stop-color="#58a6ff"/></linearGradient>
-<filter id="aura-tint-508"><feColorMatrix type="hueRotate" values="14.4"/><feColorMatrix type="saturate" values="1.00"/></filter>
+<filter id="aura-tint-508" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="14.4"/><feColorMatrix type="saturate" values="1.00"/></filter>
 <filter id="char-fx-508" x="-75%" y="-65%" width="250%" height="230%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="shadowBlur"/><feOffset in="shadowBlur" dx="8" dy="12" result="shadow"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.1" result="edge"/><feGaussianBlur in="edge" stdDeviation="3.2" result="edgeBlur"/><feFlood flood-color="#58a6ff" flood-opacity=".9" result="edgeColor"/><feComposite in="edgeColor" in2="edgeBlur" operator="in" result="rim"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <g class="character-card" data-character="508" data-rarity="ULTRA">
 <rect x="28" y="92" width="276" height="318" rx="3" fill="#0b1423" stroke="#29496d" stroke-width="1.2"/>
@@ -117,7 +117,7 @@
 <clipPath id="art-clip-495"><rect x="317" y="62" width="274" height="286"/></clipPath>
 <radialGradient id="atmo-495" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="#35d878" stop-opacity=".40"/><stop offset=".42" stop-color="#86efac" stop-opacity=".14"/><stop offset="1" stop-color="#070b13" stop-opacity="0"/></radialGradient>
 <linearGradient id="bolt-495" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#86efac"/></linearGradient>
-<filter id="aura-tint-495"><feColorMatrix type="hueRotate" values="-55.9"/><feColorMatrix type="saturate" values="1.00"/></filter>
+<filter id="aura-tint-495" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="304.1"/><feColorMatrix type="saturate" values="1.00"/></filter>
 <filter id="char-fx-495" x="-75%" y="-65%" width="250%" height="230%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="shadowBlur"/><feOffset in="shadowBlur" dx="8" dy="12" result="shadow"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.1" result="edge"/><feGaussianBlur in="edge" stdDeviation="3.2" result="edgeBlur"/><feFlood flood-color="#86efac" flood-opacity=".9" result="edgeColor"/><feComposite in="edgeColor" in2="edgeBlur" operator="in" result="rim"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <g class="character-card" data-character="495" data-rarity="ULTRA">
 <rect x="316" y="92" width="276" height="318" rx="3" fill="#0b1423" stroke="#29496d" stroke-width="1.2"/>
@@ -161,7 +161,7 @@
 <clipPath id="art-clip-586"><rect x="605" y="62" width="274" height="286"/></clipPath>
 <radialGradient id="atmo-586" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="#a8dfff" stop-opacity=".40"/><stop offset=".42" stop-color="#e6f1ff" stop-opacity=".14"/><stop offset="1" stop-color="#070b13" stop-opacity="0"/></radialGradient>
 <linearGradient id="bolt-586" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9edcff"/><stop offset="1" stop-color="#e6f1ff"/></linearGradient>
-<filter id="aura-tint-586"><feColorMatrix type="hueRotate" values="16.0"/><feColorMatrix type="saturate" values="0.22"/></filter>
+<filter id="aura-tint-586" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="16.0"/><feColorMatrix type="saturate" values="0.22"/></filter>
 <filter id="char-fx-586" x="-75%" y="-65%" width="250%" height="230%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="shadowBlur"/><feOffset in="shadowBlur" dx="8" dy="12" result="shadow"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.1" result="edge"/><feGaussianBlur in="edge" stdDeviation="3.2" result="edgeBlur"/><feFlood flood-color="#e6f1ff" flood-opacity=".9" result="edgeColor"/><feComposite in="edgeColor" in2="edgeBlur" operator="in" result="rim"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <g class="character-card" data-character="586" data-rarity="ULTRA">
 <rect x="604" y="92" width="276" height="318" rx="3" fill="#0b1423" stroke="#29496d" stroke-width="1.2"/>
@@ -205,7 +205,7 @@
 <clipPath id="art-clip-680"><rect x="893" y="62" width="274" height="286"/></clipPath>
 <radialGradient id="atmo-680" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="#ff8c1a" stop-opacity=".40"/><stop offset=".42" stop-color="#ffc83d" stop-opacity=".14"/><stop offset="1" stop-color="#070b13" stop-opacity="0"/></radialGradient>
 <linearGradient id="bolt-680" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset="1" stop-color="#ffc83d"/></linearGradient>
-<filter id="aura-tint-680"><feColorMatrix type="hueRotate" values="-154.6"/><feColorMatrix type="saturate" values="1.00"/></filter>
+<filter id="aura-tint-680" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="205.4"/><feColorMatrix type="saturate" values="1.00"/></filter>
 <filter id="char-fx-680" x="-75%" y="-65%" width="250%" height="230%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="shadowBlur"/><feOffset in="shadowBlur" dx="8" dy="12" result="shadow"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.1" result="edge"/><feGaussianBlur in="edge" stdDeviation="3.2" result="edgeBlur"/><feFlood flood-color="#ffc83d" flood-opacity=".9" result="edgeColor"/><feComposite in="edgeColor" in2="edgeBlur" operator="in" result="rim"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <g class="character-card" data-character="680" data-rarity="ULTRA">
 <rect x="892" y="92" width="276" height="318" rx="3" fill="#0b1423" stroke="#29496d" stroke-width="1.2"/>
@@ -249,7 +249,7 @@
 <clipPath id="art-clip-730"><rect x="29" y="392" width="274" height="286"/></clipPath>
 <radialGradient id="atmo-730" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="#39d98a" stop-opacity=".40"/><stop offset=".42" stop-color="#86efac" stop-opacity=".14"/><stop offset="1" stop-color="#070b13" stop-opacity="0"/></radialGradient>
 <linearGradient id="bolt-730" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8a6ff"/><stop offset="1" stop-color="#86efac"/></linearGradient>
-<filter id="aura-tint-730"><feColorMatrix type="hueRotate" values="-55.9"/><feColorMatrix type="saturate" values="1.00"/></filter>
+<filter id="aura-tint-730" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="304.1"/><feColorMatrix type="saturate" values="1.00"/></filter>
 <filter id="char-fx-730" x="-75%" y="-65%" width="250%" height="230%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="shadowBlur"/><feOffset in="shadowBlur" dx="8" dy="12" result="shadow"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.1" result="edge"/><feGaussianBlur in="edge" stdDeviation="3.2" result="edgeBlur"/><feFlood flood-color="#86efac" flood-opacity=".9" result="edgeColor"/><feComposite in="edgeColor" in2="edgeBlur" operator="in" result="rim"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <g class="character-card" data-character="730" data-rarity="LEGEND">
 <rect x="28" y="422" width="276" height="318" rx="3" fill="#0b1423" stroke="#29496d" stroke-width="1.2"/>
@@ -293,7 +293,7 @@
 <clipPath id="art-clip-748"><rect x="317" y="392" width="274" height="286"/></clipPath>
 <radialGradient id="atmo-748" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="#138fff" stop-opacity=".40"/><stop offset=".42" stop-color="#39c5ff" stop-opacity=".14"/><stop offset="1" stop-color="#070b13" stop-opacity="0"/></radialGradient>
 <linearGradient id="bolt-748" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9f3ff"/><stop offset="1" stop-color="#39c5ff"/></linearGradient>
-<filter id="aura-tint-748"><feColorMatrix type="hueRotate" values="0.0"/><feColorMatrix type="saturate" values="1.00"/></filter>
+<filter id="aura-tint-748" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="0.0"/><feColorMatrix type="saturate" values="1.00"/></filter>
 <filter id="char-fx-748" x="-75%" y="-65%" width="250%" height="230%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="shadowBlur"/><feOffset in="shadowBlur" dx="8" dy="12" result="shadow"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.1" result="edge"/><feGaussianBlur in="edge" stdDeviation="3.2" result="edgeBlur"/><feFlood flood-color="#39c5ff" flood-opacity=".9" result="edgeColor"/><feComposite in="edgeColor" in2="edgeBlur" operator="in" result="rim"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <g class="character-card" data-character="748" data-rarity="LEGEND">
 <rect x="316" y="422" width="276" height="318" rx="3" fill="#0b1423" stroke="#29496d" stroke-width="1.2"/>
@@ -337,7 +337,7 @@
 <clipPath id="art-clip-754"><rect x="605" y="392" width="274" height="286"/></clipPath>
 <radialGradient id="atmo-754" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="#e59b16" stop-opacity=".40"/><stop offset=".42" stop-color="#fbbf24" stop-opacity=".14"/><stop offset="1" stop-color="#070b13" stop-opacity="0"/></radialGradient>
 <linearGradient id="bolt-754" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
-<filter id="aura-tint-754"><feColorMatrix type="hueRotate" values="-154.3"/><feColorMatrix type="saturate" values="1.00"/></filter>
+<filter id="aura-tint-754" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="205.7"/><feColorMatrix type="saturate" values="1.00"/></filter>
 <filter id="char-fx-754" x="-75%" y="-65%" width="250%" height="230%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="shadowBlur"/><feOffset in="shadowBlur" dx="8" dy="12" result="shadow"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.1" result="edge"/><feGaussianBlur in="edge" stdDeviation="3.2" result="edgeBlur"/><feFlood flood-color="#fbbf24" flood-opacity=".9" result="edgeColor"/><feComposite in="edgeColor" in2="edgeBlur" operator="in" result="rim"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <g class="character-card" data-character="754" data-rarity="LEGEND">
 <rect x="604" y="422" width="276" height="318" rx="3" fill="#0b1423" stroke="#29496d" stroke-width="1.2"/>
@@ -381,7 +381,7 @@
 <clipPath id="art-clip-717"><rect x="893" y="392" width="274" height="286"/></clipPath>
 <radialGradient id="atmo-717" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="#347fff" stop-opacity=".40"/><stop offset=".42" stop-color="#79c0ff" stop-opacity=".14"/><stop offset="1" stop-color="#070b13" stop-opacity="0"/></radialGradient>
 <linearGradient id="bolt-717" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5d58c"/><stop offset="1" stop-color="#79c0ff"/></linearGradient>
-<filter id="aura-tint-717"><feColorMatrix type="hueRotate" values="10.6"/><feColorMatrix type="saturate" values="1.00"/></filter>
+<filter id="aura-tint-717" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="10.6"/><feColorMatrix type="saturate" values="1.00"/></filter>
 <filter id="char-fx-717" x="-75%" y="-65%" width="250%" height="230%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="shadowBlur"/><feOffset in="shadowBlur" dx="8" dy="12" result="shadow"/><feMorphology in="SourceAlpha" operator="dilate" radius="2.1" result="edge"/><feGaussianBlur in="edge" stdDeviation="3.2" result="edgeBlur"/><feFlood flood-color="#79c0ff" flood-opacity=".9" result="edgeColor"/><feComposite in="edgeColor" in2="edgeBlur" operator="in" result="rim"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <g class="character-card" data-character="717" data-rarity="LEGEND">
 <rect x="892" y="422" width="276" height="318" rx="3" fill="#0b1423" stroke="#29496d" stroke-width="1.2"/>
