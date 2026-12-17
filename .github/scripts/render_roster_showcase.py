@@ -65,6 +65,19 @@ def render():
    cx=x+CARD_W//2; cy=y+132
    gd.ellipse((cx-80*pulse,cy-78*pulse,cx+80*pulse,cy+78*pulse),fill=(*c["aura"],40),outline=(*c["aura_secondary"],95),width=3)
    canvas.alpha_composite(glow.filter(ImageFilter.GaussianBlur(22)))
+   # Character-colored irregular aura ribbons animate behind each cutout.
+   ribbons=Image.new("RGBA",(W,H),(0,0,0,0)); rd=ImageDraw.Draw(ribbons)
+   for band in range(3):
+    pts=[]
+    for step in range(33):
+     t=step/32*math.tau
+     rx=100+band*8+8*math.sin(3*t+phase*math.tau+idx)
+     ry=105+band*7+9*math.cos(2*t-phase*math.tau+idx*.4)
+     angle=t+phase*math.tau*.16+band*.25
+     pts.append((int(cx+rx*math.cos(angle)),int(cy+ry*math.sin(angle))))
+    ribbon_color=c["aura"] if band%2==0 else c["aura_secondary"]
+    rd.line(pts,fill=(*ribbon_color,125 if band==0 else 90),width=3 if band==0 else 2,joint="curve")
+   canvas.alpha_composite(ribbons.filter(ImageFilter.GaussianBlur(1.2)))
    # Render trimmed transparent cutout at or below native source scale.
    tw,th=thumb.size; tx=x+(CARD_W-tw)//2; ty=y+14+(200-th)//2
    canvas.alpha_composite(thumb,(tx,ty))
