@@ -10,8 +10,11 @@ keyframes remain only as a fallback for inline SVG viewing.
 Live strip markers are injected by render_hero.py and must survive regeneration.
 """
 import base64
+import io
 import json
 from pathlib import Path
+
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 A = ROOT / "assets"
@@ -20,7 +23,16 @@ LAYOUT = json.loads((PARTS / "parts_layout.json").read_text(encoding="utf-8"))
 
 
 def uri(path: Path, mime: str = "image/webp") -> str:
-    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+    raw = path.read_bytes()
+    if mime == "image/webp" and path.suffix.lower() == ".webp":
+        # Keep the six original-alpha layers but avoid a multi-megabyte README hero.
+        with Image.open(path) as source:
+            buffer = io.BytesIO()
+            source.convert("RGBA").save(
+                buffer, format="WEBP", quality=89, alpha_quality=100, method=6, exact=True
+            )
+            raw = buffer.getvalue()
+    return f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")
 
 
 DISPLAY = "Impact, 'Bahnschrift Condensed', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif"
