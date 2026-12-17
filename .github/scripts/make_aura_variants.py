@@ -14,9 +14,9 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets" / "characters"
-CANVAS = (356, 354)
+CANVAS = (420, 414)
 VIEWPORT = (296, 294)
-PAD = 30
+PAD_X, PAD_Y = 62, 60
 
 # Per-unit visual language: different motion geometry, not just different hue.
 PROFILES = {
@@ -49,8 +49,8 @@ def fit_alpha(art_path: Path) -> Image.Image:
     size = (max(1, round(source.width * scale)), max(1, round(source.height * scale)))
     fitted = source.resize(size, Image.Resampling.LANCZOS)
     canvas = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
-    x = PAD + (VIEWPORT[0] - size[0]) // 2
-    y = PAD + VIEWPORT[1] - size[1]
+    x = PAD_X + (VIEWPORT[0] - size[0]) // 2
+    y = PAD_Y + VIEWPORT[1] - size[1]
     canvas.alpha_composite(fitted, (x, y))
     return canvas.getchannel("A")
 
@@ -163,27 +163,26 @@ def build_aura(character_id: int, art_path: Path, output: Path) -> None:
         raise SystemExit(f"Character {character_id} has an empty alpha mask")
 
     # The aura is generated from this character's own silhouette, not another unit's aura art.
-    near = alpha.filter(ImageFilter.MaxFilter(13))
+    near = alpha.filter(ImageFilter.MaxFilter(41))
     far = alpha.filter(ImageFilter.MaxFilter(91))
-    near_ring = ImageChops.subtract(near, alpha)
-    glow_near = near_ring.filter(ImageFilter.GaussianBlur(2.6))
+    glow_near = near.filter(ImageFilter.GaussianBlur(6))
+    glow_far = far.filter(ImageFilter.GaussianBlur(14))
 
     aura = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
-    # Keep the silhouette rim tight; the sharp energy tongues define the aura silhouette.
-    aura.alpha_composite(rgba_layer(primary, glow_near, 0.18))
-    aura.alpha_composite(rgba_layer(secondary, near_ring, 0.22))
+    # A soft, irregular energy envelope sits behind the figure; the foreground cutout
+    # hides its centre, avoiding the hollow silhouette-outline effect.
+    aura.alpha_composite(rgba_layer(primary, glow_far, 0.20))
+    aura.alpha_composite(rgba_layer(secondary, glow_near, 0.24))
 
     bounds = alpha.getbbox()
     energy = draw_energy(profile, bounds, seed, primary, secondary)
-    # Clip energy to the expanded silhouette envelope so strokes never cross the character.
-    envelope = ImageChops.subtract(far, alpha)
-    energy_alpha = ImageChops.multiply(energy.getchannel("A"), envelope)
+    # Keep tendrils within the same energy envelope; the character is composited above it.
+    energy_alpha = ImageChops.multiply(energy.getchannel("A"), far)
     energy.putalpha(energy_alpha)
-    aura.alpha_composite(energy.filter(ImageFilter.GaussianBlur(1.0)))
+    aura.alpha_composite(energy.filter(ImageFilter.GaussianBlur(1.4)))
     aura.alpha_composite(energy)
 
-    # Preserve a crisp empty interior: the character itself is rendered above this plate.
-    aura.putalpha(ImageChops.multiply(aura.getchannel("A"), envelope.filter(ImageFilter.GaussianBlur(0.6))))
+    aura.putalpha(ImageChops.multiply(aura.getchannel("A"), far.filter(ImageFilter.GaussianBlur(1.5))))
     output.parent.mkdir(parents=True, exist_ok=True)
     aura.save(output, "WEBP", quality=94, method=6, exact=True)
 
