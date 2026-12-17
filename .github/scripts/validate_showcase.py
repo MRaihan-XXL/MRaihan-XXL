@@ -103,6 +103,14 @@ def main() -> None:
     popouts = root.findall(".//*[@data-popout]")
     if len(popouts) != 8:
         fail(f"expected eight foreground pop-out layers, found {len(popouts)}")
+    fx_nodes = root.findall(".//*[@data-original-energy]")
+    fx_ids = [node.attrib.get("data-original-energy") for node in fx_nodes]
+    if fx_ids != expected_ids:
+        fail(f"original animated energy IDs do not match roster order: {fx_ids}")
+    for node, character in zip(fx_nodes, expected):
+        vector_paths = node.findall(".//svg:path", NS)
+        if len(vector_paths) < 18:
+            fail(f'{character["id"]}: original energy choreography is too sparse ({len(vector_paths)} vector paths)')
     aura_nodes = root.findall('.//svg:image[@class="db-aura"]', NS)
     aura_character_ids = [node.attrib.get("data-aura-character") for node in aura_nodes]
     if aura_character_ids != expected_ids:
@@ -124,14 +132,15 @@ def main() -> None:
     style = "\n".join(node.text or "" for node in root.findall(".//svg:style", NS))
     if "prefers-reduced-motion:reduce" not in style:
         fail("reduced-motion accessibility fallback is missing")
-    for required in ("aura-core", "character-hover", "depth-layer", "energy-current", "shockwave"):
+    for required in ("aura-core", "character-hover", "depth-layer", "energy-current", "shockwave", "fx-motion", "fx-static"):
         if required not in style:
             fail(f"expected animation class {required!r} is missing")
 
     print("SHOWCASE QA: PASS")
     print("  cards: 8 (4 ULTRA + 4 LEGEND)")
     print(f"  bundled images: {len(images)}")
-    print(f"  distinct silhouette-derived aura variants: {len(aura_payloads)}")
+    print(f"  distinct silhouette-derived base plates: {len(aura_payloads)}")
+    print(f"  original vector energy groups: {len(fx_nodes)}")
     print(f"  foreground pop-out layers: {len(popouts)}")
     print(f"  SVG size: {size / 1024:.1f} KiB")
     print("  checks: XML, unique IDs, DBL metadata, bundled art, motion, reduced-motion")
