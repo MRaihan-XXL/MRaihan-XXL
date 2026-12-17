@@ -34,3 +34,50 @@ Keep the original target: ULTRA SSGSS Vegito hero with selective anatomy crossin
 - Existing character art provenance is unresolved; strict public release remains blocked.
 - No final visual prototype, eight-card animated showcase, player deployment, or main-branch merge is complete.
 - Do not report CI as passed unless a real workflow run and its jobs are inspected.
+
+## Reconciled GitHub state — 2026-12-18
+
+A later repository inspection corrected the earlier branch assumptions:
+
+- PR #13 (SSB hero, animated roster and Broly concept) was **merged** into `main` on 2026-12-17 23:34:52 UTC. It is not still an open draft.
+- PR #14 (audit/roadmap) was also **merged** into `main` on 2026-12-17 23:32:05 UTC.
+- The main branch has since advanced to a newer commit than the original audit baseline. Re-check the current head before any further synchronization.
+- The merged README now shows SSB Vegito as the main identity, the eight supporting characters, a Broly study, Developer Intelligence and the existing developer sections. The README explicitly describes Vegito as still character artwork with animated aura; this is an honest concept disclosure, not proof of body animation.
+- The Broly report still records a 320×400 source, no anatomical segmentation and no body motion beyond a tiny whole-cutout drift. `rig.json` remains an unrigged schema shell.
+- The Vegito report still records a 629×1353 cutout, cyan aura and a 2px whole-cutout drift; it is not an anatomical rig.
+- The eight-card roster remains an editorial candidate set, not a reproducible live PvP top-eight ranking. Do not claim otherwise.
+- The main branch's latest Live profile cards and Validate profile artwork workflows were observed running; do not record them as passed until their final conclusions are checked.
+
+## Preserved player/provenance work on this branch
+
+A new branch `feat/profile-release-readiness-player-v1` was created directly from the current `main` and now contains 13 files ported from the earlier rebuild work:
+- asset provenance manifest and report/strict validator;
+- full visual specification, asset audit, character readiness matrix, rebuild plan, CI evidence, animation/player architecture and progress log;
+- standalone accessible player HTML/CSS/JS and usage guide.
+
+This branch is currently 13 commits ahead and 0 behind the main head used at creation. It intentionally does not add a scene manifest: without an approved source and actual generated frame sequence, a playable scene must not be faked. It also does not modify README or claim the player is live.
+
+## Updated stage truth
+
+| Stage | Current state |
+|---|---|
+| 0 — goal lock and audit | Saved; PR #14 merged |
+| 1 — visual/source/rights audit | Audit saved; asset-specific permission remains unresolved |
+| 2 — visual specification | Saved; Broly and Vegito visual target remains unchanged |
+| 3 — Broly anatomical rig | Not complete; source too small and no reviewed masks/pivots |
+| 4 — Vegito articulated hero | Concept only; six broad partitions are not a full rig |
+| 5 — eight-character Showcase | Existing animated aura concept; not eight articulated characters and not a verified competitive top eight |
+| 6 — player | Accessible player code preserved on this branch; no approved scene/frame sequence yet |
+| 7 — final visual QA and release | Not complete; require source clearance, real motion, visual review and desktop/mobile checks |
+
+## Next actions, without changing the creative target
+
+1. Keep `main` stable; review the new readiness/player branch as a separate draft PR.
+2. Confirm permission for each existing third-party character asset or replace it with authorized/user-supplied/commissioned original artwork.
+3. Obtain high-resolution Broly and Vegito source masters that can legally be used. Never upscale the 320×400 Broly cutout and present it as a master.
+4. Segment and manually review anatomy masks, pivots, hidden-pixel repairs and z-order; prove still-frame pop-out first.
+5. Implement independent body and aura tracks and export one canonical frame sequence for both README preview and the player.
+6. Apply the validated rig pipeline to the eight cards; verify roster ranking/selection from a dated data snapshot and explicit rule.
+7. Run CI, inspect contact sheets and browser-test the player; then obtain user visual approval before changing the main profile presentation again.
+
+**Do not mark the profile complete based on merged PRs or green structural CI alone. The target is the rendered final GitHub profile, not the number of commits.**
