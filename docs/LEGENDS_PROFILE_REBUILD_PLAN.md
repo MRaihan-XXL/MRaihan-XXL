@@ -56,3 +56,10 @@
 
 ## Definition of done
 The work is complete only when the featured Vegito and all eight chosen showcase characters use verified, pose-appropriate art; character and aura motion are visibly animated; upper-body framing and deliberate foreground out-of-bounds anatomy read as 3D; the showcase is large and legible; the Play control is functional in a supported player; automated QA plus visual review pass; provenance is documented; and the final README renders correctly on desktop and mobile.
+
+
+## Stage 1 audit update — 2026-12-18
+
+Stage 1 is partial. The README's published GIFs freeze the character artwork: `render_hero` explicitly keeps the Vegito cutout pixel-static while only aura ribbons animate, and `render_showcase` composites a still portrait while animating aura ribbons. The SVG pipelines are separate; showcase rigs are optional but no per-character rig manifests exist. Six Vegito partitions are a compositing prototype, not a full DBL skeletal rig. The current validator can pass whole-cutout bob/tilt and therefore does not prove articulated character animation. See [Stage 1 Asset Audit](LEGENDS_ASSET_AUDIT.md) for the full inventory, root causes A1–A7, remedies and remaining checks.
+
+**Updated progress:** Stage 0 complete; Stage 1 partial; Stages 2–7 not started. No production code or main-branch content changed.
