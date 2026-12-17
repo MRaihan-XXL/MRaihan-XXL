@@ -137,7 +137,8 @@ DEFS = r"""<defs>
 .particle{animation:particleDrift 3.7s ease-in-out infinite}
 .lightning{animation:lightningFlash 4.4s steps(1,end) infinite}
 .frame-scan{animation:frameScan 5.2s linear infinite}
-.shockwave{transform-box:fill-box;transform-origin:center;animation:shockwave 4.8s ease-out infinite}\n.db-aura{transform-box:fill-box;transform-origin:center;animation:auraPulse 5.2s ease-in-out infinite}
+.shockwave{transform-box:fill-box;transform-origin:center;animation:shockwave 4.8s ease-out infinite}
+.db-aura{transform-box:fill-box;transform-origin:center;animation:auraPulse 5.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.character-hover,.depth-layer,.aura-core,.energy-current,.energy-current-reverse,.particle,.lightning,.frame-scan,.shockwave,.plasma-flicker,.db-aura{animation:none!important}}
 ]]></style>"""
 
