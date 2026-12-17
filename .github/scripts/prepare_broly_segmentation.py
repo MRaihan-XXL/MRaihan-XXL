@@ -6,6 +6,7 @@ cutout and exports a coordinate grid/contact sheet plus an annotation template.
 A human must approve masks and pivots before a rig is built.
 """
 from __future__ import annotations
+import hashlib
 import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -14,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "assets/characters/cut_730.webp"
 OUT = ROOT / "generated/broly-segmentation"
 GRID_SPACING = 64
+MIN_SOURCE_SHORT_EDGE = 900
+MIN_SOURCE_LONG_EDGE = 1400
 PREVIEW_MAX = (900, 1100)
 PARTS = [
     ("hair_foreground", "hair/head silhouette crossing the upper frame"),
@@ -44,8 +47,8 @@ def main() -> None:
         fail(f"verified source artwork is missing: {SOURCE}")
     source = Image.open(SOURCE).convert("RGBA")
     width, height = source.size
-    if width < 300 or height < 400:
-        fail(f"source resolution is below minimum: {width}x{height}")
+    source_bytes = SOURCE.read_bytes()
+    source_sha256 = hashlib.sha256(source_bytes).hexdigest()
     alpha = source.getchannel("A")
     alpha_min, alpha_max = alpha.getextrema()
     if alpha_max == 0 or alpha_min == 255:
@@ -92,11 +95,17 @@ def main() -> None:
     preview_path = OUT / "broly-source-coordinate-grid.png"
     checker.convert("RGB").save(preview_path, optimize=True)
 
+    short_edge, long_edge = sorted((width, height))
+    resolution_pass = short_edge >= MIN_SOURCE_SHORT_EDGE and long_edge >= MIN_SOURCE_LONG_EDGE
+    blocking_reasons = [] if resolution_pass else [
+        f"source is {width}x{height}; minimum required is short edge {MIN_SOURCE_SHORT_EDGE}px and long edge {MIN_SOURCE_LONG_EDGE}px"
+    ]
     template = {
         "schema_version": 1,
         "status": "annotation-required",
         "character": {"name": "Broly: Fury", "character_id": 730, "dbl_id": "DBL95-02L"},
         "source": "assets/characters/cut_730.webp",
+        "source_sha256": source_sha256,
         "canvas": [width, height],
         "coordinate_system": "source-master-pixels; origin top-left",
         "alpha_bbox": list(bbox),
@@ -124,6 +133,15 @@ def main() -> None:
     report = {
         "source": str(SOURCE.relative_to(ROOT)),
         "dimensions": [width, height],
+        "source_sha256": source_sha256,
+        "resolution_gate": {
+            "status": "PASS" if resolution_pass else "BLOCKED",
+            "minimum_short_edge_px": MIN_SOURCE_SHORT_EDGE,
+            "minimum_long_edge_px": MIN_SOURCE_LONG_EDGE,
+            "actual_short_edge_px": short_edge,
+            "actual_long_edge_px": long_edge,
+            "blocking_reasons": blocking_reasons
+        },
         "alpha_extrema": [alpha_min, alpha_max],
         "alpha_bbox": list(bbox),
         "visible_occupancy": round(occupancy, 6),
@@ -132,10 +150,13 @@ def main() -> None:
         "preview": str(preview_path.relative_to(ROOT)),
         "annotation_template": str(template_path.relative_to(ROOT)),
         "anatomical_masks_created": False,
-        "reason": "Anatomical masks and pivots require reviewed segmentation; rectangular slicing would damage joints and create false pop-out geometry."
+        "pivots_measured": False,
+        "production_master_approved": False,
+        "reason": "This script prepares review evidence only. It does not create anatomical masks or pivots. A low-resolution pose proof remains blocked from production use."
     }
     (OUT / "source-inspection.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print("BROLY SEGMENTATION PREP: PASS")
+    print("BROLY SEGMENTATION PREP: PASS (review pack generated)")
+    print("BROLY PRODUCTION SOURCE GATE: " + report["resolution_gate"]["status"])
     print(json.dumps(report, indent=2))
 
 if __name__ == "__main__":

@@ -2,120 +2,66 @@
   "schema_version": 1,
   "updated_at": "2026-12-17",
   "branch": "feat/broly-visual-quality-gate-v1",
-  "checkpoint_commit": "125bd4ba0cd16009c0c3ffabf67dc927d2ac15e2",
-  "baseline_main": "20897d9f9fb9a1e667ff006c5b3248a2d98b3bf4",
-  "project": "MRaihan-XXL GitHub profile visual system",
-  "fixed_order": [
-    "Broly prototype",
-    "SSB Vegito hero",
-    "8-character Legends Showcase",
-    "Developer Intelligence animation",
-    "integration and release QA"
-  ],
-  "phases": {
-    "stage_0_audit_specification": {
-      "status": "complete",
-      "evidence": "docs/visual/PROFILE-VISUAL-ROADMAP.md"
-    },
-    "stage_1_broly_source_segmentation_rig": {
-      "status": "blocked",
-      "identity": "Broly: Fury",
-      "rarity": "LEGEND",
-      "dbl_id": "DBL95-02L",
-      "character_id": 730,
-      "source": "assets/characters/cut_730.webp",
-      "source_dimensions": [
-        320,
-        400
-      ],
-      "alpha_extrema": [
-        0,
-        255
-      ],
-      "alpha_bbox": [
-        5,
-        52,
-        311,
-        346
-      ],
-      "visible_occupancy": 0.419836,
-      "semi_transparent_fraction_of_visible": 0.092372,
-      "source_quality": "pose proof and preview only; insufficient for large hero master",
-      "anatomical_masks": "not-created",
-      "pivots": "not-measured",
-      "rig": "unrigged-template",
-      "blocker": "acquire exact-pose higher-resolution source with provenance and usage review",
-      "workflow_run": 50070205033,
-      "artifact_id": 17122693769,
-      "artifact_name": "broly-segmentation-review-1",
-      "artifact_expires": "2026-12-31"
-    },
-    "stage_2_broly_motion_aura": {
-      "status": "blocked-by-stage-1",
-      "body_motion": "not-created",
-      "aura_motion": "not-created",
-      "loop_approval": false
-    },
-    "stage_3_ssb_vegito": {
-      "status": "pending",
-      "dbl_id": "DBL61-01U",
-      "character_id": 554
-    },
-    "stage_4_legends_showcase": {
-      "status": "pending",
-      "target_cards": 8,
-      "rarity_mix": "4 ULTRA + 4 LEGEND",
-      "metadata_source": "data/characters.json; re-verify live DB before final selection"
-    },
-    "stage_5_developer_intelligence": {
-      "status": "pending",
-      "requirement": "animate only verified GitHub snapshot values"
-    },
-    "stage_6_integration_release_qa": {
-      "status": "pending",
-      "requirement": "actual GitHub desktop/mobile rendering plus automated and human visual gates"
-    }
+  "stage": "stage-1-broly-source-segmentation-rig",
+  "state": "BLOCKED_ON_PRODUCTION_SOURCE_RESOLUTION",
+  "source": {
+    "path": "assets/characters/cut_730.webp",
+    "dimensions": [
+      320,
+      400
+    ],
+    "sha256": "generated-at-runtime",
+    "use": "pose proof and annotation preview only",
+    "production_approved": false
   },
-  "acceptance_policy": {
-    "desired_fidelity_target": "100%",
-    "promise_before_reference_comparison": false,
-    "minimum_animation_frames": 24,
-    "required_popout_crossings": 2,
-    "require_independent_body_and_aura_motion": true,
-    "require_static_fallback": true,
-    "require_reduced_motion": true,
-    "require_user_visual_approval_before_main": true
+  "quality_gate": {
+    "minimum_short_edge_px": 900,
+    "minimum_long_edge_px": 1400,
+    "expected_current_status": "BLOCKED",
+    "reason": "320x400 source is insufficient for large hero/showcase output"
   },
-  "source_research": [
-    {
-      "type": "official_character_reference",
-      "url": "https://dble.bn-ent.net/news/en/character/7262/",
-      "usage": "facts and visual reference only; no asset extraction assumed"
-    },
-    {
-      "type": "official_character_spotlight",
-      "url": "https://www.youtube.com/watch?v=iaCCJK-lgpg",
-      "usage": "visual reference only; no footage extraction or redistribution"
-    },
-    {
-      "type": "database_character_record",
-      "url": "https://dblegends.net/character/730",
-      "usage": "identity, forms, metadata and reference inspection"
-    },
-    {
-      "type": "unverified_third_party_asset_lead",
-      "url": "https://dblegendshub.com/characters/base/730",
-      "usage": "research lead only; package and terms not verified; not a production dependency"
-    }
-  ],
+  "provenance": {
+    "sha256_measurement": "added-to-preparation-script"
+  },
+  "anatomy": {
+    "parts_required": [
+      "hair_foreground",
+      "head_face",
+      "forward_hand_fist",
+      "near_forearm",
+      "far_arm",
+      "torso",
+      "waist_fur",
+      "lower_body",
+      "legs"
+    ],
+    "masks": "not-created",
+    "pivots": "not-measured",
+    "rest_pose_reconstruction": "not-tested"
+  },
+  "composition": {
+    "rear_frame": "not-created",
+    "foreground_occluders": "not-created",
+    "required_silhouette_crossings": [
+      "hair_foreground",
+      "forward_hand_fist"
+    ],
+    "status": "not-created"
+  },
+  "animation": {
+    "body": "not-created",
+    "aura": "not-created",
+    "lightning": "not-created",
+    "minimum_frames": 24
+  },
   "next_actions": [
-    "Acquire exact-pose high-resolution source and document provenance/usage",
-    "Create reviewed full-canvas anatomical masks and measured pivots",
-    "Pass rest-pose reconstruction gate",
-    "Build and pass two-crossing 2.5D still composition",
-    "Study aura reference and author separate body/aura motion",
-    "Render >=24 meaningful frames, contact sheet, loop and independent-motion QA",
-    "Port approved pipeline to Vegito, Showcase, then Developer Intelligence",
-    "Run GitHub README desktop/mobile visual QA before user approval and main promotion"
-  ]
+    "Obtain exact-pose higher-resolution master with documented source and usage terms",
+    "Run updated source preparation and verify resolution gate",
+    "Trace and review nine anatomical masks",
+    "Measure pivots and depth order",
+    "Pass rest-pose reconstruction",
+    "Build 2.5D frame crossing still",
+    "Create separate body/aura motion and 24+ frame QA"
+  ],
+  "last_change": "Fix false-positive source-resolution acceptance and persist SHA-256 provenance."
 }
