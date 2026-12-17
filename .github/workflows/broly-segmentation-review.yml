@@ -4,6 +4,11 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/broly-visual-quality-gate-v1]
+    paths:
+      - '.github/scripts/prepare_broly_segmentation.py'
+      - '.github/workflows/broly-segmentation-review.yml'
+      - 'assets/characters/cut_730.webp'
+      - 'assets/prototypes/broly/asset-manifest.json'
 
 permissions:
   contents: read
