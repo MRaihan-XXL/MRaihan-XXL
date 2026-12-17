@@ -19,6 +19,24 @@ The SSB Vegito hero stays at the center; these eight ULTRA and LEGEND units form
 </p>
 
 <details>
+<summary>Roster metadata — names, rarity and verified DBL IDs</summary>
+
+| Supporting unit | Rarity | DBL ID | Element |
+| --- | --- | --- | --- |
+| SSB Gogeta (508) | ULTRA | DBL54-05U | PUR |
+| LSS Broly (495) | ULTRA | DBL51-03U | PUR |
+| UI Sign Goku (586) | ULTRA | DBL66-04U | YEL |
+| Super Saiyan Goku (680) | ULTRA | DBL85-01U | YEL |
+| Broly: Fury (730) | LEGEND | DBL95-02L | PUR |
+| SSGSS Vegeta (748) | LEGEND | DBL100-01L | YEL |
+| Majin Vegeta (754) | LEGEND | DBL102-02L | RED |
+| Super Vegito (717) | LEGEND | DBL92-01L | PUR |
+
+Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
+
+</details>
+
+<details>
 <summary>Featured character study — Broly: Fury (2.5D pop-out)</summary>
 
 <p align="center">
@@ -93,30 +111,6 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 </p>
 
 <p align="center"><sub>Usage mix above is measured from repository language bytes in Developer Intelligence — not a claim of expertise. Lab tools (Arduino, C++) sit alongside web and scripting work.</sub></p>
-
-## Legends Showcase
-
-![Eight Dragon Ball Legends portrait cards with still character artwork, flowing animated aura ribbons and selective 3D pop-out](assets/character-showcase-animated.gif?v=20261217r)
-
-<p align="center"><sub>The main Vegito identity appears only in the cover. This 4 × 2 collection contains four ULTRA and four LEGEND supporting units. Character artwork remains pixel-static; character-colored irregular aura ribbons and particles animate behind each transparent cutout, following the supplied Broly animation references. Portrait crops are configured individually to preserve each pose. Hair, head, shoulders or forward arms cross the photo-card edge to create selective out-of-bounds depth. No radar rings, random debris, impact explosions, grid, or playback controls are drawn into the artwork. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U).</sub></p>
-
-<details>
-<summary>Roster metadata — names, rarity and verified DBL IDs</summary>
-
-| Supporting unit | Rarity | DBL ID | Element |
-| --- | --- | --- | --- |
-| SSB Gogeta (508) | ULTRA | DBL54-05U | PUR |
-| LSS Broly (495) | ULTRA | DBL51-03U | PUR |
-| UI Sign Goku (586) | ULTRA | DBL66-04U | YEL |
-| Super Saiyan Goku (680) | ULTRA | DBL85-01U | YEL |
-| Broly: Fury (730) | LEGEND | DBL95-02L | PUR |
-| SSGSS Vegeta (748) | LEGEND | DBL100-01L | YEL |
-| Majin Vegeta (754) | LEGEND | DBL102-02L | RED |
-| Super Vegito (717) | LEGEND | DBL92-01L | PUR |
-
-Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
-
-</details>
 
 ## Developer Journey
 
