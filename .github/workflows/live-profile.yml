@@ -43,7 +43,6 @@ jobs:
           print('Generated SVG files are well-formed.')
           PY
           python .github/scripts/validate_showcase.py
-          
 
       - name: Render live SVG cards
         env:
@@ -59,6 +58,7 @@ jobs:
           python .github/scripts/render_hero.py
 
       - name: Commit and push if changed
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
