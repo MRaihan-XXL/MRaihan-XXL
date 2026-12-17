@@ -111,6 +111,8 @@ jobs:
             exit 0
           fi
           git commit -m "chore(art): refresh character aura and visual showcase"
+          # Live telemetry is generated for preview but is intentionally not committed on feature branches.
+          git stash push --include-untracked -m "feature-branch telemetry outputs"
           git fetch origin "${GITHUB_REF_NAME}"
           git rebase "origin/${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
