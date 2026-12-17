@@ -92,7 +92,8 @@ Deliverables:
 - Broly source pose: verified against user reference (DBL95-02L / character 730).
 - Animation-source blocker: metadata references `assets/animatedarts`, but the directory and Broly scene/layer files are absent from the repository tree.
 - Stage 1 preparation tooling: committed (`prepare_broly_segmentation.py`, manual Actions review workflow, and segmentation stage notes).
-- Stage 1 source inspection output: pending manual workflow run; the workflow will export measured canvas/alpha data, coordinate grid, and annotation template as a review artifact.
+- Stage 1 source inspection: PASS. GitHub Actions run #1 generated a 320x400 coordinate grid and annotation template; alpha extrema 0–255, bbox [5,52,311,346], visible occupancy 41.98%, semi-transparent edge pixels 9.24%.
+- Resolution blocker: 320x400 is too small for a large hero/showcase master; acquire a higher-resolution exact-pose source before final mask work.
 - Anatomical masks and pivots: not yet created; no rectangles or guessed anatomy will be accepted.
 - Actual Broly rigging / final animation: not yet complete.
 - Vegito, Showcase and dashboard redesign: not yet complete.
@@ -109,3 +110,15 @@ Every discovered issue must include: root cause, impact, primary solution, imple
 - Added `docs/visual/BROLY-SEGMENTATION-STAGE.md` with the mask/pivot requirements, failure causes, solutions, fallbacks, and validation gate.
 - The preparation script intentionally does not auto-generate anatomical masks. A flat cutout does not contain enough depth information to safely infer occluded joints.
 - Next action: run the manual workflow on this feature branch, inspect the generated coordinate grid and source report, then create reviewed masks and pivots.
+
+
+### Stage 1 measurement results
+- GitHub Actions run: https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50070205033
+- Review artifact: `broly-segmentation-review-1` (coordinate grid, annotation template, source report; expires 2026-12-31).
+- Measured canvas: 320 × 400 px.
+- Alpha extrema: 0–255 (valid transparency).
+- Visible alpha bounding box: [5, 52, 311, 346].
+- Visible-pixel occupancy: 41.9836%.
+- Semi-transparent pixels: 9.2372% of visible pixels.
+- Decision: preserve this as pose proof and low-resolution preview only. Do not upscale it as a substitute for a higher-resolution master.
+- Permanent source measurements and annotation template are stored under `assets/prototypes/broly/`.
