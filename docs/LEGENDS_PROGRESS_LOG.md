@@ -81,3 +81,16 @@ This branch is currently 13 commits ahead and 0 behind the main head used at cre
 7. Run CI, inspect contact sheets and browser-test the player; then obtain user visual approval before changing the main profile presentation again.
 
 **Do not mark the profile complete based on merged PRs or green structural CI alone. The target is the rendered final GitHub profile, not the number of commits.**
+
+## Current roster evidence — official Rating Match season (2026-12-18)
+
+A dated snapshot is now saved at `data/roster-ranking-snapshot-2026-12-18.json`, using the official Dragon Ball Legends Database tier update dated 2026-12-16 (season window through 2026-12-23).
+
+The eight currently displayed supporters are all valid ULTRA/LEGEND records, but they are **not** the current eight strongest by official usage tier:
+- Tier A: SSB Gogeta (DBL54-05U), Legendary Super Saiyan Broly (DBL51-03U).
+- Tier B: Super Saiyan Goku (DBL85-01U).
+- Tier C: UI Sign Goku (DBL66-04U), Broly: Fury (DBL95-02L), SSGSS Vegeta (DBL100-01L), Super Vegito (DBL92-01L).
+- Featured (not usage-ranked): Majin Vegeta (DBL102-02L).
+- Main hero SSB Vegito (DBL61-01U) is Tier C in the same snapshot.
+
+The official source says usage tiers use the previous two seasons and update once per season. It explicitly says Featured placement is not based on usage rates. Therefore, the roster cannot honestly be labelled “the best eight” from this source alone. A new roster should be curated from current Tier A/B eligible ULTRA/LEGEND characters using a clear rule; the existing eight remain visual candidates until that curation is complete. Source: https://www.dblegends.net/news/5906.
