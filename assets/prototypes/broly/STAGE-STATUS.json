@@ -3,7 +3,7 @@
   "updated_at": "2026-12-17",
   "branch": "feat/broly-visual-quality-gate-v1",
   "stage": "stage-1-broly-source-segmentation-rig",
-  "state": "WEB_SHOWCASE_AND_PROFILE_QA_PASSED; LARGE_HERO_MASTER_AND_BODY_RIG_REMAIN_STRETCH_GOALS",
+  "state": "WEB_SHOWCASE_AND_ROSTER_QA_PASSED; LARGE_HERO_MASTER_AND_ANATOMICAL_RIG_REMAIN_STRETCH_GOALS",
   "source": {
     "path": "assets/characters/cut_730.webp",
     "dimensions": [
@@ -11,8 +11,10 @@
       400
     ],
     "sha256": "50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0",
-    "use": "pose proof and annotation preview only",
-    "production_approved": false
+    "use": "native-scale profile showcase and pose reference; not large hero master",
+    "production_approved": false,
+    "web_display_approved": true,
+    "large_hero_approved": false
   },
   "quality_gate": {
     "minimum_short_edge_px": 900,
@@ -61,7 +63,7 @@
     "Keep large hero master and anatomical Broly rig as separate optional quality upgrades"
   ],
   "last_change": "Main branch synchronized; draft PR #13 is mergeable and remains unmerged. The scheduled live-profile workflow and profile artwork validation both passed after the branch-race fix.",
-  "last_verified_commit": "fdaacb1fafca4d5fdd6f243fad1a0e7a6bcf2869",
+  "last_verified_commit": "ba6f9c807389911f4d50b7857b3ea09b6b6e270a",
   "pipeline_fix": {
     "status": "verified by GitHub Actions",
     "commit": "dd7b34f9f15cbc3603c5f430054e6bd9a891c22b",
@@ -225,19 +227,12 @@
     "review": "cyan hero treatment, hair and lower boot cross frame; preserve current cover as primary until integrated QA"
   },
   "workflow_persistence": {
-    "status": "verified by run 21; next run adds automated README validation",
-    "workflow": ".github/workflows/broly-segmentation-review.yml",
-    "persisted_broly_preview": "assets/prototypes/broly/preview/",
-    "persisted_ssb_hero_preview": "assets/prototypes/ssb-hero/preview/",
-    "persisted_roster_preview": "assets/prototypes/roster/preview/",
-    "persisted_files": [
-      "Broly poster and report",
-      "SSB Vegito poster and report",
-      "roster poster, GIF and report",
-      "nine-source artwork audit",
-      "profile asset validation report"
-    ],
-    "gif_retention_days": 30
+    "status": "PASS",
+    "branch_level_concurrency": true,
+    "rebase_retry_attempts": 3,
+    "artifact_uploaded_before_commit": true,
+    "latest_run": 50081681743,
+    "latest_artifact": 17129713024
   },
   "stage_5_roster_showcase": {
     "status": "rendered, visually reviewed, persisted and integrated into feature-branch README",
@@ -409,11 +404,11 @@
     "readme_target": "assets/prototypes/broly/preview/broly-web-showcase.gif",
     "workflow_validation": "pending",
     "visual_qa": "PASS",
-    "workflow_run": 50080493430,
-    "workflow_run_number": 28,
-    "workflow_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50080493430",
-    "artifact_id": 17130385911,
-    "artifact_name": "broly-segmentation-review-28",
+    "workflow_run": 50081681743,
+    "workflow_run_number": 35,
+    "workflow_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50081681743",
+    "artifact_id": 17129713024,
+    "artifact_name": "broly-segmentation-review-35",
     "artifact_expires": "2027-01-16",
     "poster": "assets/prototypes/broly/preview/broly-web-showcase-poster.png",
     "gif": "assets/prototypes/broly/preview/broly-web-showcase.gif",
@@ -424,7 +419,9 @@
     ],
     "file_size_bytes": 2754686,
     "profile_readme_integrated": true,
-    "profile_asset_validation": "PASS"
+    "profile_asset_validation": "PASS",
+    "aura_style": "irregular open green/purple arcs; no closed radar rings",
+    "source_scale": 1
   },
   "roster_showcase": {
     "visual_qa": "PASS",
@@ -436,7 +433,10 @@
       850
     ],
     "supporting_units": 8,
-    "popout": "trimmed alpha silhouette upper region overlays card frame"
+    "popout": "upper alpha silhouette overlaps frame",
+    "workflow_run": 50081681743,
+    "artifact_id": 17129713024,
+    "aura_style": "character-colored irregular open arcs, not concentric radar rings"
   },
   "ssb_hero": {
     "visual_qa": "PASS_CONCEPT_REVIEW",
@@ -446,13 +446,16 @@
     "canvas": [
       1280,
       960
-    ]
+    ],
+    "workflow_run": 50081681743,
+    "artifact_id": 17129713024,
+    "aura_style": "cyan open energy arcs and electric accents"
   },
   "profile_validation": {
     "status": "PASS",
     "local_images_checked": 9,
     "missing_paths": [],
     "oversized_paths": [],
-    "run": 50080493430
+    "workflow_run": 50081681743
   }
 }
