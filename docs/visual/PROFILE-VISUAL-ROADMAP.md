@@ -91,10 +91,21 @@ Deliverables:
 - Master roadmap and asset/rig manifests: saved in this branch.
 - Broly source pose: verified against user reference (DBL95-02L / character 730).
 - Animation-source blocker: metadata references `assets/animatedarts`, but the directory and Broly scene/layer files are absent from the repository tree.
-- Actual Broly layer extraction / rigging / final animation: not yet complete.
+- Stage 1 preparation tooling: committed (`prepare_broly_segmentation.py`, manual Actions review workflow, and segmentation stage notes).
+- Stage 1 source inspection output: pending manual workflow run; the workflow will export measured canvas/alpha data, coordinate grid, and annotation template as a review artifact.
+- Anatomical masks and pivots: not yet created; no rectangles or guessed anatomy will be accepted.
+- Actual Broly rigging / final animation: not yet complete.
 - Vegito, Showcase and dashboard redesign: not yet complete.
 - No production README assets have been replaced and no changes have been merged to main.
 
 ## Problem-solving rule
 
 Every discovered issue must include: root cause, impact, primary solution, implementation files/architecture, fallback if blocked, and objective validation. No problem-only audit entries or vague "polish it" tasks.
+
+
+### Stage 1 execution update (2026-12-17)
+- Added `.github/scripts/prepare_broly_segmentation.py` to inspect the source alpha and export a coordinate-grid preview, machine-readable source report, and nine-part annotation template.
+- Added `.github/workflows/broly-segmentation-review.yml` (manual dispatch only) to run the inspection and upload the review pack as an Actions artifact.
+- Added `docs/visual/BROLY-SEGMENTATION-STAGE.md` with the mask/pivot requirements, failure causes, solutions, fallbacks, and validation gate.
+- The preparation script intentionally does not auto-generate anatomical masks. A flat cutout does not contain enough depth information to safely infer occluded joints.
+- Next action: run the manual workflow on this feature branch, inspect the generated coordinate grid and source report, then create reviewed masks and pivots.
