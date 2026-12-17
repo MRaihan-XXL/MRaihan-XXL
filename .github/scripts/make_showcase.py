@@ -1,8 +1,9 @@
-"""Legends Showcase: exactly eight ULTRA / LEGEND supporting units in a 4x2 grid.
+"""Organic-aura Legends Showcase.
 
-Uses existing transparent character cutouts. A restrained 2.5D treatment layers
-character-colored energy behind each cutout, depth echoes beneath it, and
-foreground frame fragments above it. Character idle motion uses SVG SMIL.
+Uses verified transparent cutouts and builds original, character-specific
+energy choreography around them. No generic circles, zig-zag stickers or
+pretend limb segmentation: full-body cutouts receive restrained pose motion;
+true joint articulation is reserved for separately segmented source layers.
 """
 import base64
 import json
@@ -19,10 +20,8 @@ ICE, SKY, CYAN, BLUE, BRIGHT, SLATE = "#e6f1ff", "#79c0ff", "#39c5ff", "#1f6feb"
 NAVY, PANEL, PANEL2 = "#080b12", "#0d1424", "#0a1220"
 RARITY = {"ULTRA": ("UL", BLUE), "LEGEND": ("LR", CYAN)}
 
-
 def uri(path: Path) -> str:
     return "data:image/webp;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
-
 
 data = json.loads((ROOT / "data" / "characters.json").read_text(encoding="utf-8"))
 supports = [c for c in data["characters"] if c["role"] == "support"]
@@ -31,27 +30,37 @@ assert sum(c["rarity"] == "ULTRA" for c in supports) == 4
 assert sum(c["rarity"] == "LEGEND" for c in supports) == 4
 
 DEFS = """<defs>
-<pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#39c5ff" opacity="0.15"/></pattern>
-<filter id="auraGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="characterDepth" x="-45%" y="-35%" width="190%" height="190%"><feDropShadow dx="7" dy="10" stdDeviation="2" flood-color="#000000" flood-opacity="0.9"/></filter>
-<linearGradient id="cardShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d1424" stop-opacity="0"/><stop offset="100%" stop-color="#080b12" stop-opacity="0.5"/></linearGradient>
+<pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.8" fill="#79c0ff" opacity="0.10"/></pattern>
+<radialGradient id="field"><stop offset="0" stop-color="#18304c" stop-opacity=".66"/><stop offset=".62" stop-color="#0d1424" stop-opacity=".20"/><stop offset="1" stop-color="#080b12" stop-opacity="0"/></radialGradient>
+<filter id="auraBlur" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="auraSoft" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="3.5"/></filter>
+<filter id="charShadow" x="-55%" y="-45%" width="210%" height="210%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/><feOffset dy="10" dx="3" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".72"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="frameSheen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6f1ff" stop-opacity=".9"/><stop offset=".48" stop-color="#39c5ff" stop-opacity=".15"/><stop offset="1" stop-color="#1f6feb" stop-opacity=".7"/></linearGradient>
+</defs>
 <style><![CDATA[
-@keyframes auraPulse { 0%,100% { opacity:0.25; } 50% { opacity:0.58; } }
-@keyframes energyFlow { to { stroke-dashoffset:-180; } }
-@keyframes spark { 0%,100% { opacity:0.2; } 50% { opacity:1; } }
-.auraPulse { animation:auraPulse 3.8s ease-in-out infinite; }
-.energyFlow { animation:energyFlow 3.2s linear infinite; }
-.spark { animation:spark 1.8s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .auraPulse,.energyFlow,.spark { animation:none !important; } }
-]]></style>
-</defs>"""
+@keyframes auraBreathe { 0%,100% { opacity:.25; transform:scale(.97); } 50% { opacity:.62; transform:scale(1.045); } }
+@keyframes ribbonTravel { to { stroke-dashoffset:-260; } }
+@keyframes ribbonReverse { to { stroke-dashoffset:220; } }
+@keyframes particleRise { 0% { opacity:0; transform:translateY(12px) scale(.7); } 20%,80% { opacity:.9; } 100% { opacity:0; transform:translateY(-24px) scale(1.15); } }
+@keyframes characterFloat { 0%,100% { transform:translateY(0) rotate(-.15deg); } 50% { transform:translateY(-5px) rotate(.2deg); } }
+@keyframes depthPulse { 0%,100% { opacity:.24; } 50% { opacity:.42; } }
+.aura-field { transform-box:fill-box; transform-origin:center; animation:auraBreathe 5.8s ease-in-out infinite; }
+.ribbon-a { animation:ribbonTravel 8s linear infinite; }
+.ribbon-b { animation:ribbonReverse 11s linear infinite; }
+.character-motion { transform-box:fill-box; transform-origin:center bottom; animation:characterFloat 6.2s ease-in-out infinite; }
+.depth-echo { animation:depthPulse 5s ease-in-out infinite; }
+.particle { animation:particleRise 3.8s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce) {
+ .aura-field,.ribbon-a,.ribbon-b,.character-motion,.depth-echo,.particle { animation:none !important; }
+}
+]]></style>"""
 
 CELL_W, CELL_H, GAP, X0, Y0 = 276, 318, 12, 28, 92
 parts = [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-label="Eight Dragon Ball Legends supporting characters, four ULTRA and four LEGEND, in a 4 by 2 animated showcase">',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-label="Eight Dragon Ball Legends supporting characters with original animated aura and layered frame depth">',
     DEFS,
     f'<rect width="1200" height="780" fill="{NAVY}"/>',
-    '<rect width="1200" height="780" fill="url(#halftone)"/>',
+    '<rect width="1200" height="780" fill="url(#grain)"/>',
     f'<text x="28" y="42" font-family="{DISPLAY}" font-size="34" fill="{ICE}">LEGENDS SHOWCASE</text>',
     f'<text x="28" y="63" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{CYAN}">THE CHOSEN EIGHT &#183; 4 ULTRA + 4 LEGEND &#183; DBL IDS VERIFIED</text>',
     f'<text x="1172" y="42" text-anchor="end" font-family="{SERIF}" font-style="italic" font-size="17" fill="{SKY}">eight units. no duplicates.</text>',
@@ -62,45 +71,47 @@ for i, c in enumerate(supports):
     row, col = divmod(i, 4)
     x = X0 + col * (CELL_W + GAP)
     y = Y0 + row * (CELL_H + GAP)
-    url = uri(ROOT / c["art"])
+    art = uri(ROOT / c["art"])
     code, rarity_color = RARITY[c["rarity"]]
     aura = c.get("aura", CYAN)
-    delay = round(i * 0.31, 2)
+    delay = round(i * 0.37, 2)
     cx = x + CELL_W / 2
 
+    # Each card has its own organic energy silhouette; no circular backplate.
+    # The asymmetric ribbons are deliberately different from the character cutout.
     parts += [
-        # Base plate and character-specific aura field.
-        f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" fill="{PANEL}" stroke="{BLUE}" stroke-opacity="0.72" stroke-width="1.5"/>',
-        f'<ellipse class="auraPulse" cx="{cx}" cy="{y + 126}" rx="94" ry="112" fill="{aura}" opacity="0.3" filter="url(#auraGlow)"><animate attributeName="rx" values="88;100;88" dur="4.2s" begin="-{delay}s" repeatCount="indefinite"/></ellipse>',
-        f'<path class="auraPulse" d="M{x + 38},{y + 224} C{x + 13},{y + 184} {x + 53},{y + 160} {x + 39},{y + 122} L{x + 59},{y + 139} L{x + 65},{y + 75} L{x + 88},{y + 106} C{x + 101},{y + 43} {x + 157},{y + 36} {x + 174},{y + 88} L{x + 196},{y + 60} L{x + 206},{y + 133} L{x + 236},{y + 111} C{x + 219},{y + 172} {x + 263},{y + 187} {x + 237},{y + 226}" fill="none" stroke="{aura}" stroke-width="12" stroke-opacity="0.3" filter="url(#auraGlow)"/>',
-        f'<path class="energyFlow" d="M{x + 25},{y + 212} Q{x + 55},{y + 102} {x + 120},{y + 83} T{x + 251},{y + 194}" fill="none" stroke="{aura}" stroke-width="3" stroke-opacity="0.8" stroke-dasharray="22 28"/>',
-        f'<path class="energyFlow" d="M{x + 35},{y + 160} Q{x + 92},{y + 230} {x + 142},{y + 206} T{x + 245},{y + 135}" fill="none" stroke="{ICE}" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="10 30"/>',
-        f'<ellipse cx="{cx}" cy="{y + 247}" rx="82" ry="12" fill="#000000" opacity="0.55" filter="url(#auraGlow)"/>',
-        # Offset alpha echo creates a visible thickness behind the original transparent cutout.
-        f'<image href="{url}" x="{x + 7}" y="{y - 14}" width="276" height="268" preserveAspectRatio="xMidYMax meet" opacity="0.25" filter="url(#characterDepth)"/>',
-        # Character gently floats and rotates; source pixels and proportions stay intact.
-        f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="{5.8 + (i % 3) * 0.35:.2f}s" begin="-{delay}s" repeatCount="indefinite"/>',
-        f'<g><animateTransform attributeName="transform" type="rotate" values="-0.35 {cx} {y + 132};0.35 {cx} {y + 132};-0.35 {cx} {y + 132}" dur="{6.2 + (i % 4) * 0.3:.2f}s" begin="-{delay}s" repeatCount="indefinite"/>',
-        f'<image href="{url}" x="{x}" y="{y - 20}" width="276" height="268" preserveAspectRatio="xMidYMax meet" filter="url(#characterDepth)"/></g></g>',
-        # Lower information plate covers the character's feet edge cleanly.
-        f'<rect x="{x}" y="{y + CELL_H - 62}" width="{CELL_W}" height="62" fill="{PANEL2}" fill-opacity="0.97"/>',
-        f'<line x1="{x}" y1="{y + CELL_H - 62}" x2="{x + CELL_W}" y2="{y + CELL_H - 62}" stroke="{aura}" stroke-opacity="0.85" stroke-width="1.5"/>',
-        f'<text x="{x + 12}" y="{y + CELL_H - 34}" font-family="{DISPLAY}" font-size="18" fill="{ICE}">{c.get("display", c["name"]).upper()[:18]}</text>',
-        f'<text x="{x + 12}" y="{y + CELL_H - 14}" font-family="{MONO}" font-size="9" letter-spacing="0.5" fill="{SKY}">{c["code"]} &#183; {c["element"]}</text>',
-        f'<rect x="{x + CELL_W - 48}" y="{y + CELL_H - 52}" width="38" height="22" fill="{NAVY}" stroke="{rarity_color}" stroke-width="2"/>',
-        f'<text x="{x + CELL_W - 29}" y="{y + CELL_H - 36}" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="bold" fill="{rarity_color}">{code}</text>',
-        # These foreground corners sit above the character, creating the out-of-bounds cue.
-        f'<path d="M{x + 2},{y + 34} V{y + 4} H{x + 30} M{x + CELL_W - 30},{y + 4} H{x + CELL_W - 2} V{y + 34}" fill="none" stroke="{CYAN}" stroke-width="3.5"/>',
-        f'<path d="M{x + 2},{y + 220} V{y + 252} H{x + 30} M{x + CELL_W - 30},{y + 252} H{x + CELL_W - 2} V{y + 220}" fill="none" stroke="{aura}" stroke-width="2.5"/>',
-        f'<path class="spark" d="M{x + 18},{y + 92} l13,-20 l-3,17 l13,-7" fill="none" stroke="{aura}" stroke-width="2.5" stroke-linecap="round"/>',
-        f'<path class="spark" d="M{x + CELL_W - 18},{y + 154} l-12,18 l3,-16 l-12,6" fill="none" stroke="{ICE}" stroke-width="2" stroke-linecap="round" style="animation-delay:{delay}s"/>',
+        f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="2" fill="{PANEL}" stroke="{BLUE}" stroke-opacity=".58" stroke-width="1.4"/>',
+        f'<ellipse cx="{cx}" cy="{y+135}" rx="124" ry="142" fill="url(#field)"/>',
+        f'<g class="aura-field" style="animation-delay:-{delay}s">',
+        f'<path d="M{x+34},{y+214} C{x+8},{y+173} {x+44},{y+129} {x+72},{y+102} C{x+91},{y+83} {x+92},{y+49} {x+119},{y+35} C{x+111},{y+83} {x+143},{y+91} {x+161},{y+58} C{x+184},{y+20} {x+211},{y+53} {x+206},{y+93} C{x+202},{y+127} {x+245},{y+154} {x+241},{y+197}" fill="none" stroke="{aura}" stroke-width="22" stroke-linecap="round" stroke-opacity=".22" filter="url(#auraBlur)"/>',
+        f'<path d="M{x+35},{y+222} C{x+15},{y+176} {x+59},{y+149} {x+75},{y+112} C{x+94},{y+76} {x+88},{y+57} {x+117},{y+35}" fill="none" stroke="{aura}" stroke-width="5" stroke-linecap="round" stroke-opacity=".82"/>',
+        f'<path d="M{x+208},{y+39} C{x+245},{y+82} {x+215},{y+119} {x+238},{y+153} C{x+261},{y+186} {x+236},{y+212} {x+218},{y+229}" fill="none" stroke="{aura}" stroke-width="3" stroke-linecap="round" stroke-opacity=".72"/>',
+        '</g>',
+        f'<path class="ribbon-a" d="M{x+18},{y+204} C{x+64},{y+105} {x+85},{y+68} {x+138},{y+76} S{x+213},{y+151} {x+258},{y+99}" fill="none" stroke="{aura}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="38 48" opacity=".9" style="animation-delay:-{delay}s"/>',
+        f'<path class="ribbon-b" d="M{x+22},{y+124} C{x+72},{y+192} {x+132},{y+227} {x+174},{y+190} S{x+227},{y+129} {x+254},{y+170}" fill="none" stroke="{ICE}" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="14 44" opacity=".56" style="animation-delay:-{delay*1.4}s"/>',
+        # A faint offset silhouette supplies depth, not a cartoon outline.
+        f'<image href="{art}" x="{x+2}" y="{y-15}" width="272" height="272" preserveAspectRatio="xMidYMax meet" opacity=".22" filter="url(#auraSoft)" class="depth-echo"/>',
+        # The transparent original cutout is kept intact and proportionally scaled.
+        f'<g class="character-motion" style="animation-delay:-{delay}s"><image href="{art}" x="{x-7}" y="{y-24}" width="290" height="284" preserveAspectRatio="xMidYMax meet" filter="url(#charShadow)"/></g>',
+        # A foreground rail crosses the silhouette to establish a true layered frame cue.
+        f'<path d="M{x+2},{y+14} V{y+3} H{x+42}" fill="none" stroke="url(#frameSheen)" stroke-width="4"/>',
+        f'<path d="M{x+CELL_W-42},{y+3} H{x+CELL_W-2} V{y+14}" fill="none" stroke="{CYAN}" stroke-width="3"/>',
+        f'<path d="M{x+2},{y+202} V{y+231}" fill="none" stroke="{aura}" stroke-width="3" stroke-opacity=".9"/>',
+        f'<path d="M{x+CELL_W-2},{y+202} V{y+231}" fill="none" stroke="{aura}" stroke-width="3" stroke-opacity=".9"/>',
+        f'<circle class="particle" cx="{x+48}" cy="{y+170}" r="2.2" fill="{ICE}" style="animation-delay:-{delay}s"/>',
+        f'<circle class="particle" cx="{x+220}" cy="{y+92}" r="1.7" fill="{aura}" style="animation-delay:-{delay+1.1}s"/>',
+        f'<rect x="{x}" y="{y+CELL_H-62}" width="{CELL_W}" height="62" fill="{PANEL2}" fill-opacity=".98"/>',
+        f'<line x1="{x}" y1="{y+CELL_H-62}" x2="{x+CELL_W}" y2="{y+CELL_H-62}" stroke="{aura}" stroke-opacity=".85" stroke-width="1.5"/>',
+        f'<text x="{x+12}" y="{y+CELL_H-34}" font-family="{DISPLAY}" font-size="18" fill="{ICE}">{c.get("display", c["name"]).upper()[:18]}</text>',
+        f'<text x="{x+12}" y="{y+CELL_H-14}" font-family="{MONO}" font-size="9" letter-spacing=".5" fill="{SKY}">{c["code"]} &#183; {c["element"]}</text>',
+        f'<rect x="{x+CELL_W-48}" y="{y+CELL_H-52}" width="38" height="22" fill="{NAVY}" stroke="{rarity_color}" stroke-width="2"/>',
+        f'<text x="{x+CELL_W-29}" y="{y+CELL_H-36}" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="bold" fill="{rarity_color}">{code}</text>',
     ]
 
 parts += [
-    f'<text x="28" y="766" font-family="{MONO}" font-size="9" fill="{SLATE}">EXISTING TRANSPARENT CHARACTER ART &#183; CUSTOM 2.5D DEPTH + IDLE MOTION &#183; FAN PROFILE</text>',
+    f'<text x="28" y="766" font-family="{MONO}" font-size="9" fill="{SLATE}">TRANSPARENT SOURCE CUTOUTS &#183; ORGANIC AURA CHOREOGRAPHY &#183; LAYERED DEPTH &#183; REDUCED-MOTION SAFE</text>',
     '</svg>',
 ]
-
 out = GEN / "character-showcase.svg"
 out.write_text("\n".join(parts), encoding="utf-8")
 print("wrote", out, out.stat().st_size // 1024, "KB")
