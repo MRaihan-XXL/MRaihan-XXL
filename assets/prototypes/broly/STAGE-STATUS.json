@@ -3,7 +3,7 @@
   "updated_at": "2026-12-17",
   "branch": "feat/broly-visual-quality-gate-v1",
   "stage": "stage-1-broly-source-segmentation-rig",
-  "state": "WEB_SHOWCASE_AND_ROSTER_QA_PASSED; LARGE_HERO_MASTER_AND_ANATOMICAL_RIG_REMAIN_STRETCH_GOALS",
+  "state": "PROFILE_STRUCTURE_AND_NATIVE_WEB_SHOWCASE_QA_PASSED; LARGE_HERO_MASTER_AND_BODY_RIG_REMAIN_STRETCH_GOALS",
   "source": {
     "path": "assets/characters/cut_730.webp",
     "dimensions": [
@@ -63,7 +63,7 @@
     "Keep large hero master and anatomical Broly rig as separate optional quality upgrades"
   ],
   "last_change": "Main branch synchronized; draft PR #13 is mergeable and remains unmerged. The scheduled live-profile workflow and profile artwork validation both passed after the branch-race fix.",
-  "last_verified_commit": "ba6f9c807389911f4d50b7857b3ea09b6b6e270a",
+  "last_verified_commit": "902cd1c4281b5f01449c92f85de3ca1b765163ee",
   "pipeline_fix": {
     "status": "verified by GitHub Actions",
     "commit": "dd7b34f9f15cbc3603c5f430054e6bd9a891c22b",
@@ -231,8 +231,8 @@
     "branch_level_concurrency": true,
     "rebase_retry_attempts": 3,
     "artifact_uploaded_before_commit": true,
-    "latest_run": 50081681743,
-    "latest_artifact": 17129713024
+    "latest_run": 50082288666,
+    "latest_profile_validator": 50082295356
   },
   "stage_5_roster_showcase": {
     "status": "rendered, visually reviewed, persisted and integrated into feature-branch README",
@@ -457,5 +457,32 @@
     "missing_paths": [],
     "oversized_paths": [],
     "workflow_run": 50081681743
+  },
+  "final_profile_qa": {
+    "status": "PASS",
+    "visual_pipeline_run": 50082288666,
+    "visual_pipeline_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50082288666",
+    "profile_validator_run": 50082295356,
+    "profile_validator_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50082295356",
+    "checks": [
+      "Broly native-scale showcase rendered",
+      "SSB Vegito hero rendered",
+      "eight-card roster rendered",
+      "source audit passed",
+      "README local images validated",
+      "duplicate Legends Showcase removed",
+      "one canonical roster GIF reference",
+      "legacy duplicate GIF reference removed"
+    ],
+    "readme_local_images_checked": 8,
+    "missing_paths": [],
+    "oversized_paths": []
+  },
+  "readme_structure": {
+    "canonical_roster_section": "Legends Roster",
+    "duplicate_legacy_showcase_removed": true,
+    "roster_gif_reference_count": 1,
+    "metadata_table": "nested under canonical roster section",
+    "broly_study": "nested under canonical roster section"
   }
 }
