@@ -243,7 +243,7 @@ def main() -> None:
           f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="3" fill="{PANEL}" stroke="#29496d" stroke-width="1.2"/>',
           f'<rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{ART_H}" fill="url(#atmo-{c["id"]})"/>',
           f'<path d="M{x+12},{y+ART_H-12} L{x+12},{y+12} L{x+CELL_W-12},{y+12} L{x+CELL_W-12},{y+ART_H-12}" fill="none" stroke="{aura}" stroke-opacity=".12" stroke-width="1"/>',
-          f'<image class="db-aura" href="{aura_uri}" x="{art_x-30}" y="{art_y-30}" width="356" height="354" preserveAspectRatio="none" opacity=".94"/>',
+          f'<image class="db-aura" href="{aura_uri}" x="{art_x-62}" y="{art_y-60}" width="420" height="414" preserveAspectRatio="none" opacity=".88"/>',
           f'<path class="energy-current" d="{lightning_path(x,y,2)}" fill="none" stroke="{secondary}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".62" stroke-dasharray="14 24 3 22"/>',
           f'<g clip-path="url(#{clip_id})">',
           f'<use href="#art-{c["id"]}" x="{art_x+9}" y="{art_y+11}" class="depth-layer" opacity=".16" filter="url(#auraSoft)"/>',
