@@ -52,4 +52,3 @@ jobs:
           print("SVG valid; eight verified units and motion fallbacks confirmed.")
           PY
           python .github/scripts/validate_showcase.py
-          PY
