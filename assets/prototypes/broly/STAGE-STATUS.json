@@ -3,7 +3,7 @@
   "updated_at": "2026-12-17",
   "branch": "feat/broly-visual-quality-gate-v1",
   "stage": "stage-1-broly-source-segmentation-rig",
-  "state": "BLOCKED_ON_PRODUCTION_SOURCE_RESOLUTION",
+  "state": "ACTIVE_WITH_PRODUCTION_SOURCE_LIMITATION",
   "source": {
     "path": "assets/characters/cut_730.webp",
     "dimensions": [
@@ -55,11 +55,11 @@
     "minimum_frames": 24
   },
   "next_actions": [
-    "Verify updated ULTRA/LEGEND label contrast on roster cards",
-    "Review the complete README on desktop and mobile after workflow output is persisted",
-    "Sync the feature branch with main safely (currently one commit behind)",
-    "Continue lawful source acquisition for large hero masters",
-    "Perform final integration QA before merge"
+    "Pass README local-asset and roster invariants validation",
+    "Review rendered profile on actual GitHub desktop/mobile clients",
+    "Sync branch with main safely (one commit behind)",
+    "Acquire higher-resolution Broly/hero source with documented provenance and permitted use",
+    "Complete anatomical segmentation, pivots and body rig before production animation"
   ],
   "last_change": "Fix false-positive source-resolution acceptance and persist SHA-256 provenance.",
   "last_verified_commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
@@ -210,21 +210,22 @@
     "review": "cyan hero treatment, hair and lower boot cross frame; preserve current cover as primary until integrated QA"
   },
   "workflow_persistence": {
-    "status": "verified by successful workflow run #20",
+    "status": "verified by run 21; next run adds automated README validation",
     "workflow": ".github/workflows/broly-segmentation-review.yml",
     "persisted_broly_preview": "assets/prototypes/broly/preview/",
     "persisted_ssb_hero_preview": "assets/prototypes/ssb-hero/preview/",
+    "persisted_roster_preview": "assets/prototypes/roster/preview/",
     "persisted_files": [
       "Broly poster and report",
       "SSB Vegito poster and report",
       "roster poster, GIF and report",
-      "nine-source artwork audit JSON/Markdown"
+      "nine-source artwork audit",
+      "profile asset validation report"
     ],
-    "gif_retention_days": 30,
-    "persisted_roster_preview": "assets/prototypes/roster/preview/"
+    "gif_retention_days": 30
   },
   "stage_5_roster_showcase": {
-    "status": "rendered, visually reviewed and persisted",
+    "status": "rendered, visually reviewed, persisted and integrated into feature-branch README",
     "script": ".github/scripts/render_roster_showcase.py",
     "outputs": [
       "generated/roster-showcase/roster-showcase.gif",
@@ -245,14 +246,41 @@
     "motion": "character-specific aura pulse and particles",
     "source_scale": "native or downscaled; no upscaling",
     "readme_integration": "Legends Roster section added on feature branch",
-    "workflow_run": 50076047093,
-    "artifact_id": 17126937193,
-    "artifact_name": "broly-segmentation-review-20",
+    "workflow_run": 50076394779,
+    "artifact_id": 17127696333,
+    "artifact_name": "broly-segmentation-review-21",
     "source_audit_includes_main_hero": true,
     "poster": "assets/prototypes/roster/preview/roster-showcase-poster.png",
     "gif": "assets/prototypes/roster/preview/roster-showcase.gif",
     "report": "assets/prototypes/roster/preview/roster-showcase-report.json",
     "readme_section": "Legends Roster",
-    "review": "All eight compact cards legible; art is downscaled/native, no low-resolution upscaling; ULTRA/LEGEND labels improved in next render"
+    "review": "All eight compact cards legible; art is downscaled/native, no low-resolution upscaling; ULTRA/LEGEND labels improved in next render",
+    "supporting_units": 8,
+    "ultra": 4,
+    "legend": 4,
+    "main_hero_separate": "DBL61-01U",
+    "visual_qa": "PASS: all cards legible, labels clear, source art downscaled/native"
+  },
+  "blocking_stage": "broly-production-master",
+  "stage_6_profile_asset_validation": {
+    "status": "validator and workflow gate added; next run pending",
+    "script": ".github/scripts/validate_profile_assets.py",
+    "checks": [
+      "all local README image references exist",
+      "no referenced image exceeds 12MB",
+      "roster contains exactly 8 supporting units",
+      "roster contains 4 ULTRA and 4 LEGEND",
+      "SSB Vegito main hero remains separate",
+      "roster GIF is referenced in README"
+    ],
+    "output": "generated/profile-qa/profile-asset-validation.json"
+  },
+  "latest_workflow": {
+    "run": 50076394779,
+    "run_number": 21,
+    "conclusion": "success",
+    "artifact_id": 17127696333,
+    "artifact_name": "broly-segmentation-review-21",
+    "expires": "2027-01-16"
   }
 }

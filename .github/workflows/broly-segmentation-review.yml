@@ -14,6 +14,7 @@ on:
       - '.github/scripts/audit_showcase_artwork.py'
       - '.github/scripts/render_ssb_hero_concept.py'
       - '.github/scripts/render_roster_showcase.py'
+      - '.github/scripts/validate_profile_assets.py'
       - 'assets/characters/cut_554.webp'
       - 'data/characters.json'
 
@@ -56,7 +57,7 @@ jobs:
       - name: Render eight-character editorial roster
         run: python .github/scripts/render_roster_showcase.py
 
-      - name: Persist visual QA evidence in repository
+      - name: Stage visual QA evidence
         run: |
           mkdir -p assets/prototypes/broly/preview
           cp generated/broly-segmentation/broly-popout-concept-poster.png assets/prototypes/broly/preview/broly-popout-concept-poster.png
@@ -70,11 +71,18 @@ jobs:
           cp generated/roster-showcase/roster-showcase-poster.png assets/prototypes/roster/preview/roster-showcase-poster.png
           cp generated/roster-showcase/roster-showcase-report.json assets/prototypes/roster/preview/roster-showcase-report.json
           cp generated/roster-showcase/roster-showcase.gif assets/prototypes/roster/preview/roster-showcase.gif
+
+      - name: Validate README assets and roster invariants
+        run: python .github/scripts/validate_profile_assets.py
+
+      - name: Commit visual QA evidence
+        run: |
+          cp generated/profile-qa/profile-asset-validation.json assets/prototypes/roster/preview/profile-asset-validation.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/prototypes/broly/preview/ assets/prototypes/ssb-hero/preview/ assets/prototypes/roster/preview/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(art): persist Broly visual QA evidence"
+            git commit -m "chore(art): persist validated visual QA evidence"
             git push
           fi
 
@@ -86,5 +94,6 @@ jobs:
             generated/broly-segmentation/
             generated/ssb-hero/
             generated/roster-showcase/
+            generated/profile-qa/
           if-no-files-found: error
           retention-days: 30
