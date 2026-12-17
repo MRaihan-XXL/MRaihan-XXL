@@ -67,39 +67,39 @@ def aura_ribbons(size,primary,secondary,phase,strength=1.0,style="swirl"):
     for idx,(color,p0,p1,p2,p3,offset,weight) in enumerate(paths):
         points=[]
         steps=72
-        drift_x=math.sin(phase+offset)*w*.018
-        drift_y=math.cos(phase*.85+offset)*h*.018
+        drift_x=math.sin(phase+offset)*w*.045
+        drift_y=math.cos(phase*.85+offset)*h*.040
         for k in range(steps):
             u=k/(steps-1); v=1-u
             x=(v**3*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u**3*p3[0])*w
             y=(v**3*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u**3*p3[1])*h
             envelope=math.sin(math.pi*u)**.62
             if style=="fire":
-                wave=(math.sin(u*9.0-phase+offset)*.055
-                      +math.sin(u*21.0+phase*.8+offset)*.022)
+                wave=(math.sin(u*9.0-phase+offset)*.075
+                      +math.sin(u*21.0+phase*.8+offset)*.030)
             elif style=="electric":
-                wave=math.sin(u*16.0-phase+offset)*.045
+                wave=math.sin(u*16.0-phase+offset)*.062
                 wave=round(wave*7)/7
             elif style=="mist":
-                wave=math.sin(u*6.0-phase*.65+offset)*.022
+                wave=math.sin(u*6.0-phase*.65+offset)*.030
             else:
-                wave=(math.sin(u*7.5-phase+offset)*.040
-                      +math.sin(u*16.0+phase*.55+offset)*.016)
+                wave=(math.sin(u*7.5-phase+offset)*.058
+                      +math.sin(u*16.0+phase*.55+offset)*.024)
             x+=wave*w*envelope+drift_x*envelope
             y+=math.cos(u*7.0-phase*.82+offset)*h*.026*envelope+drift_y*envelope
             points.append((int(x),int(y)))
         alpha_scale=.72 if style=="mist" else 1.0
         pulse=.62+.38*(.5+.5*math.sin(phase*1.35+offset+idx*.7))
         glow=Image.new("RGBA",size,(0,0,0,0))
-        ImageDraw.Draw(glow).line(points,fill=(*color,int(118*strength*alpha_scale*pulse)),width=max(9,int(15*weight)))
-        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(6.5)))
+        ImageDraw.Draw(glow).line(points,fill=(*color,int(142*strength*alpha_scale*pulse)),width=max(12,int(20*weight)))
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(7.5)))
         draw=ImageDraw.Draw(out)
         hot=tuple(min(255,c+50) for c in color)
         for k in range(len(points)-1):
             u=k/(len(points)-1)
             taper=max(.02,math.sin(math.pi*u)**.56)
             traveling=.58+.42*(.5+.5*math.sin(phase*1.6-u*8.5+offset))
-            width=max(1,int((1.1+7.8*taper)*weight*strength*(.82+.28*traveling)))
+            width=max(1,int((1.5+10.2*taper)*weight*strength*(.82+.28*traveling)))
             alpha=int((108+142*taper)*strength*alpha_scale*traveling)
             draw.line((points[k],points[k+1]),fill=(*color,alpha),width=width)
         draw.line(points,fill=(*hot,int(142*strength*alpha_scale*pulse)),width=2)
