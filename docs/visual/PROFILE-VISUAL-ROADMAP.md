@@ -1,0 +1,97 @@
+# Profile Visual Upgrade — Master Roadmap & Project State
+
+Project: MRaihan-XXL GitHub profile visual system  
+Status: active, staged delivery  
+Working branch: `feat/broly-visual-quality-gate-v1`  
+Baseline: `main` at branch creation  
+Primary reference database: https://dblegends.net/characters?rar=ULTRA%2CLEGEND
+
+## Fixed creative direction
+
+- Keep SSB Vegito as the primary identity / hero.
+- Use Broly as the first visual prototype to prove the production pipeline.
+- Use eight selected ULTRA / LEGEND supporting characters in Legends Showcase after the prototype gates pass.
+- Use the user's supplied Broly GIFs as visual direction for organic green/purple energy movement and aggressive forward depth, not as proof of exact DB Legends animation frames.
+- The desired composition is an upper-body character portrait with selected silhouette regions (hair, head, fist/hand, elbow, shoulder) breaking the frame edge.
+- Character identity, pose, anatomy, costume, and signature effects must be sourced from the correct DB Legends unit. Do not approximate with unrelated artwork or generated substitute anatomy.
+- Keep README assets autoplaying and looping. A real Play/Pause interaction belongs in a companion HTML demo, not a fake control embedded in an image.
+- Maintain a static fallback, transparent backgrounds where needed, responsive legibility, reduced-motion behavior, and bounded file size.
+
+## Accuracy policy
+
+The requested 100% match is the acceptance aspiration. It cannot honestly be guaranteed before the exact reference assets and animation have been acquired and compared. Never claim 98% or 100% fidelity based only on color resemblance or an attractive render. Record source provenance and compare approved reference stills/frame timing. Any unverified source or unsupported motion must be marked as such.
+
+## Stage plan and persisted decisions
+
+### Stage 0 — Audit / specification (completed)
+- Audited README, character metadata, showcase generator, editorial hero generator, animation renderer, workflow, rig contract, and existing Vegito part layout.
+- Identified a major mismatch: showcase can fall back to a single static cutout with generic transform motion while aura moves independently.
+- Existing pipeline has 12-frame GIF output in `.github/scripts/render_animated_assets.py`; 12 frames are insufficient evidence of high-fidelity character animation.
+- Existing rig renderer accepts manually-authored layers, pivots and transforms; it does not reconstruct authentic anatomy or automatically decode the DB Legends animation source.
+- Added `docs/visual/BROLY-PROTOTYPE-QUALITY-GATE.md`.
+
+### Stage 1 — Broly source, segmentation and rig (current)
+Candidate unit: Legendary Super Saiyan Broly, ULTRA, DBL51-03U, character ID 495.
+Existing repository metadata points to:
+- Character page: https://dblegends.net/character/495
+- Original cutout path: `assets/characters/cut_495.webp`
+- Animation scene path: `assets/animatedarts/495/base/scene.json`
+- Existing source metadata is in `data/characters.json`.
+
+Important: these are candidate source references, not yet proof that the exact supplied reference pose/animation has been validated. Compare the actual source art and scene before locking the prototype. If DBL51-03U is not the same desired Broly pose, select the exact matching Broly unit from the DBLegends database and update this manifest before proceeding.
+
+Deliverables:
+- Immutable source and provenance manifest.
+- Full-canvas transparent master.
+- Individually masked, registered layers with no guessed pivots.
+- Rig manifest with verified pivots, z-order, occlusion and motion constraints.
+- Still composition proof with two or more deliberate frame crossings.
+- Rendered animation contact sheet and loop preview.
+
+### Stage 2 — Broly motion and aura (blocked by Stage 1)
+- Inspect available animation scene / sprite layers and determine whether the published assets can be reconstructed lawfully and technically.
+- Prefer original animation data when it is available and permitted; otherwise author a reference-guided reconstruction and label it as such.
+- Separate body motion, aura motion, lightning and particles.
+- Render a high-frame-count sequence, check loop continuity and inspect every critical frame.
+- Do not use generic rings or arbitrary procedural ribbons as a substitute for character-specific energy behavior.
+
+### Stage 3 — SSB Vegito hero (after Broly approval)
+- Main hero remains ULTRA SSB Vegito DBL61-01U / character ID 554.
+- Existing original cutout: `assets/characters/cut_554.webp`.
+- Existing scene reference: `assets/animatedarts/554/base/scene.json`.
+- Existing six-part Vegito image layout is in `assets/characters/parts/parts_layout.json`; it is a rough registered partition, not automatically a validated anatomical rig.
+- Revalidate every mask, pivot, hidden-pixel reconstruction and frame crossing before using it for motion.
+- Preserve the desired upper-body composition and build the foreground hand/hair/head depth layers separately.
+
+### Stage 4 — Legends Showcase (after Vegito approval)
+- Eight supporting units are currently recorded in `data/characters.json`: four ULTRA and four LEGEND.
+- Existing metadata includes IDs, names, elements, source pages, artwork paths, portrait crop and aura palette.
+- Recheck the live database before final selection; do not silently replace units or interpret LEGEND as a separate LR rarity unless the source supports it.
+- Increase character scale and card art area; each card needs its own silhouette-aware composition, frame crossings, aura behavior and motion source.
+- A character without validated body layers must not be described as fully articulated.
+
+### Stage 5 — Developer Intelligence motion
+- Source values remain the verified GitHub snapshot, not invented sample metrics.
+- Animate count-up, chart reveals, language bars, repository activity and transitions only when the data is available.
+- Distinguish data animation from character animation; do not use fake Play controls in README images.
+
+### Stage 6 — Integration / release QA
+- Validate SVG/XML, image alpha, unique IDs, frame count, meaningful frame differences, loop continuity, file-size budget and static fallback.
+- Review rendered contact sheets at desktop and mobile sizes.
+- Test actual GitHub README rendering, not just a local browser.
+- Confirm scheduled workflows do not overwrite approved assets with lower-quality output.
+- Promote to `main` only after all gates pass and the user approves the visual proof.
+
+## Current progress snapshot
+
+- Audit/specification: complete.
+- Dedicated working branch: created.
+- Broly quality gate: saved.
+- Master roadmap and asset/rig manifests: being persisted in this branch.
+- Actual Broly layer extraction / rigging / final animation: not yet complete.
+- Vegito, Showcase and dashboard redesign: not yet complete.
+- No production README assets have been replaced and no changes have been merged to main.
+
+## Problem-solving rule
+
+Every discovered issue must include: root cause, impact, primary solution, implementation files/architecture, fallback if blocked, and objective validation. No problem-only audit entries or vague "polish it" tasks.
