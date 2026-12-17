@@ -173,18 +173,6 @@ def aura_paths(x: int, y: int, kind: str) -> tuple[str, str, str]:
     }
     return paths[kind]
 
-def aura_tint_matrix(color: str) -> str:
-    """Color-grade the original game aura while retaining its luminance and alpha."""
-    rgb = [int(color[i:i+2], 16) / 255.0 for i in (1, 3, 5)]
-    preserve, tint = 0.12, 0.88
-    values = [
-        preserve, 0, 0, rgb[0] * tint, 0,
-        0, preserve, 0, rgb[1] * tint, 0,
-        0, 0, preserve, rgb[2] * tint, 0,
-        0, 0, 0, 1, 0,
-    ]
-    return " ".join(f"{value:.4f}" for value in values)
-
 def lightning_path(x: int, y: int, idx: int) -> str:
     paths = [
       f"M{x+34},{y+62} l13,18 -8,7 17,19 -5,8",
@@ -212,15 +200,11 @@ def main() -> None:
       f'<line x1="28" y1="74" x2="1172" y2="74" stroke="{BLUE}" stroke-opacity=".72"/>',
       '<defs>'
     ]
-    aura_path = ART / "parts" / "veg_aura.webp"
-    if not aura_path.is_file():
-        raise FileNotFoundError(f"Missing original DB Legends aura texture: {aura_path}")
-    parts.append(
-        f'<symbol id="db-aura" viewBox="0 0 244 246">'
-        f'<image href="{data_uri(aura_path)}" x="0" y="0" width="244" height="246" preserveAspectRatio="none"/>'
-        f'</symbol>'
-    )
     for c in supports:
+        aura_path = ART / f"aura_{c['id']}.webp"
+        if not aura_path.is_file():
+            raise FileNotFoundError(f"Missing color-graded aura variant: {aura_path}")
+        aura_uri = data_uri(aura_path)
         art_path = ROOT / c["art"]
         if not art_path.is_file():
             raise FileNotFoundError(f"Missing character artwork: {art_path}")
@@ -246,7 +230,6 @@ def main() -> None:
           f'<clipPath id="{clip_id}"><rect x="{x+1}" y="{y-30}" width="{CELL_W-2}" height="{ART_H+30}"/></clipPath>',
           f'<radialGradient id="atmo-{c["id"]}" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="{glow}" stop-opacity=".40"/><stop offset=".42" stop-color="{aura}" stop-opacity=".14"/><stop offset="1" stop-color="{NAVY}" stop-opacity="0"/></radialGradient>',
           f'<linearGradient id="bolt-{c["id"]}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{secondary}"/><stop offset="1" stop-color="{aura}"/></linearGradient>',
-          f'<filter id="aura-tint-{c["id"]}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="{aura_tint_matrix(aura)}"/></filter>',
           f'<filter id="char-fx-{c["id"]}" x="-75%" y="-65%" width="250%" height="230%">'
           f'<feGaussianBlur in="SourceAlpha" stdDeviation="8" result="shadowBlur"/>'
           f'<feOffset in="shadowBlur" dx="8" dy="12" result="shadow"/>'
@@ -259,7 +242,7 @@ def main() -> None:
           f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="3" fill="{PANEL}" stroke="#29496d" stroke-width="1.2"/>',
           f'<rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{ART_H}" fill="url(#atmo-{c["id"]})"/>',
           f'<path d="M{x+12},{y+ART_H-12} L{x+12},{y+12} L{x+CELL_W-12},{y+12} L{x+CELL_W-12},{y+ART_H-12}" fill="none" stroke="{aura}" stroke-opacity=".12" stroke-width="1"/>',
-          f'<use class="db-aura" href="#db-aura" x="{x+10}" y="{y+2}" width="{CELL_W-20}" height="{ART_H+2}" filter="url(#aura-tint-{c["id"]})" opacity=".76" style="animation-delay:-{delay:.2f}s"/>',
+          f'<image class="db-aura" href="{aura_uri}" x="{x+10}" y="{y+2}" width="{CELL_W-20}" height="{ART_H+2}" preserveAspectRatio="none" opacity=".76" style="animation-delay:-{delay:.2f}s"/>',
           f'<g class="aura-core" style="animation-delay:-{delay:.2f}s">',
           f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="48" stroke-linecap="round" stroke-opacity=".12" filter="url(#auraBloom)"/>',
           f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="25" stroke-linecap="round" stroke-opacity=".28" filter="url(#auraBloom)"/>',
