@@ -11,12 +11,14 @@ on:
       - 'assets/prototypes/broly/source/**'
       - 'assets/prototypes/broly/asset-manifest.json'
       - '.github/scripts/render_broly_popout_concept.py'
+      - '.github/scripts/audit_showcase_artwork.py'
+      - 'data/characters.json'
 
 permissions:
   contents: read
 
 concurrency:
-  group: broly-segmentation-review-${{ github.ref }}
+  group: broly-segmentation-review-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -41,6 +43,9 @@ jobs:
 
       - name: Render 2.5D pop-out motion concept
         run: python .github/scripts/render_broly_popout_concept.py
+
+      - name: Audit showcase artwork sources
+        run: python .github/scripts/audit_showcase_artwork.py
 
       - name: Upload review pack
         uses: actions/upload-artifact@v4

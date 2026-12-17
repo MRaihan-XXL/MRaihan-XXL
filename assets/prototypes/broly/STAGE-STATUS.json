@@ -135,5 +135,25 @@
       "mask is a broad hand-authored silhouette region, not anatomical segmentation",
       "no independent body rig or hidden anatomy reconstruction"
     ]
+  },
+  "stage_3_roster_asset_audit": {
+    "status": "implemented; waiting for workflow run",
+    "script": ".github/scripts/audit_showcase_artwork.py",
+    "output": "generated/broly-segmentation/showcase-artwork-audit.json",
+    "candidate_ids": [
+      508,
+      495,
+      586,
+      680,
+      730,
+      748,
+      754,
+      717
+    ],
+    "minimum_resolution_px": {
+      "short_edge": 900,
+      "long_edge": 1400
+    },
+    "purpose": "measure eight art sources and record SHA-256"
   }
 }
