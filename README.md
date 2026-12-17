@@ -1,21 +1,8 @@
-<table width="100%">
-  <tr>
-    <td width="54%" valign="middle">
-      <h1>REY</h1>
-      <p><strong>SUPER SAIYAN GOD SS VEGITO</strong><br /><strong>ULTRA</strong> · DBL61-01U</p>
-      <p>MAIN IDENTITY · SSB</p>
-      <p><sub>Original character artwork is kept as one complete image so the full pose, blue aura, light bursts and background remain intact. No character cutout, artificial crop or replacement aura.</sub></p>
-    </td>
-    <td width="46%" align="center" valign="middle">
-      <a href="https://en.dragon-ball-official.com/news/01_1996.html">
-        <img src="https://en.dragon-ball-official.com/dragonball/jp/news/2023/07/SSGSSVegetto_554_UL.jpg?_=1774783620" alt="Official Super Saiyan God SS Vegito DBL61-01U artwork with the original blue energy background" width="100%" />
-      </a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="assets/cover-editorial.svg" width="100%" alt="Super Saiyan God SS Vegito bursting through a layered electric-blue frame, with original aura, articulated motion and live GitHub telemetry" />
+</p>
 
-<p align="center"><sub>Artwork source: <a href="https://en.dragon-ball-official.com/news/01_1996.html">DRAGON BALL OFFICIAL SITE — ULTRA Super Saiyan God SS Vegito</a>. The animated cutout composition is being treated as a separate prototype until its source artwork and full-scene layers can be validated.</sub></p>
-
+<p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. Original source artwork layers and aura are retained; the frame, lighting and motion are composited around them.</sub></p>
 <p align="center">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
   <img src="https://img.shields.io/github/followers/MRaihan-XXL?style=flat-square&label=followers&color=1f6feb&labelColor=161b22" alt="Followers" />
@@ -27,7 +14,7 @@
 
 I'm Rey — a student working where hardware meets the web: Arduino and C++ lab work, PHP web apps, and small tools that remove repetitive work. I started with Dragon Ball long before Git, so the blue hair on this page is not an accident — it is the same blue GitHub uses.
 
-<img src="assets/dev-status.svg" width="1100" alt="Currently building: live repository activity and GitHub metrics with timestamp" />
+<img src="assets/dev-status.svg" width="100%" alt="Currently building: live repository activity and GitHub metrics with timestamp" />
 
 <p align="center"><sub>Current focus, active repositories and the latest push are computed from public repositories, contribution history and public events. Timestamps are shown in UTC. Nothing here is typed by hand.</sub></p>
 
@@ -58,16 +45,16 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 <table width="100%">
 <tr>
-<td width="50%" align="center" valign="top"><img src="assets/intel-trend.svg" width="580" alt="Contribution trend line across 30, 90 and 365 day windows" /></td>
-<td width="50%" align="center" valign="top"><img src="assets/intel-languages.svg" width="580" alt="Language distribution by bytes of code in public repositories" /></td>
+<td width="50%" align="center" valign="top"><img src="assets/intel-trend.svg" width="100%" alt="Contribution trend line across 30, 90 and 365 day windows" /></td>
+<td width="50%" align="center" valign="top"><img src="assets/intel-languages.svg" width="100%" alt="Language distribution by bytes of code in public repositories" /></td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="top"><img src="assets/work-hours.svg" width="100%" alt="Contribution heatmap by weekday and hour in WIB" /></td>
-<td width="50%" align="center" valign="top"><img src="assets/repo-ranking.svg" width="580" alt="Repository ranking by stars with last update dates" /></td>
+<td width="50%" align="center" valign="top"><img src="assets/repo-ranking.svg" width="100%" alt="Repository ranking by stars with last update dates" /></td>
 </tr>
 </table>
 
-<img src="assets/intel-insights.svg" width="1100" alt="Automated developer insights with period, source metrics and generation timestamp" />
+<img src="assets/intel-insights.svg" width="100%" alt="Automated developer insights with period, source metrics and generation timestamp" />
 
 <details>
 <summary>Data sources, periods &amp; methodology</summary>
@@ -139,7 +126,7 @@ Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
 
 ## Developer Journey
 
-<img src="assets/dev-journey.svg" width="1100" alt="Development timeline from repository creation dates only" />
+<img src="assets/dev-journey.svg" width="100%" alt="Development timeline from repository creation dates only" />
 
 <details>
 <summary>Year in review</summary>

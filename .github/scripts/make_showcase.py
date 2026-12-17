@@ -49,10 +49,10 @@ DEFS = """<defs>
 </defs>"""
 
 parts = [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" width="1200" height="830" role="img" aria-label="Legends Showcase: SSB Vegito hero with eight rarity-verified supporting characters in a four-by-two grid">',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Legends Showcase: SSB Vegito hero with eight rarity-verified supporting characters in a four-by-two grid">',
     DEFS,
-    f'<rect width="1200" height="830" fill="{NAVY}"/>',
-    f'<rect width="1200" height="830" fill="url(#halftone)"/>',
+    f'<rect width="1200" height="900" fill="{NAVY}"/>',
+    f'<rect width="1200" height="900" fill="url(#halftone)"/>',
     f'<text x="28" y="42" font-family="{DISPLAY}" font-size="34" fill="{ICE}">LEGENDS SHOWCASE</text>',
     f'<text x="28" y="62" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{CYAN}">1 HERO &#183; 8 SUPPORTS &#183; 4 x 2 &#183; DBL CODE VERIFIED</text>',
     f'<text x="1172" y="42" text-anchor="end" font-family="{SERIF}" font-style="italic" font-size="18" fill="{SKY}">the chosen eight</text>',
@@ -78,7 +78,7 @@ parts += [
 ]
 
 # ---- 4x2 equal supporting grid ----
-CELL_W, CELL_H, GAP, X0, Y0 = 276, 270, 12, 28, 240
+CELL_W, CELL_H, GAP, X0, Y0 = 276, 300, 12, 28, 240
 for i, c in enumerate(supports[:8]):
     row, col = divmod(i, 4)
     x = X0 + col * (CELL_W + GAP)
@@ -89,14 +89,17 @@ for i, c in enumerate(supports[:8]):
     delay = round(i * 0.43, 2)
     parts += [
         f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" fill="{PANEL}" stroke="{BLUE}" stroke-opacity="0.75" stroke-width="1.5"/>',
-        f'<ellipse cx="{x + CELL_W / 2:.0f}" cy="{y + 104}" rx="70" ry="30" fill="{aura}" class="cellAura" filter="url(#softglow)" opacity="0.12">'
-        f'<animate attributeName="opacity" values="0.10;0.20;0.10" dur="{round(4.4 + (i % 3) * 0.6, 2)}s" begin="-{delay}s" repeatCount="indefinite"/></ellipse>',
+        f'<path d="M{x + 20},{y + 154} C{x + 2},{y + 80} {x + 62},{y + 20} {x + 132},{y + 34} C{x + 206},{y + 6} {x + 274},{y + 76} {x + 252},{y + 154}" fill="none" stroke="{aura}" stroke-width="5" stroke-opacity="0.28" filter="url(#softglow)" stroke-dasharray="42 24">'
+        f'<animate attributeName="stroke-dashoffset" from="0" to="-132" dur="{round(4.0 + (i % 3) * 0.55, 2)}s" begin="-{delay}s" repeatCount="indefinite"/></path>',
+        f'<path class="cardArc" d="M{x + 12},{y + 188} Q{x + 80},{y + 104} {x + 142},{y + 166} T{x + 264},{y + 118}" fill="none" stroke="{aura}" stroke-width="2" stroke-opacity="0.8" stroke-dasharray="18 34">'
+        f'<animate attributeName="stroke-dashoffset" from="0" to="-156" dur="{round(3.0 + (i % 4) * 0.4, 2)}s" begin="-{delay}s" repeatCount="indefinite"/></path>',
         f'<path class="cardArc" d="M{x + 26},{y + 180} Q{x + CELL_W / 2:.0f},{y + 214} {x + CELL_W - 26},{y + 150}" fill="none" stroke="{aura}" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="46 34">'
         f'<animate attributeName="stroke-dashoffset" from="0" to="-140" dur="{round(3.1 + (i % 4) * 0.45, 2)}s" begin="-{delay}s" repeatCount="indefinite"/></path>',
         f'<g class="floaty"><animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="{round(5.8 + (i % 4) * 0.35, 2)}s" begin="-{delay}s" repeatCount="indefinite"/>'
-        f'<image href="{url}" x="{x + 10}" y="{y + 2}" width="256" height="206" preserveAspectRatio="xMidYMid meet"/></g>',
-        # small foreground shard: character passes behind this edge (depth cue)
-        f'<rect x="{x + 16 + (i % 2) * 196}" y="{y + 8}" width="32" height="{14 if i % 2 else 9}" fill="{PANEL2}" stroke="{aura}" stroke-opacity="0.8" stroke-width="1.5"/>',
+        f'<image href="{url}" x="{x + 1}" y="{y - 14}" width="274" height="250" preserveAspectRatio="xMidYMid meet"/></g>',
+        # foreground frame corners create a restrained out-of-bounds illusion
+        f'<path d="M{x + 2},{y + 28} V{y + 4} H{x + 28} M{x + CELL_W - 28},{y + 4} H{x + CELL_W - 2} V{y + 28}" fill="none" stroke="{CYAN}" stroke-width="3" stroke-linecap="square"/>',
+        f'<path d="M{x + 2},{y + CELL_H - 78} V{y + CELL_H - 4} H{x + 28} M{x + CELL_W - 28},{y + CELL_H - 4} H{x + CELL_W - 2} V{y + CELL_H - 78}" fill="none" stroke="{aura}" stroke-width="2" stroke-opacity="0.85"/>',
         f'<rect x="{x}" y="{y + CELL_H - 60}" width="{CELL_W}" height="60" fill="{PANEL2}"/>',
         f'<rect x="{x}" y="{y + CELL_H - 60}" width="{CELL_W}" height="1.5" fill="{aura}" fill-opacity="0.8"/>',
         f'<text x="{x + 12}" y="{y + CELL_H - 30}" font-family="{DISPLAY}" font-size="17" fill="{ICE}">{c.get("display", c["name"]).upper()[:18]}</text>',
@@ -106,7 +109,7 @@ for i, c in enumerate(supports[:8]):
     ]
 
 parts.append(
-    f'<text x="28" y="820" font-family="{MONO}" font-size="9" fill="{SLATE}">'
+    f'<text x="28" y="890" font-family="{MONO}" font-size="9" fill="{SLATE}">'
     f'ART: DRAGON BALL LEGENDS / DBLEGENDS.NET &#183; FAN USE WITH CREDIT &#183; © BANDAI NAMCO</text>'
 )
 parts.append("</svg>")
