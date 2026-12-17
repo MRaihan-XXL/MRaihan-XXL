@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "status": "unrigged-template",
-  "character_id": 495,
-  "dbl_id": "DBL51-03U",
+  "character_id": 730,
+  "dbl_id": "DBL95-02L",
   "canvas": null,
   "coordinate_system": "source-master-pixels",
-  "source_master": null,
+  "source_master": "assets/characters/cut_730.webp",
   "parts": [],
   "occlusion_groups": [],
   "motion_constraints": {
@@ -18,7 +18,7 @@
   "notes": [
     "This is a schema shell, not a usable rig.",
     "Do not invent canvas dimensions, pivots, masks, or hidden anatomy.",
-    "Populate only after source art inspection and manually verified segmentation.",
+    "The source pose is verified against the user's supplied Broly reference; layer extraction and joint segmentation are not yet performed.",
     "Every layer must use the same registered canvas coordinate system."
   ]
 }
