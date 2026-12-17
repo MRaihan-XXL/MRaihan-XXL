@@ -87,14 +87,15 @@ bolts = "\n".join(
 )
 
 # articulated body: each <use> is one registered original-alpha layer
-CHAR = f'''<g filter="url(#hardshadow)">
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 2;0 0" dur="6.4s" begin="-1.1s" repeatCount="indefinite"/><use href="#veg_legs"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;2.4 0;0 0" dur="5.8s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="5.8s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="-1.8 725 131;1.8 725 131;-1.8 725 131" dur="5.8s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;4 -2;0 0" dur="5.8s" begin="-0.6s" repeatCount="indefinite"/>
-<animateTransform attributeName="transform" type="rotate" values="-1.3 871 355;1.3 871 355;-1.3 871 355" dur="5.8s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="-1.5 829 222;1.5 829 222;-1.5 829 222" dur="5.8s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
+CHAR = f'''<g class="hero-depth-echo" transform="translate(7 11)" opacity="0.24" filter="url(#softshadow)">{''.join(part_defs)}</g>
+<g filter="url(#hardshadow)">
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 2.8;0 0" dur="5.6s" begin="-1.1s" repeatCount="indefinite"/><use href="#veg_legs"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;2.2 0;0 0" dur="5.4s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3.2;0 0" dur="5.8s" begin="-0.8s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="-2.2 725 131;2.2 725 131;-2.2 725 131" dur="5.2s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;4.5 -2.5;0 0" dur="5.6s" begin="-0.6s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="-1.8 871 355;1.8 871 355;-1.8 871 355" dur="5.6s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="-1.6 829 222;1.6 829 222;-1.6 829 222" dur="5.8s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
 </g>'''
 
 LIVE = f'''<g id="live-bar">
@@ -128,9 +129,15 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <text x="1170" y="170" text-anchor="end" font-family="{DISPLAY}" font-size="140" fill="none" stroke="{CYAN}" stroke-opacity="0.3" stroke-width="2">VEGITO</text>
 <ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" opacity="0.7">
 <animate attributeName="opacity" values="0.7;1;0.7" dur="6.4s" repeatCount="indefinite"/></ellipse>
-<image href="{aura_uri}" x="{AURA_X - 14}" y="{AURA_Y - 10}" width="{AURA_W + 28}" height="{AURA_W + 28}" opacity="0.3" filter="url(#auraglow)">
-<animate attributeName="opacity" values="0.18;0.48;0.18" dur="5.2s" repeatCount="indefinite"/>
+<image href="{aura_uri}" x="{AURA_X - 28}" y="{AURA_Y - 24}" width="{AURA_W + 56}" height="{AURA_W + 56}" opacity="0.20" filter="url(#softshadow)">
+<animate attributeName="opacity" values="0.10;0.34;0.10" dur="4.8s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="-0.8 755 255;0.8 755 255;-0.8 755 255" dur="5.6s" repeatCount="indefinite"/></image>
+<image href="{aura_uri}" x="{AURA_X - 14}" y="{AURA_Y - 10}" width="{AURA_W + 28}" height="{AURA_W + 28}" opacity="0.34" filter="url(#auraglow)">
+<animate attributeName="opacity" values="0.16;0.58;0.16" dur="5.2s" repeatCount="indefinite"/>
 <animateTransform attributeName="transform" type="rotate" values="-1 755 255;1 755 255;-1 755 255" dur="8.4s" repeatCount="indefinite"/></image>
+<path d="M550,250 C605,82 890,32 965,220 C1002,312 930,430 798,462 C660,494 546,390 550,250Z" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.25" stroke-dasharray="26 18 5 30" filter="url(#auraglow)">
+<animate attributeName="stroke-dashoffset" from="0" to="-158" dur="4.2s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0.12;0.46;0.12" dur="5.4s" repeatCount="indefinite"/></path>
 <path d="M548,330 C570,250 548,170 608,98 L594,155 L646,92 L633,164 C700,72 820,54 898,110 L865,120 L948,188 L906,178 C970,245 964,326 930,382" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.38" stroke-dasharray="18 26" filter="url(#auraglow)">
 <animate attributeName="stroke-dashoffset" from="0" to="-176" dur="3.6s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values="0.18;0.55;0.18" dur="4.8s" repeatCount="indefinite"/></path>

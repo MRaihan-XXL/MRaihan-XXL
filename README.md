@@ -88,9 +88,9 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 ## Legends Showcase
 
-<img src="generated/character-showcase.svg" width="100%" alt="Exactly eight Dragon Ball Legends supporting characters, four ULTRA and four LEGEND, in an animated 2.5D four-column by two-row showcase" />
+<img src="generated/character-showcase.svg" width="100%" alt="Exactly eight Dragon Ball Legends supporting characters, four ULTRA and four LEGEND, with character-specific animated energy and layered 2.5D pop-out depth" />
 
-<p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Every name, DBL code and rarity is revalidated against the <a href="https://dblegends.net/characters?rar=ULTRA%2CLEGEND">live source</a>. ULTRA cutouts come from transparent <code>_Character.png</code> View Assets; LEGEND cutouts come from transparent <code>_Chara_*.webp</code> sprite layers inside their animated scene assets. Existing transparent cutouts retain their original colors; each card now has a distinct organic dual-tone aura choreography, restrained idle motion, shadow depth and layered frame crossings. No generic circular backplates or decorative zigzag stickers are used.</sub></p>
+<p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). undefined</sub></p>
 
 <details>
 <summary>Roster metadata — names, rarity and verified DBL IDs</summary>
