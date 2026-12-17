@@ -50,7 +50,7 @@ def fit_art(path: Path, max_size: tuple[int,int]) -> Image.Image:
     return im
 
 # Each pose receives its own portrait crop; fractions are tuned per original cutout.
-PORTRAIT_KEEP = {508:.64, 495:.66, 586:.67, 680:.62, 730:.74, 748:.68, 754:.65, 717:.62}
+PORTRAIT_KEEP = {508:.52, 495:.54, 586:.53, 680:.52, 730:.74, 748:.54, 754:.55, 717:.52}
 
 def crop_portrait(path: Path, keep: float) -> Image.Image:
     im=load_art(path)
@@ -334,7 +334,7 @@ def add_popout_card(canvas: Image.Image, character: dict, x: int, y: int, phase:
     art=crop_portrait(ROOT/character["art"],keep)
     art.thumbnail((card_w-12,card_h-58),Image.Resampling.LANCZOS)
     ax=x+(card_w-art.width)//2
-    ay=y+22
+    ay=y-6
     layer=Image.new("RGBA",canvas.size,(0,0,0,0))
     layer.alpha_composite(art,(ax,ay))
     transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
@@ -403,14 +403,14 @@ def render_hero(hero):
         d.text((52,318),"Still building.",font=font(20),fill=(190,208,232,255))
         d.text((52,492),"SUPER SAIYAN GOD SS VEGITO",font=FONT_NAME,fill=ICE)
         d.text((52,520),"ULTRA  ·  DBL61-01U  ·  MAIN IDENTITY",font=FONT_META,fill=SKY)
-        card=(650,42,1145,510)
+        card=(650,80,1145,510)
         x1,y1,x2,y2=card
         # A single clean photo frame, not a tilted UI panel.
         d.rectangle(card,fill=(6,12,21,210),outline=CYAN,width=3)
         energy=aura_ribbons((x2-x1-12,y2-y1-12),aura,secondary,phase,1.0)
         canvas.alpha_composite(energy,(x1+6,y1+6))
         ax=x1+(x2-x1-art.width)//2
-        ay=y1+20
+        ay=y1-38
         layer=Image.new("RGBA",canvas.size,(0,0,0,0))
         layer.alpha_composite(art,(ax,ay))
         transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
