@@ -121,7 +121,9 @@ def main() -> None:
 
     images = root.findall(".//svg:image", NS)
     if len(images) < 16 or raw.count("data:image/webp;base64,") < 16:
-        fail("showcase must embed eight character cutouts and eight color-graded aura textures")
+        fail("showcase must embed direct character cutouts and character-specific aura textures")
+    if 'href="#art-' in raw:
+        fail("character cutouts must use direct image nodes for renderer compatibility")
     for node in images:
         href = node.attrib.get("href", "")
         if href.startswith(("http://", "https://")):
