@@ -25,11 +25,22 @@ def background():
 def aura(im,phase):
  layer=Image.new("RGBA",(W,H),(0,0,0,0)); d=ImageDraw.Draw(layer)
  pulse=1+.04*math.sin(phase*math.tau)
- for i in range(7):
-  rx=int((250+i*19)*pulse); ry=int((360+i*18)*pulse)
+ for i in range(3):
+  rx=int((250+i*16)*pulse); ry=int((360+i*15)*pulse)
   col=CYAN if i%2==0 else PALE
-  d.ellipse((930-rx,485-ry,930+rx,485+ry),outline=(*col,max(10,60-i*7)),width=6 if i<2 else 3)
- im.alpha_composite(layer.filter(ImageFilter.GaussianBlur(14)))
+  d.ellipse((930-rx,485-ry,930+rx,485+ry),fill=(*col,7+i*2))
+ im.alpha_composite(layer.filter(ImageFilter.GaussianBlur(22)))
+ ribbons=Image.new("RGBA",(W,H),(0,0,0,0)); rd=ImageDraw.Draw(ribbons)
+ for side,col in ((-1,CYAN),(1,PALE)):
+  for band in range(2):
+   pts=[]
+   for step in range(37):
+    t=step/36; angle=(math.pi if side<0 else 0)+(t*2-1)*1.18+phase*math.tau*.08+band*.14
+    rx=260+band*18+15*math.sin(3*angle+phase*math.tau+band)
+    ry=365+band*16+17*math.cos(2*angle-phase*math.tau+band*.7)
+    pts.append((int(930+rx*math.cos(angle)),int(485+ry*math.sin(angle))))
+   rd.line(pts,fill=(*col,150 if band==0 else 100),width=4 if band==0 else 3,joint="curve")
+ im.alpha_composite(ribbons.filter(ImageFilter.GaussianBlur(1.5)))
  bolt=Image.new("RGBA",(W,H),(0,0,0,0)); bd=ImageDraw.Draw(bolt)
  for side in (-1,1):
   x0=930+side*(300+int(18*math.sin(phase*math.tau)))
