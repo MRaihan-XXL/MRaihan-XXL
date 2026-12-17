@@ -103,6 +103,14 @@ def main() -> None:
     popouts = root.findall(".//*[@data-popout]")
     if len(popouts) != 8:
         fail(f"expected eight foreground pop-out layers, found {len(popouts)}")
+    aura_nodes = root.findall('.//svg:image[@class="db-aura"]', NS)
+    aura_character_ids = [node.attrib.get("data-aura-character") for node in aura_nodes]
+    if aura_character_ids != expected_ids:
+        fail(f"per-character aura IDs do not match roster order: {aura_character_ids}")
+    aura_payloads = [node.attrib.get("href", "") for node in aura_nodes]
+    if len(aura_payloads) != 8 or len(set(aura_payloads)) != 8:
+        fail("each character must embed a distinct, character-specific aura plate")
+
     images = root.findall(".//svg:image", NS)
     if len(images) < 16 or raw.count("data:image/webp;base64,") < 16:
         fail("showcase must embed eight character cutouts and eight color-graded aura textures")
@@ -123,7 +131,7 @@ def main() -> None:
     print("SHOWCASE QA: PASS")
     print("  cards: 8 (4 ULTRA + 4 LEGEND)")
     print(f"  bundled images: {len(images)}")
-    print(f"  silhouette-derived aura variants: {len(aura_files)}")
+    print(f"  distinct silhouette-derived aura variants: {len(aura_payloads)}")
     print(f"  foreground pop-out layers: {len(popouts)}")
     print(f"  SVG size: {size / 1024:.1f} KiB")
     print("  checks: XML, unique IDs, DBL metadata, bundled art, motion, reduced-motion")
