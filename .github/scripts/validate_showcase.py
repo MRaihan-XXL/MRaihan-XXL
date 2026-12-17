@@ -97,7 +97,12 @@ def main() -> None:
             fail(f'{character["id"]}: character motion layer missing')
         if "energy-current" not in classes or "lightning" not in classes:
             fail(f'{character["id"]}: energy choreography missing')
+        if len(card.findall(".//svg:animateTransform", NS)) < 2:
+            fail(f'{character["id"]}: autoplay character motion must use SMIL transforms')
 
+    popouts = root.findall(".//*[@data-popout]")
+    if len(popouts) != 8:
+        fail(f"expected eight foreground pop-out layers, found {len(popouts)}")
     images = root.findall(".//svg:image", NS)
     if len(images) < 16 or raw.count("data:image/webp;base64,") < 16:
         fail("showcase must embed eight character cutouts and eight color-graded aura textures")
@@ -118,7 +123,8 @@ def main() -> None:
     print("SHOWCASE QA: PASS")
     print("  cards: 8 (4 ULTRA + 4 LEGEND)")
     print(f"  bundled images: {len(images)}")
-    print(f"  color-graded aura variants: {len(aura_files)}")
+    print(f"  silhouette-derived aura variants: {len(aura_files)}")
+    print(f"  foreground pop-out layers: {len(popouts)}")
     print(f"  SVG size: {size / 1024:.1f} KiB")
     print("  checks: XML, unique IDs, DBL metadata, bundled art, motion, reduced-motion")
 
