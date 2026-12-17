@@ -212,11 +212,8 @@ def save_gif(frames: list[Image.Image], path: Path) -> None:
         q=rgb.quantize(palette=palette,dither=Image.Dither.FLOYDSTEINBERG)
         q.putpalette(palette_data)
         alpha=frame.getchannel("A")
-        q_pixels=q.load(); a_pixels=alpha.load()
-        for yy in range(size[1]):
-            for xx in range(size[0]):
-                if a_pixels[xx,yy] < 96:
-                    q_pixels[xx,yy]=255
+        transparent_mask=alpha.point(lambda value: 255 if value < 96 else 0)
+        q.paste(255,mask=transparent_mask)
         q.info["transparency"]=255
         encoded.append(q)
     encoded[0].save(path,save_all=True,append_images=encoded[1:],
