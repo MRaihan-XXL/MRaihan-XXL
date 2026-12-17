@@ -95,7 +95,7 @@ def main() -> None:
         classes = " ".join(node.attrib.get("class", "") for node in card.iter())
         if not any(token in classes for token in ("character-hover", "rigged-character")):
             fail(f'{character["id"]}: character motion layer missing')
-        if "energy-current" not in classes or "lightning" not in classes:
+        if "energy-current" not in classes or "lightning" not in classes or "body-breathe" not in classes:
             fail(f'{character["id"]}: energy choreography missing')
         if len(card.findall(".//svg:animateTransform", NS)) < 2:
             fail(f'{character["id"]}: autoplay character motion must use SMIL transforms')
