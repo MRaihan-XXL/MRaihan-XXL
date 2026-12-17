@@ -10,6 +10,7 @@ on:
       - 'assets/characters/cut_730.webp'
       - 'assets/prototypes/broly/source/**'
       - 'assets/prototypes/broly/asset-manifest.json'
+      - '.github/scripts/render_broly_popout_concept.py'
 
 permissions:
   contents: read
@@ -37,6 +38,9 @@ jobs:
 
       - name: Inspect source and prepare coordinate grid
         run: python .github/scripts/prepare_broly_segmentation.py
+
+      - name: Render 2.5D pop-out motion concept
+        run: python .github/scripts/render_broly_popout_concept.py
 
       - name: Upload review pack
         uses: actions/upload-artifact@v4

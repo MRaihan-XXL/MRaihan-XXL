@@ -55,13 +55,11 @@
     "minimum_frames": 24
   },
   "next_actions": [
-    "Obtain exact-pose higher-resolution master with documented source and usage terms",
-    "Run updated source preparation and verify resolution gate",
-    "Trace and review nine anatomical masks",
-    "Measure pivots and depth order",
-    "Pass rest-pose reconstruction",
-    "Build 2.5D frame crossing still",
-    "Create separate body/aura motion and 24+ frame QA"
+    "Review generated 2.5D poster and GIF for overlap, anatomy and mobile/desktop composition",
+    "If concept passes, tune the card/frame and energy motion",
+    "Research lawful official wallpaper and game model sources for higher-resolution reference",
+    "Create independent SSB Vegito hero concept in parallel",
+    "Build final showcase integration only after visual QA"
   ],
   "last_change": "Fix false-positive source-resolution acceptance and persist SHA-256 provenance.",
   "last_verified_commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
@@ -107,5 +105,35 @@
     "page_confirms_animation_3d_model_and_assets_sections": true,
     "download_endpoint_status": "not accessible via web retrieval; package contents and terms unverified",
     "production_dependency": false
+  },
+  "stage_2_popout_concept": {
+    "status": "implemented; awaiting automated render and visual QA",
+    "script": ".github/scripts/render_broly_popout_concept.py",
+    "outputs": [
+      "generated/broly-segmentation/broly-popout-concept.gif",
+      "generated/broly-segmentation/broly-popout-concept-poster.png",
+      "generated/broly-segmentation/broly-popout-concept-report.json"
+    ],
+    "source": "assets/characters/cut_730.webp",
+    "source_dimensions": [
+      320,
+      400
+    ],
+    "frame_count": 36,
+    "fps": 11.11,
+    "frame_duration_ms": 90,
+    "body_motion": "none; only subtle whole-cutout drift",
+    "effects": [
+      "green/purple aura pulse",
+      "perimeter lightning",
+      "moving particles",
+      "silhouette-based hair/head and fist overlay"
+    ],
+    "limitations": [
+      "not production approved",
+      "source resolution gate remains blocked",
+      "mask is a broad hand-authored silhouette region, not anatomical segmentation",
+      "no independent body rig or hidden anatomy reconstruction"
+    ]
   }
 }
