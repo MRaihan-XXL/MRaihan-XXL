@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-17",
+  "branch": "feat/broly-visual-quality-gate-v1",
+  "stage": "stage-1-broly-source-segmentation-rig",
+  "state": "PROFILE_STRUCTURE_AND_NATIVE_WEB_SHOWCASE_QA_PASSED; LARGE_HERO_MASTER_AND_BODY_RIG_REMAIN_STRETCH_GOALS",
+  "source": {
+    "path": "assets/characters/cut_730.webp",
+    "dimensions": [
+      320,
+      400
+    ],
+    "sha256": "50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0",
+    "use": "native-scale profile showcase and pose reference; not large hero master",
+    "production_approved": false,
+    "web_display_approved": true,
+    "large_hero_approved": false
+  },
+  "quality_gate": {
+    "minimum_short_edge_px": 900,
+    "minimum_long_edge_px": 1400,
+    "expected_current_status": "BLOCKED",
+    "reason": "320x400 source is insufficient for large hero/showcase output"
+  },
+  "provenance": {
+    "sha256_measurement": "added-to-preparation-script"
+  },
+  "anatomy": {
+    "parts_required": [
+      "hair_foreground",
+      "head_face",
+      "forward_hand_fist",
+      "near_forearm",
+      "far_arm",
+      "torso",
+      "waist_fur",
+      "lower_body",
+      "legs"
+    ],
+    "masks": "not-created",
+    "pivots": "not-measured",
+    "rest_pose_reconstruction": "not-tested"
+  },
+  "composition": {
+    "rear_frame": "not-created",
+    "foreground_occluders": "not-created",
+    "required_silhouette_crossings": [
+      "hair_foreground",
+      "forward_hand_fist"
+    ],
+    "status": "not-created"
+  },
+  "animation": {
+    "body": "not-created",
+    "aura": "not-created",
+    "lightning": "not-created",
+    "minimum_frames": 24
+  },
+  "next_actions": [
+    "Perform final README layout review at desktop and mobile widths",
+    "Check animation file weight and reduced-motion fallback",
+    "Complete per-character pop-out silhouette tuning if needed",
+    "Keep large hero master and anatomical Broly rig as separate optional quality upgrades"
+  ],
+  "last_change": "Main branch synchronized; draft PR #13 is mergeable and remains unmerged. The scheduled live-profile workflow and profile artwork validation both passed after the branch-race fix.",
+  "last_verified_commit": "902cd1c4281b5f01449c92f85de3ca1b765163ee",
+  "pipeline_fix": {
+    "status": "verified by GitHub Actions",
+    "commit": "dd7b34f9f15cbc3603c5f430054e6bd9a891c22b",
+    "workflow_run": 50072785546,
+    "workflow_result": "success",
+    "artifact_id": 17124629612,
+    "artifact_name": "broly-segmentation-review-13",
+    "artifact_expires": "2027-01-16",
+    "resolution_gate_result": "BLOCKED as intended",
+    "verified_source_sha256": "50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0",
+    "source_role": "pose_proof_fallback",
+    "resolution_threshold_px": {
+      "short_edge": 900,
+      "long_edge": 1400
+    },
+    "sha256_provenance": true,
+    "artifact_retention_days": 30
+  },
+  "showcase_candidate_roster": {
+    "status": "persisted candidate; live DB recheck pending",
+    "file": "docs/visual/SHOWCASE-ROSTER-CANDIDATES.md",
+    "ultra": 4,
+    "legend": 4,
+    "main_hero_separate": "DBL61-01U"
+  },
+  "source_intake": {
+    "preferred_paths": [
+      "assets/prototypes/broly/source/master.png",
+      "assets/prototypes/broly/source/master.webp",
+      "assets/prototypes/broly/source/master.tif"
+    ],
+    "fallback": "assets/characters/cut_730.webp",
+    "requirements_doc": "docs/visual/BROLY-SOURCE-INTAKE.md",
+    "automatic_selection": "first existing preferred source, otherwise pose-proof fallback",
+    "workflow_trigger": "push to source path runs segmentation review pack"
+  },
+  "external_source_research": {
+    "db_legends_hub_page": "https://dblegendshub.com/characters/base/730",
+    "download_endpoint": "https://dblegendshub.com/download_assets.php?character_asset_name=0730_BrolyB_730",
+    "page_confirms_animation_3d_model_and_assets_sections": true,
+    "download_endpoint_status": "not accessible via web retrieval; package contents and terms unverified",
+    "production_dependency": false
+  },
+  "stage_2_popout_concept": {
+    "status": "rendered, visually reviewed, optimized, persisted and embedded in README",
+    "script": ".github/scripts/render_broly_popout_concept.py",
+    "first_artifact": "broly-segmentation-review-14",
+    "first_artifact_id": 17125068560,
+    "first_visual_review": "pop-out silhouette reads clearly; header and footer spacing need refinement; source is visibly soft at 2x display",
+    "next_render": {
+      "canvas": [
+        1280,
+        960
+      ],
+      "frames": 24,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "card_frame": [
+        300,
+        190,
+        980,
+        815
+      ],
+      "character_position": [
+        365,
+        35
+      ],
+      "purpose": "improve title/frame separation and reduce GIF size"
+    },
+    "limitations": [
+      "source 320x400 only",
+      "broad silhouette mask, not anatomical segmentation",
+      "no independent body rig",
+      "not production approved"
+    ],
+    "latest_workflow_run": 50077254233,
+    "latest_artifact_id": 17127013092,
+    "latest_artifact": "broly-segmentation-review-20",
+    "latest_loop_frames": 24,
+    "latest_loop_frame_ms": 100,
+    "latest_preview": "assets/prototypes/broly/preview/broly-popout-concept-poster.png",
+    "gif_dimensions": [
+      960,
+      720
+    ],
+    "poster_dimensions": [
+      1280,
+      960
+    ],
+    "frame_count": 20,
+    "frame_duration_ms": 100,
+    "gif_target": "assets/prototypes/broly/preview/broly-popout-concept.gif",
+    "readme_integration": "expandable Featured character study — Broly: Fury",
+    "frames": 20,
+    "gif_size_bytes": 2812061,
+    "gif": "assets/prototypes/broly/preview/broly-popout-concept.gif",
+    "poster": "assets/prototypes/broly/preview/broly-popout-concept-poster.png"
+  },
+  "stage_3_roster_asset_audit": {
+    "status": "completed; all nine sources including main hero audited",
+    "workflow_run": 50077254233,
+    "artifact_id": 17127013092,
+    "artifact_name": "broly-segmentation-review-20",
+    "expires": "2027-01-16",
+    "report": "generated/broly-segmentation/showcase-artwork-audit.json",
+    "summary": {
+      "total_artworks": 9,
+      "supporting_cards": 8,
+      "main_hero": 1,
+      "alpha_pass": 9,
+      "resolution_pass": 0,
+      "source_dimensions": {
+        "320x400": 7,
+        "505x1053": 1,
+        "629x1353": 1
+      },
+      "sha256_recorded": 9
+    },
+    "finding": "All nine repository art sources have valid alpha but none meets the 900px short-edge and 1400px long-edge large-hero threshold. SSB Vegito (ID554) is the largest at 629x1353; Super Saiyan Goku (ID680) is 505x1053. The 320x400 sources are suitable only for compact card display."
+  },
+  "verified_source_sha256s": {
+    "495": "324d8746089177166ae757d8a11826b0b7a1f55fe5619a30985d0a6b9d7d0260",
+    "508": "a5c180e6b4616d46cb6d70b21b9705384031322713b6f17cecda163ee3bd9d59",
+    "554": "134af864b22694040cbc9b9f5331aec2608bc087cf93b1c5577d88fd50356281",
+    "586": "6cdcb8678cc20b070cf28b66ec3446955308af6bc61836e3b1e535c3595b2db1",
+    "680": "29b936b2b2b20c0c137d40c24d13646ccc7dd8ee3a8d35f1206b80c927de1cd6",
+    "717": "8efa0a059e9f3d943b6a6ec39377ee096cb5e87e7e469fbd5fd6a83f00da0503",
+    "730": "50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0",
+    "748": "ce5f89f14a9d338740c738382f7158ddf0c496c39975060054bcfb37f15db9f1",
+    "754": "41fb0de21b1b1b9d17b86e7430ba0445d16a97f2b02588a816ee8cd2532f8cde"
+  },
+  "stage_4_ssb_hero_concept": {
+    "status": "rendered, visually reviewed and persisted",
+    "character": "Super Saiyan God SS Vegito",
+    "character_id": 554,
+    "dbl_id": "DBL61-01U",
+    "rarity": "ULTRA",
+    "role": "primary visual identity / main hero",
+    "script": ".github/scripts/render_ssb_hero_concept.py",
+    "outputs": [
+      "generated/ssb-hero/ssb-vegito-hero-concept.gif",
+      "generated/ssb-hero/ssb-vegito-hero-poster.png",
+      "generated/ssb-hero/ssb-vegito-hero-report.json"
+    ],
+    "visual_direction": "cyan plasma, electric arcs, cold rim light, editorial hero composition",
+    "limitations": [
+      "repository cutout is not a high-resolution master",
+      "no skeletal body rig",
+      "not official in-game animation"
+    ],
+    "workflow_run": 50077254233,
+    "artifact_id": 17127013092,
+    "artifact_name": "broly-segmentation-review-19",
+    "source_dimensions": [
+      629,
+      1353
+    ],
+    "source_sha256": "134af864b22694040cbc9b9f5331aec2608bc087cf93b1c5577d88fd50356281",
+    "poster": "assets/prototypes/ssb-hero/preview/ssb-vegito-hero-poster.png",
+    "report": "assets/prototypes/ssb-hero/preview/ssb-vegito-hero-report.json",
+    "review": "cyan hero treatment, hair and lower boot cross frame; preserve current cover as primary until integrated QA"
+  },
+  "workflow_persistence": {
+    "status": "PASS",
+    "branch_level_concurrency": true,
+    "rebase_retry_attempts": 3,
+    "artifact_uploaded_before_commit": true,
+    "latest_run": 50082288666,
+    "latest_profile_validator": 50082295356
+  },
+  "stage_5_roster_showcase": {
+    "status": "rendered, visually reviewed, persisted and integrated into feature-branch README",
+    "script": ".github/scripts/render_roster_showcase.py",
+    "outputs": [
+      "generated/roster-showcase/roster-showcase.gif",
+      "generated/roster-showcase/roster-showcase-poster.png",
+      "generated/roster-showcase/roster-showcase-report.json"
+    ],
+    "characters": [
+      508,
+      495,
+      586,
+      680,
+      730,
+      748,
+      754,
+      717
+    ],
+    "layout": "4 columns × 2 rows",
+    "motion": "character-specific aura pulse and particles",
+    "source_scale": "native or downscaled; no upscaling",
+    "readme_integration": "Legends Roster section added on feature branch",
+    "workflow_run": 50077254233,
+    "artifact_id": 17127013092,
+    "artifact_name": "broly-segmentation-review-21",
+    "source_audit_includes_main_hero": true,
+    "poster": "assets/prototypes/roster/preview/roster-showcase-poster.png",
+    "gif": "assets/prototypes/roster/preview/roster-showcase.gif",
+    "report": "assets/prototypes/roster/preview/roster-showcase-report.json",
+    "readme_section": "Legends Roster",
+    "review": "All eight compact cards legible; art is downscaled/native, no low-resolution upscaling; ULTRA/LEGEND labels improved in next render",
+    "supporting_units": 8,
+    "ultra": 4,
+    "legend": 4,
+    "main_hero_separate": "DBL61-01U",
+    "visual_qa": "PASS: all cards legible, labels clear, source art downscaled/native",
+    "frames": 20
+  },
+  "blocking_stage": "broly-production-master",
+  "stage_6_profile_asset_validation": {
+    "status": "PASS",
+    "script": ".github/scripts/validate_profile_assets.py",
+    "checks": [
+      "all local README image references exist",
+      "no referenced image exceeds 12MB",
+      "roster contains exactly 8 supporting units",
+      "roster contains 4 ULTRA and 4 LEGEND",
+      "SSB Vegito main hero remains separate",
+      "roster GIF is referenced in README"
+    ],
+    "output": "generated/profile-qa/profile-asset-validation.json",
+    "workflow_run": 50078395734,
+    "artifact_id": 17127013092,
+    "report": "assets/prototypes/roster/preview/profile-asset-validation.json",
+    "readme_local_images_checked": 9,
+    "missing_paths": 0,
+    "oversized_paths": 0,
+    "invariants": {
+      "eight_supporting_units": true,
+      "four_ultra": true,
+      "four_legend": true,
+      "main_hero_separate": true,
+      "roster_gif_referenced": true,
+      "broly_study_gif_referenced": true
+    },
+    "roster_counts": {
+      "ULTRA": 4,
+      "LEGEND": 4
+    },
+    "validator_run_number": 130,
+    "conclusion": "success"
+  },
+  "latest_workflow": {
+    "broly_review": {
+      "run": 50077254233,
+      "run_number": 23,
+      "conclusion": "success",
+      "artifact_id": 17127013092,
+      "artifact_name": "broly-segmentation-review-23",
+      "expires": "2027-01-16"
+    },
+    "live_profile": {
+      "run": 50078395579,
+      "run_number": 276,
+      "conclusion": "success"
+    },
+    "profile_artwork_validation": {
+      "run": 50078395734,
+      "run_number": 130,
+      "conclusion": "success"
+    }
+  },
+  "latest_branch_head": "778a5ac12d473caa823ddf4b10acf5db70f40330",
+  "integration": {
+    "status": "feature branch synchronized with main; draft PR open",
+    "branch": "feat/broly-visual-quality-gate-v1",
+    "ahead_of_main": 53,
+    "behind_main": 0,
+    "main_identity": "existing SSB Vegito cover retained",
+    "README_sections": [
+      "Legends Roster",
+      "Featured character study — Broly: Fury"
+    ],
+    "final_desktop_mobile_review": "pending actual GitHub client rendering",
+    "pr_number": 13,
+    "pr_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/pull/13",
+    "pr_state": "open-draft",
+    "pr_merged": false,
+    "merge_commit": "45bfb6fa839ce96edf3ece5a7c09447ec72b562b",
+    "main_parent": "80ca6df70d286f96bb8bcc9f76f09b0ec45b1634",
+    "pr_mergeable": true
+  },
+  "blockers": [
+    {
+      "id": "BROLY-SOURCE-RESOLUTION",
+      "status": "BLOCKED",
+      "root_cause": "Only verified exact-pose cutout is 320x400",
+      "impact": "Cannot honestly approve large production hero or anatomical rig",
+      "primary_solution": "Acquire a higher-resolution exact-pose master with provenance and permitted usage",
+      "fallback": "Use current art only for compact card and concept previews; preserve source pose and avoid fake upscaling",
+      "validation": "source short edge >=900px and long edge >=1400px, alpha valid, checksum and rights recorded"
+    }
+  ],
+  "stage_7_branch_sync_and_draft_pr": {
+    "status": "complete",
+    "main_commit": "80ca6df70d286f96bb8bcc9f76f09b0ec45b1634",
+    "merge_commit": "45bfb6fa839ce96edf3ece5a7c09447ec72b562b",
+    "pull_request": 13,
+    "pull_request_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/pull/13",
+    "draft": true,
+    "mergeable": true,
+    "merged": false,
+    "behind_main": 0
+  },
+  "workflow_race_fix": {
+    "status": "fix committed; subsequent scheduled Live profile run #276 succeeded",
+    "workflow": ".github/workflows/live-profile.yml",
+    "failed_run": 50077899981,
+    "root_cause": "The branch advanced after the workflow's initial sync and before its final push.",
+    "impact": "Generated visual assets passed validation but the final bot push was rejected as non-fast-forward.",
+    "primary_solution": "On push rejection, fetch the latest branch, rebase the generated-artwork commit, and retry once.",
+    "fallback": "If rebase conflicts or the retry loses another race, exit safely; the next scheduled run regenerates from the latest branch.",
+    "validation": "A subsequent feature-branch Live profile cards run should finish with success and push any generated updates.",
+    "fix_commit": "7ae7fde5b13a3c374fa171a778efb969680c55a3",
+    "verification_run": 50078395579,
+    "verification_conclusion": "success",
+    "note": "The scheduled run produced no generated-file changes, so the retry-on-push-conflict branch was not exercised; the safe rebase-and-retry code is now present for future concurrent updates.",
+    "previous_failed_run": 50077899981,
+    "previous_failure": "non-fast-forward push after branch advanced during generation"
+  },
+  "web_showcase": {
+    "renderer": ".github/scripts/render_broly_web_showcase.py",
+    "source": "assets/characters/cut_730.webp",
+    "dimensions": [
+      320,
+      400
+    ],
+    "scale": 1,
+    "web_display_gate": "PASS",
+    "large_hero_master_gate": "BLOCKED",
+    "body_rig": "not-created",
+    "effects": [
+      "green-purple aura",
+      "perimeter lightning",
+      "particles",
+      "2.5D frame occlusion"
+    ],
+    "readme_target": "assets/prototypes/broly/preview/broly-web-showcase.gif",
+    "workflow_validation": "pending",
+    "visual_qa": "PASS",
+    "workflow_run": 50081681743,
+    "workflow_run_number": 35,
+    "workflow_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50081681743",
+    "artifact_id": 17129713024,
+    "artifact_name": "broly-segmentation-review-35",
+    "artifact_expires": "2027-01-16",
+    "poster": "assets/prototypes/broly/preview/broly-web-showcase-poster.png",
+    "gif": "assets/prototypes/broly/preview/broly-web-showcase.gif",
+    "frames": 24,
+    "canvas": [
+      960,
+      720
+    ],
+    "file_size_bytes": 2754686,
+    "profile_readme_integrated": true,
+    "profile_asset_validation": "PASS",
+    "aura_style": "irregular open green/purple arcs; no closed radar rings",
+    "source_scale": 1
+  },
+  "roster_showcase": {
+    "visual_qa": "PASS",
+    "poster": "assets/prototypes/roster/preview/roster-showcase-poster.png",
+    "gif": "assets/prototypes/roster/preview/roster-showcase.gif",
+    "frames": 20,
+    "canvas": [
+      1280,
+      850
+    ],
+    "supporting_units": 8,
+    "popout": "upper alpha silhouette overlaps frame",
+    "workflow_run": 50081681743,
+    "artifact_id": 17129713024,
+    "aura_style": "character-colored irregular open arcs, not concentric radar rings"
+  },
+  "ssb_hero": {
+    "visual_qa": "PASS_CONCEPT_REVIEW",
+    "poster": "assets/prototypes/ssb-hero/preview/ssb-vegito-hero-poster.png",
+    "gif": "assets/prototypes/ssb-hero/preview/ssb-vegito-hero-concept.gif",
+    "frames": 24,
+    "canvas": [
+      1280,
+      960
+    ],
+    "workflow_run": 50081681743,
+    "artifact_id": 17129713024,
+    "aura_style": "cyan open energy arcs and electric accents"
+  },
+  "profile_validation": {
+    "status": "PASS",
+    "local_images_checked": 9,
+    "missing_paths": [],
+    "oversized_paths": [],
+    "workflow_run": 50081681743
+  },
+  "final_profile_qa": {
+    "status": "PASS",
+    "visual_pipeline_run": 50082288666,
+    "visual_pipeline_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50082288666",
+    "profile_validator_run": 50082295356,
+    "profile_validator_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50082295356",
+    "checks": [
+      "Broly native-scale showcase rendered",
+      "SSB Vegito hero rendered",
+      "eight-card roster rendered",
+      "source audit passed",
+      "README local images validated",
+      "duplicate Legends Showcase removed",
+      "one canonical roster GIF reference",
+      "legacy duplicate GIF reference removed"
+    ],
+    "readme_local_images_checked": 8,
+    "missing_paths": [],
+    "oversized_paths": []
+  },
+  "readme_structure": {
+    "canonical_roster_section": "Legends Roster",
+    "duplicate_legacy_showcase_removed": true,
+    "roster_gif_reference_count": 1,
+    "metadata_table": "nested under canonical roster section",
+    "broly_study": "nested under canonical roster section"
+  }
+}

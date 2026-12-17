@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "CONCEPT_RENDERED_NOT_PRODUCTION_APPROVED",
+  "source": "assets/characters/cut_730.webp",
+  "source_dimensions": [
+    320,
+    400
+  ],
+  "render_dimensions": [
+    1280,
+    960
+  ],
+  "gif_dimensions": [
+    960,
+    720
+  ],
+  "poster_dimensions": [
+    1280,
+    960
+  ],
+  "frame_count": 20,
+  "frame_duration_ms": 100,
+  "loop": true,
+  "body_motion": "none; only 2px whole-cutout drift",
+  "motion_type": [
+    "aura pulse",
+    "perimeter lightning",
+    "moving particles",
+    "2.5D silhouette overlay"
+  ],
+  "popout_regions": [
+    "hair/head silhouette",
+    "forward fist/upper silhouette"
+  ],
+  "source_art_upscaled_for_concept_only": true,
+  "production_source_gate": "BLOCKED",
+  "limitations": [
+    "The source is 320x400 and remains too small for a final large hero master.",
+    "Pop-out mask is a hand-authored broad silhouette region, not anatomical segmentation.",
+    "No hidden anatomy was fabricated and no independent body rig was created.",
+    "This is an original motion/layout treatment around the existing reference cutout, not official game animation."
+  ],
+  "outputs": [
+    "generated/broly-segmentation/broly-popout-concept.gif",
+    "generated/broly-segmentation/broly-popout-concept-poster.png"
+  ]
+}

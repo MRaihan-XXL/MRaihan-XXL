@@ -1,0 +1,37 @@
+{
+  "source": "assets/characters/cut_730.webp",
+  "dimensions": [
+    320,
+    400
+  ],
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "alpha_bbox": [
+    5,
+    52,
+    311,
+    346
+  ],
+  "visible_occupancy": 0.419836,
+  "semi_transparent_fraction_of_visible": 0.092372,
+  "grid_spacing_source_pixels": 64,
+  "preview_artifact": "broly-segmentation-review-1/broly-source-coordinate-grid.png",
+  "annotation_template": "assets/prototypes/broly/segmentation-annotations.template.json",
+  "anatomical_masks_created": false,
+  "assessment": {
+    "alpha": "valid",
+    "source_resolution": "insufficient for a large hero without obtaining a higher-resolution source; suitable only for a small prototype preview",
+    "anatomy": "not segmented",
+    "pivots": "not measured",
+    "frame_occlusion": "not built"
+  },
+  "next_actions": [
+    "Acquire or verify a higher-resolution source for the exact DBL95-02L pose, with provenance.",
+    "Trace nine anatomical regions on a registered canvas.",
+    "Record per-part pivots and z-order from the actual pose.",
+    "Reconstruct hidden joint pixels only where required.",
+    "Compare assembled rest pose against source before animation."
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "manifest_version": 2,
+  "status": "native-web-showcase-visual-QA-passed; large-hero-master-blocked; anatomical-rig-pending",
+  "character": {
+    "name": "Broly: Fury",
+    "display": "BROLY: FURY",
+    "character_id": 730,
+    "dbl_id": "DBL95-02L",
+    "rarity": "LEGEND",
+    "element": "PUR"
+  },
+  "source": {
+    "character_page": "https://dblegends.net/character/730",
+    "repository_cutout": "assets/characters/cut_730.webp",
+    "animation_scene_candidate": "assets/animatedarts/730/base/scene.json",
+    "metadata_file": "data/characters.json",
+    "asset_source_record": "animatedarts/730/img/0730_BrolyB_730_Chara_02.webp",
+    "reference_match": "Repository cutout was visually inspected and matches the user's supplied Broly reference pose: green spiked hair, foreshortened forward hand/fist, bare upper body, green fur waist and purple trousers."
+  },
+  "verification": {
+    "exact_pose_matches_user_reference": true,
+    "visual_check": "confirmed against user-supplied reference and repository cut_730.webp",
+    "source_dimensions": "320x400",
+    "alpha_quality_reviewed": true,
+    "alpha_note": "Transparent cutout preview confirmed; pixel-level edge/matte inspection remains pending.",
+    "animation_scene_inspected": false,
+    "source_checksum_sha256": null,
+    "source_provenance_reviewed": false,
+    "review_notes": "DBL51-03U / character 495 was rejected because its full-body standing pose does not match the user's forward-fist reference. Use DBL95-02L / character 730. This is a LEGEND unit, not ULTRA; the user permits UL/LEGEND. Verify original sprite and animation source availability and permitted use before reconstructing game animation. Repository API checks returned 404 for assets/animatedarts, assets/animatedarts/730/base, and the referenced Broly sprite layer. Do not claim original Spine animation is available until a lawful accessible source is located and verified. Fallback: build a clearly labeled reference-guided reconstruction from the verified cutout and user-supplied reference GIFs. Measured source is only 320x400 px. It is valid transparent art but too small for a large hero without a higher-resolution source. Keep this file as pose/reference proof, not the final master for large display.",
+    "animation_scene_repository_check": "NOT FOUND: assets/animatedarts directory and referenced 730 scene/sprite paths are not present in the current GitHub repository tree. The metadata reference alone does not prove these files are available. A separate public asset page was found on DB Legends Hub with an Animation section, interactive 3D model, and Download assets endpoint for 0730_BrolyB_730. The archive has not been downloaded or inspected; terms and exact included formats remain unverified.",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_bbox": [
+      5,
+      52,
+      311,
+      346
+    ],
+    "visible_occupancy": 0.419836,
+    "semi_transparent_fraction_of_visible": 0.092372,
+    "resolution_assessment": "320x400 is too small for a large hero/showcase master. Obtain and verify the exact higher-resolution source from the linked asset pack or another permitted source; do not upscale this preview as if it were original quality.",
+    "segmentation_prep": "GitHub Actions run 50070205033 succeeded; coordinate grid and nine-part annotation template exported",
+    "anatomical_masks_reviewed": false,
+    "pivots_reviewed": false,
+    "web_display_gate": "PASS at native scale; large hero remains blocked"
+  },
+  "layer_plan": [
+    {
+      "name": "hair_foreground",
+      "asset": null,
+      "pivot": null,
+      "z_index": 60,
+      "status": "not-created"
+    },
+    {
+      "name": "head_face",
+      "asset": null,
+      "pivot": null,
+      "z_index": 50,
+      "status": "not-created"
+    },
+    {
+      "name": "forward_hand_fist",
+      "asset": null,
+      "pivot": null,
+      "z_index": 80,
+      "status": "not-created"
+    },
+    {
+      "name": "near_forearm",
+      "asset": null,
+      "pivot": null,
+      "z_index": 70,
+      "status": "not-created"
+    },
+    {
+      "name": "far_arm",
+      "asset": null,
+      "pivot": null,
+      "z_index": 35,
+      "status": "not-created"
+    },
+    {
+      "name": "torso",
+      "asset": null,
+      "pivot": null,
+      "z_index": 40,
+      "status": "not-created"
+    },
+    {
+      "name": "waist_fur",
+      "asset": null,
+      "pivot": null,
+      "z_index": 45,
+      "status": "not-created"
+    },
+    {
+      "name": "lower_body",
+      "asset": null,
+      "pivot": null,
+      "z_index": 30,
+      "status": "not-created"
+    },
+    {
+      "name": "legs",
+      "asset": null,
+      "pivot": null,
+      "z_index": 20,
+      "status": "not-created"
+    }
+  ],
+  "frame_composition": {
+    "rear_frame": "planned",
+    "character_body": "planned",
+    "foreground_frame_occluders": "planned",
+    "required_silhouette_crossings": [
+      "hair_foreground",
+      "forward_hand_fist",
+      "near_forearm"
+    ],
+    "contact_shadow": "planned",
+    "rim_light": "planned"
+  },
+  "animation": {
+    "body_rig": "not-created",
+    "aura_reference": "user-supplied Broly GIFs; exact in-game frame equivalence not yet verified",
+    "aura_motion": "not-created",
+    "lightning": "not-created",
+    "target_fps": 24,
+    "target_duration_seconds": 2.4,
+    "loop": true,
+    "reduced_motion_static_fallback": true,
+    "reference_status": "official_character_video_reference_recorded; user_supplied_gifs_remain_motion_style_reference; exact_game_frame_equivalence_not_claimed",
+    "source_mode": "original-reference-guided-web-motion; no official game animation claim"
+  },
+  "acceptance": {
+    "source_identity_approved": true,
+    "assembled_still_approved": false,
+    "frame_crossings_approved": false,
+    "aura_approved": false,
+    "body_motion_approved": false,
+    "loop_approved": false,
+    "desktop_mobile_approved": false,
+    "web_display_concept": "PASS",
+    "profile_asset_validation": "PASS",
+    "large_hero_master": false,
+    "anatomical_body_rig": false
+  },
+  "external_asset_research": {
+    "source_page": "https://dblegendshub.com/characters/base/730",
+    "assets_download_page": "https://dblegendshub.com/download_assets.php?character_asset_name=0730_BrolyB_730",
+    "page_sections_observed": [
+      "Animation",
+      "3D model",
+      "Assets / Download assets"
+    ],
+    "status": "not-approved-for-pipeline-until-asset-license-and-package-contents-are-verified",
+    "note": "The page exposes an animation section, an interactive 3D model, and a Download assets link for character asset name 0730_BrolyB_730. The download endpoint was not accessible from this execution environment, so no archive contents or usage terms have been verified. Treat this as a research lead, not a usable asset source yet. The official Bandai Namco Broly: Fury abilities page and official wallpaper-gift page are now recorded as the preferred reference sources. Use the official character video as a visual reference only; do not extract or redistribute its footage/assets without permission. Third-party asset pack remains unverified and is not a production dependency."
+  },
+  "official_reference_sources": [
+    {
+      "type": "official_character_abilities_and_forms",
+      "url": "https://dble.bn-ent.net/news/en/character/7262/",
+      "published": "2026-05-22",
+      "verified_facts": [
+        "Broly: Fury is introduced as a LEGEND character with two transformations.",
+        "First Autocounter transforms into Super Saiyan Broly.",
+        "Second Autocounter transforms into Super Saiyan Broly: Full Power.",
+        "Official page embeds a character introduction video."
+      ],
+      "video_embed": "https://www.youtube-nocookie.com/embed/iaCCJK-lgpg",
+      "use": "visual reference and factual form/action verification only; not an extracted asset source"
+    },
+    {
+      "type": "official_wallpaper_gift",
+      "url": "https://dble.bn-ent.net/news/en/other/7324/",
+      "published": "2026-05-22",
+      "use": "officially published wallpaper reference; page explicitly offers original wallpapers and social icons as gifts. Do not assume permission for extraction, redistribution, or derivative asset reuse beyond stated personal wallpaper use."
+    }
+  ],
+  "web_display": {
+    "renderer": ".github/scripts/render_broly_web_showcase.py",
+    "source": "assets/characters/cut_730.webp",
+    "source_dimensions": [
+      320,
+      400
+    ],
+    "maximum_scale": 1,
+    "output": "assets/prototypes/broly/preview/broly-web-showcase.gif",
+    "effects": [
+      "green-purple aura pulse",
+      "perimeter lightning",
+      "sparse particles",
+      "layered frame occlusion"
+    ],
+    "body_motion": "none; 1px whole-cutout drift",
+    "status": "visual-QA-passed",
+    "workflow_run": 50081681743,
+    "artifact_id": 17129713024,
+    "source_scale": 1,
+    "frames": 24,
+    "render_dimensions": [
+      960,
+      720
+    ],
+    "readme_integrated": true,
+    "aura_style": "irregular open arcs; no closed radar rings"
+  }
+}

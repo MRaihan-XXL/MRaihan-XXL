@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "readme_local_images_checked": 8,
+  "checked_images": [
+    {
+      "path": "assets/cover-animated.gif",
+      "size_bytes": 1730107,
+      "status": "PASS",
+      "dimensions": [
+        1200,
+        560
+      ],
+      "format": "GIF",
+      "frames": 12
+    },
+    {
+      "path": "assets/prototypes/roster/preview/roster-showcase.gif",
+      "size_bytes": 4426118,
+      "status": "PASS",
+      "dimensions": [
+        1280,
+        850
+      ],
+      "format": "GIF",
+      "frames": 20
+    },
+    {
+      "path": "assets/prototypes/broly/preview/broly-web-showcase.gif",
+      "size_bytes": 2885886,
+      "status": "PASS",
+      "dimensions": [
+        960,
+        720
+      ],
+      "format": "GIF",
+      "frames": 24
+    },
+    {
+      "path": "assets/dev-status.svg",
+      "size_bytes": 4040,
+      "status": "PASS",
+      "format": "SVG"
+    },
+    {
+      "path": "assets/live-repos.svg",
+      "size_bytes": 8025,
+      "status": "PASS",
+      "format": "SVG"
+    },
+    {
+      "path": "assets/intel-insights.svg",
+      "size_bytes": 7217,
+      "status": "PASS",
+      "format": "SVG"
+    },
+    {
+      "path": "assets/dev-journey.svg",
+      "size_bytes": 5500,
+      "status": "PASS",
+      "format": "SVG"
+    },
+    {
+      "path": "assets/intel-dashboard-animated.gif",
+      "size_bytes": 467713,
+      "status": "PASS",
+      "dimensions": [
+        1200,
+        660
+      ],
+      "format": "GIF",
+      "frames": 12
+    }
+  ],
+  "missing_paths": [],
+  "oversized_paths": [],
+  "escaped_paths": [],
+  "unreadable_paths": [],
+  "roster_counts": {
+    "ULTRA": 4,
+    "LEGEND": 4
+  },
+  "invariants": {
+    "eight_supporting_units": true,
+    "four_ultra": true,
+    "four_legend": true,
+    "main_hero_not_in_supporting_roster": true,
+    "roster_gif_referenced_in_readme": true,
+    "legacy_duplicate_showcase_removed": true
+  }
+}

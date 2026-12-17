@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "annotation-required",
+  "character": {
+    "name": "Broly: Fury",
+    "character_id": 730,
+    "dbl_id": "DBL95-02L"
+  },
+  "source": "assets/characters/cut_730.webp",
+  "canvas": [
+    320,
+    400
+  ],
+  "coordinate_system": "source-master-pixels; origin top-left",
+  "alpha_bbox": [
+    5,
+    52,
+    311,
+    346
+  ],
+  "instructions": [
+    "Trace visible anatomical boundaries; do not use rectangular crops through joints.",
+    "All masks must use this exact registered canvas.",
+    "Record pivots from visible joint centers; never copy another character's pivots.",
+    "Reconstruct hidden pixels only where needed for motion and review against source.",
+    "Export each part as a full-canvas transparent image to preserve registration.",
+    "The assembled rest pose must match the untouched source with no seams or missing pixels."
+  ],
+  "parts": [
+    {
+      "name": "hair_foreground",
+      "description": "hair/head silhouette crossing the upper frame",
+      "polygon": [],
+      "pivot": null,
+      "z_index": null,
+      "asset": null,
+      "status": "not-annotated"
+    },
+    {
+      "name": "head_face",
+      "description": "face and head; preserve original expression",
+      "polygon": [],
+      "pivot": null,
+      "z_index": null,
+      "asset": null,
+      "status": "not-annotated"
+    },
+    {
+      "name": "forward_hand_fist",
+      "description": "foreshortened foreground hand/fist",
+      "polygon": [],
+      "pivot": null,
+      "z_index": null,
+      "asset": null,
+      "status": "not-annotated"
+    },
+    {
+      "name": "near_forearm",
+      "description": "arm segment connected to foreground hand",
+      "polygon": [],
+      "pivot": null,
+      "z_index": null,
+      "asset": null,
+      "status": "not-annotated"
+    },
+    {
+      "name": "far_arm",
+      "description": "opposite/back arm",
+      "polygon": [],
+      "pivot": null,
+      "z_index": null,
+      "asset": null,
+      "status": "not-annotated"
+    },
+    {
+      "name": "torso",
+      "description": "chest, abdomen and upper body",
+      "polygon": [],
+      "pivot": null,
+      "z_index": null,
+      "asset": null,
+      "status": "not-annotated"
+    },
+    {
+      "name": "waist_fur",
+      "description": "green waist fur / belt region",
+      "polygon": [],
+      "pivot": null,
+      "z_index": null,
+      "asset": null,
+      "status": "not-annotated"
+    },
+    {
+      "name": "lower_body",
+      "description": "purple trousers / hips",
+      "polygon": [],
+      "pivot": null,
+      "z_index": null,
+      "asset": null,
+      "status": "not-annotated"
+    },
+    {
+      "name": "legs",
+      "description": "lower legs and boots",
+      "polygon": [],
+      "pivot": null,
+      "z_index": null,
+      "asset": null,
+      "status": "not-annotated"
+    }
+  ],
+  "occlusion_groups": [
+    {
+      "name": "hair_crosses_front_frame",
+      "front_parts": [
+        "hair_foreground"
+      ],
+      "status": "not-annotated"
+    },
+    {
+      "name": "fist_crosses_front_frame",
+      "front_parts": [
+        "forward_hand_fist",
+        "near_forearm"
+      ],
+      "status": "not-annotated"
+    }
+  ],
+  "review": {
+    "mask_reviewed": false,
+    "pivots_reviewed": false,
+    "rest_pose_reconstruction_passed": false
+  }
+}

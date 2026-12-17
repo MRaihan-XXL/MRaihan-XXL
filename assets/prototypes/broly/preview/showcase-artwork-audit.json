@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "artwork_count": 9,
+  "supporting_card_count": 8,
+  "main_hero_id": 554,
+  "minimum_resolution_px": {
+    "short_edge": 900,
+    "long_edge": 1400
+  },
+  "production_note": "Resolution alone does not approve rights, pose, crop, or final visual quality.",
+  "characters": [
+    {
+      "id": 554,
+      "name": "Super Saiyan God SS Vegito",
+      "dbl_id": "DBL61-01U",
+      "rarity": "ULTRA",
+      "element": "RED",
+      "role": "MAIN_HERO",
+      "art": "assets/characters/cut_554.webp",
+      "dimensions": [
+        629,
+        1353
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        629,
+        1353
+      ],
+      "visible_occupancy": 0.444929,
+      "sha256": "134af864b22694040cbc9b9f5331aec2608bc087cf93b1c5577d88fd50356281",
+      "resolution_gate": "BLOCKED",
+      "web_display_gate": "PASS",
+      "web_display_scale_limit": 1.0,
+      "alpha_gate": "PASS",
+      "status": "POSE_OR_CARD_ART_ONLY"
+    },
+    {
+      "id": 508,
+      "name": "Super Saiyan God SS Gogeta",
+      "dbl_id": "DBL54-05U",
+      "rarity": "ULTRA",
+      "element": "PUR",
+      "role": "SUPPORTING_CARD",
+      "art": "assets/characters/cut_508.webp",
+      "dimensions": [
+        320,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        66,
+        0,
+        254,
+        400
+      ],
+      "visible_occupancy": 0.306055,
+      "sha256": "a5c180e6b4616d46cb6d70b21b9705384031322713b6f17cecda163ee3bd9d59",
+      "resolution_gate": "BLOCKED",
+      "web_display_gate": "PASS",
+      "web_display_scale_limit": 1.0,
+      "alpha_gate": "PASS",
+      "status": "POSE_OR_CARD_ART_ONLY"
+    },
+    {
+      "id": 495,
+      "name": "Legendary Super Saiyan Broly",
+      "dbl_id": "DBL51-03U",
+      "rarity": "ULTRA",
+      "element": "PUR",
+      "role": "SUPPORTING_CARD",
+      "art": "assets/characters/cut_495.webp",
+      "dimensions": [
+        320,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        38,
+        6,
+        281,
+        395
+      ],
+      "visible_occupancy": 0.401039,
+      "sha256": "324d8746089177166ae757d8a11826b0b7a1f55fe5619a30985d0a6b9d7d0260",
+      "resolution_gate": "BLOCKED",
+      "web_display_gate": "PASS",
+      "web_display_scale_limit": 1.0,
+      "alpha_gate": "PASS",
+      "status": "POSE_OR_CARD_ART_ONLY"
+    },
+    {
+      "id": 586,
+      "name": "Ultra Instinct -Sign- Goku",
+      "dbl_id": "DBL66-04U",
+      "rarity": "ULTRA",
+      "element": "YEL",
+      "role": "SUPPORTING_CARD",
+      "art": "assets/characters/cut_586.webp",
+      "dimensions": [
+        320,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        90,
+        7,
+        227,
+        399
+      ],
+      "visible_occupancy": 0.264617,
+      "sha256": "6cdcb8678cc20b070cf28b66ec3446955308af6bc61836e3b1e535c3595b2db1",
+      "resolution_gate": "BLOCKED",
+      "web_display_gate": "PASS",
+      "web_display_scale_limit": 1.0,
+      "alpha_gate": "PASS",
+      "status": "POSE_OR_CARD_ART_ONLY"
+    },
+    {
+      "id": 680,
+      "name": "Super Saiyan Goku",
+      "dbl_id": "DBL85-01U",
+      "rarity": "ULTRA",
+      "element": "YEL",
+      "role": "SUPPORTING_CARD",
+      "art": "assets/characters/cut_680.webp",
+      "dimensions": [
+        505,
+        1053
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        16,
+        25,
+        489,
+        1028
+      ],
+      "visible_occupancy": 0.417923,
+      "sha256": "29b936b2b2b20c0c137d40c24d13646ccc7dd8ee3a8d35f1206b80c927de1cd6",
+      "resolution_gate": "BLOCKED",
+      "web_display_gate": "PASS",
+      "web_display_scale_limit": 1.0,
+      "alpha_gate": "PASS",
+      "status": "POSE_OR_CARD_ART_ONLY"
+    },
+    {
+      "id": 730,
+      "name": "Broly: Fury",
+      "dbl_id": "DBL95-02L",
+      "rarity": "LEGEND",
+      "element": "PUR",
+      "role": "SUPPORTING_CARD",
+      "art": "assets/characters/cut_730.webp",
+      "dimensions": [
+        320,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        5,
+        52,
+        311,
+        346
+      ],
+      "visible_occupancy": 0.419836,
+      "sha256": "50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0",
+      "resolution_gate": "BLOCKED",
+      "web_display_gate": "PASS",
+      "web_display_scale_limit": 1.0,
+      "alpha_gate": "PASS",
+      "status": "POSE_OR_CARD_ART_ONLY"
+    },
+    {
+      "id": 748,
+      "name": "Super Saiyan God SS Vegeta",
+      "dbl_id": "DBL100-01L",
+      "rarity": "LEGEND",
+      "element": "YEL",
+      "role": "SUPPORTING_CARD",
+      "art": "assets/characters/cut_748.webp",
+      "dimensions": [
+        320,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        20,
+        7,
+        294,
+        394
+      ],
+      "visible_occupancy": 0.302398,
+      "sha256": "ce5f89f14a9d338740c738382f7158ddf0c496c39975060054bcfb37f15db9f1",
+      "resolution_gate": "BLOCKED",
+      "web_display_gate": "PASS",
+      "web_display_scale_limit": 1.0,
+      "alpha_gate": "PASS",
+      "status": "POSE_OR_CARD_ART_ONLY"
+    },
+    {
+      "id": 754,
+      "name": "Majin Vegeta",
+      "dbl_id": "DBL102-02L",
+      "rarity": "LEGEND",
+      "element": "RED",
+      "role": "SUPPORTING_CARD",
+      "art": "assets/characters/cut_754.webp",
+      "dimensions": [
+        320,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        36,
+        10,
+        284,
+        394
+      ],
+      "visible_occupancy": 0.312797,
+      "sha256": "41fb0de21b1b1b9d17b86e7430ba0445d16a97f2b02588a816ee8cd2532f8cde",
+      "resolution_gate": "BLOCKED",
+      "web_display_gate": "PASS",
+      "web_display_scale_limit": 1.0,
+      "alpha_gate": "PASS",
+      "status": "POSE_OR_CARD_ART_ONLY"
+    },
+    {
+      "id": 717,
+      "name": "Super Vegito",
+      "dbl_id": "DBL92-01L",
+      "rarity": "LEGEND",
+      "element": "PUR",
+      "role": "SUPPORTING_CARD",
+      "art": "assets/characters/cut_717.webp",
+      "dimensions": [
+        320,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        74,
+        0,
+        245,
+        400
+      ],
+      "visible_occupancy": 0.239664,
+      "sha256": "8efa0a059e9f3d943b6a6ec39377ee096cb5e87e7e469fbd5fd6a83f00da0503",
+      "resolution_gate": "BLOCKED",
+      "web_display_gate": "PASS",
+      "web_display_scale_limit": 1.0,
+      "alpha_gate": "PASS",
+      "status": "POSE_OR_CARD_ART_ONLY"
+    }
+  ]
+}
