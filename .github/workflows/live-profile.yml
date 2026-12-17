@@ -45,6 +45,9 @@ jobs:
           python -m pip install --disable-pip-version-check Pillow==11.1.0
           python .github/scripts/make_aura_variants.py
 
+      - name: Audit character artwork provenance (report-only on development builds)
+        run: python .github/scripts/validate_asset_provenance.py
+
       - name: Install artwork generator dependencies
         run: python -m pip install --disable-pip-version-check Pillow==11.1.0
 
