@@ -190,6 +190,44 @@ def render_hero(hero):
         frames.append(canvas)
     return frames
 
+def save_gif(frames: list[Image.Image], path: Path) -> None:
+    """Write an endlessly looping GIF while preserving alpha as a real transparent palette index."""
+    if not frames:
+        raise ValueError(f"No frames supplied for {path}")
+    rgba=[frame.convert("RGBA") for frame in frames]
+    size=rgba[0].size
+    if any(frame.size != size for frame in rgba):
+        raise ValueError("All GIF frames must share one canvas size")
+    # Reserve palette index 255 for transparency; quantize visible pixels to 255 colors.
+    first=Image.new("RGB",size,(0,0,0))
+    first.paste(rgba[0].convert("RGB"),mask=rgba[0].getchannel("A"))
+    palette=first.quantize(colors=255,method=Image.Quantize.MEDIANCUT)
+    palette_data=palette.getpalette()[:768]
+    palette_data += [0] * (768-len(palette_data))
+    palette_data[255*3:255*3+3]=[0,0,0]
+    encoded=[]
+    for frame in rgba:
+        rgb=Image.new("RGB",size,(0,0,0))
+        rgb.paste(frame.convert("RGB"),mask=frame.getchannel("A"))
+        q=rgb.quantize(palette=palette,dither=Image.Dither.FLOYDSTEINBERG)
+        q.putpalette(palette_data)
+        alpha=frame.getchannel("A")
+        q_pixels=q.load(); a_pixels=alpha.load()
+        for yy in range(size[1]):
+            for xx in range(size[0]):
+                if a_pixels[xx,yy] < 96:
+                    q_pixels[xx,yy]=255
+        q.info["transparency"]=255
+        encoded.append(q)
+    encoded[0].save(path,save_all=True,append_images=encoded[1:],
+                    duration=DURATION,loop=0,disposal=2,
+                    transparency=255,optimize=False)
+    check=Image.open(path)
+    if check.format!="GIF" or getattr(check,"n_frames",1)!=len(frames):
+        raise RuntimeError(f"GIF validation failed after writing {path}")
+    if "transparency" not in check.info:
+        raise RuntimeError(f"GIF lost transparency metadata: {path}")
+
 def render_dashboard():
     snap = json.loads((ROOT / "generated" / "snapshot.json").read_text(encoding="utf-8"))
     light, heavy = snap.get("light", {}), snap.get("heavy", {})
