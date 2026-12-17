@@ -65,7 +65,7 @@ DEFS = f"""<defs>
 <radialGradient id="aurag" cx="50%" cy="42%" r="60%"><stop offset="0%" stop-color="#1f6feb" stop-opacity="0.68"/><stop offset="55%" stop-color="#12305f" stop-opacity="0.26"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
 <linearGradient id="shard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6feb"/><stop offset="100%" stop-color="#0a1220"/></linearGradient>
 <clipPath id="inFrame"><rect x="570" y="70" width="380" height="400"/></clipPath>
-<clipPath id="outFrame"><path clip-rule="evenodd" d="M0,0 H1200 V560 H0 Z M570,70 H950 V470 H570 Z"/></clipPath>\n<clipPath id="heroPopout"><path d="M520,24 H990 V422 L930,450 H650 L520,350 Z"/></clipPath>
+<clipPath id="outFrame"><path clip-rule="evenodd" d="M0,0 H1200 V560 H0 Z M570,70 H950 V470 H570 Z"/></clipPath>\n<clipPath id="heroPopout"><path d="M632,62 C680,36 740,42 790,64 C850,74 902,126 928,190 L958,286 L940,352 L918,390 L884,390 L850,360 L816,370 L780,392 L742,382 L704,350 L670,304 L642,252 L624,182 Z"/></clipPath>
 {hero_energy_defs}
 <style><![CDATA[
 @keyframes flicker {{ 0%,100% {{ opacity:1; }} 48% {{ opacity:0.82; }} 52% {{ opacity:1; }} }}
@@ -78,7 +78,7 @@ DEFS = f"""<defs>
 .floaty {{ animation:floaty 7s ease-in-out infinite; }}
 .arc {{ animation:dash 3.2s linear infinite; }}
 {energy_styles()}
-@media (prefers-reduced-motion: reduce) {{ .hero-motion {{ display:none !important; }} .hero-static {{ display:inline !important; }} .flick,.floaty,.arc,.vegito-breath {{ animation:none !important; }} }}
+@media (prefers-reduced-motion: reduce) {{ .hero-motion {{ display:none !important; }} .hero-static {{ display:inline !important; }} .flick,.floaty,.arc,.vegito-breath,.hero-body-idle {{ animation:none !important; }} .fx-motion {{ display:inline !important; opacity:.9 !important; }} .fx-static {{ display:inline !important; opacity:1 !important; }} }}
 ]]></style>
 </defs>"""
 
