@@ -17,9 +17,9 @@
 <text x="64" y="342" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="26" fill="#e6f1ff">all-in-one</text>
 <text x="64" y="368" font-family="'Courier New', Courier, monospace" font-size="12" fill="#8b949e">JavaScript</text>
 <text x="64" y="392" font-family="'Courier New', Courier, monospace" font-size="13" fill="#39c5ff">FROM COMMIT HISTORY</text>
-<text x="64" y="422" font-family="'Courier New', Courier, monospace" font-size="12" fill="#b9d4f2">&#8226; Merge pull request #13 from MRaihan-XXL/feat/b</text>
-<text x="64" y="450" font-family="'Courier New', Courier, monospace" font-size="12" fill="#b9d4f2">&#8226; docs(visual): record asset rights and player i</text>
-<text x="64" y="478" font-family="'Courier New', Courier, monospace" font-size="12" fill="#b9d4f2">&#8226; fix(ci): validate eligible roster without forc</text>
+<text x="64" y="422" font-family="'Courier New', Courier, monospace" font-size="12" fill="#b9d4f2">&#8226; Merge pull request #15 from MRaihan-XXL/feat/p</text>
+<text x="64" y="450" font-family="'Courier New', Courier, monospace" font-size="12" fill="#b9d4f2">&#8226; docs(roster): document tier pool and top-eight</text>
+<text x="64" y="478" font-family="'Courier New', Courier, monospace" font-size="12" fill="#b9d4f2">&#8226; data(roster): add official Tier A and Tier B e</text>
 <text x="500" y="170" font-family="'Courier New', Courier, monospace" font-size="13" fill="#39c5ff">TOP REPOS BY COMMITS</text>
 <text x="500" y="204" font-family="'Courier New', Courier, monospace" font-size="13" fill="#e6f1ff">MRaihan-XXL</text><text x="876" y="204" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="22" fill="#e6f1ff">299</text><rect x="500" y="212" width="376" height="3" fill="#1a2f4a"/><rect x="500" y="212" width="376.0" height="3" fill="#39c5ff"/>
 <text x="500" y="244" font-family="'Courier New', Courier, monospace" font-size="13" fill="#e6f1ff">all-in-one</text><text x="876" y="244" text-anchor="end" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="22" fill="#e6f1ff">118</text><rect x="500" y="252" width="376" height="3" fill="#1a2f4a"/><rect x="500" y="252" width="148.4" height="3" fill="#39c5ff"/>
