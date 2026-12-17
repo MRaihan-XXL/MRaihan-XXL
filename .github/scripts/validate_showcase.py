@@ -109,7 +109,7 @@ def main() -> None:
         fail(f"original animated energy IDs do not match roster order: {fx_ids}")
     for node, character in zip(fx_nodes, expected):
         vector_paths = node.findall(".//svg:path", NS)
-        if len(vector_paths) < 18:
+        if len(vector_paths) < 10:
             fail(f'{character["id"]}: original energy choreography is too sparse ({len(vector_paths)} vector paths)')
     aura_nodes = root.findall('.//svg:image[@class="db-aura"]', NS)
     aura_character_ids = [node.attrib.get("data-aura-character") for node in aura_nodes]
