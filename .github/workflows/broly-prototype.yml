@@ -1,0 +1,32 @@
+name: Broly Fury prototype asset audit
+
+on:
+  push:
+    branches: [prototype/broly-fury-hybrid-rig-v1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image inspection dependency
+        run: python -m pip install --disable-pip-version-check Pillow==11.1.0
+      - name: Audit immutable source and rig readiness
+        run: python .github/scripts/audit_broly_assets.py
+      - name: Upload prototype source package
+        uses: actions/upload-artifact@v4
+        with:
+          name: broly-fury-prototype-source-audit
+          path: |
+            assets/prototypes/broly/README.md
+            assets/prototypes/broly/broly_rig_spec.json
+            assets/characters/cut_730.webp
+          if-no-files-found: error
+          retention-days: 14
