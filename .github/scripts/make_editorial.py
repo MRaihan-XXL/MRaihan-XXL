@@ -88,13 +88,13 @@ bolts = "\n".join(
 
 # articulated body: each <use> is one registered original-alpha layer
 CHAR = f'''<g filter="url(#hardshadow)">
-<use href="#veg_legs"/>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;1.5 0;0 0" dur="6.4s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.5;0 0" dur="6.4s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="-1.1 725 131;1.1 725 131;-1.1 725 131" dur="6.4s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
-<g><animateTransform attributeName="transform" type="translate" values="0 0;3 -1;0 0" dur="6.4s" begin="-0.6s" repeatCount="indefinite"/>
-<animateTransform attributeName="transform" type="rotate" values="-0.7 871 355;0.7 871 355;-0.7 871 355" dur="6.4s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
-<g><animateTransform attributeName="transform" type="rotate" values="-0.9 829 222;0.9 829 222;-0.9 829 222" dur="6.4s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 2;0 0" dur="6.4s" begin="-1.1s" repeatCount="indefinite"/><use href="#veg_legs"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;2.4 0;0 0" dur="5.8s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="5.8s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="-1.8 725 131;1.8 725 131;-1.8 725 131" dur="5.8s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;4 -2;0 0" dur="5.8s" begin="-0.6s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="rotate" values="-1.3 871 355;1.3 871 355;-1.3 871 355" dur="5.8s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="-1.5 829 222;1.5 829 222;-1.5 829 222" dur="5.8s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
 </g>'''
 
 LIVE = f'''<g id="live-bar">
