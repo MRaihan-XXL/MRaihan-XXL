@@ -41,7 +41,7 @@ def rgba_art(character: dict) -> Image.Image:
     path = ROOT / character["art"]
     im = Image.open(path).convert("RGBA")
     # Preserve the original transparent silhouette; fit without stretching.
-    im.thumbnail((250, 264), Image.Resampling.LANCZOS)
+    im.thumbnail((250, 248), Image.Resampling.LANCZOS)
     return im
 
 def aura_layer(size: tuple[int, int], color: tuple[int, int, int], phase: float, strength: float = 1.0) -> Image.Image:
@@ -133,7 +133,7 @@ def render_showcase(characters: list[dict]):
 def render_hero(hero: dict):
     frames = []
     art_src = Image.open(ROOT / hero["art"]).convert("RGBA")
-    art_src.thumbnail((455, 500), Image.Resampling.LANCZOS)
+    art_src.thumbnail((455, 470), Image.Resampling.LANCZOS)
     aura = tuple(bytes.fromhex(hero["aura"].lstrip("#")))
     for frame in range(FRAMES):
         phase = math.tau * frame / FRAMES
