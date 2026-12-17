@@ -149,7 +149,7 @@ def render_showcase(characters: list[dict]):
             tilt = math.sin(phase*.72 + index) * .45
             art = art.rotate(tilt, resample=Image.Resampling.BICUBIC, expand=True)
             ax = x + (276-art.width)//2
-            ay = int(y + 4 + bob + (248-art.height)*.48)
+            ay = int(y - 12 + bob + (248-art.height)*.48)
             # Rear body stays inside the card. The upper silhouette is re-layered
             # through a dedicated mask so feet cannot cross the frame.
             art_layer = Image.new("RGBA", canvas.size, (0,0,0,0))
