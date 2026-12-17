@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://MRaihan-XXL.github.io/MRaihan-XXL/player/scene.schema.json",
+  "title": "Legends Motion Player Scene",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "fps", "frames"],
+  "properties": {
+    "title": {"type": "string", "minLength": 1, "maxLength": 120},
+    "fps": {"type": "integer", "minimum": 1, "maximum": 60},
+    "frames": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 600,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?!/)(?![A-Za-z][A-Za-z0-9+.-]*:)[^?#]+$"
+      }
+    }
+  }
+}
