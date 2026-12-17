@@ -26,9 +26,14 @@ def main() -> None:
         if layer.getchannel("A").getextrema()[0] == 255:
             raise SystemExit(f"{name}: layer lost transparent alpha")
         reconstructed.alpha_composite(layer, (left, top))
-    stats = ImageStat.Stat(ImageChops.difference(original, reconstructed))
-    rgb_mean = sum(stats.mean[:3]) / 3
-    alpha_mean = stats.mean[3]
+    visible = ImageChops.lighter(original.getchannel("A"), reconstructed.getchannel("A"))
+    visible_fraction = ImageStat.Stat(visible).mean[0] / 255.0
+    rgb_diff = ImageChops.difference(original.convert("RGB"), reconstructed.convert("RGB"))
+    weighted_rgb_diff = ImageChops.multiply(rgb_diff, visible.convert("RGB"))
+    rgb_mean = (sum(ImageStat.Stat(weighted_rgb_diff).mean) / 3 / max(visible_fraction, 1e-6))
+    alpha_mean = ImageStat.Stat(ImageChops.difference(
+        original.getchannel("A"), reconstructed.getchannel("A")
+    )).mean[0]
     cover_path = ROOT / "assets" / "cover-editorial.svg"
     cover_raw = cover_path.read_text(encoding="utf-8")
     try:
