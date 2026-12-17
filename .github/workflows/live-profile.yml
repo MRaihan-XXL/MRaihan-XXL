@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]        # instant refresh whenever you push to the profile repo
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: write
@@ -33,13 +35,15 @@ jobs:
 
       - name: Validate generated SVG and Python
         run: |
-          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/render_live.py .github/scripts/render_hero.py
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/render_live.py .github/scripts/render_hero.py
           python - <<'PY'
           import xml.etree.ElementTree as ET
           ET.parse('assets/cover-editorial.svg')
           ET.parse('generated/character-showcase.svg')
           print('Generated SVG files are well-formed.')
           PY
+          python .github/scripts/validate_showcase.py
+          
 
       - name: Render live SVG cards
         env:
