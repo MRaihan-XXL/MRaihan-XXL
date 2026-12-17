@@ -28,6 +28,11 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Prepare verified DBL85-01U character artwork
+        run: |
+          python -m pip install --disable-pip-version-check opencv-python-headless==4.10.0.84
+          python .github/scripts/fetch_character_art.py
+
       - name: Build cinematic hero and Legends Showcase
         run: |
           python .github/scripts/make_editorial.py
@@ -35,7 +40,7 @@ jobs:
 
       - name: Validate generated SVG and Python
         run: |
-          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/render_live.py .github/scripts/render_hero.py
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/fetch_character_art.py .github/scripts/validate_showcase.py .github/scripts/render_live.py .github/scripts/render_hero.py
           python - <<'PY'
           import xml.etree.ElementTree as ET
           ET.parse('assets/cover-editorial.svg')
@@ -43,6 +48,16 @@ jobs:
           print('Generated SVG files are well-formed.')
           PY
           python .github/scripts/validate_showcase.py
+
+      - name: Upload visual review artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: legends-showcase-preview
+          path: |
+            generated/character-showcase.svg
+            assets/cover-editorial.svg
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Render live SVG cards
         env:
@@ -62,7 +77,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generated/character-showcase.svg assets/cover-editorial.svg \
+          git add generated/character-showcase.svg assets/cover-editorial.svg assets/characters/cut_680.webp \
                   assets/work-hours.svg assets/live-repos.svg assets/about-print.svg \
                   assets/dev-status.svg assets/intel-trend.svg assets/intel-languages.svg \
                   assets/intel-insights.svg assets/dev-journey.svg assets/repo-ranking.svg \
