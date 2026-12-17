@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/cover-editorial.svg" width="100%" alt="Super Saiyan God SS Vegito bursting through a layered electric-blue frame, with original aura, articulated motion and live GitHub telemetry" />
+  <img src="assets/cover-editorial.svg" width="100%" alt="Super Saiyan God SS Vegito bursting through a layered electric-blue frame, with original vector energy choreography, subtle articulated motion and live GitHub telemetry" />
 </p>
 
-<p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. Original source artwork layers and aura are retained; the frame, lighting and motion are composited around them.</sub></p>
+<p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. The existing transparent character cutout is retained; aura, lightning, particles, frame lighting and motion are reconstructed with original procedural SVG.</sub></p>
 <p align="center">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
   <img src="https://img.shields.io/github/followers/MRaihan-XXL?style=flat-square&label=followers&color=1f6feb&labelColor=161b22" alt="Followers" />
