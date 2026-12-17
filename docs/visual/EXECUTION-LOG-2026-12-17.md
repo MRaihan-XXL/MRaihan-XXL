@@ -68,3 +68,12 @@ Every new issue must include: root cause, impact, primary solution, files/archit
 - Profile QA: PASS; 9 README-local images checked, no missing paths and no oversized files. README now references the native-scale Broly GIF.
 - Workflow persistence issue fixed by branch-level concurrency, rebase-before-push and uploading artifacts before the commit step. Run #28 completed successfully and persisted generated preview files.
 - Visual inspection of Broly, SSB Vegito and roster posters completed. Broly pop-out composition is readable at native scale; roster cards now show upper-silhouette frame crossings. Body rig and hidden anatomy remain uncreated, by design.
+
+
+## Aura refinement and final visual QA — run #35 (2026-12-17)
+- Removed closed concentric aura rings because they read like radar overlays and contradicted the profile's no-radar visual direction.
+- Broly, roster cards and SSB hero now use irregular open energy arcs. Broly keeps green/purple arcs, the roster uses character-specific palette pairs, and SSB Vegito uses cyan/ice-blue arcs.
+- GitHub Actions run #35: https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50081681743 — SUCCESS. All rendering, audit, README asset validation, artifact upload and evidence commit steps passed.
+- Artifact: `broly-segmentation-review-35` (ID `17129713024`), retained until 2027-01-16.
+- Visual inspection of the generated Broly, roster and SSB Vegito posters completed. The character art remains static; only aura/particles/lightning and subtle whole-cutout drift animate. No skeletal body motion is claimed.
+- Profile QA remains PASS: 9 local README images checked, no missing paths and no oversized files.
