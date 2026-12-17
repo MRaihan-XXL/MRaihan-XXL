@@ -38,7 +38,7 @@ def main() -> None:
     if image is None or image.ndim != 3 or image.shape[2] != 4:
         fail("upstream asset is not a readable RGBA/WebP cutout")
     height, width = image.shape[:2]
-    if width < 220 or height < 300:
+    if width < 220 or height < 220:
         fail(f"source resolution is too small: {width}x{height}")
 
     alpha = image[:, :, 3]
