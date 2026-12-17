@@ -23,7 +23,9 @@
       "aura": "#39c5ff",
       "source": "https://dblegends.net/character/554",
       "asset_source": "card_arts/0554_VegitoSSGSS_554/0554_VegitoSSGSS_554_Character.png",
-      "animation": "spine: assets/animatedarts/554/base/scene.json (card_second loop)"
+      "animation": "spine: assets/animatedarts/554/base/scene.json (card_second loop)",
+      "portrait_crop": 0.56,
+      "aura_motion": "electric"
     },
     {
       "id": 508,
@@ -39,7 +41,9 @@
       "source": "https://dblegends.net/character/508",
       "asset_source": "card_arts/0508_GogetaSSGSS_508/0508_GogetaSSGSS_508_Character.png",
       "animation": "spine: assets/animatedarts/508/base/scene.json",
-      "aura_secondary": "#b7e3ff"
+      "aura_secondary": "#b7e3ff",
+      "portrait_crop": 0.62,
+      "aura_motion": "electric"
     },
     {
       "id": 495,
@@ -55,7 +59,9 @@
       "source": "https://dblegends.net/character/495",
       "asset_source": "card_arts/0495_BrolySS1_495/0495_BrolySS1_495_Character.png",
       "animation": "spine: assets/animatedarts/495/base/scene.json; green swirl motion referenced from supplied Broly GIFs",
-      "aura_secondary": "#c084fc"
+      "aura_secondary": "#c084fc",
+      "portrait_crop": 0.58,
+      "aura_motion": "fire"
     },
     {
       "id": 586,
@@ -71,7 +77,9 @@
       "source": "https://dblegends.net/character/586",
       "asset_source": "card_arts/0586_GokuUIS_586/0586_GokuUIS_586_Character.png",
       "animation": "spine: assets/animatedarts/586/base/scene.json",
-      "aura_secondary": "#ffffff"
+      "aura_secondary": "#ffffff",
+      "portrait_crop": 0.62,
+      "aura_motion": "mist"
     },
     {
       "id": 680,
@@ -87,7 +95,9 @@
       "source": "https://dblegends.net/character/680",
       "asset_source": "https://x.com/Zerk98k/status/1942892128788783553 (DBL85-01U full-body card-art reference; anime-aware transparent cutout generated in CI)",
       "animation": "no animated art is published for this card; use carefully authored idle motion and layered aura effects",
-      "aura_secondary": "#fff0a8"
+      "aura_secondary": "#fff0a8",
+      "portrait_crop": 0.58,
+      "aura_motion": "fire"
     },
     {
       "id": 730,
@@ -103,7 +113,9 @@
       "source": "https://dblegends.net/character/730",
       "asset_source": "animatedarts/730/img/0730_BrolyB_730_Chara_02.webp (transparent sprite layer, alpha 0-255)",
       "animation": "layers: assets/animatedarts/730/base/scene.json (48 sprite layers, 9 clips)",
-      "aura_secondary": "#c084fc"
+      "aura_secondary": "#c084fc",
+      "portrait_crop": 0.82,
+      "aura_motion": "fire"
     },
     {
       "id": 748,
@@ -119,7 +131,9 @@
       "source": "https://dblegends.net/character/748",
       "asset_source": "animatedarts/748/img/0748_VegetaSSGSS_748_Chara_00.webp (transparent sprite layer)",
       "animation": "layers: assets/animatedarts/748/base/scene.json",
-      "aura_secondary": "#9be7ff"
+      "aura_secondary": "#9be7ff",
+      "portrait_crop": 0.6,
+      "aura_motion": "electric"
     },
     {
       "id": 754,
@@ -135,7 +149,9 @@
       "source": "https://dblegends.net/character/754",
       "asset_source": "animatedarts/754/img/0754_VegetaM_754_Chara_00.webp (transparent sprite layer)",
       "animation": "layers: assets/animatedarts/754/base/scene.json",
-      "aura_secondary": "#fbbf24"
+      "aura_secondary": "#fbbf24",
+      "portrait_crop": 0.58,
+      "aura_motion": "fire"
     },
     {
       "id": 717,
@@ -151,7 +167,9 @@
       "source": "https://dblegends.net/character/717",
       "asset_source": "animatedarts/717/img/0717_VegitoSV_717_Chara_00.webp (transparent sprite layer)",
       "animation": "layers: assets/animatedarts/717/base/scene.json",
-      "aura_secondary": "#93c5fd"
+      "aura_secondary": "#93c5fd",
+      "portrait_crop": 0.56,
+      "aura_motion": "electric"
     }
   ]
 }
