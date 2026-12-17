@@ -1,132 +1,270 @@
-"""Organic-aura Legends Showcase.
+"""Cinematic Legends Showcase v2.
 
-Uses verified transparent cutouts and builds original, character-specific
-energy choreography around them. No generic circles, zig-zag stickers or
-pretend limb segmentation: full-body cutouts receive restrained pose motion;
-true joint articulation is reserved for separately segmented source layers.
+Builds character-specific energy choreography and layered 2.5D depth from
+verified transparent cutouts. If a future character rig manifest exists at
+assets/characters/rigs/<id>/rig.json, its registered body-part layers are
+rendered independently. Otherwise the source cutout remains intact and gets
+parallax, atmospheric depth, and foreground frame crossings; the generator
+never invents anatomical joints from arbitrary image crops.
 """
+from __future__ import annotations
+
 import base64
 import json
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
 GEN = ROOT / "generated"
+ART = ROOT / "assets" / "characters"
 GEN.mkdir(exist_ok=True)
 
 DISPLAY = "Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif"
 SERIF = "Georgia, 'Times New Roman', serif"
 MONO = "'Courier New', Courier, monospace"
 ICE, SKY, CYAN, BLUE, BRIGHT, SLATE = "#e6f1ff", "#79c0ff", "#39c5ff", "#1f6feb", "#58a6ff", "#8b949e"
-NAVY, PANEL, PANEL2 = "#080b12", "#0d1424", "#0a1220"
+NAVY, PANEL, PANEL2 = "#070b13", "#0b1423", "#08111e"
 RARITY = {"ULTRA": ("UL", BLUE), "LEGEND": ("LR", CYAN)}
 
-def uri(path: Path) -> str:
-    return "data:image/webp;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+STYLE = {
+    508: {"kind": "kinetic", "aura": "#58a6ff", "secondary": "#d7f0ff", "glow": "#247bff", "phase": 0.0},
+    495: {"kind": "eruption", "aura": "#86efac", "secondary": "#c084fc", "glow": "#35d878", "phase": 0.7},
+    586: {"kind": "flow", "aura": "#e6f1ff", "secondary": "#9edcff", "glow": "#a8dfff", "phase": 1.4},
+    656: {"kind": "flare", "aura": "#c4a5ff", "secondary": "#f0a6ff", "glow": "#925bff", "phase": 2.1},
+    730: {"kind": "eruption", "aura": "#86efac", "secondary": "#d8a6ff", "glow": "#39d98a", "phase": 2.8},
+    748: {"kind": "electric", "aura": "#39c5ff", "secondary": "#b9f3ff", "glow": "#138fff", "phase": 3.5},
+    754: {"kind": "electric", "aura": "#fbbf24", "secondary": "#fff0a8", "glow": "#e59b16", "phase": 4.2},
+    717: {"kind": "impact", "aura": "#79c0ff", "secondary": "#f5d58c", "glow": "#347fff", "phase": 4.9},
+}
 
-data = json.loads((ROOT / "data" / "characters.json").read_text(encoding="utf-8"))
-supports = [c for c in data["characters"] if c["role"] == "support"]
-assert len(supports) == 8, "showcase requires exactly eight supporting characters"
-assert sum(c["rarity"] == "ULTRA" for c in supports) == 4
-assert sum(c["rarity"] == "LEGEND" for c in supports) == 4
+def data_uri(path: Path) -> str:
+    raw = base64.b64encode(path.read_bytes()).decode("ascii")
+    mime = "image/webp" if path.suffix.lower() == ".webp" else "image/png"
+    return f"data:{mime};base64,{raw}"
 
-DEFS = """<defs>
-<pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.8" fill="#79c0ff" opacity="0.10"/></pattern>
-<radialGradient id="field"><stop offset="0" stop-color="#18304c" stop-opacity=".66"/><stop offset=".62" stop-color="#0d1424" stop-opacity=".20"/><stop offset="1" stop-color="#080b12" stop-opacity="0"/></radialGradient>
-<filter id="auraBlur" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="10"/></filter>
-<filter id="auraSoft" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="3.5"/></filter>
-<filter id="charShadow" x="-55%" y="-45%" width="210%" height="210%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/><feOffset dy="10" dx="3" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".72"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<linearGradient id="frameSheen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6f1ff" stop-opacity=".9"/><stop offset=".48" stop-color="#39c5ff" stop-opacity=".15"/><stop offset="1" stop-color="#1f6feb" stop-opacity=".7"/></linearGradient>
+def rig_manifest(character_id: int) -> dict | None:
+    """Optional explicit rig support; never infer joints from arbitrary crops."""
+    path = ART / "rigs" / str(character_id) / "rig.json"
+    if not path.is_file():
+        return None
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    if not manifest.get("parts"):
+        raise ValueError(f"Rig manifest {path} has no parts")
+    for part in manifest["parts"]:
+        asset = ROOT / part["asset"]
+        if not asset.is_file():
+            raise FileNotFoundError(f"Missing rig layer: {asset}")
+        if len(part.get("pivot", [])) != 2 or len(part.get("size", [])) != 2:
+            raise ValueError(f"Rig part {part.get('name')} needs pivot and size")
+    return manifest
+
+def svg_rig_layers(manifest: dict, x: int, y: int, delay: float) -> str:
+    """Render explicitly authored transparent layers around declared pivots."""
+    nodes = []
+    for index, part in enumerate(manifest["parts"]):
+        px, py = part["pivot"]
+        left, top = part.get("position", [0, 0])
+        width, height = part["size"]
+        motion = part.get("motion", {})
+        axis = motion.get("axis", "translate")
+        values = motion.get("values", "0 0;0 -2;0 0")
+        duration = motion.get("duration", "5.8s")
+        begin = motion.get("begin", f"-{delay + index * .13:.2f}s")
+        if axis == "rotate":
+            anim = (f'<animateTransform attributeName="transform" type="rotate" '
+                    f'values="{escape(values)}" dur="{escape(duration)}" begin="{escape(begin)}" '
+                    f'repeatCount="indefinite"/>')
+        else:
+            anim = (f'<animateTransform attributeName="transform" type="translate" '
+                    f'values="{escape(values)}" dur="{escape(duration)}" begin="{escape(begin)}" '
+                    f'repeatCount="indefinite"/>')
+        uri = data_uri(ROOT / part["asset"])
+        nodes.append(
+            f'<g transform="translate({x + px:.2f} {y + py:.2f})"><g>{anim}'
+            f'<image href="{uri}" x="{left-px:.2f}" y="{top-py:.2f}" '
+            f'width="{width:.2f}" height="{height:.2f}" preserveAspectRatio="none"/></g></g>'
+        )
+    return '<g class="rigged-character">' + "".join(nodes) + '</g>'
+
+DEFS = r"""<defs>
+<pattern id="microgrid" width="22" height="22" patternUnits="userSpaceOnUse">
+ <path d="M22 0H0V22" fill="none" stroke="#79c0ff" stroke-opacity=".035" stroke-width=".7"/>
+ <circle cx="1" cy="1" r=".8" fill="#79c0ff" opacity=".12"/>
+</pattern>
+<linearGradient id="frameMetal" x1="0" y1="0" x2="1" y2="1">
+ <stop stop-color="#e6f1ff"/><stop offset=".28" stop-color="#39c5ff"/>
+ <stop offset=".62" stop-color="#123b68"/><stop offset="1" stop-color="#58a6ff"/>
+</linearGradient>
+<filter id="auraBloom" x="-90%" y="-90%" width="280%" height="280%">
+ <feGaussianBlur stdDeviation="12" result="blur"/><feColorMatrix in="blur" type="saturate" values="1.5"/>
+ <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="auraSoft" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="4.5"/></filter>
+<filter id="charDepth" x="-65%" y="-55%" width="230%" height="230%">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
+ <feOffset in="blur" dx="8" dy="12" result="shadow"/>
+ <feComponentTransfer in="shadow" result="shadowAlpha"><feFuncA type="linear" slope=".72"/></feComponentTransfer>
+ <feMerge><feMergeNode in="shadowAlpha"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="edgeLight" x="-70%" y="-70%" width="240%" height="240%">
+ <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
 </defs>
 <style><![CDATA[
-@keyframes auraBreathe { 0%,100% { opacity:.25; transform:scale(.97); } 50% { opacity:.62; transform:scale(1.045); } }
-@keyframes ribbonTravel { to { stroke-dashoffset:-260; } }
-@keyframes ribbonReverse { to { stroke-dashoffset:220; } }
-@keyframes particleRise { 0% { opacity:0; transform:translateY(12px) scale(.7); } 20%,80% { opacity:.9; } 100% { opacity:0; transform:translateY(-24px) scale(1.15); } }
-@keyframes characterFloat { 0%,100% { transform:translateY(0) rotate(-.15deg); } 50% { transform:translateY(-5px) rotate(.2deg); } }
-@keyframes depthPulse { 0%,100% { opacity:.24; } 50% { opacity:.42; } }
-@keyframes frameGlint { to { stroke-dashoffset:-120; } }
-.aura-field { transform-box:fill-box; transform-origin:center; animation:auraBreathe 5.8s ease-in-out infinite; }
-.ribbon-a { animation:ribbonTravel 8s linear infinite; }
-.ribbon-b { animation:ribbonReverse 11s linear infinite; }
-.character-motion { transform-box:fill-box; transform-origin:center bottom; animation:characterFloat 6.2s ease-in-out infinite; }
-.depth-echo { animation:depthPulse 5s ease-in-out infinite; }
-.frame-glint { animation:frameGlint 4.6s linear infinite; }
-.particle { animation:particleRise 3.8s ease-in-out infinite; }
-@media (prefers-reduced-motion:reduce) {
- .aura-field,.ribbon-a,.ribbon-b,.character-motion,.depth-echo,.particle,.frame-glint { animation:none !important; }
-}
+@keyframes auraPulse{0%,100%{opacity:.36;transform:scale(.97)}50%{opacity:.78;transform:scale(1.045)}}
+@keyframes currentFlow{to{stroke-dashoffset:-260}}
+@keyframes reverseFlow{to{stroke-dashoffset:230}}
+@keyframes characterHover{0%,100%{transform:translate3d(0,0,0) rotate(-.12deg)}50%{transform:translate3d(0,-4px,0) rotate(.16deg)}}
+@keyframes depthShift{0%,100%{opacity:.28;transform:translate(3px,5px)}50%{opacity:.46;transform:translate(7px,9px)}}
+@keyframes particleDrift{0%{opacity:0;transform:translate(0,10px) scale(.6)}20%,78%{opacity:.9}100%{opacity:0;transform:translate(7px,-24px) scale(1.15)}}
+@keyframes lightningFlash{0%,86%,100%{opacity:.08}89%{opacity:.95}92%{opacity:.25}95%{opacity:.82}}
+@keyframes frameScan{to{stroke-dashoffset:-180}}
+@keyframes shockwave{0%{opacity:0;transform:scale(.82)}22%{opacity:.5}100%{opacity:0;transform:scale(1.12)}}
+.character-hover{transform-box:fill-box;transform-origin:center 72%;animation:characterHover 6.2s ease-in-out infinite}
+.depth-layer{transform-box:fill-box;transform-origin:center;animation:depthShift 5.6s ease-in-out infinite}
+.aura-core{transform-box:fill-box;transform-origin:center;animation:auraPulse 4.8s ease-in-out infinite}
+.energy-current{animation:currentFlow 7s linear infinite}
+.energy-current-reverse{animation:reverseFlow 9s linear infinite}
+.particle{animation:particleDrift 3.7s ease-in-out infinite}
+.lightning{animation:lightningFlash 4.4s steps(1,end) infinite}
+.frame-scan{animation:frameScan 5.2s linear infinite}
+.shockwave{transform-box:fill-box;transform-origin:center;animation:shockwave 4.8s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.character-hover,.depth-layer,.aura-core,.energy-current,.energy-current-reverse,.particle,.lightning,.frame-scan,.shockwave{animation:none!important}}
 ]]></style>"""
 
 CELL_W, CELL_H, GAP, X0, Y0 = 276, 318, 12, 28, 92
-parts = [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-label="Eight Dragon Ball Legends supporting characters with original animated aura and layered frame depth">',
-    DEFS,
-    f'<rect width="1200" height="780" fill="{NAVY}"/>',
-    '<rect width="1200" height="780" fill="url(#grain)"/>',
-    f'<text x="28" y="42" font-family="{DISPLAY}" font-size="34" fill="{ICE}">LEGENDS SHOWCASE</text>',
-    f'<text x="28" y="63" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{CYAN}">THE CHOSEN EIGHT &#183; 4 ULTRA + 4 LEGEND &#183; DBL IDS VERIFIED</text>',
-    f'<text x="1172" y="42" text-anchor="end" font-family="{SERIF}" font-style="italic" font-size="17" fill="{SKY}">eight units. no duplicates.</text>',
-    f'<line x1="28" y1="74" x2="1172" y2="74" stroke="{BLUE}" stroke-opacity="0.7"/>',
-]
+ART_H = CELL_H - 62
 
-for i, c in enumerate(supports):
-    row, col = divmod(i, 4)
-    x = X0 + col * (CELL_W + GAP)
-    y = Y0 + row * (CELL_H + GAP)
-    art = uri(ROOT / c["art"])
-    code, rarity_color = RARITY[c["rarity"]]
-    aura = c.get("aura", CYAN)
-    secondary = c.get("aura_secondary", ICE)
-    delay = round(i * 0.37, 2)
-    cx = x + CELL_W / 2
-    aura_paths = [
-        (f"M{x+32},{y+226} C{x+5},{y+174} {x+54},{y+142} {x+72},{y+101} C{x+92},{y+62} {x+88},{y+47} {x+119},{y+29}",
-         f"M{x+207},{y+38} C{x+247},{y+82} {x+211},{y+124} {x+239},{y+160} C{x+262},{y+189} {x+235},{y+216} {x+218},{y+232}"),
-        (f"M{x+42},{y+232} C{x+12},{y+181} {x+88},{y+162} {x+91},{y+115} C{x+94},{y+76} {x+57},{y+57} {x+82},{y+28}",
-         f"M{x+225},{y+224} C{x+263},{y+176} {x+198},{y+145} {x+202},{y+104} C{x+207},{y+69} {x+251},{y+55} {x+229},{y+28}"),
-        (f"M{x+24},{y+188} C{x+60},{y+150} {x+40},{y+91} {x+99},{y+58} C{x+126},{y+43} {x+142},{y+31} {x+151},{y+18}",
-         f"M{x+251},{y+191} C{x+211},{y+156} {x+240},{y+105} {x+183},{y+70} C{x+164},{y+58} {x+153},{y+38} {x+151},{y+18}"),
-        (f"M{x+30},{y+226} C{x+65},{y+184} {x+22},{y+139} {x+68},{y+99} C{x+95},{y+76} {x+108},{y+91} {x+124},{y+48}",
-         f"M{x+244},{y+226} C{x+209},{y+184} {x+252},{y+139} {x+206},{y+99} C{x+179},{y+76} {x+166},{y+91} {x+150},{y+48}"),
-    ][i % 4]
+def aura_paths(x: int, y: int, kind: str) -> tuple[str, str, str]:
+    paths = {
+      "kinetic": (
+        f"M{x+34},{y+226} C{x+2},{y+180} {x+54},{y+148} {x+68},{y+104} C{x+82},{y+66} {x+104},{y+48} {x+133},{y+22}",
+        f"M{x+238},{y+226} C{x+269},{y+184} {x+217},{y+146} {x+230},{y+107} C{x+242},{y+73} {x+201},{y+48} {x+188},{y+25}",
+        f"M{x+20},{y+196} Q{x+90},{y+108} {x+134},{y+118} T{x+257},{y+70}"),
+      "eruption": (
+        f"M{x+48},{y+232} C{x+9},{y+187} {x+58},{y+148} {x+42},{y+108} L{x+70},{y+82} L{x+60},{y+51} L{x+111},{y+20}",
+        f"M{x+220},{y+235} C{x+265},{y+188} {x+215},{y+154} {x+246},{y+113} L{x+220},{y+82} L{x+239},{y+50} L{x+178},{y+18}",
+        f"M{x+28},{y+210} Q{x+78},{y+164} {x+100},{y+115} T{x+145},{y+28}"),
+      "flow": (
+        f"M{x+28},{y+224} C{x+88},{y+194} {x+8},{y+143} {x+68},{y+102} C{x+108},{y+75} {x+73},{y+46} {x+128},{y+22}",
+        f"M{x+246},{y+222} C{x+190},{y+190} {x+268},{y+145} {x+208},{y+105} C{x+170},{y+77} {x+208},{y+45} {x+153},{y+20}",
+        f"M{x+25},{y+162} C{x+86},{y+90} {x+185},{y+208} {x+252},{y+112}"),
+      "flare": (
+        f"M{x+35},{y+230} C{x+2},{y+168} {x+68},{y+150} {x+54},{y+101} Q{x+43},{y+57} {x+124},{y+19}",
+        f"M{x+240},{y+232} C{x+273},{y+170} {x+207},{y+150} {x+222},{y+101} Q{x+233},{y+57} {x+152},{y+19}",
+        f"M{x+18},{y+178} Q{x+134},{y+35} {x+258},{y+180}"),
+      "electric": (
+        f"M{x+38},{y+230} L{x+20},{y+180} L{x+54},{y+151} L{x+35},{y+112} L{x+78},{y+78} L{x+67},{y+39} L{x+122},{y+18}",
+        f"M{x+235},{y+232} L{x+256},{y+185} L{x+220},{y+152} L{x+245},{y+112} L{x+203},{y+78} L{x+216},{y+39} L{x+160},{y+18}",
+        f"M{x+20},{y+198} L{x+90},{y+132} L{x+117},{y+151} L{x+181},{y+88} L{x+257},{y+125}"),
+      "impact": (
+        f"M{x+34},{y+226} C{x+4},{y+182} {x+58},{y+144} {x+52},{y+101} Q{x+49},{y+54} {x+130},{y+19}",
+        f"M{x+240},{y+226} C{x+270},{y+182} {x+216},{y+144} {x+222},{y+101} Q{x+225},{y+54} {x+144},{y+19}",
+        f"M{x+20},{y+204} Q{x+132},{y+245} {x+257},{y+178}")
+    }
+    return paths[kind]
 
-    # Each card has its own organic energy silhouette; no circular backplate.
-    # The asymmetric ribbons are deliberately different from the character cutout.
-    parts += [
-        f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="2" fill="{PANEL}" stroke="{BLUE}" stroke-opacity=".58" stroke-width="1.4"/>',
-        f'<rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{CELL_H-64}" fill="url(#field)" opacity=".78"/>',
-        f'<g class="aura-field" style="animation-delay:-{delay}s">',
-        f'<path d="{aura_paths[0]}" fill="none" stroke="{aura}" stroke-width="22" stroke-linecap="round" stroke-opacity=".22" filter="url(#auraBlur)"/>',
-        f'<path d="{aura_paths[0]}" fill="none" stroke="{aura}" stroke-width="5" stroke-linecap="round" stroke-opacity=".86"/>',
-        f'<path d="{aura_paths[1]}" fill="none" stroke="{secondary}" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".82"/>',
-        '</g>',
-        f'<path class="ribbon-a" d="M{x+18},{y+204} C{x+64},{y+105} {x+85},{y+68} {x+138},{y+76} S{x+213},{y+151} {x+258},{y+99}" fill="none" stroke="{aura}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="38 48" opacity=".9" style="animation-delay:-{delay}s"/>',
-        f'<path class="ribbon-b" d="M{x+22},{y+124} C{x+72},{y+192} {x+132},{y+227} {x+174},{y+190} S{x+227},{y+129} {x+254},{y+170}" fill="none" stroke="{secondary}" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="14 44" opacity=".56" style="animation-delay:-{delay*1.4}s"/>',
-        # A faint offset silhouette supplies depth, not a cartoon outline.
-        f'<image href="{art}" x="{x+2}" y="{y-15}" width="272" height="272" preserveAspectRatio="xMidYMax meet" opacity=".22" filter="url(#auraSoft)" class="depth-echo"/>',
-        # The transparent original cutout is kept intact and proportionally scaled.
-        f'<g class="character-motion" style="animation-delay:-{delay}s"><image href="{art}" x="{x-7}" y="{y-24}" width="290" height="284" preserveAspectRatio="xMidYMax meet" filter="url(#charShadow)"/></g>',
-        # A foreground rail crosses the silhouette to establish a true layered frame cue.
-        f'<path d="M{x+2},{y+14} V{y+3} H{x+42}" fill="none" stroke="url(#frameSheen)" stroke-width="4"/>',
-        f'<path d="M{x+CELL_W-42},{y+3} H{x+CELL_W-2} V{y+14}" fill="none" stroke="{CYAN}" stroke-width="3"/>',
-        f'<path d="M{x+2},{y+202} V{y+231}" fill="none" stroke="{aura}" stroke-width="3" stroke-opacity=".9"/>',
-        f'<path d="M{x+CELL_W-2},{y+202} V{y+231}" fill="none" stroke="{aura}" stroke-width="3" stroke-opacity=".9"/>',
-        f'<path class="frame-glint" d="M{x+4},{y+218} C{x+24},{y+211} {x+46},{y+211} {x+68},{y+218}" fill="none" stroke="{ICE}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="24 48" opacity=".92" style="animation-delay:-{delay}s"/>',
-        f'<path d="M{x+CELL_W-68},{y+186} Q{x+CELL_W-38},{y+174} {x+CELL_W-4},{y+186}" fill="none" stroke="{aura}" stroke-width="2" stroke-opacity=".9"/>',
-        f'<circle class="particle" cx="{x+48}" cy="{y+170}" r="2.2" fill="{ICE}" style="animation-delay:-{delay}s"/>',
-        f'<circle class="particle" cx="{x+220}" cy="{y+92}" r="1.7" fill="{aura}" style="animation-delay:-{delay+1.1}s"/>',
-        f'<rect x="{x}" y="{y+CELL_H-62}" width="{CELL_W}" height="62" fill="{PANEL2}" fill-opacity=".98"/>',
-        f'<line x1="{x}" y1="{y+CELL_H-62}" x2="{x+CELL_W}" y2="{y+CELL_H-62}" stroke="{aura}" stroke-opacity=".85" stroke-width="1.5"/>',
-        f'<text x="{x+12}" y="{y+CELL_H-34}" font-family="{DISPLAY}" font-size="18" fill="{ICE}">{c.get("display", c["name"]).upper()[:18]}</text>',
-        f'<text x="{x+12}" y="{y+CELL_H-14}" font-family="{MONO}" font-size="9" letter-spacing=".5" fill="{SKY}">{c["code"]} &#183; {c["element"]}</text>',
-        f'<rect x="{x+CELL_W-48}" y="{y+CELL_H-52}" width="38" height="22" fill="{NAVY}" stroke="{rarity_color}" stroke-width="2"/>',
-        f'<text x="{x+CELL_W-29}" y="{y+CELL_H-36}" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="bold" fill="{rarity_color}">{code}</text>',
+def lightning_path(x: int, y: int, idx: int) -> str:
+    paths = [
+      f"M{x+34},{y+62} l13,18 -8,7 17,19 -5,8",
+      f"M{x+245},{y+86} l-14,17 9,8 -18,19 6,9",
+      f"M{x+57},{y+202} l14,-13 -5,-9 17,-15",
+      f"M{x+221},{y+188} l-13,-12 7,-10 -16,-15"]
+    return paths[idx % len(paths)]
+
+def main() -> None:
+    data = json.loads((ROOT / "data" / "characters.json").read_text(encoding="utf-8"))
+    supports = [c for c in data["characters"] if c["role"] == "support"]
+    assert len(supports) == 8, "showcase requires exactly eight supporting characters"
+    assert sum(c["rarity"] == "ULTRA" for c in supports) == 4
+    assert sum(c["rarity"] == "LEGEND" for c in supports) == 4
+    ids = [c["id"] for c in supports]
+    assert len(set(ids)) == 8, "duplicate character IDs are not allowed"
+
+    parts = [
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-label="Eight Dragon Ball Legends characters with character-specific animated energy and layered 2.5D pop-out depth">',
+      DEFS, f'<rect width="1200" height="780" fill="{NAVY}"/>',
+      '<rect width="1200" height="780" fill="url(#microgrid)"/>',
+      f'<text x="28" y="42" font-family="{DISPLAY}" font-size="34" letter-spacing=".6" fill="{ICE}">LEGENDS SHOWCASE</text>',
+      f'<text x="28" y="63" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{CYAN}">THE CHOSEN EIGHT &#183; 4 ULTRA + 4 LEGEND &#183; DBL IDS VERIFIED</text>',
+      f'<text x="1172" y="42" text-anchor="end" font-family="{SERIF}" font-style="italic" font-size="17" fill="{SKY}">eight units. no duplicates.</text>',
+      f'<line x1="28" y1="74" x2="1172" y2="74" stroke="{BLUE}" stroke-opacity=".72"/>',
+      '<defs>'
     ]
+    for c in supports:
+        art_path = ROOT / c["art"]
+        if not art_path.is_file():
+            raise FileNotFoundError(f"Missing character artwork: {art_path}")
+        parts.append(f'<image id="art-{c["id"]}" href="{data_uri(art_path)}" x="0" y="0" width="296" height="294" preserveAspectRatio="xMidYMax meet"/>')
+    parts.append('</defs>')
 
-parts += [
-    f'<text x="28" y="766" font-family="{MONO}" font-size="9" fill="{SLATE}">TRANSPARENT SOURCE CUTOUTS &#183; ORGANIC AURA CHOREOGRAPHY &#183; LAYERED DEPTH &#183; REDUCED-MOTION SAFE</text>',
-    '</svg>',
-]
-out = GEN / "character-showcase.svg"
-out.write_text("\n".join(parts), encoding="utf-8")
-print("wrote", out, out.stat().st_size // 1024, "KB")
+    rigged_count = 0
+    for i, c in enumerate(supports):
+        row, col = divmod(i, 4)
+        x, y = X0 + col * (CELL_W + GAP), Y0 + row * (CELL_H + GAP)
+        style = STYLE[c["id"]]
+        aura, secondary, glow = style["aura"], style["secondary"], style["glow"]
+        kind, delay = style["kind"], style["phase"]
+        code, rarity_color = RARITY[c["rarity"]]
+        art_x, art_y = x - 10, y - 25
+        clip_id = f"art-clip-{c['id']}"
+        g1, g2, g3 = aura_paths(x, y, kind)
+        rig = rig_manifest(c["id"])
+        if rig:
+            rigged_count += 1
+
+        parts += [
+          f'<clipPath id="{clip_id}"><rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{ART_H-1}"/></clipPath>',
+          f'<radialGradient id="atmo-{c["id"]}" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="{glow}" stop-opacity=".40"/><stop offset=".42" stop-color="{aura}" stop-opacity=".14"/><stop offset="1" stop-color="{NAVY}" stop-opacity="0"/></radialGradient>',
+          f'<linearGradient id="bolt-{c["id"]}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{secondary}"/><stop offset="1" stop-color="{aura}"/></linearGradient>',
+          f'<g class="character-card" data-character="{c["id"]}" data-rarity="{c["rarity"]}">',
+          f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="3" fill="{PANEL}" stroke="#29496d" stroke-width="1.2"/>',
+          f'<rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{ART_H}" fill="url(#atmo-{c["id"]})"/>',
+          f'<path d="M{x+12},{y+ART_H-12} L{x+12},{y+12} L{x+CELL_W-12},{y+12} L{x+CELL_W-12},{y+ART_H-12}" fill="none" stroke="{aura}" stroke-opacity=".12" stroke-width="1"/>',
+          f'<g class="aura-core" style="animation-delay:-{delay:.2f}s">',
+          f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="25" stroke-linecap="round" stroke-opacity=".34" filter="url(#auraBloom)"/>',
+          f'<path d="{g1}" fill="none" stroke="{aura}" stroke-width="7" stroke-linecap="round" stroke-opacity=".68" filter="url(#auraSoft)"/>',
+          f'<path d="{g1}" fill="none" stroke="{aura}" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>',
+          f'<path d="{g2}" fill="none" stroke="{secondary}" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>',
+          f'<path d="{g3}" fill="none" stroke="{glow}" stroke-width="2" stroke-linecap="round" stroke-opacity=".72" stroke-dasharray="24 15 5 18"/>',
+          '</g>',
+          f'<path class="energy-current" d="{g3}" fill="none" stroke="{secondary}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="18 34 4 28" opacity=".88" style="animation-delay:-{delay:.2f}s"/>',
+          f'<path class="energy-current-reverse" d="{g2}" fill="none" stroke="{aura}" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="8 27 3 31" opacity=".9" style="animation-delay:-{delay*1.3:.2f}s"/>',
+          f'<path class="shockwave" d="M{x+42},{y+180} C{x+74},{y+82} {x+202},{y+65} {x+239},{y+174}" fill="none" stroke="{secondary}" stroke-width="2" stroke-opacity=".56" style="animation-delay:-{delay:.2f}s"/>',
+          f'<g clip-path="url(#{clip_id})">',
+          f'<use href="#art-{c["id"]}" x="{art_x+9}" y="{art_y+11}" class="depth-layer" opacity=".16" filter="url(#auraSoft)"/>',
+          f'<use href="#art-{c["id"]}" x="{art_x+4}" y="{art_y+6}" opacity=".42" filter="url(#charDepth)"/>',
+          (svg_rig_layers(rig, art_x, art_y, delay) if rig else
+           f'<g class="character-hover" style="animation-delay:-{delay:.2f}s"><use href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#charDepth)"/></g>'),
+          '</g>',
+          f'<path class="energy-current" d="M{x+8},{y+208} Q{x+72},{y+172} {x+118},{y+196} T{x+CELL_W-8},{y+154}" fill="none" stroke="{secondary}" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="34 45" opacity=".76"/>',
+          f'<path d="M{x+18},{y+225} Q{x+74},{y+204} {x+100},{y+217}" fill="none" stroke="{aura}" stroke-width="5" stroke-opacity=".34" filter="url(#auraBloom)"/>',
+          f'<path class="lightning" d="{lightning_path(x,y,0)}" fill="none" stroke="url(#bolt-{c["id"]})" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#edgeLight)" style="animation-delay:-{delay:.2f}s"/>',
+          f'<path class="lightning" d="{lightning_path(x,y,1)}" fill="none" stroke="{secondary}" stroke-width="1.8" stroke-linecap="round" style="animation-delay:-{delay+1.1:.2f}s"/>',
+          f'<circle class="particle" cx="{x+48}" cy="{y+158}" r="2.1" fill="{ICE}" style="animation-delay:-{delay:.2f}s"/>',
+          f'<circle class="particle" cx="{x+224}" cy="{y+88}" r="1.7" fill="{aura}" style="animation-delay:-{delay+1.0:.2f}s"/>',
+          f'<circle class="particle" cx="{x+183}" cy="{y+222}" r="1.4" fill="{secondary}" style="animation-delay:-{delay+2.0:.2f}s"/>',
+          f'<path d="M{x+2},{y+4} H{x+48} M{x+CELL_W-48},{y+4} H{x+CELL_W-2} M{x+2},{y+4} V{y+42} M{x+CELL_W-2},{y+4} V{y+42}" fill="none" stroke="url(#frameMetal)" stroke-width="4"/>',
+          f'<path d="M{x+2},{y+ART_H-34} V{y+ART_H-8} H{x+35} M{x+CELL_W-2},{y+ART_H-34} V{y+ART_H-8} H{x+CELL_W-35}" fill="none" stroke="{aura}" stroke-width="2.4" stroke-opacity=".9"/>',
+          f'<path class="frame-scan" d="M{x+4},{y+12} H{x+CELL_W-4}" fill="none" stroke="{ICE}" stroke-width="1.4" stroke-dasharray="26 90" opacity=".85"/>',
+          f'<rect x="{x}" y="{y+ART_H}" width="{CELL_W}" height="{CELL_H-ART_H}" fill="{PANEL2}" stroke="#29496d" stroke-width="1"/>',
+          f'<path d="M{x},{y+ART_H} H{x+CELL_W}" stroke="{aura}" stroke-width="1.8" stroke-opacity=".9"/>',
+          f'<text x="{x+12}" y="{y+ART_H+27}" font-family="{DISPLAY}" font-size="18" fill="{ICE}">{escape(c.get("display", c["name"]).upper()[:18])}</text>',
+          f'<text x="{x+12}" y="{y+ART_H+47}" font-family="{MONO}" font-size="9" letter-spacing=".5" fill="{SKY}">{escape(c["code"])} &#183; {escape(c["element"])}</text>',
+          f'<rect x="{x+CELL_W-48}" y="{y+ART_H+10}" width="38" height="22" fill="{NAVY}" stroke="{rarity_color}" stroke-width="2"/>',
+          f'<text x="{x+CELL_W-29}" y="{y+ART_H+26}" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="bold" fill="{rarity_color}">{code}</text>',
+          '</g>'
+        ]
+
+    parts += [
+      f'<text x="28" y="766" font-family="{MONO}" font-size="9" letter-spacing=".4" fill="{SLATE}">VERIFIED TRANSPARENT ART &#183; CHARACTER-SPECIFIC ENERGY &#183; LAYERED POP-OUT DEPTH &#183; REDUCED-MOTION SAFE</text>',
+      '</svg>'
+    ]
+    out = GEN / "character-showcase.svg"
+    out.write_text("\n".join(parts), encoding="utf-8")
+    print(f"wrote {out} ({out.stat().st_size / 1024:.1f} KB)")
+    print("cards:", ", ".join(f'{c["id"]}:{c["rarity"]}' for c in supports))
+    print(f"rigged: {rigged_count}; 2.5D fallback: {len(supports)-rigged_count}")
+
+if __name__ == "__main__":
+    main()
