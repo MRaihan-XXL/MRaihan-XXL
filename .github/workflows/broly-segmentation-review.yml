@@ -61,6 +61,7 @@ jobs:
         run: |
           mkdir -p assets/prototypes/broly/preview
           cp generated/broly-segmentation/broly-popout-concept-poster.png assets/prototypes/broly/preview/broly-popout-concept-poster.png
+          cp generated/broly-segmentation/broly-popout-concept.gif assets/prototypes/broly/preview/broly-popout-concept.gif
           cp generated/broly-segmentation/broly-popout-concept-report.json assets/prototypes/broly/preview/broly-popout-concept-report.json
           cp generated/broly-segmentation/showcase-artwork-audit.json assets/prototypes/broly/preview/showcase-artwork-audit.json
           cp generated/broly-segmentation/showcase-artwork-audit.md assets/prototypes/broly/preview/showcase-artwork-audit.md

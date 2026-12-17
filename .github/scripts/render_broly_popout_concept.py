@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "assets/characters/cut_730.webp"
 OUT = ROOT / "generated/broly-segmentation"
 W, H = 1280, 960
-FRAMES = 24
+FRAMES = 20
 FRAME_MS = 100
 CHAR_X, CHAR_Y = 365, 35
 CHAR_W, CHAR_H = 650, 812
@@ -119,6 +119,7 @@ def render() -> dict:
     char = source.resize((CHAR_W, CHAR_H), Image.Resampling.LANCZOS)
     pop_mask = make_pop_mask(char.size)
     frames = []
+    poster_image = None
     for i in range(FRAMES):
         phase = i / FRAMES
         canvas = make_background()
@@ -159,13 +160,16 @@ def render() -> dict:
             color = (* (GREEN if k % 2 == 0 else PURPLE), 170)
             sparks.ellipse((x-r, y-r, x+r, y+r), fill=color)
         draw_typography(canvas)
-        frames.append(canvas.convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT))
+        if i == 0:
+            poster_image = canvas.convert("RGB")
+        gif_frame = canvas.convert("RGB").resize((960, 720), Image.Resampling.LANCZOS)
+        frames.append(gif_frame.quantize(colors=192, method=Image.Quantize.MEDIANCUT))
 
     gif_path = OUT / "broly-popout-concept.gif"
     frames[0].save(gif_path, save_all=True, append_images=frames[1:], duration=FRAME_MS,
                    loop=0, optimize=True, disposal=2)
     png_path = OUT / "broly-popout-concept-poster.png"
-    frames[0].convert("RGB").save(png_path, optimize=True)
+    poster_image.save(png_path, optimize=True)
 
     report = {
         "schema_version": 1,
@@ -173,6 +177,8 @@ def render() -> dict:
         "source": str(SOURCE.relative_to(ROOT)),
         "source_dimensions": list(source.size),
         "render_dimensions": [W, H],
+        "gif_dimensions": [960, 720],
+        "poster_dimensions": [W, H],
         "frame_count": FRAMES,
         "frame_duration_ms": FRAME_MS,
         "loop": True,

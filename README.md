@@ -18,6 +18,15 @@ The SSB Vegito hero stays at the center; these eight ULTRA and LEGEND units form
   <img src="assets/prototypes/roster/preview/roster-showcase.gif?v=20261217" width="100%" alt="Eight-character Dragon Ball Legends ULTRA and LEGEND editorial roster with subtle character-specific aura motion" />
 </p>
 
+<details>
+<summary>Featured character study — Broly: Fury (2.5D pop-out)</summary>
+
+<p align="center">
+  <img src="assets/prototypes/broly/preview/broly-popout-concept.gif?v=20261217" width="100%" alt="Broly Fury with green and purple aura, lightning and a silhouette crossing the frame in a 2.5D visual study" />
+</p>
+
+</details>
+
 ## Developer Status
 
 I'm Rey — a student working where hardware meets the web: Arduino and C++ lab work, PHP web apps, and small tools that remove repetitive work. I started with Dragon Ball long before Git, so the blue hair on this page is not an accident — it is the same blue GitHub uses.

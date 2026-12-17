@@ -55,11 +55,11 @@
     "minimum_frames": 24
   },
   "next_actions": [
-    "Pass README local-asset and roster invariants validation",
-    "Review rendered profile on actual GitHub desktop/mobile clients",
-    "Sync branch with main safely (one commit behind)",
-    "Acquire higher-resolution Broly/hero source with documented provenance and permitted use",
-    "Complete anatomical segmentation, pivots and body rig before production animation"
+    "Validate Broly animated study reference in README after GIF optimization",
+    "Review complete profile on GitHub desktop and mobile",
+    "Sync feature branch with main safely (one commit behind)",
+    "Acquire high-resolution Broly master with documented provenance and usage terms",
+    "Complete anatomy masks, pivots, rest pose and production body rig"
   ],
   "last_change": "Fix false-positive source-resolution acceptance and persist SHA-256 provenance.",
   "last_verified_commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
@@ -107,7 +107,7 @@
     "production_dependency": false
   },
   "stage_2_popout_concept": {
-    "status": "rendered, visually reviewed and persisted",
+    "status": "rendered, visually reviewed, animated GIF optimized and persisted",
     "script": ".github/scripts/render_broly_popout_concept.py",
     "first_artifact": "broly-segmentation-review-14",
     "first_artifact_id": 17125068560,
@@ -138,12 +138,24 @@
       "no independent body rig",
       "not production approved"
     ],
-    "latest_workflow_run": 50076047093,
+    "latest_workflow_run": "pending next validation run",
     "latest_artifact_id": 17126937193,
     "latest_artifact": "broly-segmentation-review-20",
     "latest_loop_frames": 24,
     "latest_loop_frame_ms": 100,
-    "latest_preview": "assets/prototypes/broly/preview/broly-popout-concept-poster.png"
+    "latest_preview": "assets/prototypes/broly/preview/broly-popout-concept-poster.png",
+    "gif_dimensions": [
+      960,
+      720
+    ],
+    "poster_dimensions": [
+      1280,
+      960
+    ],
+    "frame_count": 20,
+    "frame_duration_ms": 100,
+    "gif_target": "assets/prototypes/broly/preview/broly-popout-concept.gif",
+    "readme_integration": "expandable Featured character study section"
   },
   "stage_3_roster_asset_audit": {
     "status": "completed; all nine art sources including main hero audited",
@@ -263,7 +275,7 @@
   },
   "blocking_stage": "broly-production-master",
   "stage_6_profile_asset_validation": {
-    "status": "validator and workflow gate added; next run pending",
+    "status": "PASS on workflow run 22",
     "script": ".github/scripts/validate_profile_assets.py",
     "checks": [
       "all local README image references exist",
@@ -273,14 +285,27 @@
       "SSB Vegito main hero remains separate",
       "roster GIF is referenced in README"
     ],
-    "output": "generated/profile-qa/profile-asset-validation.json"
+    "output": "generated/profile-qa/profile-asset-validation.json",
+    "workflow_run": 50076917739,
+    "artifact_id": 17127926870,
+    "report": "assets/prototypes/roster/preview/profile-asset-validation.json",
+    "readme_local_images_checked": 8,
+    "missing_paths": 0,
+    "oversized_paths": 0,
+    "invariants": {
+      "eight_supporting_units": true,
+      "four_ultra": true,
+      "four_legend": true,
+      "main_hero_separate": true,
+      "roster_gif_referenced": true
+    }
   },
   "latest_workflow": {
-    "run": 50076394779,
-    "run_number": 21,
+    "run": 50076917739,
+    "run_number": 22,
     "conclusion": "success",
-    "artifact_id": 17127696333,
-    "artifact_name": "broly-segmentation-review-21",
+    "artifact_id": 17127926870,
+    "artifact_name": "broly-segmentation-review-22",
     "expires": "2027-01-16"
   }
 }
