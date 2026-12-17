@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Validate that the six registered Vegito layers reconstruct the source cutout."""
+from __future__ import annotations
+import json
+from pathlib import Path
+from PIL import Image, ImageChops, ImageStat
+
+ROOT = Path(__file__).resolve().parents[2]
+PARTS = ROOT / "assets" / "characters" / "parts"
+LAYOUT = json.loads((PARTS / "parts_layout.json").read_text(encoding="utf-8"))
+SOURCE = ROOT / "assets" / "characters" / "cut_554.webp"
+Z_ORDER = ("legs", "lower_body", "torso", "arm_left", "arm_hands", "hair_head")
+
+def main() -> None:
+    original = Image.open(SOURCE).convert("RGBA")
+    reconstructed = Image.new("RGBA", original.size, (0, 0, 0, 0))
+    if original.size != (629, 1353):
+        raise SystemExit(f"Unexpected source geometry: {original.size}; expected 629x1353")
+    for name in Z_ORDER:
+        left, top, right, bottom = LAYOUT[name]["bbox"]
+        layer = Image.open(PARTS / f"veg_{name}.webp").convert("RGBA")
+        expected_size = (right - left, bottom - top)
+        if layer.size != expected_size:
+            raise SystemExit(f"{name}: part geometry {layer.size} != declared {expected_size}")
+        if layer.getchannel("A").getextrema()[0] == 255:
+            raise SystemExit(f"{name}: layer lost transparent alpha")
+        reconstructed.alpha_composite(layer, (left, top))
+    stats = ImageStat.Stat(ImageChops.difference(original, reconstructed))
+    rgb_mean = sum(stats.mean[:3]) / 3
+    alpha_mean = stats.mean[3]
+    print("VEGITO RIG RECONSTRUCTION")
+    print(f"  source size: {original.width}x{original.height}")
+    print(f"  layers: {len(Z_ORDER)}")
+    print(f"  mean RGB reconstruction error: {rgb_mean:.2f}/255")
+    print(f"  mean alpha reconstruction error: {alpha_mean:.2f}/255")
+    if rgb_mean > 14 or alpha_mean > 8:
+        raise SystemExit("Vegito layers do not reconstruct the source cleanly; repair seams before animation.")
+    print("VEGITO RIG QA: PASS")
+
+if __name__ == "__main__":
+    main()
