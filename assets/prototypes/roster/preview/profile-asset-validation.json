@@ -16,7 +16,7 @@
     },
     {
       "path": "assets/prototypes/roster/preview/roster-showcase.gif",
-      "size_bytes": 3709643,
+      "size_bytes": 4949761,
       "status": "PASS",
       "dimensions": [
         1280,
@@ -27,7 +27,7 @@
     },
     {
       "path": "assets/prototypes/broly/preview/broly-web-showcase.gif",
-      "size_bytes": 2754686,
+      "size_bytes": 3062346,
       "status": "PASS",
       "dimensions": [
         960,
@@ -58,7 +58,7 @@
     },
     {
       "path": "assets/intel-dashboard-animated.gif",
-      "size_bytes": 467158,
+      "size_bytes": 467713,
       "status": "PASS",
       "dimensions": [
         1200,
