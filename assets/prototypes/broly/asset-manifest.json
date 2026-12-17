@@ -197,14 +197,15 @@
     ],
     "body_motion": "none; 1px whole-cutout drift",
     "status": "visual-QA-passed",
-    "workflow_run": 50080493430,
-    "artifact_id": 17130385911,
+    "workflow_run": 50081681743,
+    "artifact_id": 17129713024,
     "source_scale": 1,
     "frames": 24,
     "render_dimensions": [
       960,
       720
     ],
-    "readme_integrated": true
+    "readme_integrated": true,
+    "aura_style": "irregular open arcs; no closed radar rings"
   }
 }
