@@ -22,9 +22,12 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install artwork dependencies
+        run: python -m pip install --disable-pip-version-check Pillow==11.1.0
+
       - name: Compile profile generators
         run: |
-          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/analytics/renderer.py
 
       - name: Generate artwork
         run: |
@@ -47,7 +50,8 @@ jobs:
           assert sum(c["rarity"] == "LEGEND" for c in support) == 4
           svg = Path("generated/character-showcase.svg").read_text()
           assert "aura_paths" not in svg
-          assert svg.count('class="character-hover"') == 8
+          assert svg.count('class="character-hover motion-layer"') == 16
+          assert svg.count('class="body-breathe"') == 16
           assert "prefers-reduced-motion" in svg
           print("SVG valid; eight verified units and motion fallbacks confirmed.")
           PY
