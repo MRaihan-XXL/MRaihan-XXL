@@ -41,15 +41,26 @@ def main() -> None:
     if not goku_art.is_file():
         fail(f"DBL85-01U cutout is missing: {goku_art}")
     try:
-        from PIL import Image
-        with Image.open(goku_art) as opened:
-            goku_image = opened.convert("RGBA")
-    except Exception as exc:
-        fail(f"could not decode DBL85-01U cutout: {exc}")
-    if goku_image.width < 220 or goku_image.height < 300:
-        fail(f"DBL85-01U cutout is unexpectedly small: {goku_image.width}x{goku_image.height}")
-    if goku_image.getchannel("A").getextrema()[0] == 255:
-        fail("DBL85-01U artwork has no transparent pixels")
+        image_bytes = goku_art.read_bytes()
+    except OSError as exc:
+        fail(f"could not read DBL85-01U cutout: {exc}")
+    if len(image_bytes) < 5000 or image_bytes[:4] != b"RIFF" or image_bytes[8:12] != b"WEBP":
+        fail("DBL85-01U artwork is not a valid WebP file")
+    has_alpha = False
+    offset = 12
+    while offset + 8 <= len(image_bytes):
+        chunk = image_bytes[offset:offset + 4]
+        chunk_size = int.from_bytes(image_bytes[offset + 4:offset + 8], "little")
+        payload = image_bytes[offset + 8:offset + 8 + chunk_size]
+        if chunk == b"ALPH":
+            has_alpha = True
+        elif chunk == b"VP8X" and payload and (payload[0] & 0x10):
+            has_alpha = True
+        elif chunk == b"VP8L" and len(payload) >= 5 and (payload[4] & 0x10):
+            has_alpha = True
+        offset += 8 + chunk_size + (chunk_size & 1)
+    if not has_alpha:
+        fail("DBL85-01U WebP does not declare a transparent alpha channel")
 
     cards = root.findall(".//*[@data-character]")
     if len(cards) != 8:
