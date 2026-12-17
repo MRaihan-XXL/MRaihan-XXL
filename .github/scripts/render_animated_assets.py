@@ -261,111 +261,125 @@ def main():
     save_gif(render_dashboard(), OUT / "intel-dashboard-animated.gif")
 
 def aura_ribbons(size: tuple[int,int], primary: tuple[int,int,int], secondary: tuple[int,int,int], phase: float, strength: float=1.0) -> Image.Image:
-    """Broly-reference energy: irregular flame tongues and moving broken arcs, never UI rings."""
+    """Transparent, irregular flame aura inspired by the supplied Broly motion reference."""
     w,h=size
     out=Image.new("RGBA",size,(0,0,0,0))
-    def curve(points, color, width, shift, alpha=190):
-        p0,p1,p2,p3=points
-        samples=[]
-        for k in range(84):
-            u=k/83; v=1-u
-            x=v**3*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u**3*p3[0]
-            y=v**3*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u**3*p3[1]
-            wobble=math.sin(u*math.pi*4+phase*1.7+shift)*.012 + math.sin(u*math.pi*9-phase+shift)*.004
-            x+=wobble*math.cos(u*math.pi*2)*w
-            y+=wobble*math.sin(u*math.pi*2)*h
-            samples.append((int(x),int(y)))
-        glow=Image.new("RGBA",size,(0,0,0,0))
-        ImageDraw.Draw(glow).line(samples,fill=(*color,int(alpha*.42*strength)),width=width+9,joint="curve")
-        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(6)))
-        d=ImageDraw.Draw(out)
-        d.line(samples,fill=(*color,int(alpha*strength)),width=width,joint="curve")
-        d.line(samples,fill=(min(255,color[0]+65),min(255,color[1]+65),min(255,color[2]+65),int(alpha*.52*strength)),width=max(1,width//2),joint="curve")
-    # Asymmetric sweeping currents around the silhouette.
-    paths=[
-      (primary,((.17,.78),(.01,.56),(.08,.20),(.38,.07)),4,.2),
-      (secondary,((.57,.04),(.92,.13),(.99,.40),(.82,.68)),3,1.4),
-      (primary,((.12,.66),(.20,.92),(.48,1.02),(.78,.86)),4,2.7),
-      (secondary,((.88,.30),(.99,.47),(.91,.72),(.72,.91)),2,3.8),
-      (primary,((.32,.02),(.22,.16),(.12,.28),(.08,.43)),2,4.6),
+    # Side-biased flame tongues: tapered, broken, asymmetric, never concentric.
+    flames=[
+        (.10,.82,.18,.30,0),(.18,.70,.14,.44,1),(.27,.87,.11,.26,0),
+        (.82,.84,.16,.36,1),(.91,.67,.13,.48,0),(.75,.92,.10,.24,1),
+        (.42,.08,.10,.22,0),(.62,.05,.12,.25,1)
     ]
-    for color,pts,width,shift in paths:
-        curve(tuple((int(x*w),int(y*h)) for x,y in pts),color,width,shift,172)
-    # Tapered, broken flame tongues. Their lengths and bends change each frame.
-    d=ImageDraw.Draw(out)
-    for i in range(17):
+    for i,(bx,by,bend,reach,alt) in enumerate(flames):
+        sway=math.sin(phase*1.8+i*1.7)*w*.025
+        lift=math.sin(phase*1.25+i*2.1)*h*.025
+        x=w*bx+sway; y=h*by+lift
+        tipx=x+(1 if i%2 else -1)*w*bend*.55+sway*.35
+        tipy=y-h*reach*(.78+.22*math.sin(phase*1.4+i))
+        midx=(x+tipx)/2+(1 if i%2 else -1)*w*.025
+        midy=(y+tipy)/2
+        width=w*(.018+.008*(.5+.5*math.sin(phase+i)))
+        poly=[(int(x-width*.35),int(y)),(int(x+width*.35),int(y)),
+              (int(midx+width*.55),int(midy)),(int(tipx),int(tipy)),
+              (int(midx-width*.25),int(midy+5))]
+        color=secondary if alt else primary
+        glow=Image.new("RGBA",size,(0,0,0,0))
+        ImageDraw.Draw(glow).polygon(poly,fill=(*color,int(100*strength)))
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(8)))
+        ImageDraw.Draw(out).polygon(poly,fill=(*color,int(145*strength)))
+        # A narrow hot core gives the aura a layered flame edge.
+        ImageDraw.Draw(out).line((int(x),int(y),int(midx),int(midy),int(tipx),int(tipy)),
+                                 fill=(min(255,color[0]+70),min(255,color[1]+70),min(255,color[2]+70),int(190*strength)),width=2)
+    # Separate curved energy slashes, intentionally not connected into rings.
+    for i in range(6):
         side=-1 if i%2==0 else 1
-        t=(i+.5)/17
-        x=int(w*(.045+.91*t))
-        base_y=int(h*(.20+.67*((i*7)%17)/16))
-        length=int(h*(.035+.085*(.5+.5*math.sin(phase*1.6+i*2.1))))
-        bend=int(math.sin(phase*1.3+i*1.9)*w*.025)
-        pts=[(x,base_y),(x+side*3+bend//3,base_y-length//3),
-             (x+bend,base_y-length),(x+bend+side*4,base_y-length-int(length*.18))]
-        color=primary if i%3 else secondary
-        d.line(pts,fill=(*color,int(145*strength)),width=2)
-    # Small energy fragments orbit the aura perimeter, not the character's face.
-    for i in range(13):
-        ang=(i/13)*math.tau+phase*.72
-        rx=w*(.43+.025*math.sin(i*2.2)); ry=h*(.43+.035*math.cos(i*1.7))
-        cx=w*.5+math.cos(ang)*rx; cy=h*.5+math.sin(ang)*ry
-        length=5+int(5*(.5+.5*math.sin(phase*2+i)))
-        dx=math.cos(ang+.7)*length; dy=math.sin(ang+.7)*length
+        base_x=w*(.07 if side<0 else .93)+math.sin(phase+i)*w*.018
+        base_y=h*(.22+(i//2)*.27)+math.sin(phase*1.4+i*1.9)*h*.035
+        length=h*(.08+.035*(.5+.5*math.sin(phase*1.7+i)))
+        points=[(int(base_x),int(base_y+length*.45)),
+                (int(base_x+side*w*.025),int(base_y+length*.10)),
+                (int(base_x+side*w*.012),int(base_y-length*.28)),
+                (int(base_x+side*w*.045),int(base_y-length*.55))]
         color=secondary if i%3==0 else primary
-        d.line((int(cx-dx),int(cy-dy),int(cx+dx),int(cy+dy)),fill=(*color,int(170*strength)),width=2)
+        glow=Image.new("RGBA",size,(0,0,0,0))
+        ImageDraw.Draw(glow).line(points,fill=(*color,int(130*strength)),width=7)
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(5)))
+        ImageDraw.Draw(out).line(points,fill=(*color,int(210*strength)),width=2)
+    # A few detached sparks orbit the outside silhouette; no debris burst underneath.
+    for i in range(7):
+        ang=math.tau*i/7+phase*.55
+        cx=w*.5+math.cos(ang)*w*.46
+        cy=h*.5+math.sin(ang)*h*.46
+        length=3+int(3*(.5+.5*math.sin(phase*2+i)))
+        dx=math.cos(ang+.8)*length; dy=math.sin(ang+.8)*length
+        color=secondary if i%3==0 else primary
+        ImageDraw.Draw(out).line((int(cx-dx),int(cy-dy),int(cx+dx),int(cy+dy)),
+                                 fill=(*color,int(170*strength)),width=2)
     return out
 
-def tilted_plate(size: tuple[int,int], fill=(10,18,31,248), outline=(74,135,190,220), angle=-2.2) -> Image.Image:
-    w,h=size
-    plate=Image.new("RGBA",(w,h),(0,0,0,0))
-    d=ImageDraw.Draw(plate)
-    d.rounded_rectangle((13,13,w-13,h-13),radius=9,fill=fill,outline=outline,width=3)
-    d.rounded_rectangle((23,23,w-23,h-23),radius=5,outline=(255,255,255,24),width=1)
-    return plate.rotate(angle,resample=Image.Resampling.BICUBIC,expand=True)
-
 def add_popout_card(canvas: Image.Image, character: dict, x: int, y: int, phase: float, index: int):
-    """A tilted card sits behind a perfectly static full-body cutout.
-    The cutout crosses the frame edge, creating a real out-of-bounds silhouette."""
-    card_w,card_h=270,314
+    """Minimal transparent aura portrait: still cutout, upper silhouette breaks a clean photo frame."""
+    card_w,card_h=276,314
     aura=tuple(bytes.fromhex(character["aura"].lstrip("#")))
     secondary=tuple(bytes.fromhex(character.get("aura_secondary","#ffffff").lstrip("#")))
-    plate=tilted_plate((card_w,card_h))
-    px=x+(card_w-plate.width)//2; py=y+(card_h-plate.height)//2
-    # Card shadow and plate are static. Only energy ribbons animate.
-    shadow=Image.new("RGBA",plate.size,(0,0,0,0))
-    shadow.putalpha(plate.getchannel("A").filter(ImageFilter.GaussianBlur(8)))
-    canvas.alpha_composite(ImageChops.offset(shadow,5,8),(px,py))
-    canvas.alpha_composite(plate,(px,py))
-    aura_layer=aura_ribbons((card_w-12,card_h-18),aura,secondary,phase+index*.31,.9)
-    canvas.alpha_composite(aura_layer,(x+6,y+6))
-    # Original transparent character art remains completely static and uncropped.
-    art=fit_art(ROOT/character["art"],(248,272))
-    # Slightly oversize relative to the plate so hair, hands or shoulders break the edge.
+    cid=int(character["id"])
+    # Clean photo window; no tilted card, fake social controls, radar, or decorative UI.
+    d=ImageDraw.Draw(canvas)
+    d.rounded_rectangle((x,y+16,x+card_w,y+card_h-42),radius=3,
+                        fill=(7,12,20,225),outline=(*aura,210),width=2)
+    energy=aura_ribbons((card_w-12,card_h-62),aura,secondary,phase+index*.31,.95)
+    canvas.alpha_composite(energy,(x+6,y+18))
+    # Per-pose upper crop; retain enough chest/arm to keep each pose recognizable.
+    keep=PORTRAIT_KEEP.get(cid,.58)
+    art=crop_portrait(ROOT/character["art"],keep)
+    art.thumbnail((card_w-12,card_h-58),Image.Resampling.LANCZOS)
     ax=x+(card_w-art.width)//2
-    ay=y+17+(card_h-45-art.height)//2
-    # Foreground shadow separates the cutout from the plate.
+    ay=y+22
     layer=Image.new("RGBA",canvas.size,(0,0,0,0))
     layer.alpha_composite(art,(ax,ay))
-    a=layer.getchannel("A")
-    shadow=Image.new("RGBA",canvas.size,(0,0,0,0))
-    shadow.putalpha(a.filter(ImageFilter.GaussianBlur(5)))
-    shadow=ImageChops.offset(shadow,4,6)
-    canvas.alpha_composite(shadow)
-    canvas.alpha_composite(layer)
-    # Minimal caption strip, kept below the character artwork.
+    transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
+    rear=Image.new("L",canvas.size,0)
+    ImageDraw.Draw(rear).rectangle((x+3,y+18,x+card_w-3,y+card_h-44),fill=255)
+    canvas.alpha_composite(Image.composite(layer,transparent,rear))
+    # Select the upper silhouette as the foreground plane. The frame is interrupted
+    # only where hair/head/shoulders/forward arm emerge, preserving the original pose.
+    fw,fh=art.size
+    pop=Image.new("L",canvas.size,0)
+    # Character-specific front silhouette window, tuned to each source pose.
+    shapes={
+      730:[(.02,.42),(.10,.12),(.32,.00),(.65,.02),(.98,.30),(.96,.67),(.78,.76),(.57,.68),(.36,.78),(.14,.70)],
+      508:[(.12,.30),(.18,.02),(.55,.00),(.86,.12),(.98,.54),(.78,.70),(.50,.62),(.25,.72),(.08,.55)],
+      495:[(.08,.26),(.18,.00),(.72,.00),(.94,.22),(.92,.62),(.72,.72),(.42,.66),(.16,.68)],
+      586:[(.18,.18),(.25,.00),(.72,.00),(.92,.25),(.85,.72),(.56,.70),(.28,.70),(.10,.48)],
+      680:[(.05,.22),(.15,.00),(.72,.00),(.96,.18),(.99,.68),(.72,.75),(.40,.70),(.10,.65)],
+      748:[(.08,.18),(.22,.00),(.78,.00),(.96,.20),(.88,.70),(.60,.72),(.32,.66),(.08,.52)],
+      754:[(.12,.20),(.24,.00),(.76,.00),(.94,.18),(.90,.68),(.62,.74),(.30,.66),(.08,.48)],
+      717:[(.22,.15),(.30,.00),(.72,.00),(.86,.18),(.82,.68),(.58,.76),(.34,.70),(.16,.48)]
+    }
+    coords=shapes.get(cid,shapes[730])
+    pts=[(ax+int(px*fw),ay+int(py*fh)) for px,py in coords]
+    ImageDraw.Draw(pop).polygon(pts,fill=255)
+    front_shadow=layer.filter(ImageFilter.GaussianBlur(4))
+    front_shadow.putalpha(ImageChops.multiply(front_shadow.getchannel("A"),pop))
+    canvas.alpha_composite(ImageChops.offset(front_shadow,3,5))
+    canvas.alpha_composite(Image.composite(layer,transparent,pop))
+    # Open frame only across the protruding top silhouette.
     d=ImageDraw.Draw(canvas)
-    label_y=y+card_h-23
-    d.rounded_rectangle((x+5,label_y-4,x+card_w-5,y+card_h+12),radius=4,fill=(7,12,21,245),outline=(*aura,180),width=1)
-    d.text((x+13,label_y),character.get("display",character["name"]).upper()[:17],font=FONT_NAME,fill=ICE)
-    rarity="ULTRA" if character["rarity"]=="ULTRA" else "LEGEND"
-    d.text((x+card_w-13,label_y+2),rarity,font=FONT_META,fill=(*aura,255),anchor="ra")
+    d.line((x+3,y+18,x+72,y+18),fill=(*aura,230),width=2)
+    d.line((x+card_w-72,y+18,x+card_w-3,y+18),fill=(*aura,230),width=2)
+    d.line((x+3,y+18,x+3,y+card_h-44),fill=(*aura,185),width=2)
+    d.line((x+card_w-3,y+18,x+card_w-3,y+card_h-44),fill=(*aura,185),width=2)
+    d.line((x+3,y+card_h-44,x+card_w-3,y+card_h-44),fill=(*aura,200),width=2)
+    # Compact caption strip, no badges that imitate app controls.
+    d.rectangle((x,y+card_h-40,x+card_w,y+card_h),fill=(5,10,18,245))
+    d.text((x+10,y+card_h-29),character.get("display",character["name"]).upper()[:18],font=FONT_NAME,fill=ICE)
 
 def render_showcase(characters):
     frames=[]
-    positions=[(20+col*292,24+row*370) for row in range(2) for col in range(4)]
+    positions=[(20+col*292,28+row*370) for row in range(2) for col in range(4)]
     for frame in range(FRAMES):
         phase=math.tau*frame/FRAMES
-        # Transparent outer canvas: no grid, radar, title, play button or decorative UI.
+        # Transparent canvas: no grid, background texture, circular radar, or play controls.
         canvas=Image.new("RGBA",(W,H),(0,0,0,0))
         for i,(character,(x,y)) in enumerate(zip(characters,positions)):
             add_popout_card(canvas,character,x,y,phase,i)
@@ -375,66 +389,55 @@ def render_showcase(characters):
 def render_hero(hero):
     frames=[]
     art=crop_hero_portrait(ROOT/hero["art"])
+    art.thumbnail((410,410),Image.Resampling.LANCZOS)
     aura=tuple(bytes.fromhex(hero["aura"].lstrip("#")))
     secondary=tuple(bytes.fromhex(hero.get("aura_secondary","#b9eaff").lstrip("#")))
     for frame in range(FRAMES):
         phase=math.tau*frame/FRAMES
         canvas=Image.new("RGBA",(1200,560),(0,0,0,0))
-        # Compact editorial identity panel; the character/card own the right side.
         d=ImageDraw.Draw(canvas)
-        d.rounded_rectangle((42,112,430,420),radius=10,fill=(8,15,27,245),outline=(65,135,205,220),width=3)
-        d.text((78,165),"REY",font=font(92,True),fill=ICE)
-        d.rounded_rectangle((80,255,292,261),radius=3,fill=CYAN)
-        d.text((80,292),"EMBEDDED / WEB / AI TOOLING",font=font(13),fill=SKY)
-        d.text((80,348),"Still building.",font=font(20),fill=(190,208,232,255))
-        # Card plate is tilted behind the figure. No frame line is drawn over the body.
-        plate=tilted_plate((490,470),fill=(7,17,31,248),outline=(57,197,255,230),angle=-2.0)
-        px,py=625,38
-        shadow=Image.new("RGBA",plate.size,(0,0,0,0))
-        shadow.putalpha(plate.getchannel("A").filter(ImageFilter.GaussianBlur(11)))
-        canvas.alpha_composite(ImageChops.offset(shadow,7,10),(px,py))
-        canvas.alpha_composite(plate,(px,py))
-        energy=aura_ribbons((500,470),aura,secondary,phase,1.0)
-        canvas.alpha_composite(energy,(px-5,py-5))
-        # Character pixels are identical in every frame; only the aura changes.
-        ax=px+(490-art.width)//2
-        ay=py+26+(410-art.height)//2
+        # Identity typography is quiet and separate from the character.
+        d.text((48,158),"REY",font=font(92,True),fill=ICE)
+        d.rounded_rectangle((52,222,270,228),radius=3,fill=CYAN)
+        d.text((52,260),"EMBEDDED / WEB / AI TOOLING",font=font(13),fill=SKY)
+        d.text((52,318),"Still building.",font=font(20),fill=(190,208,232,255))
+        d.text((52,492),"SUPER SAIYAN GOD SS VEGITO",font=FONT_NAME,fill=ICE)
+        d.text((52,520),"ULTRA  ·  DBL61-01U  ·  MAIN IDENTITY",font=FONT_META,fill=SKY)
+        card=(650,42,1145,510)
+        x1,y1,x2,y2=card
+        # A single clean photo frame, not a tilted UI panel.
+        d.rectangle(card,fill=(6,12,21,210),outline=CYAN,width=3)
+        energy=aura_ribbons((x2-x1-12,y2-y1-12),aura,secondary,phase,1.0)
+        canvas.alpha_composite(energy,(x1+6,y1+6))
+        ax=x1+(x2-x1-art.width)//2
+        ay=y1+20
         layer=Image.new("RGBA",canvas.size,(0,0,0,0))
         layer.alpha_composite(art,(ax,ay))
-        shadow=Image.new("RGBA",canvas.size,(0,0,0,0))
-        shadow.putalpha(layer.getchannel("A").filter(ImageFilter.GaussianBlur(7)))
-        canvas.alpha_composite(ImageChops.offset(shadow,6,8))
-        canvas.alpha_composite(layer)
+        transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
+        rear=Image.new("L",canvas.size,(0))
+        ImageDraw.Draw(rear).rectangle((x1+4,y1+4,x2-4,y2-4),fill=255)
+        canvas.alpha_composite(Image.composite(layer,transparent,rear))
+        fw,fh=art.size
+        pop=Image.new("L",canvas.size,0)
+        pts=[(ax+int(fw*.06),ay+int(fh*.38)),(ax+int(fw*.14),ay+int(fh*.08)),
+             (ax+int(fw*.38),ay-int(fh*.025)),(ax+int(fw*.70),ay-int(fh*.02)),
+             (ax+int(fw*.96),ay+int(fh*.22)),(ax+int(fw*.94),ay+int(fh*.62)),
+             (ax+int(fw*.72),ay+int(fh*.68)),(ax+int(fw*.46),ay+int(fh*.62)),
+             (ax+int(fw*.22),ay+int(fh*.67))]
+        ImageDraw.Draw(pop).polygon(pts,fill=255)
+        sh=layer.filter(ImageFilter.GaussianBlur(6))
+        sh.putalpha(ImageChops.multiply(sh.getchannel("A"),pop))
+        canvas.alpha_composite(ImageChops.offset(sh,5,7))
+        canvas.alpha_composite(Image.composite(layer,transparent,pop))
+        # Frame segments stop around the protruding head/shoulder silhouette.
         d=ImageDraw.Draw(canvas)
-        d.text((45,492),"SUPER SAIYAN GOD SS VEGITO",font=FONT_NAME,fill=ICE)
-        d.text((45,520),"ULTRA  ·  DBL61-01U  ·  MAIN IDENTITY",font=FONT_META,fill=SKY)
+        d.line((x1,y1,x1+118,y1),fill=CYAN,width=4)
+        d.line((x1+350,y1,x2,y1),fill=CYAN,width=4)
+        d.line((x1,y1,x1,y2),fill=CYAN,width=3)
+        d.line((x2,y1,x2,y2),fill=CYAN,width=3)
+        d.line((x1,y2,x2,y2),fill=CYAN,width=3)
         frames.append(canvas)
     return frames
-
-def save_gif(frames, path: Path):
-    """Encode palette GIF with a reserved transparent index around the card artwork."""
-    rgb_frames=[]
-    alpha_masks=[]
-    for frame in frames:
-        rgba=frame.convert("RGBA")
-        alpha_masks.append(rgba.getchannel("A").point(lambda a: 255 if a < 12 else 0))
-        rgb=Image.new("RGB",rgba.size,(5,8,13))
-        rgb.paste(rgba.convert("RGB"),mask=rgba.getchannel("A"))
-        rgb_frames.append(rgb)
-    palette=rgb_frames[0].quantize(colors=255,method=Image.Quantize.MEDIANCUT)
-    pframes=[]
-    pal=palette.getpalette()
-    pal=(pal or [])[:765]+[0,0,0]
-    for rgb,mask in zip(rgb_frames,alpha_masks):
-        p=rgb.quantize(palette=palette)
-        p.putpalette(pal)
-        p.paste(255,mask=mask)
-        p.info["transparency"]=255
-        p.info["disposal"]=2
-        pframes.append(p)
-    pframes[0].save(path,save_all=True,append_images=pframes[1:],duration=DURATION,loop=0,
-                    optimize=True,transparency=255,disposal=2)
-    print(f"{path.relative_to(ROOT)}: {path.stat().st_size/1024:.1f} KiB, {len(frames)} frames")
 
 def render_dashboard():
     snap = json.loads((ROOT / "generated" / "snapshot.json").read_text(encoding="utf-8"))
