@@ -71,6 +71,12 @@ jobs:
               image = Image.open(path)
               if image.format != "GIF" or getattr(image, "n_frames", 1) < 12:
                   raise SystemExit(f"Animated asset failed frame validation: {path}")
+              if path != "assets/intel-dashboard-animated.gif":
+                  if "transparency" not in image.info:
+                      raise SystemExit(f"Character GIF must preserve transparent background: {path}")
+                  image.seek(0)
+                  if image.convert("RGBA").getpixel((0, 0))[3] != 0:
+                      raise SystemExit(f"Character GIF corner is not transparent: {path}")
               print(f"ANIMATION QA: PASS — {path}, {image.size}, {image.n_frames} frames")
           PY
 
