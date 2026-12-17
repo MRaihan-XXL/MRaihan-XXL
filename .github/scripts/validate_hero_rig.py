@@ -2,6 +2,7 @@
 """Validate that the six registered Vegito layers reconstruct the source cutout."""
 from __future__ import annotations
 import json
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from PIL import Image, ImageChops, ImageStat
 
@@ -28,6 +29,19 @@ def main() -> None:
     stats = ImageStat.Stat(ImageChops.difference(original, reconstructed))
     rgb_mean = sum(stats.mean[:3]) / 3
     alpha_mean = stats.mean[3]
+    cover_path = ROOT / "assets" / "cover-editorial.svg"
+    cover_raw = cover_path.read_text(encoding="utf-8")
+    try:
+        ET.fromstring(cover_raw)
+    except ET.ParseError as exc:
+        raise SystemExit(f"Hero SVG is not valid XML: {exc}")
+    if 'id="heroPopout"' not in cover_raw:
+        raise SystemExit("Hero SVG is missing the foreground pop-out clip")
+    if 'class="hero-static"' not in cover_raw or 'class="hero-motion"' not in cover_raw:
+        raise SystemExit("Hero SVG must include reduced-motion static fallback and animated layers")
+    if cover_raw.count("<animateTransform") < 18:
+        raise SystemExit("Hero SVG does not contain enough independently animated body-part layers")
+
     print("VEGITO RIG RECONSTRUCTION")
     print(f"  source size: {original.width}x{original.height}")
     print(f"  layers: {len(Z_ORDER)}")
@@ -35,6 +49,9 @@ def main() -> None:
     print(f"  mean alpha reconstruction error: {alpha_mean:.2f}/255")
     if rgb_mean > 14 or alpha_mean > 8:
         raise SystemExit("Vegito layers do not reconstruct the source cleanly; repair seams before animation.")
+    print("  hero pop-out: present")
+    print("  SMIL part animations: verified")
+    print("  reduced-motion fallback: verified")
     print("VEGITO RIG QA: PASS")
 
 if __name__ == "__main__":
