@@ -63,5 +63,24 @@
     "Build 2.5D frame crossing still",
     "Create separate body/aura motion and 24+ frame QA"
   ],
-  "last_change": "Fix false-positive source-resolution acceptance and persist SHA-256 provenance."
+  "last_change": "Fix false-positive source-resolution acceptance and persist SHA-256 provenance.",
+  "last_verified_commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
+  "pipeline_fix": {
+    "status": "committed; workflow queued at last check",
+    "commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
+    "script": ".github/scripts/prepare_broly_segmentation.py",
+    "resolution_threshold_px": {
+      "short_edge": 900,
+      "long_edge": 1400
+    },
+    "sha256_provenance": true,
+    "artifact_retention_days": 30
+  },
+  "showcase_candidate_roster": {
+    "status": "persisted candidate; live DB recheck pending",
+    "file": "docs/visual/SHOWCASE-ROSTER-CANDIDATES.md",
+    "ultra": 4,
+    "legend": 4,
+    "main_hero_separate": "DBL61-01U"
+  }
 }
