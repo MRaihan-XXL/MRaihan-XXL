@@ -35,59 +35,61 @@ def load_art(path: Path) -> Image.Image:
     return im.crop(bbox)
 
 def aura_ribbons(size,primary,secondary,phase,strength=1.0,style="swirl"):
-    """Render separated, tapered energy flames; never a closed radar ring or debris field."""
+    """Render bold, separated flame ribbons with transparent negative space."""
     w,h=size
     out=Image.new("RGBA",size,(0,0,0,0))
-    # Independent open strokes loosely orbit the silhouette. Their endpoints never join.
+    # Asymmetric open strokes inspired by the supplied Broly aura reference.
+    # No closed rings, radar geometry, debris, sparks, or explosion base.
     paths=[
-        (primary,(-.035,.78),(.015,.54),(.115,.24),(.355,.055),0.0,1.00),
-        (primary,(.655,.015),(.855,.115),(.955,.355),(1.035,.665),1.45,.88),
-        (secondary,(1.025,.825),(.865,.955),(.715,.895),(.585,.735),2.8,.92),
-        (secondary,(.015,.895),(.155,.755),(.155,.555),(.005,.405),4.1,.82),
-        (primary,(.365,-.025),(.425,.105),(.505,.165),(.575,.285),5.35,.62),
+        (primary,(-.045,.82),(.015,.58),(.105,.29),(.345,.075),0.0,1.12),
+        (primary,(.265,.12),(.325,-.045),(.435,.005),(.525,.205),1.25,.86),
+        (primary,(.785,.035),(.945,.17),(1.025,.365),(1.045,.535),2.35,.92),
+        (secondary,(1.045,.79),(.895,.68),(.925,.455),(.995,.245),3.25,1.08),
+        (secondary,(.015,.675),(.13,.805),(.245,.925),(.395,1.045),4.35,.96),
+        (secondary,(.985,.91),(.835,1.025),(.705,.925),(.615,.785),5.35,.82),
     ]
     if style=="mist":
         paths=paths[:4]
     if style=="electric":
-        paths[0]=(primary,(-.04,.80),(.035,.56),(.09,.30),(.33,.06),0.0,1.0)
-        paths[1]=(secondary,(1.04,.78),(.92,.59),(.96,.34),(.73,.07),2.0,.88)
+        paths[0]=(primary,(-.045,.82),(.025,.565),(.095,.31),(.345,.075),0.0,1.05)
+        paths[3]=(secondary,(1.045,.79),(.895,.66),(.945,.405),(.995,.245),3.25,1.0)
     for idx,(color,p0,p1,p2,p3,offset,weight) in enumerate(paths):
         points=[]
-        steps=96
+        steps=88
         for k in range(steps):
             u=k/(steps-1); v=1-u
             x=(v**3*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u**3*p3[0])*w
             y=(v**3*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u**3*p3[1])*h
-            envelope=math.sin(math.pi*u)**.72
+            envelope=math.sin(math.pi*u)**.68
             if style=="fire":
-                wave=(math.sin(u*8.5-math.tau*phase+offset)*.030
-                      +math.sin(u*19.0+math.tau*phase*.72+offset)*.013)
+                wave=(math.sin(u*8.0-math.tau*phase+offset)*.034
+                      +math.sin(u*18.0+math.tau*phase*.8+offset)*.016)
             elif style=="electric":
-                wave=math.sin(u*12.0-math.tau*phase+offset)*.022
-                wave=round(wave*9)/9
+                wave=math.sin(u*13.0-math.tau*phase+offset)*.027
+                wave=round(wave*8)/8
             elif style=="mist":
-                wave=math.sin(u*6.0-math.tau*phase*.7+offset)*.014
+                wave=math.sin(u*6.0-math.tau*phase*.65+offset)*.019
             else:
-                wave=(math.sin(u*7.5-math.tau*phase+offset)*.024
-                      +math.sin(u*15.0+math.tau*phase*.5+offset)*.008)
+                wave=(math.sin(u*7.0-math.tau*phase+offset)*.029
+                      +math.sin(u*15.0+math.tau*phase*.55+offset)*.012)
             x+=wave*w*envelope
-            y+=math.cos(u*6.5-math.tau*phase*.82+offset)*h*.016*envelope
+            y+=math.cos(u*6.0-math.tau*phase*.82+offset)*h*.020*envelope
             points.append((int(x),int(y)))
-        alpha_scale=.66 if style=="mist" else 1.0
+        alpha_scale=.78 if style=="mist" else 1.0
         glow=Image.new("RGBA",size,(0,0,0,0))
-        ImageDraw.Draw(glow).line(points,fill=(*color,int(78*strength*alpha_scale)),width=max(5,int(9*weight)))
-        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(5.5)))
+        ImageDraw.Draw(glow).line(points,fill=(*color,int(118*strength*alpha_scale)),width=max(10,int(17*weight)))
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(7.0)))
         draw=ImageDraw.Draw(out)
-        hot=tuple(min(255,c+38) for c in color)
+        hot=tuple(min(255,c+48) for c in color)
+        # Segment widths taper at both ends and swell through the flame body.
         for k in range(len(points)-1):
             u=k/(len(points)-1)
-            taper=max(.035,math.sin(math.pi*u)**.62)
-            width=max(1,int((.8+4.0*taper)*weight*strength))
-            alpha=int((70+165*taper)*strength*alpha_scale)
+            taper=max(.025,math.sin(math.pi*u)**.58)
+            width=max(1,int((1.2+7.2*taper)*weight*strength))
+            alpha=int((112+138*taper)*strength*alpha_scale)
             draw.line((points[k],points[k+1]),fill=(*color,alpha),width=width)
-        draw.line(points,fill=(*hot,int(74*strength*alpha_scale)),width=1)
+        draw.line(points,fill=(*hot,int(138*strength*alpha_scale)),width=2)
     return out
-
 
 def portrait_art(character,target=(254,252),fill=False):
     """Use per-character upper-body framing and a pose-aware horizontal focus."""
