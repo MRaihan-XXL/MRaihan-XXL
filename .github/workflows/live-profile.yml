@@ -23,6 +23,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Sync feature branch before generation
+        if: github.ref != 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -111,8 +117,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore(art): refresh character aura and visual showcase"
-          # Live telemetry is generated for preview but is intentionally not committed on feature branches.
-          git stash push --include-untracked -m "feature-branch telemetry outputs"
-          git fetch origin "${GITHUB_REF_NAME}"
-          git rebase "origin/${GITHUB_REF_NAME}"
+          # Feature branch was synced before generation; telemetry remains uncommitted.
           git push origin "HEAD:${GITHUB_REF_NAME}"
