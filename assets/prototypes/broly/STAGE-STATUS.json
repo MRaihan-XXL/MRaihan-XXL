@@ -55,14 +55,15 @@
     "minimum_frames": 24
   },
   "next_actions": [
-    "Validate Broly animated study reference in README after GIF optimization",
-    "Review complete profile on GitHub desktop and mobile",
-    "Sync feature branch with main safely (one commit behind)",
-    "Acquire high-resolution Broly master with documented provenance and usage terms",
-    "Complete anatomy masks, pivots, rest pose and production body rig"
+    "Acquire lawful high-resolution Broly master or confirm a usable official source package",
+    "Trace nine anatomical masks and measure pivots only after source approval",
+    "Pass rest-pose reconstruction and silhouette/frame-crossing QA",
+    "Build separate body rig and aura/lightning animation",
+    "Review feature-branch README in actual GitHub desktop/mobile clients",
+    "Sync the one new main-branch telemetry commit safely before opening a final PR"
   ],
-  "last_change": "Fix false-positive source-resolution acceptance and persist SHA-256 provenance.",
-  "last_verified_commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
+  "last_change": "Completed Broly pop-out concept, SSB hero concept, eight-card animated roster, README integration and automated local-asset/roster validation. Production master remains blocked by source resolution.",
+  "last_verified_commit": "5204f590f2a059754595cc53a6df9d5b41ce78c1",
   "pipeline_fix": {
     "status": "verified by GitHub Actions",
     "commit": "dd7b34f9f15cbc3603c5f430054e6bd9a891c22b",
@@ -107,7 +108,7 @@
     "production_dependency": false
   },
   "stage_2_popout_concept": {
-    "status": "rendered, visually reviewed, animated GIF optimized and persisted",
+    "status": "rendered, visually reviewed, optimized, persisted and embedded in README",
     "script": ".github/scripts/render_broly_popout_concept.py",
     "first_artifact": "broly-segmentation-review-14",
     "first_artifact_id": 17125068560,
@@ -138,8 +139,8 @@
       "no independent body rig",
       "not production approved"
     ],
-    "latest_workflow_run": "pending next validation run",
-    "latest_artifact_id": 17126937193,
+    "latest_workflow_run": 50077254233,
+    "latest_artifact_id": 17127013092,
     "latest_artifact": "broly-segmentation-review-20",
     "latest_loop_frames": 24,
     "latest_loop_frame_ms": 100,
@@ -155,10 +156,14 @@
     "frame_count": 20,
     "frame_duration_ms": 100,
     "gif_target": "assets/prototypes/broly/preview/broly-popout-concept.gif",
-    "readme_integration": "expandable Featured character study section"
+    "readme_integration": "expandable Featured character study — Broly: Fury",
+    "frames": 20,
+    "gif_size_bytes": 2812061,
+    "gif": "assets/prototypes/broly/preview/broly-popout-concept.gif",
+    "poster": "assets/prototypes/broly/preview/broly-popout-concept-poster.png"
   },
   "stage_3_roster_asset_audit": {
-    "status": "completed; all nine art sources including main hero audited",
+    "status": "completed; all nine sources including main hero audited",
     "workflow_run": 50076047093,
     "artifact_id": 17126937193,
     "artifact_name": "broly-segmentation-review-20",
@@ -271,11 +276,12 @@
     "ultra": 4,
     "legend": 4,
     "main_hero_separate": "DBL61-01U",
-    "visual_qa": "PASS: all cards legible, labels clear, source art downscaled/native"
+    "visual_qa": "PASS: all cards legible, labels clear, source art downscaled/native",
+    "frames": 20
   },
   "blocking_stage": "broly-production-master",
   "stage_6_profile_asset_validation": {
-    "status": "PASS on workflow run 22",
+    "status": "PASS",
     "script": ".github/scripts/validate_profile_assets.py",
     "checks": [
       "all local README image references exist",
@@ -289,7 +295,7 @@
     "workflow_run": 50076917739,
     "artifact_id": 17127926870,
     "report": "assets/prototypes/roster/preview/profile-asset-validation.json",
-    "readme_local_images_checked": 8,
+    "readme_local_images_checked": 9,
     "missing_paths": 0,
     "oversized_paths": 0,
     "invariants": {
@@ -297,15 +303,45 @@
       "four_ultra": true,
       "four_legend": true,
       "main_hero_separate": true,
-      "roster_gif_referenced": true
+      "roster_gif_referenced": true,
+      "broly_study_gif_referenced": true
+    },
+    "roster_counts": {
+      "ULTRA": 4,
+      "LEGEND": 4
     }
   },
   "latest_workflow": {
-    "run": 50076917739,
-    "run_number": 22,
+    "run": 50077254233,
+    "run_number": 23,
     "conclusion": "success",
-    "artifact_id": 17127926870,
-    "artifact_name": "broly-segmentation-review-22",
+    "artifact_id": 17127013092,
+    "artifact_name": "broly-segmentation-review-23",
     "expires": "2027-01-16"
-  }
+  },
+  "latest_branch_head": "778a5ac12d473caa823ddf4b10acf5db70f40330",
+  "integration": {
+    "status": "feature branch only; not merged to main",
+    "branch": "feat/broly-visual-quality-gate-v1",
+    "head": "778a5ac12d473caa823ddf4b10acf5db70f40330",
+    "ahead_of_main": 50,
+    "behind_main": 1,
+    "main_identity": "existing SSB Vegito cover retained",
+    "README_sections": [
+      "Legends Roster",
+      "Featured character study — Broly: Fury"
+    ],
+    "final_desktop_mobile_review": "pending actual GitHub client rendering"
+  },
+  "blockers": [
+    {
+      "id": "BROLY-SOURCE-RESOLUTION",
+      "status": "BLOCKED",
+      "root_cause": "Only verified exact-pose cutout is 320x400",
+      "impact": "Cannot honestly approve large production hero or anatomical rig",
+      "primary_solution": "Acquire a higher-resolution exact-pose master with provenance and permitted usage",
+      "fallback": "Use current art only for compact card and concept previews; preserve source pose and avoid fake upscaling",
+      "validation": "source short edge >=900px and long edge >=1400px, alpha valid, checksum and rights recorded"
+    }
+  ]
 }
