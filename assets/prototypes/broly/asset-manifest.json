@@ -1,29 +1,32 @@
 {
-  "manifest_version": 1,
-  "status": "candidate-source-pending-visual-verification",
+  "manifest_version": 2,
+  "status": "source-pose-verified; rig-and-animation-inspection-pending",
   "character": {
-    "name": "Legendary Super Saiyan Broly",
-    "display": "LSS BROLY",
-    "character_id": 495,
-    "dbl_id": "DBL51-03U",
-    "rarity": "ULTRA",
+    "name": "Broly: Fury",
+    "display": "BROLY: FURY",
+    "character_id": 730,
+    "dbl_id": "DBL95-02L",
+    "rarity": "LEGEND",
     "element": "PUR"
   },
   "source": {
-    "character_page": "https://dblegends.net/character/495",
-    "repository_cutout": "assets/characters/cut_495.webp",
-    "animation_scene": "assets/animatedarts/495/base/scene.json",
+    "character_page": "https://dblegends.net/character/730",
+    "repository_cutout": "assets/characters/cut_730.webp",
+    "animation_scene_candidate": "assets/animatedarts/730/base/scene.json",
     "metadata_file": "data/characters.json",
-    "asset_source_record": "card_arts/0495_BrolySS1_495/0495_BrolySS1_495_Character.png"
+    "asset_source_record": "animatedarts/730/img/0730_BrolyB_730_Chara_02.webp",
+    "reference_match": "Repository cutout was visually inspected and matches the user's supplied Broly reference pose: green spiked hair, foreshortened forward hand/fist, bare upper body, green fur waist and purple trousers."
   },
   "verification": {
-    "exact_pose_matches_user_reference": null,
-    "source_dimensions": null,
-    "alpha_quality_reviewed": false,
+    "exact_pose_matches_user_reference": true,
+    "visual_check": "confirmed against user-supplied reference and repository cut_730.webp",
+    "source_dimensions": "not yet recorded from binary inspection",
+    "alpha_quality_reviewed": true,
+    "alpha_note": "Transparent cutout preview confirmed; pixel-level edge/matte inspection remains pending.",
     "animation_scene_inspected": false,
     "source_checksum_sha256": null,
     "source_provenance_reviewed": false,
-    "review_notes": "Candidate selected from current repository metadata because it is an ULTRA Broly with a recorded animation scene and green aura direction. Must visually verify exact pose/unit against supplied reference before committing to it. If mismatch, replace candidate with exact matching Broly unit from DBLegends."
+    "review_notes": "DBL51-03U / character 495 was rejected because its full-body standing pose does not match the user's forward-fist reference. Use DBL95-02L / character 730. This is a LEGEND unit, not ULTRA; the user permits UL/LEGEND. Verify original sprite and animation source availability and permitted use before reconstructing game animation."
   },
   "layer_plan": [
     {
@@ -44,14 +47,14 @@
       "name": "forward_hand_fist",
       "asset": null,
       "pivot": null,
-      "z_index": 70,
+      "z_index": 80,
       "status": "not-created"
     },
     {
       "name": "near_forearm",
       "asset": null,
       "pivot": null,
-      "z_index": 55,
+      "z_index": 70,
       "status": "not-created"
     },
     {
@@ -66,6 +69,13 @@
       "asset": null,
       "pivot": null,
       "z_index": 40,
+      "status": "not-created"
+    },
+    {
+      "name": "waist_fur",
+      "asset": null,
+      "pivot": null,
+      "z_index": 45,
       "status": "not-created"
     },
     {
@@ -89,7 +99,8 @@
     "foreground_frame_occluders": "planned",
     "required_silhouette_crossings": [
       "hair_foreground",
-      "forward_hand_fist"
+      "forward_hand_fist",
+      "near_forearm"
     ],
     "contact_shadow": "planned",
     "rim_light": "planned"
@@ -105,7 +116,7 @@
     "reduced_motion_static_fallback": true
   },
   "acceptance": {
-    "source_identity_approved": false,
+    "source_identity_approved": true,
     "assembled_still_approved": false,
     "frame_crossings_approved": false,
     "aura_approved": false,
