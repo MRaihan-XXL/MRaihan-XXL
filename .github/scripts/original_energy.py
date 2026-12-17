@@ -27,6 +27,16 @@ def energy_styles() -> str:
 .fx-static{opacity:.72}
 .fx-motion{opacity:1}
 .fx-motion .fx-shell{transform-box:fill-box;transform-origin:center;animation:fx-breathe 4.6s ease-in-out infinite}
+.fx-electric .fx-shell{animation:fx-electric 2.1s steps(2,end) infinite}
+.fx-eruption .fx-shell,.fx-flame .fx-shell{animation:fx-erupt 2.8s ease-in-out infinite}
+.fx-flow .fx-shell{animation:fx-flow 5.2s ease-in-out infinite}
+.fx-impact .fx-shell{animation:fx-impact 2.4s cubic-bezier(.16,.8,.3,1) infinite}
+.fx-flare .fx-shell{animation:fx-flare 3.1s ease-in-out infinite}
+@keyframes fx-electric{0%,100%{transform:scale(.97) skewX(-.5deg)}35%{transform:scale(1.045) skewX(1deg)}38%{transform:scale(1.015)}70%{transform:scale(1.035) skewX(-1deg)}}
+@keyframes fx-erupt{0%,100%{transform:scale(.96,1)}45%{transform:scale(1.04,1.08)}65%{transform:scale(1.01,1.03)}}
+@keyframes fx-flow{0%,100%{transform:translateX(-3px) scale(.98)}50%{transform:translateX(4px) scale(1.035)}}
+@keyframes fx-impact{0%{transform:scale(.9);opacity:.65}45%{transform:scale(1.08);opacity:1}100%{transform:scale(.98);opacity:.78}}
+@keyframes fx-flare{0%,100%{transform:scale(.98,1)}50%{transform:scale(1.025,1.09)}}
 .fx-motion .fx-current{animation:fx-dash 3.2s linear infinite}
 .fx-motion .fx-spark{animation:fx-spark 2.8s ease-in-out infinite}
 .fx-motion .fx-ring{transform-box:fill-box;transform-origin:center;animation:fx-ring 3.8s ease-out infinite}
@@ -135,7 +145,7 @@ def energy_group(prefix: str, cx: float, cy: float, rx: float, ry: float,
         f'</g>'
     )
     dynamic = (
-        f'<g class="fx-motion" data-original-energy="{escape(str(data_id if data_id is not None else prefix))}" '
+        f'<g class="fx-motion fx-{escape(kind)}" data-original-energy="{escape(str(data_id if data_id is not None else prefix))}" '
         f'transform="translate({cx:.1f} {cy:.1f})">'
         f'<g class="fx-shell">'
         f'<ellipse rx="{rx*.96:.1f}" ry="{ry*.98:.1f}" fill="url(#{p}-halo)" filter="url(#{p}-soft)"/>'
