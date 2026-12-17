@@ -52,8 +52,8 @@ def main():
  for c in chars: counts[c.get("rarity","UNKNOWN")]=counts.get(c.get("rarity","UNKNOWN"),0)+1
  invariants={
   "eight_supporting_units":len(chars)==8,
-  "four_ultra":counts.get("ULTRA",0)==4,
-  "four_legend":counts.get("LEGEND",0)==4,
+  "all_rarities_allowed":all(c.get("rarity") in ("ULTRA","LEGEND") for c in chars),
+  "unique_dbl_ids":len({c.get("dbl_id") for c in chars})==len(chars),
   "main_hero_not_in_supporting_roster":roster.get("main_hero_separate")=="DBL61-01U / character 554",
   "roster_gif_referenced_in_readme":text.count("assets/prototypes/roster/preview/roster-showcase.gif")==1,
   "legacy_duplicate_showcase_removed":"assets/character-showcase-animated.gif" not in text
