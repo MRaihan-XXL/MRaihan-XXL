@@ -30,7 +30,7 @@ jobs:
 
       - name: Prepare verified DBL85-01U character artwork
         run: |
-          python -m pip install --disable-pip-version-check opencv-python-headless==4.10.0.84
+          python -m pip install --disable-pip-version-check rembg[cpu]==2.0.67
           python .github/scripts/fetch_character_art.py
 
       - name: Build cinematic hero and Legends Showcase
