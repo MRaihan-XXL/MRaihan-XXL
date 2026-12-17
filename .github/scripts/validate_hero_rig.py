@@ -42,6 +42,12 @@ def main() -> None:
         raise SystemExit(f"Hero SVG is not valid XML: {exc}")
     if 'id="heroPopout"' not in cover_raw:
         raise SystemExit("Hero SVG is missing the foreground pop-out clip")
+    if 'class="hero-popout-shadow"' not in cover_raw:
+        raise SystemExit("Hero SVG is missing the separated foreground depth shadow")
+    if 'data-original-energy="VEGITO"' not in cover_raw:
+        raise SystemExit("Hero SVG is missing original procedural energy choreography")
+    if "veg_aura.webp" in cover_raw or "scene5_oura_01" in cover_raw:
+        raise SystemExit("Hero SVG must not embed extracted third-party aura animation assets")
     if 'class="hero-static"' not in cover_raw or 'class="hero-motion"' not in cover_raw:
         raise SystemExit("Hero SVG must include reduced-motion static fallback and animated layers")
     if cover_raw.count("<animateTransform") < 18:
@@ -55,6 +61,8 @@ def main() -> None:
     if rgb_mean > 14 or alpha_mean > 8:
         raise SystemExit("Vegito layers do not reconstruct the source cleanly; repair seams before animation.")
     print("  hero pop-out: present")
+    print("  original SVG energy: present; no extracted aura sprite embedded")
+    print("  foreground depth shadow: present")
     print("  SMIL part animations: verified")
     print("  reduced-motion fallback: verified")
     print("VEGITO RIG QA: PASS")
