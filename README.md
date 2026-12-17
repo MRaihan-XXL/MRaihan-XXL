@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover-animated.gif?v=20261217d" width="100%" alt="Animated Super Saiyan God SS Vegito with blue energy aura and a layered profile banner" />
+  <img src="assets/cover-animated.gif?v=20261217e" width="100%" alt="Animated Super Saiyan God SS Vegito with blue energy aura and a layered profile banner" />
 </p>
 
 <p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. Original procedural SVG energy, coordinated six-layer Vegito motion, breathing, layered 2.5D depth and live GitHub telemetry.</sub></p>
@@ -41,18 +41,9 @@ Everything else is in [my repositories](https://github.com/MRaihan-XXL?tab=repos
 
 ## Developer Intelligence
 
-Four views of the same verified GitHub snapshot: contribution trend, byte-based language distribution, daily activity rhythm, and owned-repository performance. Animated telemetry scans, chart drawing, pulsing values and technical borders add motion without inventing statistics.
+Four views of the same verified GitHub snapshot: contribution trend, byte-based language distribution, daily activity rhythm, and owned-repository performance. The animated dashboard reveals the real snapshot values progressively; it does not invent or alter metrics.
 
-<table width="100%">
-<tr>
-<td width="50%" align="center" valign="top"><img src="assets/intel-trend.svg" width="100%" alt="Contribution trend line across 30, 90 and 365 day windows" /></td>
-<td width="50%" align="center" valign="top"><img src="assets/intel-languages.svg" width="100%" alt="Language distribution by bytes of code in public repositories" /></td>
-</tr>
-<tr>
-<td width="50%" align="center" valign="top"><img src="assets/work-hours.svg" width="100%" alt="Contribution heatmap by weekday and hour in WIB" /></td>
-<td width="50%" align="center" valign="top"><img src="assets/repo-ranking.svg" width="100%" alt="Repository ranking by stars with last update dates" /></td>
-</tr>
-</table>
+<img src="assets/intel-dashboard-animated.gif?v=20261217e" width="100%" alt="Animated developer dashboard showing verified contribution trend, language byte shares, activity heatmap and repository performance" />
 
 <img src="assets/intel-insights.svg" width="100%" alt="Automated developer insights with period, source metrics and generation timestamp" />
 
@@ -88,7 +79,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 ## Legends Showcase
 
-<img src="assets/character-showcase-animated.gif?v=20261217d" width="100%" alt="Animated eight-character Dragon Ball Legends showcase with character-specific energy and idle motion" />
+<img src="assets/character-showcase-animated.gif?v=20261217e" width="100%" alt="Animated eight-character Dragon Ball Legends showcase with character-specific energy and idle motion" />
 
 <p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Each support unit has a distinct energy profile, a CSS-driven idle sway, breathing motion, and a separately animated foreground pop-out layer. True limb-by-limb articulation is enabled only for manually segmented, registered rigs; the other source cutouts are kept intact until their anatomical layers and hidden joint pixels can be reconstructed safely. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U).</sub></p>
 
