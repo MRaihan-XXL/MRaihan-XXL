@@ -166,6 +166,38 @@ def render_hero(hero):
         frames.append(canvas)
     return frames
 
+def save_gif(frames: list[Image.Image], path: Path) -> None:
+    """Write a looping GIF with a dedicated transparent palette index."""
+    if not frames:
+        raise ValueError(f"No frames supplied for {path}")
+    rgba=[frame.convert("RGBA") for frame in frames]
+    size=rgba[0].size
+    if any(frame.size != size for frame in rgba):
+        raise ValueError("All GIF frames must share one canvas size")
+    first=Image.new("RGB",size,(0,0,0))
+    first.paste(rgba[0].convert("RGB"),mask=rgba[0].getchannel("A"))
+    palette=first.quantize(colors=255,method=Image.Quantize.MEDIANCUT)
+    palette_data=palette.getpalette()[:768]
+    palette_data += [0]*(768-len(palette_data))
+    palette_data[765:768]=[0,0,0]
+    encoded=[]
+    for frame in rgba:
+        rgb=Image.new("RGB",size,(0,0,0))
+        rgb.paste(frame.convert("RGB"),mask=frame.getchannel("A"))
+        q=rgb.quantize(palette=palette,dither=Image.Dither.FLOYDSTEINBERG)
+        q.putpalette(palette_data)
+        mask=frame.getchannel("A").point(lambda value:255 if value<96 else 0)
+        q.paste(255,mask=mask)
+        encoded.append(q)
+    encoded[0].save(path,save_all=True,append_images=encoded[1:],
+                    duration=DURATION,loop=0,disposal=2,
+                    transparency=255,optimize=False)
+    check=Image.open(path)
+    if check.format!="GIF" or getattr(check,"n_frames",1)!=len(frames):
+        raise RuntimeError(f"GIF frame validation failed: {path}")
+    if "transparency" not in check.info:
+        raise RuntimeError(f"GIF transparency validation failed: {path}")
+
 def render_dashboard():
     snap = json.loads((ROOT / "generated" / "snapshot.json").read_text(encoding="utf-8"))
     light, heavy = snap.get("light", {}), snap.get("heavy", {})
