@@ -74,8 +74,19 @@ for i, c in enumerate(supports):
     art = uri(ROOT / c["art"])
     code, rarity_color = RARITY[c["rarity"]]
     aura = c.get("aura", CYAN)
+    secondary = c.get("aura_secondary", ICE)
     delay = round(i * 0.37, 2)
     cx = x + CELL_W / 2
+    aura_paths = [
+        (f"M{x+32},{y+226} C{x+5},{y+174} {x+54},{y+142} {x+72},{y+101} C{x+92},{y+62} {x+88},{y+47} {x+119},{y+29}",
+         f"M{x+207},{y+38} C{x+247},{y+82} {x+211},{y+124} {x+239},{y+160} C{x+262},{y+189} {x+235},{y+216} {x+218},{y+232}"),
+        (f"M{x+42},{y+232} C{x+12},{y+181} {x+88},{y+162} {x+91},{y+115} C{x+94},{y+76} {x+57},{y+57} {x+82},{y+28}",
+         f"M{x+225},{y+224} C{x+263},{y+176} {x+198},{y+145} {x+202},{y+104} C{x+207},{y+69} {x+251},{y+55} {x+229},{y+28}"),
+        (f"M{x+24},{y+188} C{x+60},{y+150} {x+40},{y+91} {x+99},{y+58} C{x+126},{y+43} {x+142},{y+31} {x+151},{y+18}",
+         f"M{x+251},{y+191} C{x+211},{y+156} {x+240},{y+105} {x+183},{y+70} C{x+164},{y+58} {x+153},{y+38} {x+151},{y+18}"),
+        (f"M{x+30},{y+226} C{x+65},{y+184} {x+22},{y+139} {x+68},{y+99} C{x+95},{y+76} {x+108},{y+91} {x+124},{y+48}",
+         f"M{x+244},{y+226} C{x+209},{y+184} {x+252},{y+139} {x+206},{y+99} C{x+179},{y+76} {x+166},{y+91} {x+150},{y+48}"),
+    ][i % 4]
 
     # Each card has its own organic energy silhouette; no circular backplate.
     # The asymmetric ribbons are deliberately different from the character cutout.
@@ -83,12 +94,12 @@ for i, c in enumerate(supports):
         f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="2" fill="{PANEL}" stroke="{BLUE}" stroke-opacity=".58" stroke-width="1.4"/>',
         f'<ellipse cx="{cx}" cy="{y+135}" rx="124" ry="142" fill="url(#field)"/>',
         f'<g class="aura-field" style="animation-delay:-{delay}s">',
-        f'<path d="M{x+34},{y+214} C{x+8},{y+173} {x+44},{y+129} {x+72},{y+102} C{x+91},{y+83} {x+92},{y+49} {x+119},{y+35} C{x+111},{y+83} {x+143},{y+91} {x+161},{y+58} C{x+184},{y+20} {x+211},{y+53} {x+206},{y+93} C{x+202},{y+127} {x+245},{y+154} {x+241},{y+197}" fill="none" stroke="{aura}" stroke-width="22" stroke-linecap="round" stroke-opacity=".22" filter="url(#auraBlur)"/>',
-        f'<path d="M{x+35},{y+222} C{x+15},{y+176} {x+59},{y+149} {x+75},{y+112} C{x+94},{y+76} {x+88},{y+57} {x+117},{y+35}" fill="none" stroke="{aura}" stroke-width="5" stroke-linecap="round" stroke-opacity=".82"/>',
-        f'<path d="M{x+208},{y+39} C{x+245},{y+82} {x+215},{y+119} {x+238},{y+153} C{x+261},{y+186} {x+236},{y+212} {x+218},{y+229}" fill="none" stroke="{aura}" stroke-width="3" stroke-linecap="round" stroke-opacity=".72"/>',
+        f'<path d="{aura_paths[0]}" fill="none" stroke="{aura}" stroke-width="22" stroke-linecap="round" stroke-opacity=".22" filter="url(#auraBlur)"/>',
+        f'<path d="{aura_paths[0]}" fill="none" stroke="{aura}" stroke-width="5" stroke-linecap="round" stroke-opacity=".86"/>',
+        f'<path d="{aura_paths[1]}" fill="none" stroke="{secondary}" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".82"/>',
         '</g>',
         f'<path class="ribbon-a" d="M{x+18},{y+204} C{x+64},{y+105} {x+85},{y+68} {x+138},{y+76} S{x+213},{y+151} {x+258},{y+99}" fill="none" stroke="{aura}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="38 48" opacity=".9" style="animation-delay:-{delay}s"/>',
-        f'<path class="ribbon-b" d="M{x+22},{y+124} C{x+72},{y+192} {x+132},{y+227} {x+174},{y+190} S{x+227},{y+129} {x+254},{y+170}" fill="none" stroke="{ICE}" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="14 44" opacity=".56" style="animation-delay:-{delay*1.4}s"/>',
+        f'<path class="ribbon-b" d="M{x+22},{y+124} C{x+72},{y+192} {x+132},{y+227} {x+174},{y+190} S{x+227},{y+129} {x+254},{y+170}" fill="none" stroke="{secondary}" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="14 44" opacity=".56" style="animation-delay:-{delay*1.4}s"/>',
         # A faint offset silhouette supplies depth, not a cartoon outline.
         f'<image href="{art}" x="{x+2}" y="{y-15}" width="272" height="272" preserveAspectRatio="xMidYMax meet" opacity=".22" filter="url(#auraSoft)" class="depth-echo"/>',
         # The transparent original cutout is kept intact and proportionally scaled.
