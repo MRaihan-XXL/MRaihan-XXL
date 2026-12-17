@@ -34,103 +34,126 @@ def load_art(path: Path) -> Image.Image:
     if not bbox: raise ValueError(f"Empty transparent character artwork: {path}")
     return im.crop(bbox)
 
-def aura_ribbons(size,primary,secondary,phase,strength=1.0):
-    """Smooth broken flame currents; no radar circles, zigzag lightning or random debris."""
+def aura_ribbons(size,primary,secondary,phase,strength=1.0,style="swirl"):
+    """Broly-reference aura: still character, moving irregular flame ribbons, transparent canvas."""
     w,h=size
     out=Image.new("RGBA",size,(0,0,0,0))
-    paths=[
-        (primary,((.10,.78),(.00,.53),(.08,.20),(.39,.06)),0.0),
-        (secondary,((.60,.04),(.86,.00),(.98,.18),(.92,.43)),1.2),
-        (primary,((.13,.88),(.20,1.00),(.43,.97),(.56,.83)),2.4),
-        (secondary,((.93,.27),(1.00,.48),(.88,.72),(.72,.88)),3.6),
-        (primary,((.31,.04),(.20,.16),(.12,.31),(.08,.48)),4.7),
+    # Each entry is a broken arc around the silhouette, not a complete ring.
+    specs=[
+        (primary,-2.55,-.35,.43,.47,0.0),
+        (secondary,-.25,1.45,.49,.43,1.8),
+        (primary,1.55,3.45,.45,.50,3.2),
+        (secondary,3.35,4.75,.50,.42,4.4),
+        (primary,4.85,6.10,.46,.48,5.3),
     ]
-    def bezier(p0,p1,p2,p3,u):
-        v=1-u
-        return (v**3*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u**3*p3[0],
-                v**3*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u**3*p3[1])
-    for color,coords,offset in paths:
-        p=[(x*w,y*h) for x,y in coords]
+    if style=="fire":
+        specs=[(c,a,b,rx,ry,o) for c,a,b,rx,ry,o in specs]
+    for idx,(color,start,end,rx,ry,offset) in enumerate(specs):
+        shift=phase*(.62 if idx%2==0 else -.48)+offset
         pts=[]
-        for k in range(72):
-            u=k/71
-            x,y=bezier(*p,u)
-            wobble=math.sin(u*math.pi*3+phase*1.7+offset)*h*.012
-            x+=wobble*math.cos(u*math.pi*2+offset)
-            y+=wobble*math.sin(u*math.pi*2+offset)
+        steps=76
+        for k in range(steps):
+            u=k/(steps-1)
+            angle=start+(end-start)*u+shift*.10
+            ripple=(.018*math.sin(phase*1.3+u*8+offset)
+                    +.010*math.sin(phase*2.1+u*17+idx))
+            radius=1+ripple
+            x=w*(.5+math.cos(angle)*rx*radius)
+            y=h*(.5+math.sin(angle)*ry*radius)
+            # A slow traveling wave makes the ribbon itself flow rather than pulse in place.
+            x+=math.sin(u*math.pi*2-phase*1.25+offset)*w*.012
+            y+=math.cos(u*math.pi*2-phase*1.05+offset)*h*.010
             pts.append((int(x),int(y)))
         glow=Image.new("RGBA",size,(0,0,0,0))
-        ImageDraw.Draw(glow).line(pts,fill=(*color,int(135*strength)),width=13,joint="curve")
-        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(8)))
+        gd=ImageDraw.Draw(glow)
+        gd.line(pts,fill=(*color,int(115*strength)),width=12,joint="curve")
+        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(7)))
         d=ImageDraw.Draw(out)
         for k in range(len(pts)-1):
             u=k/(len(pts)-1)
-            width=max(1,int((2+5*math.sin(math.pi*u))*strength))
-            alpha=int((105+105*math.sin(math.pi*u))*strength)
+            taper=max(.08,math.sin(math.pi*u)**.65)
+            width=max(1,int((1.2+4.2*taper)*strength))
+            alpha=int((80+150*taper)*strength)
             d.line((pts[k],pts[k+1]),fill=(*color,alpha),width=width)
-        hot=tuple(min(255,c+60) for c in color)
-        d.line(pts,fill=(*hot,int(95*strength)),width=1)
-    # A few short, tapered detached aura tongues at the outside edge.
-    for i in range(5):
-        side=-1 if i%2==0 else 1
-        x=w*(.07 if side<0 else .93)+math.sin(phase+i)*w*.015
-        y=h*(.20+i*.14)+math.sin(phase*1.2+i*2)*h*.025
-        length=h*(.055+.025*(.5+.5*math.sin(phase*1.5+i)))
-        p0=(int(x),int(y+length*.5))
-        p1=(int(x+side*w*.02),int(y+length*.12))
-        p2=(int(x-side*w*.01),int(y-length*.28))
-        p3=(int(x+side*w*.03),int(y-length*.58))
-        glow=Image.new("RGBA",size,(0,0,0,0))
-        ImageDraw.Draw(glow).line((p0,p1,p2,p3),fill=(*secondary,int(125*strength)),width=7)
-        out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(5)))
-        ImageDraw.Draw(out).line((p0,p1,p2,p3),fill=(*secondary,int(205*strength)),width=2)
+        # One bright inner filament keeps the energy crisp at small GitHub display sizes.
+        hot=tuple(min(255,c+48) for c in color)
+        d.line(pts,fill=(*hot,int(90*strength)),width=1)
+    # Detached flame tips are attached to the flow direction, not random debris.
+    for i in range(6):
+        angle=(i*math.tau/6)+phase*(.35 if i%2==0 else -.28)
+        cx=w*.5+math.cos(angle)*w*.43
+        cy=h*.5+math.sin(angle)*h*.43
+        tangent=(-math.sin(angle),math.cos(angle))
+        length=h*(.045+.018*(.5+.5*math.sin(phase*1.4+i)))
+        p0=(int(cx-tangent[0]*length*.45),int(cy-tangent[1]*length*.45))
+        p1=(int(cx+tangent[0]*length*.15),int(cy+tangent[1]*length*.15))
+        p2=(int(cx+tangent[0]*length*.65+math.cos(angle)*7),
+            int(cy+tangent[1]*length*.65+math.sin(angle)*7))
+        d=ImageDraw.Draw(out)
+        d.line((p0,p1,p2),fill=(*secondary,190),width=3)
     return out
 
+
+def portrait_art(character,target=(254,252)):
+    """Character-specific upper-body crop; preserves original art and transparent silhouette."""
+    art=load_art(ROOT/character["art"])
+    ratio=float(character.get("portrait_crop",.62))
+    ratio=max(.42,min(.96,ratio))
+    l,t,r,b=art.getchannel("A").getbbox()
+    crop_bottom=min(b,t+max(1,int((b-t)*ratio)))
+    # Preserve the original pose width; trim only below the authored portrait boundary.
+    art=art.crop((l,t,r,crop_bottom))
+    tw,th=target
+    scale=min(tw/art.width,th/art.height)
+    return art.resize((max(1,int(art.width*scale)),max(1,int(art.height*scale))),Image.Resampling.LANCZOS)
+
+
 def add_popout_card(canvas,character,x,y,phase,index):
-    """Broly-reference portrait: still artwork, flowing aura, foreground cutout."""
+    """Minimal photo-card: aura behind, still upper-body art in front, open top pop-out."""
     card_w,card_h=276,314
     primary=tuple(bytes.fromhex(character["aura"].lstrip("#")))
     secondary=tuple(bytes.fromhex(character.get("aura_secondary","#ffffff").lstrip("#")))
-    window_bottom=y+card_h-42
-    # Card shadow and matte sit behind every foreground character pixel.
+    # Soft card shadow and dark photo surface; all outside pixels remain transparent.
     shadow=Image.new("RGBA",canvas.size,(0,0,0,0))
-    sd=ImageDraw.Draw(shadow)
-    sd.rounded_rectangle((x+7,y+9,x+card_w+7,y+card_h+9),radius=5,fill=(0,0,0,145))
+    ImageDraw.Draw(shadow).rounded_rectangle((x+7,y+9,x+card_w+7,y+card_h+9),radius=7,fill=(0,0,0,105))
     canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(8)))
     d=ImageDraw.Draw(canvas)
-    d.rounded_rectangle((x,y,x+card_w,y+card_h),radius=4,fill=(7,12,22,238),outline=(222,236,255,210),width=3)
-    # Aura is a separate transparent layer and never covers the character.
-    aura=aura_ribbons((card_w+28,card_h-38),primary,secondary,phase+index*.29,.78)
-    canvas.alpha_composite(aura,(x-14,y+13))
-    # Preserve the full cutout and crop only at the lower portrait window.
-    art=load_art(ROOT/character["art"])
-    target_w=card_w+24
-    scale=target_w/art.width
-    art=art.resize((target_w,max(1,int(art.height*scale))),Image.Resampling.LANCZOS)
+    d.rounded_rectangle((x,y,x+card_w,y+card_h),radius=6,fill=(7,12,22,238),outline=(220,235,255,225),width=3)
+    # The aura is isolated behind the character and animates independently.
+    style=character.get("aura_motion","swirl")
+    aura=aura_ribbons((card_w+34,card_h-48),primary,secondary,phase+index*.31,.92,style)
+    canvas.alpha_composite(aura,(x-17,y+8))
+    # A simple inner photo window and small header; no radar, grid or fake controls.
+    d=ImageDraw.Draw(canvas)
+    d.rounded_rectangle((x+7,y+7,x+card_w-7,y+card_h-47),radius=3,outline=(105,145,185,120),width=1)
+    d.text((x+12,y+12),character.get("display",character["name"]).upper()[:18],font=FONT_META,fill=(180,207,235,225))
+    d.line((x+12,y+29,x+card_w-12,y+29),fill=(110,150,195,90),width=1)
+    # Pose-aware crop: the image itself does not bob, rotate, breathe or distort.
+    art=portrait_art(character,(254,245))
     ax=x+(card_w-art.width)//2
-    ay=y-20
+    ay=y+42
     layer=Image.new("RGBA",canvas.size,(0,0,0,0))
     layer.alpha_composite(art,(ax,ay))
-    clip=Image.new("L",canvas.size,0)
-    ImageDraw.Draw(clip).rectangle((x-16,y-42,x+card_w+16,window_bottom),fill=255)
+    # Crop only at the portrait window's lower edge; top silhouette is allowed to break out.
+    visible=Image.new("L",canvas.size,0)
+    ImageDraw.Draw(visible).rectangle((x-16,y-28,x+card_w+16,y+card_h-48),fill=255)
     transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
-    # Frame rails go behind the cutout, allowing hair/head/arms to overlap them.
+    # Depth shadow follows the same alpha silhouette and sits behind the foreground cutout.
+    shadow_alpha=layer.getchannel("A").filter(ImageFilter.GaussianBlur(5))
+    shadow_rgba=Image.new("RGBA",canvas.size,(0,0,0,0))
+    shadow_rgba.paste((0,0,0,120),(0,0,canvas.width,canvas.height))
+    shadow_rgba.putalpha(shadow_alpha)
+    canvas.alpha_composite(ImageChops.offset(Image.composite(shadow_rgba,transparent,visible),4,6))
+    canvas.alpha_composite(Image.composite(layer,transparent,visible))
+    # Restore only the bottom footer after the portrait; no play button or fake UI.
     d=ImageDraw.Draw(canvas)
-    d.line((x,y+18,x+62,y+18),fill=(*primary,235),width=3)
-    d.line((x+card_w-62,y+18,x+card_w,y+18),fill=(*primary,235),width=3)
-    d.line((x,y+18,x,window_bottom),fill=(*primary,210),width=2)
-    d.line((x+card_w,y+18,x+card_w,window_bottom),fill=(*primary,210),width=2)
-    d.line((x,window_bottom,x+card_w,window_bottom),fill=(*primary,225),width=2)
-    shadow_alpha=layer.getchannel("A").filter(ImageFilter.GaussianBlur(6))
-    shadow_rgb=Image.new("RGBA",canvas.size,(0,0,0,0))
-    shadow_rgb.paste((0,0,0,125),(0,0,canvas.width,canvas.height))
-    shadow_rgb.putalpha(shadow_alpha)
-    shadow_rgb=ImageChops.offset(shadow_rgb,5,7)
-    canvas.alpha_composite(Image.composite(shadow_rgb,transparent,clip))
-    canvas.alpha_composite(Image.composite(layer,transparent,clip))
-    # Metadata footer remains behind the portrait and is intentionally minimal.
-    d.rectangle((x,y+card_h-40,x+card_w,y+card_h),fill=(5,10,18,248))
-    d.text((x+10,y+card_h-29),character.get("display",character["name"]).upper()[:18],font=FONT_NAME,fill=ICE)
+    d.rectangle((x+2,y+card_h-45,x+card_w-2,y+card_h-2),fill=(5,10,18,250))
+    d.text((x+12,y+card_h-31),character.get("display",character["name"]).upper()[:18],font=FONT_NAME,fill=ICE)
+    d.text((x+12,y+card_h-13),character.get("code",""),font=FONT_META,fill=SKY)
+    # Selective out-of-bounds card edge: leave a visible break behind the head/shoulders.
+    d.line((x,y+38,x,y+card_h-46),fill=(*primary,225),width=2)
+    d.line((x+card_w,y+38,x+card_w,y+card_h-46),fill=(*primary,225),width=2)
+    d.line((x,y+card_h-46,x+card_w,y+card_h-46),fill=(220,235,255,205),width=2)
 
 def render_showcase(characters):
     frames=[]
@@ -144,52 +167,55 @@ def render_showcase(characters):
     return frames
 
 def render_hero(hero):
+    """Minimal profile hero: original still character, animated aura and selective card pop-out."""
     frames=[]
-    art=load_art(ROOT/hero["art"])
-    target_w=490
-    scale=target_w/art.width
-    art=art.resize((target_w,max(1,int(art.height*scale))),Image.Resampling.LANCZOS)
     primary=tuple(bytes.fromhex(hero["aura"].lstrip("#")))
     secondary=tuple(bytes.fromhex(hero.get("aura_secondary","#b9eaff").lstrip("#")))
+    art=portrait_art(hero,(470,438))
     for frame in range(FRAMES):
         phase=math.tau*frame/FRAMES
         canvas=Image.new("RGBA",(1200,560),(0,0,0,0))
         d=ImageDraw.Draw(canvas)
-        d.text((48,150),"REY",font=font(92,True),fill=ICE)
-        d.rounded_rectangle((52,262,270,268),radius=3,fill=CYAN)
-        d.text((52,286),"EMBEDDED / WEB / AI TOOLING",font=font(13),fill=SKY)
-        d.text((52,344),"Still building.",font=font(20),fill=(190,208,232,255))
-        d.text((52,492),"SUPER SAIYAN GOD SS VEGITO",font=FONT_NAME,fill=ICE)
-        d.text((52,520),"ULTRA  ·  DBL61-01U  ·  MAIN IDENTITY",font=FONT_META,fill=SKY)
-        x1,y1,x2,y2=650,80,1145,510
+        # Left identity panel is restrained and remains static across frames.
+        d.rounded_rectangle((48,112,438,408),radius=5,fill=(9,17,31,232),outline=(94,160,225,210),width=2)
+        d.text((78,162),"REY",font=font(92,True),fill=ICE)
+        d.rounded_rectangle((78,250,294,256),radius=2,fill=CYAN)
+        d.text((78,282),"EMBEDDED / WEB / AI TOOLING",font=font(13),fill=SKY)
+        d.text((78,334),"Still building.",font=font(21),fill=(190,208,232,255))
+        d.text((78,372),"MRAIHAN-XXL  ·  PROFILE 2026",font=FONT_SMALL,fill=(139,148,158,255))
+        # Photo-card base and aura behind the cutout.
+        x1,y1,x2,y2=625,72,1125,510
         d=ImageDraw.Draw(canvas)
-        # Photo-card shadow, matte and aura are placed first.
-        d.rounded_rectangle((x1+8,y1+9,x2+8,y2+9),radius=5,fill=(0,0,0,145))
-        d.rectangle((x1,y1,x2,y2),fill=(5,9,15,220),outline=(222,236,255,220),width=3)
-        aura=aura_ribbons((x2-x1+24,y2-y1+24),primary,secondary,phase,.82)
-        canvas.alpha_composite(aura,(x1-12,y1-12))
-        # Open frame: the top rail has a deliberate gap for Vegito's hair.
+        card_shadow=Image.new("RGBA",canvas.size,(0,0,0,0))
+        ImageDraw.Draw(card_shadow).rounded_rectangle((x1+9,y1+12,x2+9,y2+12),radius=8,fill=(0,0,0,125))
+        canvas.alpha_composite(card_shadow.filter(ImageFilter.GaussianBlur(10)))
+        d.rounded_rectangle((x1,y1,x2,y2),radius=6,fill=(6,12,22,238),outline=(225,239,255,235),width=4)
+        aura=aura_ribbons((x2-x1+54,y2-y1+42),primary,secondary,phase,1.0,hero.get("aura_motion","swirl"))
+        canvas.alpha_composite(aura,(x1-27,y1-16))
+        # Open top rail creates a real out-of-bounds silhouette break.
         d=ImageDraw.Draw(canvas)
-        d.line((x1,y1,x1+118,y1),fill=CYAN,width=4)
-        d.line((x1+365,y1,x2,y1),fill=CYAN,width=4)
-        d.line((x1,y1,x1,y2),fill=(105,180,255,220),width=3)
-        d.line((x2,y1,x2,y2),fill=(105,180,255,220),width=3)
+        d.line((x1,y1,x1+112,y1),fill=CYAN,width=5)
+        d.line((x1+370,y1,x2,y1),fill=CYAN,width=5)
+        d.line((x1,y1,x1,y2),fill=(135,190,245,230),width=3)
+        d.line((x2,y1,x2,y2),fill=(135,190,245,230),width=3)
         d.line((x1,y2,x2,y2),fill=CYAN,width=3)
-        # Character is the foreground plane, drawn AFTER the frame.
+        # Character artwork remains pixel-static; only aura ribbons animate.
         ax=x1+(x2-x1-art.width)//2
-        ay=y1-50
+        ay=y1+22
         layer=Image.new("RGBA",canvas.size,(0,0,0,0))
         layer.alpha_composite(art,(ax,ay))
         clip=Image.new("L",canvas.size,0)
-        ImageDraw.Draw(clip).rectangle((x1-18,y1-58,x2+18,y2),fill=255)
+        ImageDraw.Draw(clip).rectangle((x1-20,y1-38,x2+20,y2-3),fill=255)
         transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
-        alpha=layer.getchannel("A")
-        sh=Image.new("RGBA",canvas.size,(0,0,0,0))
-        sh.paste((0,0,0,125),(0,0,canvas.width,canvas.height))
-        sh.putalpha(alpha.filter(ImageFilter.GaussianBlur(7)))
-        sh=ImageChops.offset(sh,6,8)
-        canvas.alpha_composite(Image.composite(sh,transparent,clip))
+        sh=layer.getchannel("A").filter(ImageFilter.GaussianBlur(7))
+        shadow=Image.new("RGBA",canvas.size,(0,0,0,0))
+        shadow.paste((0,0,0,135),(0,0,canvas.width,canvas.height))
+        shadow.putalpha(sh)
+        canvas.alpha_composite(ImageChops.offset(Image.composite(shadow,transparent,clip),6,8))
         canvas.alpha_composite(Image.composite(layer,transparent,clip))
+        d=ImageDraw.Draw(canvas)
+        d.text((48,474),"SUPER SAIYAN GOD SS VEGITO",font=FONT_NAME,fill=ICE)
+        d.text((48,500),"ULTRA  ·  DBL61-01U  ·  MAIN IDENTITY",font=FONT_META,fill=SKY)
         frames.append(canvas)
     return frames
 
