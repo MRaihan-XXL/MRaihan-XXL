@@ -24,7 +24,7 @@ jobs:
 
       - name: Compile profile generators
         run: |
-          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py
 
       - name: Generate artwork
         run: |
@@ -47,7 +47,9 @@ jobs:
           assert sum(c["rarity"] == "LEGEND" for c in support) == 4
           svg = Path("generated/character-showcase.svg").read_text()
           assert "aura_paths" not in svg
-          assert svg.count('class="character-motion"') == 8
+          assert svg.count('class="character-hover"') == 8
           assert "prefers-reduced-motion" in svg
           print("SVG valid; eight verified units and motion fallbacks confirmed.")
+          PY
+          python .github/scripts/validate_showcase.py
           PY
