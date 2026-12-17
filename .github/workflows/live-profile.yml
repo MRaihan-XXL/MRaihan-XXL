@@ -73,7 +73,7 @@ jobs:
           python .github/scripts/render_hero.py
 
       - name: Commit and push if changed
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
