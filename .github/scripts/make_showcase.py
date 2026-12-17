@@ -248,6 +248,7 @@ def main() -> None:
           f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="12" stroke-linecap="round" stroke-opacity=".12" filter="url(#auraBloom)"/>',
           f'<path class="plasma-flicker" d="{g1}" fill="none" stroke="{secondary}" stroke-width="1.8" stroke-linecap="round" stroke-opacity=".48" stroke-dasharray="18 34 4 26"/>',
           f'<path d="{g2}" fill="none" stroke="{aura}" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".32" stroke-dasharray="8 31 3 27"/>',
+          f'<path class="energy-current" d="{g3}" fill="none" stroke="{secondary}" stroke-width="1.3" stroke-linecap="round" stroke-opacity=".28" stroke-dasharray="14 38 3 29"/>',
           '</g>',
           f'<g clip-path="url(#{clip_id})">',
           f'<use href="#art-{c["id"]}" x="{art_x+9}" y="{art_y+11}" class="depth-layer" opacity=".16" filter="url(#auraSoft)"/>',
