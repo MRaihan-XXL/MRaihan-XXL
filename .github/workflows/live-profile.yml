@@ -6,8 +6,20 @@ on:
   workflow_dispatch:
   push:
     branches: [main, 'feat/**'] # build main and feature branches
+    paths-ignore:
+      - 'docs/**'
+      - 'assets/prototypes/**'
+      - '.github/scripts/prepare_broly_segmentation.py'
+      - '.github/workflows/broly-segmentation-review.yml'
+      - '.github/workflows/live-profile.yml'
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'assets/prototypes/**'
+      - '.github/scripts/prepare_broly_segmentation.py'
+      - '.github/workflows/broly-segmentation-review.yml'
+      - '.github/workflows/live-profile.yml'
 
 permissions:
   contents: write
