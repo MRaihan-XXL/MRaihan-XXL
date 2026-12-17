@@ -98,7 +98,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 ![Eight Dragon Ball Legends portrait cards with still character artwork, flowing animated aura ribbons and selective 3D pop-out](assets/character-showcase-animated.gif?v=20261217r)
 
-<p align="center"><sub>The main Vegito identity appears only in the cover. This 4 × 2 collection contains four ULTRA and four LEGEND supporting units. Character artwork remains pixel-static; only irregular, character-colored aura ribbons flow around each transparent cutout, following the supplied Broly animation references. Portrait crops are configured individually to preserve each pose. Hair, head, shoulders or forward arms cross the photo-card edge to create selective out-of-bounds depth. No radar rings, random debris, impact explosions, grid, or playback controls are drawn into the artwork. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U).</sub></p>
+<p align="center"><sub>The main Vegito identity appears only in the cover. This 4 × 2 collection contains four ULTRA and four LEGEND supporting units. Character artwork remains pixel-static; character-colored irregular aura ribbons and particles animate behind each transparent cutout, following the supplied Broly animation references. Portrait crops are configured individually to preserve each pose. Hair, head, shoulders or forward arms cross the photo-card edge to create selective out-of-bounds depth. No radar rings, random debris, impact explosions, grid, or playback controls are drawn into the artwork. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U).</sub></p>
 
 <details>
 <summary>Roster metadata — names, rarity and verified DBL IDs</summary>
