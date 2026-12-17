@@ -10,6 +10,14 @@
   <img src="https://komarev.com/ghpvc/?username=MRaihan-XXL&color=1f6feb" alt="Profile views" />
 </p>
 
+## Legends Roster
+
+The SSB Vegito hero stays at the center; these eight ULTRA and LEGEND units form the supporting cast.
+
+<p align="center">
+  <img src="assets/prototypes/roster/preview/roster-showcase.gif?v=20261217" width="100%" alt="Eight-character Dragon Ball Legends ULTRA and LEGEND editorial roster with subtle character-specific aura motion" />
+</p>
+
 ## Developer Status
 
 I'm Rey — a student working where hardware meets the web: Arduino and C++ lab work, PHP web apps, and small tools that remove repetitive work. I started with Dragon Ball long before Git, so the blue hair on this page is not an accident — it is the same blue GitHub uses.

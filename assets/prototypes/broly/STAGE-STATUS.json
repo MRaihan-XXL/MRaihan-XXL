@@ -55,11 +55,11 @@
     "minimum_frames": 24
   },
   "next_actions": [
-    "Review generated 2.5D poster and GIF for overlap, anatomy and mobile/desktop composition",
-    "If concept passes, tune the card/frame and energy motion",
-    "Research lawful official wallpaper and game model sources for higher-resolution reference",
-    "Create independent SSB Vegito hero concept in parallel",
-    "Build final showcase integration only after visual QA"
+    "Verify roster showcase workflow and all eight card crops",
+    "Review profile README render on desktop and mobile",
+    "Check branch divergence and sync with main safely",
+    "Continue source acquisition for Broly and other high-resolution masters",
+    "Build final integration QA before merge"
   ],
   "last_change": "Fix false-positive source-resolution acceptance and persist SHA-256 provenance.",
   "last_verified_commit": "6743de3753ec96e7ac5f0eb9339cc858ff46d2d6",
@@ -169,7 +169,7 @@
     "754": "41fb0de21b1b1b9d17b86e7430ba0445d16a97f2b02588a816ee8cd2532f8cde"
   },
   "stage_4_ssb_hero_concept": {
-    "status": "script and workflow added; render pending",
+    "status": "rendered and visually reviewed; persisted to repository",
     "character": "Super Saiyan God SS Vegito",
     "character_id": 554,
     "dbl_id": "DBL61-01U",
@@ -186,7 +186,18 @@
       "repository cutout is not a high-resolution master",
       "no skeletal body rig",
       "not official in-game animation"
-    ]
+    ],
+    "workflow_run": 50075611875,
+    "artifact_id": 17126452275,
+    "artifact_name": "broly-segmentation-review-19",
+    "source_dimensions": [
+      629,
+      1353
+    ],
+    "source_sha256": "134af864b22694040cbc9b9f5331aec2608bc087cf93b1c5577d88fd50356281",
+    "poster": "assets/prototypes/ssb-hero/preview/ssb-vegito-hero-poster.png",
+    "report": "assets/prototypes/ssb-hero/preview/ssb-vegito-hero-report.json",
+    "review": "cyan hero treatment, hair and lower boot cross frame; preserve current cover as primary until integrated QA"
   },
   "workflow_persistence": {
     "status": "enabled",
@@ -199,5 +210,28 @@
       "eight-character source audit JSON/Markdown"
     ],
     "gif_retention_days": 30
+  },
+  "stage_5_roster_showcase": {
+    "status": "script and workflow added; render pending",
+    "script": ".github/scripts/render_roster_showcase.py",
+    "outputs": [
+      "generated/roster-showcase/roster-showcase.gif",
+      "generated/roster-showcase/roster-showcase-poster.png",
+      "generated/roster-showcase/roster-showcase-report.json"
+    ],
+    "characters": [
+      508,
+      495,
+      586,
+      680,
+      730,
+      748,
+      754,
+      717
+    ],
+    "layout": "4 columns × 2 rows",
+    "motion": "character-specific aura pulse and particles",
+    "source_scale": "native or downscaled; no upscaling",
+    "readme_integration": "Legends Roster section added on feature branch"
   }
 }
