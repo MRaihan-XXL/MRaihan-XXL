@@ -1,0 +1,50 @@
+{
+  "prototype": "broly-fury-hybrid-rig-v1",
+  "character": {
+    "id": 730,
+    "name": "Broly: Fury",
+    "code": "DBL95-02L",
+    "source_art": "assets/characters/cut_730.webp",
+    "source_url": "https://dblegends.net/character/730",
+    "source_sha256": "b8e89e0cf8c21204411a1c979979ca67ce286fb2"
+  },
+  "principles": {
+    "preserve_source_pixels": true,
+    "no_uniform_percentage_crop": true,
+    "no_whole_image_wobble_as_body_rig": true,
+    "transparent_master": true,
+    "character_motion": "hybrid",
+    "aura_motion": "organic_frame_based",
+    "popout": "selected_foreground_parts",
+    "redistribute_third_party_animation_assets": false
+  },
+  "deliverables": {
+    "transparent_character_animation": "animated WebP master plus GIF fallback",
+    "popout_card_animation": "separate transparent WebP master plus GIF fallback",
+    "editable_source": "Krita ORA/PSD layers and Blender scene"
+  },
+  "parts": [
+    {"name":"rear_hair","status":"needs_manual_segmentation","motion":"secondary_sway"},
+    {"name":"front_hair","status":"needs_manual_segmentation","motion":"tip_follow_through"},
+    {"name":"head_face","status":"needs_manual_segmentation","motion":"very_subtle_follow"},
+    {"name":"torso","status":"needs_manual_segmentation","motion":"breath_and_tension"},
+    {"name":"shoulder_left","status":"needs_manual_segmentation","motion":"linked_to_upper_arm"},
+    {"name":"upper_arm_left","status":"needs_manual_segmentation","motion":"pose_preserving"},
+    {"name":"forearm_left","status":"needs_manual_segmentation","motion":"elbow_chain"},
+    {"name":"hand_left","status":"needs_manual_segmentation","motion":"minimal_finger_follow"},
+    {"name":"shoulder_right","status":"needs_manual_segmentation","motion":"linked_to_upper_arm"},
+    {"name":"upper_arm_right","status":"needs_manual_segmentation","motion":"pose_preserving"},
+    {"name":"forearm_right","status":"needs_manual_segmentation","motion":"elbow_chain"},
+    {"name":"hand_right","status":"needs_manual_segmentation","motion":"minimal_finger_follow"},
+    {"name":"clothing_fur","status":"needs_manual_segmentation","motion":"secondary_motion"}
+  ],
+  "qa_gates": [
+    "assembled still matches untouched source at native resolution",
+    "no holes at shoulders elbows wrists or hair overlaps",
+    "no duplicated or detached fingers",
+    "no alpha fringe or opaque background",
+    "loop has no visible temporal jump",
+    "character remains sharper than web export preview",
+    "popout foreground parts visibly cross the card boundary without duplicating the full silhouette"
+  ]
+}
