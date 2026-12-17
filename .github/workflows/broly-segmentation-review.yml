@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: broly-segmentation-review-\${{ github.ref }}
+  group: broly-segmentation-review-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
       - name: Checkout selected branch
         uses: actions/checkout@v5
         with:
-          ref: \${{ github.ref_name }}
+          ref: ${{ github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -33,7 +33,7 @@ jobs:
       - name: Upload review pack
         uses: actions/upload-artifact@v4
         with:
-          name: broly-segmentation-review-\${{ github.run_number }}
+          name: broly-segmentation-review-${{ github.run_number }}
           path: generated/broly-segmentation/
           if-no-files-found: error
           retention-days: 14
