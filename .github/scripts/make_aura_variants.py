@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build eight distinct silhouette-aware DBL-inspired aura plates.
+"""Build subtle static base halos for eight character-specific SVG energy rigs.
 
-Each aura is generated from that character's own transparent cutout. No shared
-Vegito aura bitmap is hue-shifted and stretched across the whole roster.
+These WebP plates are only low-opacity backing textures. The visible moving
+flames, lightning, energy arcs, shock rings, and particles are authored in
+original_energy.py; no third-party animation frames or atlases are used.
 """
 from __future__ import annotations
 
@@ -163,23 +164,23 @@ def build_aura(character_id: int, art_path: Path, output: Path) -> None:
         raise SystemExit(f"Character {character_id} has an empty alpha mask")
 
     # The aura is generated from this character's own silhouette, not another unit's aura art.
-    near = alpha.filter(ImageFilter.MaxFilter(41))
-    far = alpha.filter(ImageFilter.MaxFilter(91))
-    glow_near = near.filter(ImageFilter.GaussianBlur(6))
-    glow_far = far.filter(ImageFilter.GaussianBlur(14))
+    near = alpha.filter(ImageFilter.MaxFilter(25))
+    far = alpha.filter(ImageFilter.MaxFilter(63))
+    glow_near = near.filter(ImageFilter.GaussianBlur(4))
+    glow_far = far.filter(ImageFilter.GaussianBlur(9))
 
     aura = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
     # A soft, irregular energy envelope sits behind the figure; the foreground cutout
     # hides its centre, avoiding the hollow silhouette-outline effect.
-    aura.alpha_composite(rgba_layer(primary, glow_far, 0.20))
-    aura.alpha_composite(rgba_layer(secondary, glow_near, 0.24))
+    aura.alpha_composite(rgba_layer(primary, glow_far, 0.14))
+    aura.alpha_composite(rgba_layer(secondary, glow_near, 0.18))
 
     bounds = alpha.getbbox()
     energy = draw_energy(profile, bounds, seed, primary, secondary)
     # Keep tendrils within the same energy envelope; the character is composited above it.
     energy_alpha = ImageChops.multiply(energy.getchannel("A"), far)
     energy.putalpha(energy_alpha)
-    aura.alpha_composite(energy.filter(ImageFilter.GaussianBlur(1.4)))
+    aura.alpha_composite(energy.filter(ImageFilter.GaussianBlur(1.0)))
     aura.alpha_composite(energy)
 
     aura.putalpha(ImageChops.multiply(aura.getchannel("A"), far.filter(ImageFilter.GaussianBlur(1.5))))
@@ -202,7 +203,7 @@ def main() -> None:
         if not art.is_file():
             raise SystemExit(f"Missing character cutout for aura generation: {art}")
         build_aura(character["id"], art, OUT / f"aura_{character['id']}.webp")
-    print("AURA QA: PASS — eight silhouette-derived, character-specific aura plates")
+    print("AURA QA: PASS — eight subtle character-specific base halos for original SVG energy rigs")
 
 
 if __name__ == "__main__":
