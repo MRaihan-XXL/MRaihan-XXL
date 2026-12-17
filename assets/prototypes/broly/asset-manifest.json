@@ -27,7 +27,7 @@
     "source_checksum_sha256": null,
     "source_provenance_reviewed": false,
     "review_notes": "DBL51-03U / character 495 was rejected because its full-body standing pose does not match the user's forward-fist reference. Use DBL95-02L / character 730. This is a LEGEND unit, not ULTRA; the user permits UL/LEGEND. Verify original sprite and animation source availability and permitted use before reconstructing game animation. Repository API checks returned 404 for assets/animatedarts, assets/animatedarts/730/base, and the referenced Broly sprite layer. Do not claim original Spine animation is available until a lawful accessible source is located and verified. Fallback: build a clearly labeled reference-guided reconstruction from the verified cutout and user-supplied reference GIFs. Measured source is only 320x400 px. It is valid transparent art but too small for a large hero without a higher-resolution source. Keep this file as pose/reference proof, not the final master for large display.",
-    "animation_scene_repository_check": "NOT FOUND: assets/animatedarts directory and referenced 730 scene/sprite paths are not present in the current GitHub repository tree. The metadata reference alone does not prove these files are available.",
+    "animation_scene_repository_check": "NOT FOUND: assets/animatedarts directory and referenced 730 scene/sprite paths are not present in the current GitHub repository tree. The metadata reference alone does not prove these files are available. A separate public asset page was found on DB Legends Hub with an Animation section, interactive 3D model, and Download assets endpoint for 0730_BrolyB_730. The archive has not been downloaded or inspected; terms and exact included formats remain unverified.",
     "alpha_extrema": [
       0,
       255
@@ -40,7 +40,7 @@
     ],
     "visible_occupancy": 0.419836,
     "semi_transparent_fraction_of_visible": 0.092372,
-    "resolution_assessment": "too small for a large hero/showcase presentation without obtaining a higher-resolution source; do not upscale and call it original quality",
+    "resolution_assessment": "320x400 is too small for a large hero/showcase master. Obtain and verify the exact higher-resolution source from the linked asset pack or another permitted source; do not upscale this preview as if it were original quality.",
     "segmentation_prep": "GitHub Actions run 50070205033 succeeded; coordinate grid and nine-part annotation template exported",
     "anatomical_masks_reviewed": false,
     "pivots_reviewed": false
@@ -140,5 +140,16 @@
     "body_motion_approved": false,
     "loop_approved": false,
     "desktop_mobile_approved": false
+  },
+  "external_asset_research": {
+    "source_page": "https://dblegendshub.com/characters/base/730",
+    "assets_download_page": "https://dblegendshub.com/download_assets.php?character_asset_name=0730_BrolyB_730",
+    "page_sections_observed": [
+      "Animation",
+      "3D model",
+      "Assets / Download assets"
+    ],
+    "status": "candidate-source-discovered; package-not-downloaded-or-verified",
+    "note": "The page exposes an animation section, an interactive 3D model, and a Download assets link for character asset name 0730_BrolyB_730. The download endpoint was not accessible from this execution environment, so no archive contents or usage terms have been verified. Treat this as a research lead, not a usable asset source yet."
   }
 }
