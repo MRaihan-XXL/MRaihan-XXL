@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Render GitHub-safe animated GIF fallbacks for the hero and all eight showcase units.
+
+The SVG remains the vector/static source of truth. GIFs provide visible motion in
+GitHub README contexts that do not animate embedded SVG/CSS/SMIL consistently.
+This renderer uses original repository cutouts and procedural energy only.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+
+ROOT = Path(__file__).resolve().parents[2]
+ART = ROOT / "assets" / "characters"
+OUT = ROOT / "assets"
+W, H = 1200, 780
+FRAMES, DURATION = 16, 110
+NAVY = (7, 11, 19)
+ICE = (230, 241, 255)
+SKY = (121, 192, 255)
+CYAN = (57, 197, 255)
+
+def font(size: int, bold: bool = False):
+    candidates = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+    ]
+    for path in candidates:
+        if Path(path).is_file():
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
+
+FONT_TITLE = font(34, True)
+FONT_NAME = font(18, True)
+FONT_META = font(10)
+FONT_SMALL = font(9)
+
+def rgba_art(character: dict) -> Image.Image:
+    path = ROOT / character["art"]
+    im = Image.open(path).convert("RGBA")
+    # Preserve the original transparent silhouette; fit without stretching.
+    im.thumbnail((250, 264), Image.Resampling.LANCZOS)
+    return im
+
+def aura_layer(size: tuple[int, int], color: tuple[int, int, int], phase: float, strength: float = 1.0) -> Image.Image:
+    w, h = size
+    layer = Image.new("RGBA", size, (0, 0, 0, 0))
+    glow = Image.new("RGBA", size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    pulse = 0.92 + 0.10 * math.sin(phase)
+    cx, cy = w // 2, int(h * .54)
+    rx, ry = int(w * .38 * pulse), int(h * .43 * pulse)
+    gd.ellipse((cx-rx, cy-ry, cx+rx, cy+ry), fill=(*color, int(58 * strength)))
+    glow = glow.filter(ImageFilter.GaussianBlur(max(8, w // 24)))
+    layer.alpha_composite(glow)
+    d = ImageDraw.Draw(layer)
+    # Jagged, character-specific energy tongues, deliberately asymmetric.
+    count = 17
+    for i in range(count):
+        a = math.tau * i / count + phase * .045
+        inner = .82
+        outer = 1.10 + .12 * math.sin(phase * 1.7 + i * 1.9)
+        x1 = cx + math.cos(a) * rx * inner
+        y1 = cy + math.sin(a) * ry * inner
+        x2 = cx + math.cos(a + .045 * math.sin(phase+i)) * rx * outer
+        y2 = cy + math.sin(a + .045 * math.sin(phase+i)) * ry * outer
+        d.line((x1, y1, x2, y2), fill=(*color, int((115 + 55*math.sin(phase+i)) * strength)), width=2 if i % 3 else 4)
+    d.ellipse((cx-rx*.86, cy-ry*.9, cx+rx*.86, cy+ry*.9), outline=(*color, int(145*strength)), width=2)
+    return layer
+
+def draw_card_background(canvas: Image.Image, character: dict, x: int, y: int, phase: float):
+    d = ImageDraw.Draw(canvas)
+    w, h = 276, 318
+    d.rounded_rectangle((x, y, x+w, y+h), radius=3, fill=(11,20,35), outline=(41,73,109), width=2)
+    aura = tuple(bytes.fromhex(character["aura"].lstrip("#")))
+    secondary = tuple(bytes.fromhex(character.get("aura_secondary", "#ffffff").lstrip("#")))
+    plate = aura_layer((w-8, 256), aura, phase, .95)
+    canvas.alpha_composite(plate, (x+4, y+3))
+    # Secondary energy accents.
+    d = ImageDraw.Draw(canvas)
+    d.arc((x+28, y+28, x+w-22, y+250), 195, 350, fill=(*secondary, 150), width=2)
+    d.arc((x+18, y+38, x+w-28, y+246), 18, 165, fill=(*aura, 180), width=2)
+    # Short lightning strokes flicker at staggered phases.
+    if math.sin(phase*2.1 + int(character["id"])) > .28:
+        d.line((x+24, y+78, x+43, y+98, x+31, y+116, x+54, y+137), fill=(*secondary, 230), width=3)
+    if math.sin(phase*1.7 + int(character["id"])*.7) > .35:
+        d.line((x+w-28, y+88, x+w-48, y+110, x+w-34, y+128, x+w-58, y+150), fill=(*secondary, 210), width=2)
+    d.line((x+2, y+256, x+w-2, y+256), fill=(*aura, 230), width=2)
+    d.rectangle((x, y+257, x+w, y+h), fill=(8,17,30,255))
+    d.text((x+12, y+270), character.get("display", character["name"]).upper()[:18], font=FONT_NAME, fill=ICE)
+    d.text((x+12, y+296), f'{character["code"]}  ·  {character["element"]}', font=FONT_META, fill=SKY)
+    rarity = "UL" if character["rarity"] == "ULTRA" else "LR"
+    d.rectangle((x+w-49, y+267, x+w-10, y+289), outline=(*aura,255), width=2)
+    d.text((x+w-30, y+270), rarity, font=FONT_META, fill=(*aura,255), anchor="mm")
+
+def render_showcase(characters: list[dict]):
+    frames = []
+    positions = [(28 + col*288, 92 + row*330) for row in range(2) for col in range(4)]
+    for frame in range(FRAMES):
+        phase = math.tau * frame / FRAMES
+        canvas = Image.new("RGBA", (W,H), (*NAVY,255))
+        d = ImageDraw.Draw(canvas)
+        # Scouter-like technical backdrop.
+        for yy in range(8, H, 22):
+            for xx in range(8, W, 22):
+                d.ellipse((xx,yy,xx+1,yy+1), fill=(35,83,126,70))
+        d.text((28, 22), "LEGENDS SHOWCASE", font=FONT_TITLE, fill=ICE)
+        d.text((29, 61), "THE CHOSEN EIGHT  ·  4 ULTRA + 4 LEGEND  ·  DBL IDS VERIFIED", font=FONT_SMALL, fill=CYAN)
+        d.text((1172, 32), "eight units. no duplicates.", font=font(14), fill=SKY, anchor="ra")
+        d.line((28, 74, 1172, 74), fill=(31,111,235,190), width=2)
+        for index, (character, (x,y)) in enumerate(zip(characters, positions)):
+            draw_card_background(canvas, character, x, y, phase + index*.47)
+            art = rgba_art(character)
+            bob = math.sin(phase + index*.63) * (2.2 + (index%3)*.5)
+            tilt = math.sin(phase*.72 + index) * .45
+            art = art.rotate(tilt, resample=Image.Resampling.BICUBIC, expand=True)
+            ax = x + (276-art.width)//2
+            ay = int(y + 4 + bob + (264-art.height)*.48)
+            # Re-compose character above the energy plate.
+            canvas.alpha_composite(art, (ax, ay))
+            # Foreground frame corners create restrained depth without covering feet.
+            fd = ImageDraw.Draw(canvas)
+            aura = tuple(bytes.fromhex(character["aura"].lstrip("#")))
+            fd.line((x+3,y+4,x+48,y+4,x+3,y+4,x+3,y+42), fill=(*aura,235), width=3)
+            fd.line((x+228,y+4,x+273,y+4,x+273,y+42), fill=(*aura,235), width=3)
+        d = ImageDraw.Draw(canvas)
+        d.text((28, 766), "ORIGINAL PROCEDURAL ENERGY  ·  ANIMATED IDLE  ·  LAYERED 2.5D COMPOSITION", font=FONT_SMALL, fill=(139,148,158,255))
+        frames.append(canvas.convert("RGB"))
+    return frames
+
+def render_hero(hero: dict):
+    frames = []
+    art_src = Image.open(ROOT / hero["art"]).convert("RGBA")
+    art_src.thumbnail((455, 500), Image.Resampling.LANCZOS)
+    aura = tuple(bytes.fromhex(hero["aura"].lstrip("#")))
+    for frame in range(FRAMES):
+        phase = math.tau * frame / FRAMES
+        canvas = Image.new("RGBA", (1200,560), (8,11,18,255))
+        d = ImageDraw.Draw(canvas)
+        for yy in range(8,560,22):
+            for xx in range(8,1200,22):
+                d.ellipse((xx,yy,xx+1,yy+1), fill=(35,83,126,70))
+        # Identity panel.
+        d.polygon([(44,86),(444,72),(454,372),(54,386)], fill=(13,20,36,255), outline=(88,166,255,255))
+        d.text((76,150), "REY", font=font(92,True), fill=ICE)
+        d.rectangle((76,218,296,223), fill=CYAN)
+        d.text((76,254), "EMBEDDED / WEB / AI TOOLING", font=font(13), fill=SKY)
+        d.text((76,312), "Still building.", font=font(20), fill=(159,183,216,255))
+        d.text((76,348), "MRAIHAN-XXL  ·  PROFILE 2026", font=FONT_SMALL, fill=(139,148,158,255))
+        # Aura and frame behind the hero.
+        aura_img = aura_layer((470,500), aura, phase, 1.35)
+        canvas.alpha_composite(aura_img, (540,34))
+        d = ImageDraw.Draw(canvas)
+        d.rectangle((570,70,950,470), outline=CYAN, width=3)
+        d.line((570,70,950,70), fill=ICE, width=4)
+        d.line((570,470,780,470), fill=CYAN, width=7)
+        bob = math.sin(phase) * 2.0
+        hero_art = art_src.rotate(math.sin(phase*.8)*.25, resample=Image.Resampling.BICUBIC, expand=True)
+        px = 748 - hero_art.width//2
+        py = int(40 + bob + (500-hero_art.height)*.45)
+        canvas.alpha_composite(hero_art, (px,py))
+        # Foreground frame segments intentionally occlude the lower silhouette.
+        d = ImageDraw.Draw(canvas)
+        d.line((570,70,950,70), fill=(57,197,255,255), width=10)
+        d.line((570,470,780,470), fill=(57,197,255,255), width=8)
+        d.text((44,515), "SUPER SAIYAN GOD SS VEGITO", font=FONT_NAME, fill=ICE)
+        d.text((44,542), "ULTRA  ·  DBL61-01U  ·  MAIN IDENTITY", font=FONT_META, fill=SKY)
+        frames.append(canvas.convert("RGB"))
+    return frames
+
+def save_gif(frames, path: Path):
+    # Quantize to a shared palette to keep README assets reasonably small.
+    palette = frames[0].convert("P", palette=Image.Palette.ADAPTIVE, colors=192)
+    converted = [palette] + [f.quantize(palette=palette) for f in frames[1:]]
+    converted[0].save(path, save_all=True, append_images=converted[1:], duration=DURATION,
+                      loop=0, optimize=True, disposal=2)
+    print(f"{path.relative_to(ROOT)}: {path.stat().st_size/1024:.1f} KiB, {len(frames)} frames")
+
+def main():
+    data = json.loads((ROOT / "data" / "characters.json").read_text(encoding="utf-8"))
+    supports = [c for c in data["characters"] if c["role"] == "support"]
+    hero = next(c for c in data["characters"] if c["role"] == "hero")
+    if len(supports) != 8:
+        raise SystemExit(f"Expected eight support characters, found {len(supports)}")
+    save_gif(render_showcase(supports), OUT / "character-showcase-animated.gif")
+    save_gif(render_hero(hero), OUT / "cover-animated.gif")
+
+if __name__ == "__main__":
+    main()
