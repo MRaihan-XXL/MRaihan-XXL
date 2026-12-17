@@ -37,7 +37,7 @@ def main() -> None:
     cover_path = ROOT / "assets" / "cover-editorial.svg"
     cover_raw = cover_path.read_text(encoding="utf-8")
     try:
-        ET.fromstring(cover_raw)
+        root = ET.fromstring(cover_raw)
     except ET.ParseError as exc:
         raise SystemExit(f"Hero SVG is not valid XML: {exc}")
     if 'id="heroPopout"' not in cover_raw:
