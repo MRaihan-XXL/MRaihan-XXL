@@ -35,10 +35,9 @@ def load_art(path: Path) -> Image.Image:
     return im.crop(bbox)
 
 def aura_ribbons(size,primary,secondary,phase,strength=1.0,style="swirl"):
-    """Draw a few separated, character-colored aura flames with transparent gaps."""
+    """Animate separated, character-colored aura flames with a smooth one-cycle phase."""
     w,h=size
     out=Image.new("RGBA",size,(0,0,0,0))
-    # Each profile uses short open strokes, deliberately leaving large gaps.
     profiles={
       "fire":[
         (primary,(-.035,.72),(.015,.48),(.105,.25),(.315,.105),0.0,1.12),
@@ -68,38 +67,42 @@ def aura_ribbons(size,primary,secondary,phase,strength=1.0,style="swirl"):
     for idx,(color,p0,p1,p2,p3,offset,weight) in enumerate(paths):
         points=[]
         steps=72
+        drift_x=math.sin(phase+offset)*w*.018
+        drift_y=math.cos(phase*.85+offset)*h*.018
         for k in range(steps):
             u=k/(steps-1); v=1-u
             x=(v**3*p0[0]+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u**3*p3[0])*w
             y=(v**3*p0[1]+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u**3*p3[1])*h
             envelope=math.sin(math.pi*u)**.62
             if style=="fire":
-                wave=(math.sin(u*9.0-math.tau*phase+offset)*.045
-                      +math.sin(u*21.0+math.tau*phase*.8+offset)*.018)
+                wave=(math.sin(u*9.0-phase+offset)*.055
+                      +math.sin(u*21.0+phase*.8+offset)*.022)
             elif style=="electric":
-                wave=math.sin(u*16.0-math.tau*phase+offset)*.036
+                wave=math.sin(u*16.0-phase+offset)*.045
                 wave=round(wave*7)/7
             elif style=="mist":
-                wave=math.sin(u*6.0-math.tau*phase*.65+offset)*.016
+                wave=math.sin(u*6.0-phase*.65+offset)*.022
             else:
-                wave=(math.sin(u*7.5-math.tau*phase+offset)*.032
-                      +math.sin(u*16.0+math.tau*phase*.55+offset)*.012)
-            x+=wave*w*envelope
-            y+=math.cos(u*7.0-math.tau*phase*.82+offset)*h*.022*envelope
+                wave=(math.sin(u*7.5-phase+offset)*.040
+                      +math.sin(u*16.0+phase*.55+offset)*.016)
+            x+=wave*w*envelope+drift_x*envelope
+            y+=math.cos(u*7.0-phase*.82+offset)*h*.026*envelope+drift_y*envelope
             points.append((int(x),int(y)))
         alpha_scale=.72 if style=="mist" else 1.0
+        pulse=.62+.38*(.5+.5*math.sin(phase*1.35+offset+idx*.7))
         glow=Image.new("RGBA",size,(0,0,0,0))
-        ImageDraw.Draw(glow).line(points,fill=(*color,int(112*strength*alpha_scale)),width=max(9,int(15*weight)))
+        ImageDraw.Draw(glow).line(points,fill=(*color,int(118*strength*alpha_scale*pulse)),width=max(9,int(15*weight)))
         out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(6.5)))
         draw=ImageDraw.Draw(out)
         hot=tuple(min(255,c+50) for c in color)
         for k in range(len(points)-1):
             u=k/(len(points)-1)
             taper=max(.02,math.sin(math.pi*u)**.56)
-            width=max(1,int((1.1+7.8*taper)*weight*strength))
-            alpha=int((108+142*taper)*strength*alpha_scale)
+            traveling=.58+.42*(.5+.5*math.sin(phase*1.6-u*8.5+offset))
+            width=max(1,int((1.1+7.8*taper)*weight*strength*(.82+.28*traveling)))
+            alpha=int((108+142*taper)*strength*alpha_scale*traveling)
             draw.line((points[k],points[k+1]),fill=(*color,alpha),width=width)
-        draw.line(points,fill=(*hot,int(142*strength*alpha_scale)),width=2)
+        draw.line(points,fill=(*hot,int(142*strength*alpha_scale*pulse)),width=2)
     return out
 
 def portrait_art(character,target=(254,252),fill=False):
