@@ -8,7 +8,7 @@
 <linearGradient id="shard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6feb"/><stop offset="100%" stop-color="#0a1220"/></linearGradient>
 <clipPath id="inFrame"><rect x="570" y="70" width="380" height="400"/></clipPath>
 <clipPath id="outFrame"><path clip-rule="evenodd" d="M0,0 H1200 V560 H0 Z M570,70 H950 V470 H570 Z"/></clipPath>
-<clipPath id="heroPopout"><path d="M520,24 H990 V422 L930,450 H650 L520,350 Z"/></clipPath>
+<clipPath id="heroPopout"><path d="M632,62 C680,36 740,42 790,64 C850,74 902,126 928,190 L958,286 L940,352 L918,390 L884,390 L850,360 L816,370 L780,392 L742,382 L704,350 L670,304 L642,252 L624,182 Z"/></clipPath>
 <radialGradient id="hero-energy-halo" cx="50%" cy="50%" r="62%"><stop offset="0" stop-color="#39c5ff" stop-opacity=".04"/><stop offset=".58" stop-color="#39c5ff" stop-opacity=".20"/><stop offset=".84" stop-color="#dff8ff" stop-opacity=".14"/><stop offset="1" stop-color="#39c5ff" stop-opacity="0"/></radialGradient><linearGradient id="hero-energy-arc" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#dff8ff"/><stop offset=".48" stop-color="#39c5ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient><filter id="hero-energy-glow" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="hero-energy-soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
 <style><![CDATA[
 @keyframes flicker { 0%,100% { opacity:1; } 48% { opacity:0.82; } 52% { opacity:1; } }
@@ -44,9 +44,16 @@
 @keyframes fx-dash{to{stroke-dashoffset:-220}}
 @keyframes fx-spark{0%,100%{opacity:.12;transform:translateY(7px) scale(.6)}35%,72%{opacity:1}50%{transform:translateY(-7px) scale(1.2)}}
 @keyframes fx-ring{0%{opacity:0;transform:scale(.72)}18%{opacity:.52}100%{opacity:0;transform:scale(1.2)}}
-@media(prefers-reduced-motion:reduce){.fx-motion{display:none!important}.fx-static{opacity:.8!important}}
+@media(prefers-reduced-motion:reduce){
+  /* Keep the complete aura visible; only freeze motion for accessibility. */
+  .fx-motion{display:inline!important;opacity:.88!important}
+  .fx-static{display:inline!important;opacity:1!important}
+  .fx-motion *,.fx-static *{animation:none!important;transition:none!important}
+  .fx-motion .fx-shell{transform:none!important;opacity:.92!important}
+  .fx-motion .fx-current,.fx-motion .fx-spark,.fx-motion .fx-ring{opacity:.82!important}
+}
 
-@media (prefers-reduced-motion: reduce) { .hero-motion { display:none !important; } .hero-static { display:inline !important; } .flick,.floaty,.arc,.vegito-breath { animation:none !important; } }
+@media (prefers-reduced-motion: reduce) { .hero-motion { display:none !important; } .hero-static { display:inline !important; } .flick,.floaty,.arc,.vegito-breath,.hero-body-idle { animation:none !important; } .fx-motion { display:inline !important; opacity:.9 !important; } .fx-static { display:inline !important; opacity:1 !important; } }
 ]]></style>
 </defs>
 <!-- L1 background -->
@@ -165,7 +172,7 @@
 <g id="live-bar">
 <rect x="520" y="526" width="652" height="28" fill="#0a1220" stroke="#39c5ff" stroke-opacity="0.55" stroke-width="1"/>
 <text x="532" y="545" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1" fill="#39c5ff">STREAK &#183; 6d</text>
-<text x="700" y="545" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1" fill="#79c0ff">30D &#183; 175</text>
+<text x="700" y="545" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1" fill="#79c0ff">30D &#183; 184</text>
 <text x="864" y="545" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1" fill="#e6f1ff">LAST PUSH &#183; all-in-one / 0d</text>
 <text x="1160" y="545" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">LIVE</text>
 </g>
