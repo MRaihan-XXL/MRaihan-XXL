@@ -52,7 +52,6 @@ jobs:
         run: |
           python .github/scripts/make_editorial.py
           python .github/scripts/make_showcase.py
-          python .github/scripts/render_animated_assets.py
 
       - name: Validate generated SVG and Python
         run: |
@@ -67,7 +66,7 @@ jobs:
           python .github/scripts/validate_hero_rig.py
           python - <<'PY'
           from PIL import Image
-          for path in ("assets/cover-animated.gif", "assets/character-showcase-animated.gif"):
+          for path in ("assets/cover-animated.gif", "assets/character-showcase-animated.gif", "assets/intel-dashboard-animated.gif"):
               image = Image.open(path)
               if image.format != "GIF" or getattr(image, "n_frames", 1) < 12:
                   raise SystemExit(f"Animated asset failed frame validation: {path}")
@@ -83,6 +82,7 @@ jobs:
             assets/cover-editorial.svg
             assets/cover-animated.gif
             assets/character-showcase-animated.gif
+            assets/intel-dashboard-animated.gif
           if-no-files-found: error
           retention-days: 7
 
@@ -97,6 +97,7 @@ jobs:
         run: |
           python .github/scripts/collect_analytics.py
           python .github/scripts/render_intelligence.py
+          python .github/scripts/render_animated_assets.py
           python .github/scripts/render_hero.py
 
       - name: Commit and push if changed
@@ -104,7 +105,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generated/character-showcase.svg assets/cover-editorial.svg assets/cover-animated.gif assets/character-showcase-animated.gif assets/characters/cut_680.webp assets/characters/aura_*.webp \
+          git add generated/character-showcase.svg assets/cover-editorial.svg assets/cover-animated.gif assets/character-showcase-animated.gif assets/intel-dashboard-animated.gif assets/characters/cut_680.webp assets/characters/aura_*.webp \
                   assets/work-hours.svg assets/live-repos.svg assets/about-print.svg \
                   assets/dev-status.svg assets/intel-trend.svg assets/intel-languages.svg \
                   assets/intel-insights.svg assets/dev-journey.svg assets/repo-ranking.svg \
@@ -132,7 +133,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generated/character-showcase.svg assets/cover-editorial.svg assets/cover-animated.gif assets/character-showcase-animated.gif assets/characters/aura_*.webp
+          git add generated/character-showcase.svg assets/cover-editorial.svg assets/cover-animated.gif assets/character-showcase-animated.gif assets/intel-dashboard-animated.gif assets/characters/aura_*.webp
           if git diff --staged --quiet; then
             echo "Generated visual assets unchanged"
             exit 0
