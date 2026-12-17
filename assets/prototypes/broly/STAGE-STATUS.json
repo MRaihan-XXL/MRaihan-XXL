@@ -162,8 +162,8 @@
   },
   "stage_3_roster_asset_audit": {
     "status": "completed; all nine sources including main hero audited",
-    "workflow_run": 50076047093,
-    "artifact_id": 17126937193,
+    "workflow_run": 50077254233,
+    "artifact_id": 17127013092,
     "artifact_name": "broly-segmentation-review-20",
     "expires": "2027-01-16",
     "report": "generated/broly-segmentation/showcase-artwork-audit.json",
@@ -212,8 +212,8 @@
       "no skeletal body rig",
       "not official in-game animation"
     ],
-    "workflow_run": 50075611875,
-    "artifact_id": 17126452275,
+    "workflow_run": 50077254233,
+    "artifact_id": 17127013092,
     "artifact_name": "broly-segmentation-review-19",
     "source_dimensions": [
       629,
@@ -261,8 +261,8 @@
     "motion": "character-specific aura pulse and particles",
     "source_scale": "native or downscaled; no upscaling",
     "readme_integration": "Legends Roster section added on feature branch",
-    "workflow_run": 50076394779,
-    "artifact_id": 17127696333,
+    "workflow_run": 50077254233,
+    "artifact_id": 17127013092,
     "artifact_name": "broly-segmentation-review-21",
     "source_audit_includes_main_hero": true,
     "poster": "assets/prototypes/roster/preview/roster-showcase-poster.png",
@@ -335,7 +335,6 @@
   "integration": {
     "status": "feature branch synchronized with main; draft PR open",
     "branch": "feat/broly-visual-quality-gate-v1",
-    "head": "45bfb6fa839ce96edf3ece5a7c09447ec72b562b",
     "ahead_of_main": 53,
     "behind_main": 0,
     "main_identity": "existing SSB Vegito cover retained",
@@ -367,7 +366,6 @@
     "status": "complete",
     "main_commit": "80ca6df70d286f96bb8bcc9f76f09b0ec45b1634",
     "merge_commit": "45bfb6fa839ce96edf3ece5a7c09447ec72b562b",
-    "latest_branch_head": "7ae7fde5b13a3c374fa171a778efb969680c55a3",
     "pull_request": 13,
     "pull_request_url": "https://github.com/MRaihan-XXL/MRaihan-XXL/pull/13",
     "draft": true,
