@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "unrigged-template",
+  "character_id": 495,
+  "dbl_id": "DBL51-03U",
+  "canvas": null,
+  "coordinate_system": "source-master-pixels",
+  "source_master": null,
+  "parts": [],
+  "occlusion_groups": [],
+  "motion_constraints": {
+    "max_rotation_degrees_default": 2,
+    "max_translation_percent_of_canvas_default": 1.5,
+    "no_joint_gaps": true,
+    "no_unverified_anatomy": true,
+    "preserve_source_pose_at_rest": true
+  },
+  "notes": [
+    "This is a schema shell, not a usable rig.",
+    "Do not invent canvas dimensions, pivots, masks, or hidden anatomy.",
+    "Populate only after source art inspection and manually verified segmentation.",
+    "Every layer must use the same registered canvas coordinate system."
+  ]
+}
