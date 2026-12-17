@@ -179,7 +179,7 @@ def aura_tint_values(color: str) -> tuple[float, float]:
     rgb = tuple(int(color[i:i+2], 16) / 255.0 for i in (1, 3, 5))
     source_hue = colorsys.rgb_to_hsv(57 / 255.0, 197 / 255.0, 1.0)[0]
     target_hue, saturation, _ = colorsys.rgb_to_hsv(*rgb)
-    shift = ((target_hue - source_hue + 0.5) % 1.0 - 0.5) * 360.0
+    shift = ((target_hue - source_hue) % 1.0) * 360.0
     # Silver/white aura should remain low-saturation rather than become cyan.
     saturation_factor = 0.22 if saturation < 0.18 else 1.0
     return shift, saturation_factor
@@ -245,7 +245,7 @@ def main() -> None:
           f'<clipPath id="{clip_id}"><rect x="{x+1}" y="{y-30}" width="{CELL_W-2}" height="{ART_H+30}"/></clipPath>',
           f'<radialGradient id="atmo-{c["id"]}" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="{glow}" stop-opacity=".40"/><stop offset=".42" stop-color="{aura}" stop-opacity=".14"/><stop offset="1" stop-color="{NAVY}" stop-opacity="0"/></radialGradient>',
           f'<linearGradient id="bolt-{c["id"]}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{secondary}"/><stop offset="1" stop-color="{aura}"/></linearGradient>',
-          f'<filter id="aura-tint-{c["id"]}"><feColorMatrix type="hueRotate" values="{aura_tint_values(aura)[0]:.1f}"/><feColorMatrix type="saturate" values="{aura_tint_values(aura)[1]:.2f}"/></filter>',
+          f'<filter id="aura-tint-{c["id"]}" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="{aura_tint_values(aura)[0]:.1f}"/><feColorMatrix type="saturate" values="{aura_tint_values(aura)[1]:.2f}"/></filter>',
           f'<filter id="char-fx-{c["id"]}" x="-75%" y="-65%" width="250%" height="230%">'
           f'<feGaussianBlur in="SourceAlpha" stdDeviation="8" result="shadowBlur"/>'
           f'<feOffset in="shadowBlur" dx="8" dy="12" result="shadow"/>'
