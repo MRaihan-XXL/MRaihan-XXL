@@ -52,6 +52,7 @@ jobs:
         run: |
           python .github/scripts/make_editorial.py
           python .github/scripts/make_showcase.py
+          python .github/scripts/render_animated_assets.py
 
       - name: Validate generated SVG and Python
         run: |
@@ -97,6 +98,7 @@ jobs:
         run: |
           python .github/scripts/collect_analytics.py
           python .github/scripts/render_intelligence.py
+          # Refresh the animated dashboard against the just-collected snapshot.
           python .github/scripts/render_animated_assets.py
           python .github/scripts/render_hero.py
 
