@@ -1,0 +1,53 @@
+name: Validate profile artwork
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compile profile generators
+        run: |
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py
+
+      - name: Generate artwork
+        run: |
+          python .github/scripts/make_editorial.py
+          python .github/scripts/make_showcase.py
+
+      - name: Validate SVG and showcase invariants
+        run: |
+          python - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          ET.parse("assets/cover-editorial.svg")
+          ET.parse("generated/character-showcase.svg")
+          data = json.loads(Path("data/characters.json").read_text())
+          support = [c for c in data["characters"] if c["role"] == "support"]
+          assert len(support) == 8
+          assert sum(c["rarity"] == "ULTRA" for c in support) == 4
+          assert sum(c["rarity"] == "LEGEND" for c in support) == 4
+          svg = Path("generated/character-showcase.svg").read_text()
+          assert "aura_paths" not in svg
+          assert svg.count('class="character-motion"') == 8
+          assert "prefers-reduced-motion" in svg
+          print("SVG valid; eight verified units and motion fallbacks confirmed.")
+          PY
