@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover-editorial.svg" width="100%" alt="Super Saiyan God SS Vegito bursting through a layered electric-blue frame, with original vector energy choreography, subtle articulated motion and live GitHub telemetry" />
+  <img src="assets/cover-editorial.svg?v=20261217b" width="100%" alt="Super Saiyan God SS Vegito bursting through a layered electric-blue frame, with original vector energy choreography, subtle articulated motion and live GitHub telemetry" />
 </p>
 
 <p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. The existing transparent character cutout is retained; aura, lightning, particles, frame lighting and motion are reconstructed with original procedural SVG.</sub></p>
@@ -88,7 +88,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 
 ## Legends Showcase
 
-<img src="generated/character-showcase.svg" width="100%" alt="Exactly eight Dragon Ball Legends supporting characters, including ULTRA Super Saiyan Goku DBL85-01U, with character-specific animated energy and layered 2.5D pop-out depth" />
+<img src="generated/character-showcase.svg?v=20261217b" width="100%" alt="Exactly eight Dragon Ball Legends supporting characters, including ULTRA Super Saiyan Goku DBL85-01U, with character-specific animated energy and layered 2.5D pop-out depth" />
 
 <p align="center"><sub>The main Vegito identity appears only in the cover. This section contains exactly eight supporting units in an equal 4 &#215; 2 collection: four ULTRA and four LEGEND (the source's exact rarity term; "LR" on the cards is the owner's shorthand for LEGEND). Character motion remains intentionally restrained until each source has a verified articulated rig; the current build uses transparent cutouts with layered depth and individual idle movement. Super Saiyan Goku (DBL85-01U) replaces Beast Gohan (DBL78-05U); this unit has no published animated card art, so its movement is deliberately restrained.</sub></p>
 
