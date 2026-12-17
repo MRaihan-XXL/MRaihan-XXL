@@ -56,3 +56,15 @@ Every new issue must include: root cause, impact, primary solution, files/archit
 - Production resolution gate: BLOCKED (short edge 320 < 900; long edge 400 < 1400). This is the expected correct outcome, not a workflow failure.
 - Source intake path is now prepared: `assets/prototypes/broly/source/master.png`, `master.webp`, or `master.tif`; the workflow prefers these exact-pose candidates and falls back to the old low-resolution preview only for annotation preparation.
 - Added candidate eight-character roster document: `docs/visual/SHOWCASE-ROSTER-CANDIDATES.md`. It preserves four ULTRA + four LEGEND entries from the repository dataset; the final roster still requires live database revalidation and art QA.
+
+
+## Final visual pipeline QA — run #28 (2026-12-17)
+- GitHub Actions run: https://github.com/MRaihan-XXL/MRaihan-XXL/actions/runs/50080493430 — SUCCESS.
+- Artifact: `broly-segmentation-review-28` (ID `17130385911`), retained through 2027-01-16.
+- Broly native web card: 960 × 720, 24 frames, 100 ms/frame, 2.75 MB; source cutout remains 320 × 400 at 1.0x scale. Native web display gate PASS; large hero master remains BLOCKED.
+- SSB Vegito hero concept rendered: 1280 × 960, 24 frames.
+- Eight-character editorial roster rendered: 1280 × 850, 20 frames. Cards now trim transparent margins and restore the upper alpha silhouette over the frame to create visible pop-out. Main hero remains separate.
+- Artwork audit: all 9 character assets have valid alpha and pass the native web-display gate; all 9 remain below the 900 × 1400 large-master threshold.
+- Profile QA: PASS; 9 README-local images checked, no missing paths and no oversized files. README now references the native-scale Broly GIF.
+- Workflow persistence issue fixed by branch-level concurrency, rebase-before-push and uploading artifacts before the commit step. Run #28 completed successfully and persisted generated preview files.
+- Visual inspection of Broly, SSB Vegito and roster posters completed. Broly pop-out composition is readable at native scale; roster cards now show upper-silhouette frame crossings. Body rig and hidden anatomy remain uncreated, by design.
