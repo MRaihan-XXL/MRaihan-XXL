@@ -22,6 +22,12 @@
 <filter id="edgeLight" x="-70%" y="-70%" width="240%" height="240%">
  <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
 </filter>
+<filter id="plasmaEdge" x="-85%" y="-85%" width="270%" height="270%">
+ <feTurbulence type="fractalNoise" baseFrequency="0.018 0.065" numOctaves="2" seed="13" result="plasmaNoise"/>
+ <feDisplacementMap in="SourceGraphic" in2="plasmaNoise" scale="6" xChannelSelector="R" yChannelSelector="G" result="plasmaDistorted"/>
+ <feGaussianBlur in="plasmaDistorted" stdDeviation=".65" result="plasmaSoft"/>
+ <feMerge><feMergeNode in="plasmaSoft"/><feMergeNode in="plasmaDistorted"/></feMerge>
+</filter>
 </defs>
 <style><![CDATA[
 @keyframes auraPulse{0%,100%{opacity:.36;transform:scale(.97)}50%{opacity:.78;transform:scale(1.045)}}
@@ -33,6 +39,8 @@
 @keyframes lightningFlash{0%,86%,100%{opacity:.08}89%{opacity:.95}92%{opacity:.25}95%{opacity:.82}}
 @keyframes frameScan{to{stroke-dashoffset:-180}}
 @keyframes shockwave{0%{opacity:0;transform:scale(.82)}22%{opacity:.5}100%{opacity:0;transform:scale(1.12)}}
+@keyframes plasmaFlicker{0%,100%{opacity:.48;stroke-dashoffset:0}50%{opacity:1;stroke-dashoffset:-42}}
+.plasma-flicker{animation:plasmaFlicker 2.2s ease-in-out infinite}
 .character-hover{transform-box:fill-box;transform-origin:center 72%;animation:characterHover 6.2s ease-in-out infinite}
 .depth-layer{transform-box:fill-box;transform-origin:center;animation:depthShift 5.6s ease-in-out infinite}
 .aura-core{transform-box:fill-box;transform-origin:center;animation:auraPulse 4.8s ease-in-out infinite}
@@ -42,7 +50,7 @@
 .lightning{animation:lightningFlash 4.4s steps(1,end) infinite}
 .frame-scan{animation:frameScan 5.2s linear infinite}
 .shockwave{transform-box:fill-box;transform-origin:center;animation:shockwave 4.8s ease-out infinite}
-@media(prefers-reduced-motion:reduce){.character-hover,.depth-layer,.aura-core,.energy-current,.energy-current-reverse,.particle,.lightning,.frame-scan,.shockwave{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.character-hover,.depth-layer,.aura-core,.energy-current,.energy-current-reverse,.particle,.lightning,.frame-scan,.shockwave,.plasma-flicker{animation:none!important}}
 ]]></style>
 <rect width="1200" height="780" fill="#070b13"/>
 <rect width="1200" height="780" fill="url(#microgrid)"/>
@@ -71,7 +79,7 @@
 <g class="aura-core" style="animation-delay:-0.00s">
 <path d="M62,318 C30,272 82,240 96,196 C110,158 132,140 161,114" fill="none" stroke="#247bff" stroke-width="48" stroke-linecap="round" stroke-opacity=".18" filter="url(#auraBloom)"/>
 <path d="M62,318 C30,272 82,240 96,196 C110,158 132,140 161,114" fill="none" stroke="#247bff" stroke-width="25" stroke-linecap="round" stroke-opacity=".42" filter="url(#auraBloom)"/>
-<path d="M62,318 C30,272 82,240 96,196 C110,158 132,140 161,114" fill="none" stroke="#58a6ff" stroke-width="10" stroke-linecap="round" stroke-opacity=".62" filter="url(#auraSoft)"/>
+<path class="plasma-flicker" d="M62,318 C30,272 82,240 96,196 C110,158 132,140 161,114" fill="none" stroke="#58a6ff" stroke-width="10" stroke-linecap="round" stroke-opacity=".78" stroke-dasharray="26 8 18 11 5 17" filter="url(#plasmaEdge)"/>
 <path d="M62,318 C30,272 82,240 96,196 C110,158 132,140 161,114" fill="none" stroke="#d7f0ff" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>
 <path d="M62,318 C30,272 82,240 96,196 C110,158 132,140 161,114" fill="none" stroke="#58a6ff" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>
 <path d="M266,318 C297,276 245,238 258,199 C270,165 229,140 216,117" fill="none" stroke="#d7f0ff" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>
@@ -113,7 +121,7 @@
 <g class="aura-core" style="animation-delay:-0.70s">
 <path d="M364,324 C325,279 374,240 358,200 L386,174 L376,143 L427,112" fill="none" stroke="#35d878" stroke-width="48" stroke-linecap="round" stroke-opacity=".18" filter="url(#auraBloom)"/>
 <path d="M364,324 C325,279 374,240 358,200 L386,174 L376,143 L427,112" fill="none" stroke="#35d878" stroke-width="25" stroke-linecap="round" stroke-opacity=".42" filter="url(#auraBloom)"/>
-<path d="M364,324 C325,279 374,240 358,200 L386,174 L376,143 L427,112" fill="none" stroke="#86efac" stroke-width="10" stroke-linecap="round" stroke-opacity=".62" filter="url(#auraSoft)"/>
+<path class="plasma-flicker" d="M364,324 C325,279 374,240 358,200 L386,174 L376,143 L427,112" fill="none" stroke="#86efac" stroke-width="10" stroke-linecap="round" stroke-opacity=".78" stroke-dasharray="26 8 18 11 5 17" filter="url(#plasmaEdge)"/>
 <path d="M364,324 C325,279 374,240 358,200 L386,174 L376,143 L427,112" fill="none" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>
 <path d="M364,324 C325,279 374,240 358,200 L386,174 L376,143 L427,112" fill="none" stroke="#86efac" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>
 <path d="M536,327 C581,280 531,246 562,205 L536,174 L555,142 L494,110" fill="none" stroke="#c084fc" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>
@@ -155,7 +163,7 @@
 <g class="aura-core" style="animation-delay:-1.40s">
 <path d="M632,316 C692,286 612,235 672,194 C712,167 677,138 732,114" fill="none" stroke="#a8dfff" stroke-width="48" stroke-linecap="round" stroke-opacity=".18" filter="url(#auraBloom)"/>
 <path d="M632,316 C692,286 612,235 672,194 C712,167 677,138 732,114" fill="none" stroke="#a8dfff" stroke-width="25" stroke-linecap="round" stroke-opacity=".42" filter="url(#auraBloom)"/>
-<path d="M632,316 C692,286 612,235 672,194 C712,167 677,138 732,114" fill="none" stroke="#e6f1ff" stroke-width="10" stroke-linecap="round" stroke-opacity=".62" filter="url(#auraSoft)"/>
+<path class="plasma-flicker" d="M632,316 C692,286 612,235 672,194 C712,167 677,138 732,114" fill="none" stroke="#e6f1ff" stroke-width="10" stroke-linecap="round" stroke-opacity=".78" stroke-dasharray="26 8 18 11 5 17" filter="url(#plasmaEdge)"/>
 <path d="M632,316 C692,286 612,235 672,194 C712,167 677,138 732,114" fill="none" stroke="#9edcff" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>
 <path d="M632,316 C692,286 612,235 672,194 C712,167 677,138 732,114" fill="none" stroke="#e6f1ff" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>
 <path d="M850,314 C794,282 872,237 812,197 C774,169 812,137 757,112" fill="none" stroke="#9edcff" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>
@@ -195,16 +203,16 @@
 <rect x="893" y="93" width="274" height="256" fill="url(#atmo-680)"/>
 <path d="M904,336 L904,104 L1156,104 L1156,336" fill="none" stroke="#ffc83d" stroke-opacity=".12" stroke-width="1"/>
 <g class="aura-core" style="animation-delay:-2.10s">
-<path d="M940,324 C901,279 950,240 934,200 L962,174 L952,143 L1003,112" fill="none" stroke="#ff8c1a" stroke-width="48" stroke-linecap="round" stroke-opacity=".18" filter="url(#auraBloom)"/>
-<path d="M940,324 C901,279 950,240 934,200 L962,174 L952,143 L1003,112" fill="none" stroke="#ff8c1a" stroke-width="25" stroke-linecap="round" stroke-opacity=".42" filter="url(#auraBloom)"/>
-<path d="M940,324 C901,279 950,240 934,200 L962,174 L952,143 L1003,112" fill="none" stroke="#ffc83d" stroke-width="10" stroke-linecap="round" stroke-opacity=".62" filter="url(#auraSoft)"/>
-<path d="M940,324 C901,279 950,240 934,200 L962,174 L952,143 L1003,112" fill="none" stroke="#fff0a8" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>
-<path d="M940,324 C901,279 950,240 934,200 L962,174 L952,143 L1003,112" fill="none" stroke="#ffc83d" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>
-<path d="M1112,327 C1157,280 1107,246 1138,205 L1112,174 L1131,142 L1070,110" fill="none" stroke="#fff0a8" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>
-<path d="M920,302 Q970,256 992,207 T1037,120" fill="none" stroke="#ff8c1a" stroke-width="2" stroke-linecap="round" stroke-opacity=".72" stroke-dasharray="24 15 5 18"/>
+<path d="M927,322 C894,260 960,242 946,193 Q935,149 1016,111" fill="none" stroke="#ff8c1a" stroke-width="48" stroke-linecap="round" stroke-opacity=".18" filter="url(#auraBloom)"/>
+<path d="M927,322 C894,260 960,242 946,193 Q935,149 1016,111" fill="none" stroke="#ff8c1a" stroke-width="25" stroke-linecap="round" stroke-opacity=".42" filter="url(#auraBloom)"/>
+<path class="plasma-flicker" d="M927,322 C894,260 960,242 946,193 Q935,149 1016,111" fill="none" stroke="#ffc83d" stroke-width="10" stroke-linecap="round" stroke-opacity=".78" stroke-dasharray="26 8 18 11 5 17" filter="url(#plasmaEdge)"/>
+<path d="M927,322 C894,260 960,242 946,193 Q935,149 1016,111" fill="none" stroke="#fff0a8" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>
+<path d="M927,322 C894,260 960,242 946,193 Q935,149 1016,111" fill="none" stroke="#ffc83d" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>
+<path d="M1132,324 C1165,262 1099,242 1114,193 Q1125,149 1044,111" fill="none" stroke="#fff0a8" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>
+<path d="M910,270 Q1026,127 1150,272" fill="none" stroke="#ff8c1a" stroke-width="2" stroke-linecap="round" stroke-opacity=".72" stroke-dasharray="24 15 5 18"/>
 </g>
-<path class="energy-current" d="M920,302 Q970,256 992,207 T1037,120" fill="none" stroke="#fff0a8" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="18 34 4 28" opacity=".88" style="animation-delay:-2.10s"/>
-<path class="energy-current-reverse" d="M1112,327 C1157,280 1107,246 1138,205 L1112,174 L1131,142 L1070,110" fill="none" stroke="#ffc83d" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="8 27 3 31" opacity=".9" style="animation-delay:-2.73s"/>
+<path class="energy-current" d="M910,270 Q1026,127 1150,272" fill="none" stroke="#fff0a8" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="18 34 4 28" opacity=".88" style="animation-delay:-2.10s"/>
+<path class="energy-current-reverse" d="M1132,324 C1165,262 1099,242 1114,193 Q1125,149 1044,111" fill="none" stroke="#ffc83d" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="8 27 3 31" opacity=".9" style="animation-delay:-2.73s"/>
 <path class="shockwave" d="M934,272 C966,174 1094,157 1131,266" fill="none" stroke="#fff0a8" stroke-width="2" stroke-opacity=".56" style="animation-delay:-2.10s"/>
 <g clip-path="url(#art-clip-680)">
 <use href="#art-680" x="891" y="78" class="depth-layer" opacity=".16" filter="url(#auraSoft)"/>
@@ -239,7 +247,7 @@
 <g class="aura-core" style="animation-delay:-2.80s">
 <path d="M76,654 C37,609 86,570 70,530 L98,504 L88,473 L139,442" fill="none" stroke="#39d98a" stroke-width="48" stroke-linecap="round" stroke-opacity=".18" filter="url(#auraBloom)"/>
 <path d="M76,654 C37,609 86,570 70,530 L98,504 L88,473 L139,442" fill="none" stroke="#39d98a" stroke-width="25" stroke-linecap="round" stroke-opacity=".42" filter="url(#auraBloom)"/>
-<path d="M76,654 C37,609 86,570 70,530 L98,504 L88,473 L139,442" fill="none" stroke="#86efac" stroke-width="10" stroke-linecap="round" stroke-opacity=".62" filter="url(#auraSoft)"/>
+<path class="plasma-flicker" d="M76,654 C37,609 86,570 70,530 L98,504 L88,473 L139,442" fill="none" stroke="#86efac" stroke-width="10" stroke-linecap="round" stroke-opacity=".78" stroke-dasharray="26 8 18 11 5 17" filter="url(#plasmaEdge)"/>
 <path d="M76,654 C37,609 86,570 70,530 L98,504 L88,473 L139,442" fill="none" stroke="#d8a6ff" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>
 <path d="M76,654 C37,609 86,570 70,530 L98,504 L88,473 L139,442" fill="none" stroke="#86efac" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>
 <path d="M248,657 C293,610 243,576 274,535 L248,504 L267,472 L206,440" fill="none" stroke="#d8a6ff" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>
@@ -281,7 +289,7 @@
 <g class="aura-core" style="animation-delay:-3.50s">
 <path d="M354,652 L336,602 L370,573 L351,534 L394,500 L383,461 L438,440" fill="none" stroke="#138fff" stroke-width="48" stroke-linecap="round" stroke-opacity=".18" filter="url(#auraBloom)"/>
 <path d="M354,652 L336,602 L370,573 L351,534 L394,500 L383,461 L438,440" fill="none" stroke="#138fff" stroke-width="25" stroke-linecap="round" stroke-opacity=".42" filter="url(#auraBloom)"/>
-<path d="M354,652 L336,602 L370,573 L351,534 L394,500 L383,461 L438,440" fill="none" stroke="#39c5ff" stroke-width="10" stroke-linecap="round" stroke-opacity=".62" filter="url(#auraSoft)"/>
+<path class="plasma-flicker" d="M354,652 L336,602 L370,573 L351,534 L394,500 L383,461 L438,440" fill="none" stroke="#39c5ff" stroke-width="10" stroke-linecap="round" stroke-opacity=".78" stroke-dasharray="26 8 18 11 5 17" filter="url(#plasmaEdge)"/>
 <path d="M354,652 L336,602 L370,573 L351,534 L394,500 L383,461 L438,440" fill="none" stroke="#b9f3ff" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>
 <path d="M354,652 L336,602 L370,573 L351,534 L394,500 L383,461 L438,440" fill="none" stroke="#39c5ff" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>
 <path d="M551,654 L572,607 L536,574 L561,534 L519,500 L532,461 L476,440" fill="none" stroke="#b9f3ff" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>
@@ -323,7 +331,7 @@
 <g class="aura-core" style="animation-delay:-4.20s">
 <path d="M642,652 L624,602 L658,573 L639,534 L682,500 L671,461 L726,440" fill="none" stroke="#e59b16" stroke-width="48" stroke-linecap="round" stroke-opacity=".18" filter="url(#auraBloom)"/>
 <path d="M642,652 L624,602 L658,573 L639,534 L682,500 L671,461 L726,440" fill="none" stroke="#e59b16" stroke-width="25" stroke-linecap="round" stroke-opacity=".42" filter="url(#auraBloom)"/>
-<path d="M642,652 L624,602 L658,573 L639,534 L682,500 L671,461 L726,440" fill="none" stroke="#fbbf24" stroke-width="10" stroke-linecap="round" stroke-opacity=".62" filter="url(#auraSoft)"/>
+<path class="plasma-flicker" d="M642,652 L624,602 L658,573 L639,534 L682,500 L671,461 L726,440" fill="none" stroke="#fbbf24" stroke-width="10" stroke-linecap="round" stroke-opacity=".78" stroke-dasharray="26 8 18 11 5 17" filter="url(#plasmaEdge)"/>
 <path d="M642,652 L624,602 L658,573 L639,534 L682,500 L671,461 L726,440" fill="none" stroke="#fff0a8" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>
 <path d="M642,652 L624,602 L658,573 L639,534 L682,500 L671,461 L726,440" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>
 <path d="M839,654 L860,607 L824,574 L849,534 L807,500 L820,461 L764,440" fill="none" stroke="#fff0a8" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>
@@ -365,7 +373,7 @@
 <g class="aura-core" style="animation-delay:-4.90s">
 <path d="M926,648 C896,604 950,566 944,523 Q941,476 1022,441" fill="none" stroke="#347fff" stroke-width="48" stroke-linecap="round" stroke-opacity=".18" filter="url(#auraBloom)"/>
 <path d="M926,648 C896,604 950,566 944,523 Q941,476 1022,441" fill="none" stroke="#347fff" stroke-width="25" stroke-linecap="round" stroke-opacity=".42" filter="url(#auraBloom)"/>
-<path d="M926,648 C896,604 950,566 944,523 Q941,476 1022,441" fill="none" stroke="#79c0ff" stroke-width="10" stroke-linecap="round" stroke-opacity=".62" filter="url(#auraSoft)"/>
+<path class="plasma-flicker" d="M926,648 C896,604 950,566 944,523 Q941,476 1022,441" fill="none" stroke="#79c0ff" stroke-width="10" stroke-linecap="round" stroke-opacity=".78" stroke-dasharray="26 8 18 11 5 17" filter="url(#plasmaEdge)"/>
 <path d="M926,648 C896,604 950,566 944,523 Q941,476 1022,441" fill="none" stroke="#f5d58c" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>
 <path d="M926,648 C896,604 950,566 944,523 Q941,476 1022,441" fill="none" stroke="#79c0ff" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>
 <path d="M1132,648 C1162,604 1108,566 1114,523 Q1117,476 1036,441" fill="none" stroke="#f5d58c" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>
