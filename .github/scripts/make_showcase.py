@@ -217,13 +217,23 @@ def main() -> None:
           f'<clipPath id="{clip_id}"><rect x="{x+1}" y="{y-30}" width="{CELL_W-2}" height="{ART_H+30}"/></clipPath>',
           f'<radialGradient id="atmo-{c["id"]}" cx="50%" cy="43%" r="68%"><stop offset="0" stop-color="{glow}" stop-opacity=".40"/><stop offset=".42" stop-color="{aura}" stop-opacity=".14"/><stop offset="1" stop-color="{NAVY}" stop-opacity="0"/></radialGradient>',
           f'<linearGradient id="bolt-{c["id"]}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{secondary}"/><stop offset="1" stop-color="{aura}"/></linearGradient>',
+          f'<filter id="char-fx-{c["id"]}" x="-75%" y="-65%" width="250%" height="230%">'
+          f'<feGaussianBlur in="SourceAlpha" stdDeviation="8" result="shadowBlur"/>'
+          f'<feOffset in="shadowBlur" dx="8" dy="12" result="shadow"/>'
+          f'<feMorphology in="SourceAlpha" operator="dilate" radius="2.1" result="edge"/>'
+          f'<feGaussianBlur in="edge" stdDeviation="3.2" result="edgeBlur"/>'
+          f'<feFlood flood-color="{aura}" flood-opacity=".9" result="edgeColor"/>'
+          f'<feComposite in="edgeColor" in2="edgeBlur" operator="in" result="rim"/>'
+          f'<feMerge><feMergeNode in="shadow"/><feMergeNode in="rim"/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
           f'<g class="character-card" data-character="{c["id"]}" data-rarity="{c["rarity"]}">',
           f'<rect x="{x}" y="{y}" width="{CELL_W}" height="{CELL_H}" rx="3" fill="{PANEL}" stroke="#29496d" stroke-width="1.2"/>',
           f'<rect x="{x+1}" y="{y+1}" width="{CELL_W-2}" height="{ART_H}" fill="url(#atmo-{c["id"]})"/>',
           f'<path d="M{x+12},{y+ART_H-12} L{x+12},{y+12} L{x+CELL_W-12},{y+12} L{x+CELL_W-12},{y+ART_H-12}" fill="none" stroke="{aura}" stroke-opacity=".12" stroke-width="1"/>',
           f'<g class="aura-core" style="animation-delay:-{delay:.2f}s">',
-          f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="25" stroke-linecap="round" stroke-opacity=".34" filter="url(#auraBloom)"/>',
-          f'<path d="{g1}" fill="none" stroke="{aura}" stroke-width="7" stroke-linecap="round" stroke-opacity=".68" filter="url(#auraSoft)"/>',
+          f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="48" stroke-linecap="round" stroke-opacity=".18" filter="url(#auraBloom)"/>',
+          f'<path d="{g1}" fill="none" stroke="{glow}" stroke-width="25" stroke-linecap="round" stroke-opacity=".42" filter="url(#auraBloom)"/>',
+          f'<path d="{g1}" fill="none" stroke="{aura}" stroke-width="10" stroke-linecap="round" stroke-opacity=".62" filter="url(#auraSoft)"/>',
+          f'<path d="{g1}" fill="none" stroke="{secondary}" stroke-width="2.2" stroke-linecap="round" stroke-opacity=".92" stroke-dasharray="10 18 4 25"/>',
           f'<path d="{g1}" fill="none" stroke="{aura}" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".94"/>',
           f'<path d="{g2}" fill="none" stroke="{secondary}" stroke-width="3.2" stroke-linecap="round" stroke-opacity=".88"/>',
           f'<path d="{g3}" fill="none" stroke="{glow}" stroke-width="2" stroke-linecap="round" stroke-opacity=".72" stroke-dasharray="24 15 5 18"/>',
@@ -235,7 +245,7 @@ def main() -> None:
           f'<use href="#art-{c["id"]}" x="{art_x+9}" y="{art_y+11}" class="depth-layer" opacity=".16" filter="url(#auraSoft)"/>',
           f'<use href="#art-{c["id"]}" x="{art_x+4}" y="{art_y+6}" opacity=".42" filter="url(#charDepth)"/>',
           (svg_rig_layers(rig, art_x, art_y, delay) if rig else
-           f'<g class="character-hover" style="--float:{style["float"]}px;--tilt:{style["tilt"]}deg;animation-delay:-{delay:.2f}s"><use href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#charDepth)"/></g>'),
+           f'<g class="character-hover" style="--float:{style["float"]}px;--tilt:{style["tilt"]}deg;animation-delay:-{delay:.2f}s"><use href="#art-{c["id"]}" x="{art_x}" y="{art_y}" filter="url(#char-fx-{c["id"]})"/></g>'),
           '</g>',
           f'<path class="energy-current" d="M{x+8},{y+208} Q{x+72},{y+172} {x+118},{y+196} T{x+CELL_W-8},{y+154}" fill="none" stroke="{secondary}" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="34 45" opacity=".76"/>',
           f'<path d="M{x+18},{y+225} Q{x+74},{y+204} {x+100},{y+217}" fill="none" stroke="{aura}" stroke-width="5" stroke-opacity=".34" filter="url(#auraBloom)"/>',
