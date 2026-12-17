@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageChops
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "assets" / "characters"
@@ -37,67 +37,38 @@ FONT_NAME = font(18, True)
 FONT_META = font(10)
 FONT_SMALL = font(9)
 
-def rgba_art(character: dict) -> Image.Image:
-    path = ROOT / character["art"]
-    im = Image.open(path).convert("RGBA")
-    # Preserve the original transparent silhouette; fit without stretching.
-    im.thumbnail((250, 248), Image.Resampling.LANCZOS)
-    return im
+def upper_body_art(path: Path, target=(270,270), keep=.70) -> Image.Image:
+    """Crop to the upper silhouette so the character reads as a portrait, not a tiny full-body sticker."""
+    im=Image.open(path).convert("RGBA")
+    bbox=im.getchannel("A").getbbox()
+    if not bbox: raise ValueError(f"No visible character pixels: {path}")
+    l,t,r,b=bbox
+    im=im.crop((l,t,r,min(b,t+int((b-t)*keep))))
+    tw,th=target
+    scale=min(tw/im.width,th/im.height)
+    return im.resize((max(1,int(im.width*scale)),max(1,int(im.height*scale))),Image.Resampling.LANCZOS)
 
-def aura_layer(size: tuple[int, int], color: tuple[int, int, int], phase: float, strength: float = 1.0, kind: str = "electric") -> Image.Image:
-    w, h = size
-    layer = Image.new("RGBA", size, (0, 0, 0, 0))
-    glow = Image.new("RGBA", size, (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    pulse = 0.92 + 0.10 * math.sin(phase)
-    cx, cy = w // 2, int(h * .54)
-    rx, ry = int(w * .38 * pulse), int(h * .43 * pulse)
-    gd.ellipse((cx-rx, cy-ry, cx+rx, cy+ry), fill=(*color, int(58 * strength)))
-    glow = glow.filter(ImageFilter.GaussianBlur(max(8, w // 24)))
-    layer.alpha_composite(glow)
-    d = ImageDraw.Draw(layer)
-    # Jagged, character-specific energy tongues, deliberately asymmetric.
-    count = 17
+def aura_layer(size, color, phase, strength=1.0, kind="electric"):
+    """Angular, asymmetric aura tongues; no concentric target rings."""
+    w,h=size
+    layer=Image.new("RGBA",size,(0,0,0,0))
+    glow=Image.new("RGBA",size,(0,0,0,0))
+    gd=ImageDraw.Draw(glow)
+    gd.ellipse((int(w*.24),int(h*.16),int(w*.76),int(h*.92)),fill=(*color,int(22*strength)))
+    layer.alpha_composite(glow.filter(ImageFilter.GaussianBlur(max(7,w//30))))
+    d=ImageDraw.Draw(layer)
+    count={"eruption":17,"flare":23,"flow":11,"impact":9,"kinetic":15}.get(kind,15)
     for i in range(count):
-        a = math.tau * i / count + phase * .045
-        inner = .82
-        outer = 1.10 + .12 * math.sin(phase * 1.7 + i * 1.9)
-        x1 = cx + math.cos(a) * rx * inner
-        y1 = cy + math.sin(a) * ry * inner
-        x2 = cx + math.cos(a + .045 * math.sin(phase+i)) * rx * outer
-        y2 = cy + math.sin(a + .045 * math.sin(phase+i)) * ry * outer
-        d.line((x1, y1, x2, y2), fill=(*color, int((115 + 55*math.sin(phase+i)) * strength)), width=2 if i % 3 else 4)
-    d.ellipse((cx-rx*.86, cy-ry*.9, cx+rx*.86, cy+ry*.9), outline=(*color, int(145*strength)), width=2)
-    # Distinct motion language for each character's energy signature.
-    if kind in ("eruption", "flare"):
-        spikes = 13 if kind == "eruption" else 21
-        for i in range(spikes):
-            xx = cx-rx + (2*rx*i/(spikes-1))
-            rise = ry*(.45 + .38*abs(math.sin(i*1.73+phase)))
-            sway = math.sin(phase*1.4+i*2.2)*9
-            d.line((xx,cy+ry*.62,xx+sway,cy-rise,xx+sway*1.5,cy-rise-ry*.12),
-                   fill=(*color,int((145+65*math.sin(phase+i))*strength)),width=4 if kind=="eruption" else 2)
-    elif kind == "flow":
-        for j in range(3):
-            box=(cx-rx*(.70+j*.09),cy-ry*(.78+j*.05),cx+rx*(.70+j*.09),cy+ry*(.78+j*.05))
-            start=int((phase*24+j*95)%360)
-            d.arc(box,start,start+205,fill=(*color,int(155*strength)),width=3)
-    elif kind == "impact":
-        for scale in (.52,.72,.94,1.12):
-            pulse_ring=scale*(.97+.05*math.sin(phase*1.8+scale*5))
-            d.ellipse((cx-rx*pulse_ring,cy-ry*pulse_ring,cx+rx*pulse_ring,cy+ry*pulse_ring),
-                      outline=(*color,int(135*strength)),width=2)
-    elif kind == "kinetic":
-        for j in range(7):
-            yy=cy-ry*.7+j*ry*.23
-            shift=math.sin(phase*1.5+j)*13
-            d.line((cx-rx*.95+shift,yy+18,cx-rx*.25+shift,yy-12),fill=(*color,int(165*strength)),width=3)
-            d.line((cx+rx*.35-shift,yy+12,cx+rx*.92-shift,yy-18),fill=(*color,int(145*strength)),width=2)
-    else:
-        for j in range(5):
-            xx=cx-rx*.7+j*rx*.35
-            d.line((xx,cy-ry*.35,xx+9,cy-ry*.1,xx-4,cy+ry*.06,xx+12,cy+ry*.25),
-                   fill=(*color,int(170*strength)),width=2)
+        t=(i+1)/(count+1); x=int(w*(.06+.88*t))
+        base=int(h*(.82+.08*math.sin(i*1.7)))
+        reach=h*(.20+.19*abs(math.sin(i*1.31+phase*.7)))
+        bend=math.sin(phase*1.5+i*2.3)*w*.035
+        pts=[(x,base),(int(x+bend),int(base-reach*.55)),(int(x-bend*.45),int(base-reach)),(int(x+bend),int(base-reach*1.12))]
+        alpha=int((85+75*(.5+.5*math.sin(phase*1.6+i)))*strength)
+        d.line(pts,fill=(*color,alpha),width=3 if kind in ("eruption","flare") else 2)
+    for i in range(4):
+        x=int(w*(.12+i*.24)); y=int(h*(.24+.13*(i%2))); drift=int(math.sin(phase+i)*10)
+        d.line((x,y+34,x+drift+12,y+4,x+drift+4,y-12),fill=(*color,int(110*strength)),width=2)
     return layer
 
 def draw_card_background(canvas: Image.Image, character: dict, x: int, y: int, phase: float, kind: str):
@@ -125,107 +96,96 @@ def draw_card_background(canvas: Image.Image, character: dict, x: int, y: int, p
     d.rectangle((x+w-49, y+267, x+w-10, y+289), outline=(*aura,255), width=2)
     d.text((x+w-30, y+270), rarity, font=FONT_META, fill=(*aura,255), anchor="mm")
 
-def render_showcase(characters: list[dict]):
-    frames = []
-    positions = [(28 + col*288, 92 + row*330) for row in range(2) for col in range(4)]
+def render_showcase(characters):
+    frames=[]
+    positions=[(28+col*288,92+row*330) for row in range(2) for col in range(4)]
+    kinds={508:"kinetic",495:"eruption",586:"flow",680:"flare",730:"eruption",748:"kinetic",754:"flare",717:"impact"}
     for frame in range(FRAMES):
-        phase = math.tau * frame / FRAMES
-        canvas = Image.new("RGBA", (W,H), (*NAVY,255))
-        d = ImageDraw.Draw(canvas)
-        # Scouter-like technical backdrop.
-        for yy in range(8, H, 22):
-            for xx in range(8, W, 22):
-                d.ellipse((xx,yy,xx+1,yy+1), fill=(35,83,126,70))
-        d.text((28, 22), "LEGENDS SHOWCASE", font=FONT_TITLE, fill=ICE)
-        d.text((29, 61), "THE CHOSEN EIGHT  ·  4 ULTRA + 4 LEGEND  ·  DBL IDS VERIFIED", font=FONT_SMALL, fill=CYAN)
-        d.text((1172, 32), "eight units. no duplicates.", font=font(14), fill=SKY, anchor="ra")
-        d.line((28, 74, 1172, 74), fill=(31,111,235,190), width=2)
-        for index, (character, (x,y)) in enumerate(zip(characters, positions)):
-            kinds = {508:"kinetic",495:"eruption",586:"flow",680:"flare",730:"eruption",748:"electric",754:"electric",717:"impact"}
-            kind = kinds.get(int(character["id"]), "electric")
-            draw_card_background(canvas, character, x, y, phase + index*.47, kind)
-            art = rgba_art(character)
-            bob = math.sin(phase + index*.63) * (2.2 + (index%3)*.5)
-            tilt = math.sin(phase*.72 + index) * .45
-            art = art.rotate(tilt, resample=Image.Resampling.BICUBIC, expand=True)
-            ax = x + (276-art.width)//2
-            ay = int(y - 12 + bob + (248-art.height)*.48)
-            # Rear body stays inside the card. The upper silhouette is re-layered
-            # through a dedicated mask so feet cannot cross the frame.
-            art_layer = Image.new("RGBA", canvas.size, (0,0,0,0))
-            art_layer.alpha_composite(art, (ax, ay))
-            card_mask = Image.new("L", canvas.size, 0)
-            ImageDraw.Draw(card_mask).rectangle((x+2,y+4,x+274,y+255), fill=255)
-            transparent = Image.new("RGBA", canvas.size, (0,0,0,0))
-            canvas.alpha_composite(Image.composite(art_layer, transparent, card_mask))
-            # Top rail sits between the rear cutout and the selected foreground.
-            fd = ImageDraw.Draw(canvas)
-            aura = tuple(bytes.fromhex(character["aura"].lstrip("#")))
-            fd.line((x+3,y+4,x+273,y+4), fill=(*aura,235), width=4)
-            # Character-specific upper pop-out window: it never reaches the legs.
-            pop_mask = Image.new("L", canvas.size, 0)
-            ImageDraw.Draw(pop_mask).polygon([
-                (x+34,y+18),(x+58,y-8),(x+112,y-12),(x+174,y-7),
-                (x+225,y+22),(x+248,y+70),(x+236,y+116),(x+211,y+145),
-                (x+177,y+151),(x+140,y+132),(x+103,y+151),(x+70,y+132),
-                (x+43,y+96),(x+28,y+55)
-            ], fill=255)
-            canvas.alpha_composite(Image.composite(art_layer, transparent, pop_mask))
-            # Corner brackets remain in the foreground as a separate depth plane.
-            fd = ImageDraw.Draw(canvas)
-            fd.line((x+3,y+4,x+48,y+4,x+3,y+4,x+3,y+42), fill=(*aura,235), width=3)
-            fd.line((x+228,y+4,x+273,y+4,x+273,y+42), fill=(*aura,235), width=3)
-        d = ImageDraw.Draw(canvas)
-        d.text((28, 766), "ORIGINAL PROCEDURAL ENERGY  ·  ANIMATED IDLE  ·  LAYERED 2.5D COMPOSITION", font=FONT_SMALL, fill=(139,148,158,255))
+        phase=math.tau*frame/FRAMES
+        canvas=Image.new("RGBA",(W,H),(*NAVY,255)); d=ImageDraw.Draw(canvas)
+        for yy in range(8,H,22):
+            for xx in range(8,W,22): d.point((xx,yy),fill=(35,83,126,70))
+        d.text((28,22),"LEGENDS SHOWCASE",font=FONT_TITLE,fill=ICE)
+        d.text((29,61),"THE CHOSEN EIGHT  ·  4 ULTRA + 4 LEGEND  ·  DBL IDS VERIFIED",font=FONT_SMALL,fill=CYAN)
+        d.line((28,74,1172,74),fill=(31,111,235,190),width=2)
+        for i,(ch,(x,y)) in enumerate(zip(characters,positions)):
+            w,h=276,318; aura=tuple(bytes.fromhex(ch["aura"].lstrip("#")))
+            d=ImageDraw.Draw(canvas)
+            d.rounded_rectangle((x,y,x+w,y+h),radius=3,fill=(9,17,29),outline=(41,73,109),width=2)
+            energy=aura_layer((w-8,252),aura,phase+i*.47,.9,kinds.get(int(ch["id"]),"electric"))
+            canvas.alpha_composite(energy,(x+4,y+3))
+            art=upper_body_art(ROOT/ch["art"],(270,270),.70)
+            bob=math.sin(phase+i*.63)*1.4
+            art=art.rotate(math.sin(phase*.72+i)*.18,resample=Image.Resampling.BICUBIC,expand=True)
+            ax=x+(w-art.width)//2; ay=int(y+8+bob)
+            layer=Image.new("RGBA",canvas.size,(0,0,0,0)); layer.alpha_composite(art,(ax,ay))
+            transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
+            rear=Image.new("L",canvas.size,0); ImageDraw.Draw(rear).rectangle((x+2,y+4,x+w-2,y+256),fill=255)
+            canvas.alpha_composite(Image.composite(layer,transparent,rear))
+            # Open top frame: head/hair/shoulders/raised arm cross its edge.
+            d=ImageDraw.Draw(canvas)
+            d.line((x+2,y+5,x+2,y+252),fill=(*aura,220),width=2)
+            d.line((x+w-2,y+5,x+w-2,y+252),fill=(*aura,220),width=2)
+            d.line((x+2,y+256,x+w-2,y+256),fill=(*aura,230),width=2)
+            pop=Image.new("L",canvas.size,0)
+            ImageDraw.Draw(pop).polygon([(x+28,y+48),(x+42,y+5),(x+82,y-13),(x+132,y-18),(x+190,y-8),(x+235,y+24),(x+251,y+68),(x+240,y+124),(x+216,y+163),(x+184,y+181),(x+145,y+164),(x+111,y+181),(x+75,y+159),(x+45,y+119)],fill=255)
+            shadow=layer.filter(ImageFilter.GaussianBlur(5))
+            shadow.putalpha(ImageChops.multiply(shadow.getchannel("A"),pop))
+            canvas.alpha_composite(ImageChops.offset(shadow,4,7))
+            canvas.alpha_composite(Image.composite(layer,transparent,pop))
+            d=ImageDraw.Draw(canvas)
+            d.line((x+3,y+5,x+42,y+5),fill=(*aura,240),width=3)
+            d.line((x+w-42,y+5,x+w-3,y+5),fill=(*aura,240),width=3)
+            d.rectangle((x,y+258,x+w,y+h),fill=(7,14,24,255))
+            d.text((x+12,y+270),ch.get("display",ch["name"]).upper()[:18],font=FONT_NAME,fill=ICE)
+            d.text((x+12,y+296),f'{ch["code"]}  ·  {ch["element"]}',font=FONT_META,fill=SKY)
+            rarity="UL" if ch["rarity"]=="ULTRA" else "LR"
+            d.rectangle((x+w-49,y+267,x+w-10,y+289),outline=(*aura,255),width=2)
+            d.text((x+w-30,y+270),rarity,font=FONT_META,fill=(*aura,255),anchor="mm")
+        ImageDraw.Draw(canvas).text((28,766),"UPPER-BODY PORTRAITS  ·  SELECTIVE 3D POP-OUT  ·  ORIGINAL ENERGY",font=FONT_SMALL,fill=(139,148,158,255))
         frames.append(canvas.convert("RGB"))
     return frames
 
-def render_hero(hero: dict):
-    frames = []
-    art_src = Image.open(ROOT / hero["art"]).convert("RGBA")
-    art_src.thumbnail((455, 470), Image.Resampling.LANCZOS)
-    aura = tuple(bytes.fromhex(hero["aura"].lstrip("#")))
+def render_hero(hero):
+    frames=[]
+    source=Image.open(ROOT/hero["art"]).convert("RGBA")
+    l,t,r,b=source.getchannel("A").getbbox()
+    source=source.crop((l,t,r,min(b,t+int((b-t)*.66))))
+    scale=min(460/source.width,470/source.height)
+    source=source.resize((int(source.width*scale),int(source.height*scale)),Image.Resampling.LANCZOS)
+    aura=tuple(bytes.fromhex(hero["aura"].lstrip("#")))
     for frame in range(FRAMES):
-        phase = math.tau * frame / FRAMES
-        canvas = Image.new("RGBA", (1200,560), (8,11,18,255))
-        d = ImageDraw.Draw(canvas)
+        phase=math.tau*frame/FRAMES
+        canvas=Image.new("RGBA",(1200,560),(8,11,18,255)); d=ImageDraw.Draw(canvas)
         for yy in range(8,560,22):
-            for xx in range(8,1200,22):
-                d.ellipse((xx,yy,xx+1,yy+1), fill=(35,83,126,70))
-        # Identity panel.
-        d.polygon([(44,86),(444,72),(454,372),(54,386)], fill=(13,20,36,255), outline=(88,166,255,255))
-        d.text((76,150), "REY", font=font(92,True), fill=ICE)
-        d.rectangle((76,218,296,223), fill=CYAN)
-        d.text((76,254), "EMBEDDED / WEB / AI TOOLING", font=font(13), fill=SKY)
-        d.text((76,312), "Still building.", font=font(20), fill=(159,183,216,255))
-        d.text((76,348), "MRAIHAN-XXL  ·  PROFILE 2026", font=FONT_SMALL, fill=(139,148,158,255))
-        # Aura and frame behind the hero.
-        aura_img = aura_layer((470,500), aura, phase, 1.35, "electric")
-        canvas.alpha_composite(aura_img, (540,34))
-        d = ImageDraw.Draw(canvas)
-        d.rectangle((570,70,950,470), outline=CYAN, width=3)
-        d.line((570,70,950,70), fill=ICE, width=4)
-        d.line((570,470,780,470), fill=CYAN, width=7)
-        bob = math.sin(phase) * 1.6
-        hero_art = art_src.rotate(math.sin(phase*.8)*.18, resample=Image.Resampling.BICUBIC, expand=True)
-        px = 748 - hero_art.width//2
-        py = int(34 + bob + (460-hero_art.height)*.45)
-        # Rear body is clipped to the frame so legs cannot spill into the footer.
-        body_layer = Image.new("RGBA", canvas.size, (0,0,0,0))
-        body_layer.alpha_composite(hero_art, (px,py))
-        frame_mask = Image.new("L", canvas.size, 0)
-        ImageDraw.Draw(frame_mask).rectangle((570,70,950,470), fill=255)
-        canvas.alpha_composite(Image.composite(body_layer, Image.new("RGBA", canvas.size, (0,0,0,0)), frame_mask))
-        # Only the upper silhouette is allowed to cross the top/sides as a pop-out.
-        popout_mask = Image.new("L", canvas.size, 0)
-        ImageDraw.Draw(popout_mask).polygon([(625,70),(650,48),(715,43),(785,50),(840,82),(884,142),(916,225),(900,300),(880,354),(850,374),(820,355),(790,335),(750,360),(710,344),(680,312),(650,270),(630,210)], fill=255)
-        canvas.alpha_composite(Image.composite(body_layer, Image.new("RGBA", canvas.size, (0,0,0,0)), popout_mask))
-        # Foreground frame fragments are redrawn above the body; lower legs remain behind it.
-        d = ImageDraw.Draw(canvas)
-        d.line((570,70,950,70), fill=(57,197,255,255), width=10)
-        d.line((570,470,780,470), fill=(57,197,255,255), width=8)
-        d.text((44,515), "SUPER SAIYAN GOD SS VEGITO", font=FONT_NAME, fill=ICE)
-        d.text((44,542), "ULTRA  ·  DBL61-01U  ·  MAIN IDENTITY", font=FONT_META, fill=SKY)
+            for xx in range(8,1200,22): d.point((xx,yy),fill=(35,83,126,70))
+        d.polygon([(44,86),(444,72),(454,372),(54,386)],fill=(13,20,36,255),outline=(88,166,255,255))
+        d.text((76,150),"REY",font=font(92,True),fill=ICE)
+        d.rectangle((76,218,296,223),fill=CYAN)
+        d.text((76,254),"EMBEDDED / WEB / AI TOOLING",font=font(13),fill=SKY)
+        d.text((76,312),"Still building.",font=font(20),fill=(159,183,216,255))
+        d.text((76,348),"MRAIHAN-XXL  ·  PROFILE 2026",font=FONT_SMALL,fill=(139,148,158,255))
+        canvas.alpha_composite(aura_layer((450,440),aura,phase,1.0,"electric"),(545,62))
+        d=ImageDraw.Draw(canvas)
+        # Portrait frame with a deliberate opening at the top for the pop-out.
+        d.line((590,92,690,92),fill=CYAN,width=4); d.line((805,92,945,92),fill=CYAN,width=4)
+        d.line((590,92,590,470),fill=CYAN,width=3); d.line((945,92,945,470),fill=CYAN,width=3)
+        d.line((590,470,760,470),fill=CYAN,width=7); d.line((830,470,945,470),fill=CYAN,width=3)
+        art=source.rotate(math.sin(phase*.8)*.12,resample=Image.Resampling.BICUBIC,expand=True)
+        px=768-art.width//2; py=int(62+math.sin(phase)*1.0)
+        layer=Image.new("RGBA",canvas.size,(0,0,0,0)); layer.alpha_composite(art,(px,py))
+        transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
+        rear=Image.new("L",canvas.size,0); ImageDraw.Draw(rear).rectangle((593,95,942,467),fill=255)
+        canvas.alpha_composite(Image.composite(layer,transparent,rear))
+        pop=Image.new("L",canvas.size,0)
+        ImageDraw.Draw(pop).polygon([(650,112),(670,78),(720,55),(785,57),(845,83),(900,128),(920,194),(905,252),(878,295),(842,318),(800,301),(760,321),(718,294),(680,252),(655,196)],fill=255)
+        shadow=layer.filter(ImageFilter.GaussianBlur(7))
+        shadow.putalpha(ImageChops.multiply(shadow.getchannel("A"),pop))
+        canvas.alpha_composite(ImageChops.offset(shadow,6,9))
+        canvas.alpha_composite(Image.composite(layer,transparent,pop))
+        d=ImageDraw.Draw(canvas)
+        d.text((44,515),"SUPER SAIYAN GOD SS VEGITO",font=FONT_NAME,fill=ICE)
+        d.text((44,542),"ULTRA  ·  DBL61-01U  ·  MAIN IDENTITY",font=FONT_META,fill=SKY)
         frames.append(canvas.convert("RGB"))
     return frames
 
