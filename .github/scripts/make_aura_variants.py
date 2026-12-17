@@ -163,17 +163,15 @@ def build_aura(character_id: int, art_path: Path, output: Path) -> None:
         raise SystemExit(f"Character {character_id} has an empty alpha mask")
 
     # The aura is generated from this character's own silhouette, not another unit's aura art.
-    near = alpha.filter(ImageFilter.MaxFilter(21))
+    near = alpha.filter(ImageFilter.MaxFilter(13))
     far = alpha.filter(ImageFilter.MaxFilter(91))
     near_ring = ImageChops.subtract(near, alpha)
-    far_ring = ImageChops.subtract(far, near)
-    glow_near = near_ring.filter(ImageFilter.GaussianBlur(4))
-    glow_far = far_ring.filter(ImageFilter.GaussianBlur(8))
+    glow_near = near_ring.filter(ImageFilter.GaussianBlur(2.6))
 
     aura = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
-    # A restrained silhouette rim is only the energy core; flame tongues and arcs do the rest.
-    aura.alpha_composite(rgba_layer(primary, glow_far, 0.13))
-    aura.alpha_composite(rgba_layer(secondary, glow_near, 0.34))
+    # Keep the silhouette rim tight; the sharp energy tongues define the aura silhouette.
+    aura.alpha_composite(rgba_layer(primary, glow_near, 0.18))
+    aura.alpha_composite(rgba_layer(secondary, near_ring, 0.22))
 
     bounds = alpha.getbbox()
     energy = draw_energy(profile, bounds, seed, primary, secondary)
@@ -181,7 +179,7 @@ def build_aura(character_id: int, art_path: Path, output: Path) -> None:
     envelope = ImageChops.subtract(far, alpha)
     energy_alpha = ImageChops.multiply(energy.getchannel("A"), envelope)
     energy.putalpha(energy_alpha)
-    aura.alpha_composite(energy.filter(ImageFilter.GaussianBlur(2.2)))
+    aura.alpha_composite(energy.filter(ImageFilter.GaussianBlur(1.0)))
     aura.alpha_composite(energy)
 
     # Preserve a crisp empty interior: the character itself is rendered above this plate.
