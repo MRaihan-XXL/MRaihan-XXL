@@ -46,11 +46,11 @@ NAVY, PANEL, PANEL2 = "#080b12", "#0d1424", "#0a1220"
 SX, SY, SW = 535, 42, 430
 S = SW / 629  # source cutout width
 
-part_defs = []
+part_images = {}
 for name, meta in LAYOUT.items():
     l, t, r, b = meta["bbox"]
-    part_defs.append(
-        f'<image id="veg_{name}" href="{uri(PARTS / f"veg_{name}.webp")}" '
+    part_images[name] = (
+        f'<image data-part="{name}" href="{uri(PARTS / f"veg_{name}.webp")}" '
         f'x="{SX + l * S:.1f}" y="{SY + t * S:.1f}" '
         f'width="{(r - l) * S:.1f}" height="{(b - t) * S:.1f}" preserveAspectRatio="none"/>'
     )
@@ -60,14 +60,12 @@ hero_energy = energy_group("hero-energy", 770, 245, 205, 230, "#39c5ff", "#dff8f
 DEFS = f"""<defs>
 <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#39c5ff" opacity="0.16"/></pattern>
 <filter id="inknoise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
-<filter id="hardshadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="10" dy="12" stdDeviation="0" flood-color="#000000" flood-opacity="0.88"/></filter>
 <filter id="softshadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
 <filter id="auraglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <radialGradient id="aurag" cx="50%" cy="42%" r="60%"><stop offset="0%" stop-color="#1f6feb" stop-opacity="0.68"/><stop offset="55%" stop-color="#12305f" stop-opacity="0.26"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
 <linearGradient id="shard" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6feb"/><stop offset="100%" stop-color="#0a1220"/></linearGradient>
 <clipPath id="inFrame"><rect x="570" y="70" width="380" height="400"/></clipPath>
 <clipPath id="outFrame"><path clip-rule="evenodd" d="M0,0 H1200 V560 H0 Z M570,70 H950 V470 H570 Z"/></clipPath>\n<clipPath id="heroPopout"><path d="M520,24 H990 V422 L930,450 H650 L520,350 Z"/></clipPath>
-{''.join(part_defs)}
 {hero_energy_defs}
 <style><![CDATA[
 @keyframes flicker {{ 0%,100% {{ opacity:1; }} 48% {{ opacity:0.82; }} 52% {{ opacity:1; }} }}
@@ -102,15 +100,14 @@ bolts = "\n".join(
 )
 
 # articulated body: each <use> is one registered original-alpha layer
-CHAR = f'''<g class="hero-depth-echo" transform="translate(9 13)" opacity="0.18" filter="url(#softshadow)">{''.join(part_defs)}</g>
-<g filter="url(#hardshadow)">
-  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 1.2;0 0" dur="5.8s" begin="-1.1s" repeatCount="indefinite"/><use href="#veg_legs"/></g>
-  <g><animateTransform attributeName="transform" type="translate" values="0 0;1.2 0;0 0" dur="5.6s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_lower_body"/></g>
-  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.8;0 0" dur="5.4s" begin="-0.8s" repeatCount="indefinite"/><use href="#veg_torso"/></g>
-  <g><animateTransform attributeName="transform" type="rotate" values="-0.9 725 131;0.9 725 131;-0.9 725 131" dur="5.2s" begin="-0.2s" repeatCount="indefinite"/><use href="#veg_arm_left"/></g>
+CHAR = f'''<g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 1.2;0 0" dur="5.8s" begin="-1.1s" repeatCount="indefinite"/>{part_images["legs"]}</g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;1.2 0;0 0" dur="5.6s" begin="-0.4s" repeatCount="indefinite"/>{part_images["lower_body"]}</g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.8;0 0" dur="5.4s" begin="-0.8s" repeatCount="indefinite"/>{part_images["torso"]}</g>
+  <g><animateTransform attributeName="transform" type="rotate" values="-0.9 725 131;0.9 725 131;-0.9 725 131" dur="5.2s" begin="-0.2s" repeatCount="indefinite"/>{part_images["arm_left"]}</g>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;2.0 -1.2;0 0" dur="5.6s" begin="-0.6s" repeatCount="indefinite"/>
-     <animateTransform attributeName="transform" type="rotate" values="-0.9 871 355;0.9 871 355;-0.9 871 355" dur="5.6s" additive="sum" repeatCount="indefinite"/><use href="#veg_arm_hands"/></g>
-  <g><animateTransform attributeName="transform" type="rotate" values="-0.7 829 222;0.7 829 222;-0.7 829 222" dur="5.8s" begin="-0.4s" repeatCount="indefinite"/><use href="#veg_hair_head"/></g>
+     <animateTransform attributeName="transform" type="rotate" values="-0.9 871 355;0.9 871 355;-0.9 871 355" dur="5.6s" additive="sum" repeatCount="indefinite"/>{part_images["arm_hands"]}</g>
+  <g><animateTransform attributeName="transform" type="rotate" values="-0.7 829 222;0.7 829 222;-0.7 829 222" dur="5.8s" begin="-0.4s" repeatCount="indefinite"/>{part_images["hair_head"]}</g>
 </g>'''
 
 LIVE = f'''<g id="live-bar">
@@ -179,7 +176,7 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <path d="M570,79 L950,79 M570,470 L780,470 M950,220 L950,470" fill="none" stroke="{ICE}" stroke-opacity="0.35" stroke-width="1"/>
 <path d="M570,64 L570,70 L596,70 M950,70 L950,96 M570,470 L570,444" fill="none" stroke="{CYAN}" stroke-width="4"/>
 <!-- Foreground pop-out: selected head/shoulder/hand pixels sit above the frame. -->
-<g class="hero-motion hero-popout-shadow" clip-path="url(#heroPopout)" transform="translate(9 12)" opacity="0.24" filter="url(#softshadow)">{CHAR}</g>
+<g class="hero-motion hero-popout-shadow" clip-path="url(#heroPopout)" transform="translate(9 12)" opacity="0.16" filter="url(#softshadow)">{CHAR}</g>
 <g class="hero-motion" clip-path="url(#heroPopout)">{CHAR}</g>
 <g class="hero-static" clip-path="url(#heroPopout)"><image href="{uri(ROOT / "assets" / "characters" / "cut_554.webp")}" x="{SX}" y="{SY}" width="{SW}" height="{SW * 1353 / 629:.1f}" preserveAspectRatio="none"/></g>
 <path class="arc" d="M556,392 C620,470 880,472 968,380" fill="none" stroke="{ICE}" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="48 62">
