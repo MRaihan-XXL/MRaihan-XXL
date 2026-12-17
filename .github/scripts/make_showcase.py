@@ -126,13 +126,14 @@ DEFS = r"""<defs>
 @keyframes depthShift{0%,100%{opacity:.28;transform:translate(3px,5px)}50%{opacity:.46;transform:translate(7px,9px)}}
 @keyframes bodyBreath{0%,100%{transform:scale(1,1)}48%{transform:scale(1.012,.994)}68%{transform:scale(1.006,.998)}}
 @keyframes bodyEnergy{0%,100%{filter:brightness(1) saturate(1)}50%{filter:brightness(1.055) saturate(1.08)}}
+@keyframes characterPopout{0%,100%{transform:translate3d(0,0,0) rotate(calc(var(--tilt,.16deg) * -.8)) scale(1.012)}50%{transform:translate3d(1px,calc(var(--float,4px) * -1.12),0) rotate(var(--tilt,.16deg)) scale(1.018)}}
 @keyframes particleDrift{0%{opacity:0;transform:translate(0,10px) scale(.6)}20%,78%{opacity:.9}100%{opacity:0;transform:translate(7px,-24px) scale(1.15)}}
 @keyframes lightningFlash{0%,86%,100%{opacity:.08}89%{opacity:.95}92%{opacity:.25}95%{opacity:.82}}
 @keyframes frameScan{to{stroke-dashoffset:-180}}
 @keyframes shockwave{0%{opacity:0;transform:scale(.82)}22%{opacity:.5}100%{opacity:0;transform:scale(1.12)}}
 @keyframes plasmaFlicker{0%,100%{opacity:.48;stroke-dashoffset:0}50%{opacity:1;stroke-dashoffset:-42}}
 .plasma-flicker{animation:plasmaFlicker 2.2s ease-in-out infinite}
-.character-hover{transform-box:fill-box;transform-origin:center 72%}.body-breathe{transform-box:fill-box;transform-origin:center 78%;animation:bodyBreath 5.2s ease-in-out infinite,bodyEnergy 4.8s ease-in-out infinite}.motion-static{display:none}
+.character-hover{transform-box:fill-box;transform-origin:center 72%;animation:characterHover var(--duration,6.2s) cubic-bezier(.45,0,.55,1) infinite;will-change:transform;backface-visibility:hidden}.popout-layer .character-hover{animation-name:characterPopout;animation-duration:5.9s}.body-breathe{transform-box:fill-box;transform-origin:center 78%;animation:bodyBreath 5.2s ease-in-out infinite,bodyEnergy 4.8s ease-in-out infinite;will-change:transform,filter}.motion-static{display:none}
 .depth-layer{transform-box:fill-box;transform-origin:center;animation:depthShift 5.6s ease-in-out infinite}
 .aura-core{transform-box:fill-box;transform-origin:center;animation:auraPulse 4.8s ease-in-out infinite}
 .energy-current{animation:currentFlow 7s linear infinite}
@@ -277,7 +278,7 @@ def main() -> None:
           f'<g class="popout-layer" data-popout="{c["id"]}" clip-path="url(#popout-clip-{c["id"]})">',
           (svg_rig_layers(rig, art_x, art_y, delay) if rig else
            f'<image class="motion-static" href="{art_uri}" x="{art_x}" y="{art_y}" width="296" height="294" preserveAspectRatio="xMidYMax meet" filter="url(#char-fx-{c["id"]})"/>'
-           f'<g class="character-hover motion-layer"><animateTransform attributeName="transform" type="translate" values="0 0;0 -{style["float"]:.1f};0 0" dur="6.2s" begin="-{delay:.2f}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" values="-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f};-{style["tilt"]:.2f} {x+CELL_W/2} {y+ART_H*.72:.1f}" dur="7.8s" begin="-{delay+0.4:.2f}s" additive="sum" repeatCount="indefinite"/><image href="{art_uri}" x="{art_x}" y="{art_y}" width="296" height="294" preserveAspectRatio="xMidYMax meet" filter="url(#char-fx-{c["id"]})"/></g>'),
+           f'<g class="character-hover motion-layer" style="--float:{style["float"]:.1f}px;--tilt:{style["tilt"]:.2f}deg;--duration:{6.2 + (i % 3) * .35:.2f}s;animation-delay:-{delay:.2f}s"><image href="{art_uri}" x="{art_x}" y="{art_y}" width="296" height="294" preserveAspectRatio="xMidYMax meet" filter="url(#char-fx-{c["id"]})"/></g>'),
           '</g>',
           f'<rect x="{x}" y="{y+ART_H}" width="{CELL_W}" height="{CELL_H-ART_H}" fill="{PANEL2}" stroke="#29496d" stroke-width="1"/>',
           f'<path d="M{x},{y+ART_H} H{x+CELL_W}" stroke="{aura}" stroke-width="1.8" stroke-opacity=".9"/>',
