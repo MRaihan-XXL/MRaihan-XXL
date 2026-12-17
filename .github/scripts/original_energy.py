@@ -44,7 +44,14 @@ def energy_styles() -> str:
 @keyframes fx-dash{to{stroke-dashoffset:-220}}
 @keyframes fx-spark{0%,100%{opacity:.12;transform:translateY(7px) scale(.6)}35%,72%{opacity:1}50%{transform:translateY(-7px) scale(1.2)}}
 @keyframes fx-ring{0%{opacity:0;transform:scale(.72)}18%{opacity:.52}100%{opacity:0;transform:scale(1.2)}}
-@media(prefers-reduced-motion:reduce){.fx-motion{display:none!important}.fx-static{opacity:.8!important}}
+@media(prefers-reduced-motion:reduce){
+  /* Keep the complete aura visible; only freeze motion for accessibility. */
+  .fx-motion{display:inline!important;opacity:.88!important}
+  .fx-static{display:inline!important;opacity:1!important}
+  .fx-motion *,.fx-static *{animation:none!important;transition:none!important}
+  .fx-motion .fx-shell{transform:none!important;opacity:.92!important}
+  .fx-motion .fx-current,.fx-motion .fx-spark,.fx-motion .fx-ring{opacity:.82!important}
+}
 """
 
 def energy_defs(prefix: str, primary: str, secondary: str) -> str:
