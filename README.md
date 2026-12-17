@@ -145,4 +145,4 @@ GitShine provides three external widgets that our own engine does not duplicate:
 
 <p align="center"><sub>Rey · MRaihan-XXL · data synced automatically · DBL codes are easter eggs for Dragon Ball Legends fans</sub></p>
 
-<sub>Character artwork: Dragon Ball Legends / dblegends.net — fan use with credit; © Bandai Namco. Blue-energy layout, typography, animation and telemetry by Rey.</sub>
+<sub>Character artwork: Dragon Ball Legends / Bandai Namco; DBL85-01U reference image credited to @Zerk98k on X. Fan profile use with attribution; no ownership claim. Blue-energy layout, typography, animation and telemetry by Rey.</sub>
