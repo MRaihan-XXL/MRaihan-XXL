@@ -62,6 +62,18 @@ def main() -> None:
     if not has_alpha:
         fail("DBL85-01U WebP does not declare a transparent alpha channel")
 
+    aura_files = []
+    for character in expected:
+        aura_path = ROOT / "assets" / "characters" / f'aura_{character["id"]}.webp'
+        if not aura_path.is_file():
+            fail(f"missing color-graded aura texture: {aura_path}")
+        aura_bytes = aura_path.read_bytes()
+        if len(aura_bytes) < 1000 or aura_bytes[:4] != b"RIFF" or aura_bytes[8:12] != b"WEBP":
+            fail(f"invalid aura WebP: {aura_path}")
+        if b"ALPH" not in aura_bytes and b"VP8X" not in aura_bytes:
+            fail(f"aura WebP has no declared alpha channel: {aura_path}")
+        aura_files.append(aura_path)
+
     cards = root.findall(".//*[@data-character]")
     if len(cards) != 8:
         fail(f"expected eight rendered cards, found {len(cards)}")
@@ -87,8 +99,8 @@ def main() -> None:
             fail(f'{character["id"]}: energy choreography missing')
 
     images = root.findall(".//svg:image", NS)
-    if not images:
-        fail("no character artwork images found")
+    if len(images) < 16 or raw.count("data:image/webp;base64,") < 16:
+        fail("showcase must embed eight character cutouts and eight color-graded aura textures")
     for node in images:
         href = node.attrib.get("href", "")
         if href.startswith(("http://", "https://")):
@@ -106,6 +118,7 @@ def main() -> None:
     print("SHOWCASE QA: PASS")
     print("  cards: 8 (4 ULTRA + 4 LEGEND)")
     print(f"  bundled images: {len(images)}")
+    print(f"  color-graded aura variants: {len(aura_files)}")
     print(f"  SVG size: {size / 1024:.1f} KiB")
     print("  checks: XML, unique IDs, DBL metadata, bundled art, motion, reduced-motion")
 
