@@ -30,9 +30,9 @@ ICE, SKY, CYAN, BLUE, BRIGHT, SLATE = "#e6f1ff", "#79c0ff", "#39c5ff", "#1f6feb"
 NAVY, PANEL, PANEL2 = "#080b12", "#0d1424", "#0a1220"
 
 # full original artwork geometry inside the hero canvas
-SX, SY, SW = 556, 40, 381
+SX, SY, SW = 525, 60, 420
 S = SW / 629  # source cutout width
-AURA_X, AURA_Y, AURA_W = 560, 30, 420
+AURA_X, AURA_Y, AURA_W = 520, 28, 470
 
 part_defs = []
 for name, meta in LAYOUT.items():
