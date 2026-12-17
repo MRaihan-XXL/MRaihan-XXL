@@ -42,6 +42,12 @@ def main() -> None:
         raise SystemExit(f"Hero SVG is not valid XML: {exc}")
     if 'id="heroPopout"' not in cover_raw:
         raise SystemExit("Hero SVG is missing the foreground pop-out clip")
+    popout_match = __import__("re").search(r'<clipPath id="heroPopout"><path d="([^"]+)"', cover_raw)
+    if not popout_match:
+        raise SystemExit("Hero foreground mask path is missing")
+    popout_path = popout_match.group(1)
+    if "L930,450" in popout_path or "H650" in popout_path:
+        raise SystemExit("Hero pop-out mask still uses the oversized polygon that exposes lower-body/leg pixels")
     if "hero-body-idle" not in cover_raw or "@keyframes heroBodyIdle" not in cover_raw:
         raise SystemExit("Hero SVG is missing coordinated full-body idle motion")
     if "hero-popout-shadow" not in cover_raw:
