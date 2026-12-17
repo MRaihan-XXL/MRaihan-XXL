@@ -42,3 +42,11 @@ It intentionally does not create fake anatomical masks or pivots.
 ## Next gate
 
 Stage 1 is complete only when coordinate grid and annotation template have been reviewed, masks and pivots are populated, and assembled still passes source reconstruction QA. Stage 2 then builds aura and body motion separately.
+
+
+## Higher-resolution / original-animation source lead
+The DB Legends Hub page for character 730 exposes an Animation section, an interactive 3D model, and a Download assets endpoint:
+- Character page: https://dblegendshub.com/characters/base/730
+- Download endpoint: https://dblegendshub.com/download_assets.php?character_asset_name=0730_BrolyB_730
+
+The download endpoint could not be retrieved in this execution environment. The asset archive, formats, provenance, and reuse terms are therefore unverified. Do not build a rig from guessed or unverified assets. If the pack is obtained and its terms permit the intended use, inspect the exact source layers and animation before proceeding.
