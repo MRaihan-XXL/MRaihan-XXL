@@ -23,7 +23,20 @@
       "aura": "#39c5ff",
       "source": "https://dblegends.net/character/554",
       "asset_source": "card_arts/0554_VegitoSSGSS_554/0554_VegitoSSGSS_554_Character.png",
-      "animation": "spine: assets/animatedarts/554/base/scene.json (card_second loop)",
+      "animation": {
+        "source_reference": "assets/animatedarts/554/base/scene.json",
+        "source_reference_status": "reference_only_not_bundled",
+        "local_scene_path": null,
+        "local_scene_available": false,
+        "README_body_motion": "static_cutout",
+        "README_effect_motion": [
+          "procedural_aura",
+          "lightning",
+          "particles"
+        ],
+        "anatomical_rig_status": "six_registered_regions_with_micro_transforms_not_a_full_skeletal_rig",
+        "alternate_svg_motion": "six registered part transforms exist in cover-editorial.svg; README GIF uses a still cutout"
+      },
       "portrait_crop": 0.68,
       "aura_motion": "electric",
       "portrait_focus_x": 0.5,
@@ -42,7 +55,18 @@
       "aura": "#48a7ff",
       "source": "https://dblegends.net/character/508",
       "asset_source": "card_arts/0508_GogetaSSGSS_508/0508_GogetaSSGSS_508_Character.png",
-      "animation": "spine: assets/animatedarts/508/base/scene.json",
+      "animation": {
+        "source_reference": "assets/animatedarts/508/base/scene.json",
+        "source_reference_status": "reference_only_not_bundled",
+        "local_scene_path": null,
+        "local_scene_available": false,
+        "README_body_motion": "static_cutout",
+        "README_effect_motion": [
+          "procedural_aura",
+          "particles"
+        ],
+        "anatomical_rig_status": "not_created"
+      },
       "aura_secondary": "#d7f0ff",
       "portrait_crop": 0.74,
       "aura_motion": "electric",
@@ -61,7 +85,18 @@
       "aura": "#86efac",
       "source": "https://dblegends.net/character/495",
       "asset_source": "card_arts/0495_BrolySS1_495/0495_BrolySS1_495_Character.png",
-      "animation": "spine: assets/animatedarts/495/base/scene.json; green swirl motion referenced from supplied Broly GIFs",
+      "animation": {
+        "source_reference": "assets/animatedarts/495/base/scene.json",
+        "source_reference_status": "reference_only_not_bundled",
+        "local_scene_path": null,
+        "local_scene_available": false,
+        "README_body_motion": "static_cutout",
+        "README_effect_motion": [
+          "procedural_aura",
+          "particles"
+        ],
+        "anatomical_rig_status": "not_created"
+      },
       "aura_secondary": "#c084fc",
       "portrait_crop": 0.73,
       "aura_motion": "fire",
@@ -80,7 +115,18 @@
       "aura": "#e6f1ff",
       "source": "https://dblegends.net/character/586",
       "asset_source": "card_arts/0586_GokuUIS_586/0586_GokuUIS_586_Character.png",
-      "animation": "spine: assets/animatedarts/586/base/scene.json",
+      "animation": {
+        "source_reference": "assets/animatedarts/586/base/scene.json",
+        "source_reference_status": "reference_only_not_bundled",
+        "local_scene_path": null,
+        "local_scene_available": false,
+        "README_body_motion": "static_cutout",
+        "README_effect_motion": [
+          "procedural_aura",
+          "particles"
+        ],
+        "anatomical_rig_status": "not_created"
+      },
       "aura_secondary": "#9edcff",
       "portrait_crop": 0.8,
       "aura_motion": "mist",
@@ -99,7 +145,18 @@
       "aura": "#ffc83d",
       "source": "https://dblegends.net/character/680",
       "asset_source": "https://x.com/Zerk98k/status/1942892128788783553 (DBL85-01U full-body card-art reference; anime-aware transparent cutout generated in CI)",
-      "animation": "no animated art is published for this card; use carefully authored idle motion and layered aura effects",
+      "animation": {
+        "source_reference": null,
+        "source_reference_status": "no_verified_source_animation",
+        "local_scene_path": null,
+        "local_scene_available": false,
+        "README_body_motion": "static_cutout",
+        "README_effect_motion": [
+          "procedural_aura",
+          "particles"
+        ],
+        "anatomical_rig_status": "not_created"
+      },
       "aura_secondary": "#fff0a8",
       "portrait_crop": 0.76,
       "aura_motion": "fire",
@@ -118,7 +175,19 @@
       "aura": "#86efac",
       "source": "https://dblegends.net/character/730",
       "asset_source": "animatedarts/730/img/0730_BrolyB_730_Chara_02.webp (transparent sprite layer, alpha 0-255)",
-      "animation": "layers: assets/animatedarts/730/base/scene.json (48 sprite layers, 9 clips)",
+      "animation": {
+        "source_reference": "assets/animatedarts/730/base/scene.json",
+        "source_reference_status": "reference_only_not_bundled",
+        "local_scene_path": null,
+        "local_scene_available": false,
+        "README_body_motion": "whole_cutout_micro_drift_only",
+        "README_effect_motion": [
+          "procedural_aura",
+          "particles"
+        ],
+        "anatomical_rig_status": "not_created",
+        "prototype_motion": "Broly web-showcase concept has 1px whole-cutout drift; no anatomical body rig"
+      },
       "aura_secondary": "#c084fc",
       "portrait_crop": 0.75,
       "aura_motion": "fire",
@@ -137,7 +206,18 @@
       "aura": "#39c5ff",
       "source": "https://dblegends.net/character/748",
       "asset_source": "animatedarts/748/img/0748_VegetaSSGSS_748_Chara_00.webp (transparent sprite layer)",
-      "animation": "layers: assets/animatedarts/748/base/scene.json",
+      "animation": {
+        "source_reference": "assets/animatedarts/748/base/scene.json",
+        "source_reference_status": "reference_only_not_bundled",
+        "local_scene_path": null,
+        "local_scene_available": false,
+        "README_body_motion": "static_cutout",
+        "README_effect_motion": [
+          "procedural_aura",
+          "particles"
+        ],
+        "anatomical_rig_status": "not_created"
+      },
       "aura_secondary": "#b9f3ff",
       "portrait_crop": 0.76,
       "aura_motion": "electric",
@@ -156,7 +236,18 @@
       "aura": "#fbbf24",
       "source": "https://dblegends.net/character/754",
       "asset_source": "animatedarts/754/img/0754_VegetaM_754_Chara_00.webp (transparent sprite layer)",
-      "animation": "layers: assets/animatedarts/754/base/scene.json",
+      "animation": {
+        "source_reference": "assets/animatedarts/754/base/scene.json",
+        "source_reference_status": "reference_only_not_bundled",
+        "local_scene_path": null,
+        "local_scene_available": false,
+        "README_body_motion": "static_cutout",
+        "README_effect_motion": [
+          "procedural_aura",
+          "particles"
+        ],
+        "anatomical_rig_status": "not_created"
+      },
       "aura_secondary": "#fff0a8",
       "portrait_crop": 0.76,
       "aura_motion": "fire",
@@ -175,7 +266,18 @@
       "aura": "#f6c85f",
       "source": "https://dblegends.net/character/717",
       "asset_source": "animatedarts/717/img/0717_VegitoSV_717_Chara_00.webp (transparent sprite layer)",
-      "animation": "layers: assets/animatedarts/717/base/scene.json",
+      "animation": {
+        "source_reference": "assets/animatedarts/717/base/scene.json",
+        "source_reference_status": "reference_only_not_bundled",
+        "local_scene_path": null,
+        "local_scene_available": false,
+        "README_body_motion": "static_cutout",
+        "README_effect_motion": [
+          "procedural_aura",
+          "particles"
+        ],
+        "anatomical_rig_status": "not_created"
+      },
       "aura_secondary": "#93c5fd",
       "portrait_crop": 0.77,
       "aura_motion": "swirl",
