@@ -1,14 +1,14 @@
 {
-  "dataset_version": 6,
-  "generated_on": "2026-12-17",
-  "source_site": "https://dblegends.net",
-  "license_note": "Dragon Ball Legends artwork (c) Bandai Namco Entertainment. Fan-use on a personal developer profile with visible credit; no watermark removal, no commercial distribution claim.",
-  "filter": "Exactly four verified ULTRA + four verified LEGEND supporters; main hero 554 is separate. Rarity terminology follows the live source's data script (ULTRA / LEGEND); 'LR' on badges is the owner's shorthand for the source's LEGEND category.",
+  "dataset_version": 7,
+  "generated_on": "2026-12-18",
+  "source_site": "https://dblegends.net/characters?rar=LEGEND%2CULTRA",
+  "license_note": "DBLegends is a third-party game-data reference, not a license. Character artwork and animation remain third-party intellectual property; visible credit alone does not grant redistribution rights. Public release requires documented permission or replacement with user-owned/licensed assets.",
+  "filter": "Hero: one ULTRA unit (DBL61-01U), separate from exactly four ULTRA + four LEGEND support units. Roster eligibility is restricted to the user-specified DBLegends LEGEND+ULTRA filtered catalogue. No external tier list or ranking source is used. Display rarity labels must remain exactly ULTRA and LEGEND.",
   "distribution": {
     "ULTRA": 4,
     "LEGEND": 4
   },
-  "provenance_note": "ULTRA cutouts come from original transparent _Character.png files in card_arts View Assets. LEGEND cutouts come from original transparent *_Chara_*.webp sprite layers in animatedarts/<id>/img/ scene assets, because the LEGEND card-art folders expose no transparent _Character.png. Transformations applied only: alpha bounding-box crop, proportional fit to 320x400, WebP q84. Original pixels preserved; source assets retained outside the repo cache. Super Saiyan Goku DBL85-01U uses its matching character artwork reference; the CI fetcher isolates the figure from the card-art image and fails if the cutout quality checks do not pass. Portrait framing is character-specific; it must not use one shared crop ratio across different poses. Version 6 uses individually tuned upper-body portrait crop ratios and horizontal focus points; the GIF renderer cover-fits each portrait to its frame while preserving the alpha silhouette.",
+  "provenance_note": "ULTRA cutouts come from original transparent _Character.png files in card_arts View Assets. LEGEND cutouts come from original transparent *_Chara_*.webp sprite layers in animatedarts/<id>/img/ scene assets, because the LEGEND card-art folders expose no transparent _Character.png. Transformations applied only: alpha bounding-box crop, proportional fit to 320x400, WebP q84. Original pixels preserved; source assets retained outside the repo cache. Super Saiyan Goku DBL85-01U uses its matching character artwork reference; the CI fetcher isolates the figure from the card-art image and fails if the cutout quality checks do not pass. Portrait framing is character-specific; it must not use one shared crop ratio across different poses. Version 6 uses individually tuned upper-body portrait crop ratios and horizontal focus points; the GIF renderer cover-fits each portrait to its frame while preserving the alpha silhouette. Roster eligibility is pinned to data/dblegends-roster-source-2026-12-18.json. This source identifies characters and rarity only; it does not establish artwork rights. Do not interpret the source page or visible attribution as permission to redistribute extracted game art.",
   "characters": [
     {
       "id": 554,
