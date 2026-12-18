@@ -232,5 +232,12 @@
         "element": "YEL"
       }
     ]
+  },
+  "status": "archived_reference_not_used_for_roster_selection",
+  "superseded_for_roster_selection": {
+    "date": "2026-12-18",
+    "reason": "The user explicitly designated the DBLegends LEGEND+ULTRA filtered character catalogue as the sole source for roster eligibility. This ranking snapshot is retained for historical audit only and must not be used to select, exclude, rank, or label the eight Showcase characters.",
+    "canonical_roster_source": "https://dblegends.net/characters?rar=LEGEND%2CULTRA",
+    "selection_validator": "/.github/scripts/validate_dblegends_roster.py"
   }
 }
