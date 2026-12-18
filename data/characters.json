@@ -28,14 +28,15 @@
         "source_reference_status": "reference_only_not_bundled",
         "local_scene_path": null,
         "local_scene_available": false,
-        "README_body_motion": "static_cutout",
+        "README_body_motion": "six_registered_source_alpha_layers_with_restrained_independent_micro_motion_not_a_full_skeletal_rig",
         "README_effect_motion": [
           "procedural_aura",
           "lightning",
           "particles"
         ],
-        "anatomical_rig_status": "six_registered_regions_with_micro_transforms_not_a_full_skeletal_rig",
-        "alternate_svg_motion": "six registered part transforms exist in cover-editorial.svg; README GIF uses a still cutout"
+        "anatomical_rig_status": "six_registered_regions_with_micro_transforms_not_a_full_reconstructed_skeletal_rig",
+        "alternate_svg_motion": "six registered part transforms in cover-editorial.svg; README now uses this layered SVG as primary media",
+        "README_primary_media": "assets/cover-editorial.svg"
       },
       "portrait_crop": 0.68,
       "aura_motion": "electric",
