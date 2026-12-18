@@ -103,7 +103,7 @@ def validate_source(input_dir: Path, root: Path = ROOT) -> dict[str, Any]:
         raise IntakeError("input must be inside assets/approved-scenes/<scene-id>/source") from exc
     if not source_dir.is_dir():
         raise IntakeError("input directory must be a real local directory, not a symlink")
-    if source_dir.parent.name != source_dir.name and source_dir.name != "source":
+    if source_dir.name != "source":
         raise IntakeError("input directory must be named source")
     sidecar = source_dir.parent / "provenance.json"
     if sidecar.is_symlink():
@@ -167,6 +167,8 @@ def import_scene(input_dir: Path, scene_id: str, title: str, fps: int, root: Pat
     if not isinstance(fps, int) or isinstance(fps, bool) or not 1 <= fps <= 60:
         raise IntakeError("fps must be an integer between 1 and 60")
     report = validate_source(input_dir, root)
+    if report["source_dir"].parent.name != scene_id:
+        raise IntakeError("scene-id must match the approved source directory name")
     player_dir = root / "player"
     frames_dir = player_dir / "frames" / scene_id
     manifest_path = player_dir / "scene.json"
@@ -176,14 +178,18 @@ def import_scene(input_dir: Path, scene_id: str, title: str, fps: int, root: Pat
         raise IntakeError(f"player/frames/{scene_id} already contains files; review it before replacing")
     frames_dir.mkdir(parents=True, exist_ok=True)
     frame_paths: list[str] = []
-    for index, record in enumerate(report["frames"]):
-        suffix = record["path"].suffix.lower()
-        output_name = f"frame-{index:04d}{suffix}"
-        destination = frames_dir / output_name
-        shutil.copyfile(record["path"], destination)
-        frame_paths.append(f"frames/{scene_id}/{output_name}")
-    scene = {"title": title.strip(), "fps": fps, "frames": frame_paths}
-    manifest_path.write_text(json.dumps(scene, indent=2) + "\n", encoding="utf-8")
+    try:
+        for index, record in enumerate(report["frames"]):
+            suffix = record["path"].suffix.lower()
+            output_name = f"frame-{index:04d}{suffix}"
+            destination = frames_dir / output_name
+            shutil.copyfile(record["path"], destination)
+            frame_paths.append(f"frames/{scene_id}/{output_name}")
+        scene = {"title": title.strip(), "fps": fps, "frames": frame_paths}
+        manifest_path.write_text(json.dumps(scene, indent=2) + "\n", encoding="utf-8")
+    except OSError:
+        shutil.rmtree(frames_dir, ignore_errors=True)
+        raise
     return {"scene": scene, "manifest": manifest_path, "frame_count": len(frame_paths),
             "dimensions": report["dimensions"], "rights_holder": report["provenance"]["rights_holder"]}
 
