@@ -11,14 +11,15 @@ import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
+from broly_source_gate import (
+    MANIFEST_RELATIVE_PATH,
+    discover_master,
+    inspect_master,
+)
+
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE_CANDIDATES = [
-    ROOT / "assets/prototypes/broly/source/master.png",
-    ROOT / "assets/prototypes/broly/source/master.webp",
-    ROOT / "assets/prototypes/broly/source/master.tif",
-    ROOT / "assets/characters/cut_730.webp",  # pose-proof fallback only
-]
-SOURCE = next((candidate for candidate in SOURCE_CANDIDATES if candidate.is_file()), SOURCE_CANDIDATES[-1])
+SOURCE = discover_master(ROOT)
+MANIFEST = ROOT / MANIFEST_RELATIVE_PATH
 OUT = ROOT / "generated/broly-segmentation"
 GRID_SPACING = 64
 MIN_SOURCE_SHORT_EDGE = 900
@@ -49,8 +50,15 @@ def font(size: int):
     return ImageFont.load_default()
 
 def main() -> None:
-    if not SOURCE.is_file():
-        fail(f"verified source artwork is missing: {SOURCE}")
+    if SOURCE is None:
+        fail(
+            "no production master is installed. The 320x400 repository cutout is pose-proof only; "
+            "it is not used to generate new segmentation or production artwork. Add a permitted "
+            "high-resolution master and its provenance.json sidecar first."
+        )
+    source_gate = inspect_master(SOURCE, MANIFEST, ROOT)
+    if not source_gate["production_eligible"]:
+        fail("production source intake is BLOCKED: " + "; ".join(source_gate["errors"]))
     source = Image.open(SOURCE).convert("RGBA")
     width, height = source.size
     source_bytes = SOURCE.read_bytes()
@@ -138,7 +146,8 @@ def main() -> None:
     template_path.write_text(json.dumps(template, indent=2) + "\n", encoding="utf-8")
     report = {
         "source": str(SOURCE.relative_to(ROOT)),
-        "source_role": "production_candidate" if "prototypes/broly/source/" in str(SOURCE) else "pose_proof_fallback",
+        "source_role": "rights-documented-production-master",
+        "source_gate": source_gate,
         "dimensions": [width, height],
         "source_sha256": source_sha256,
         "resolution_gate": {
@@ -158,8 +167,10 @@ def main() -> None:
         "annotation_template": str(template_path.relative_to(ROOT)),
         "anatomical_masks_created": False,
         "pivots_measured": False,
-        "production_master_approved": False,
-        "reason": "This script prepares review evidence only. It does not create anatomical masks or pivots. A low-resolution pose proof remains blocked from production use."
+        "production_master_approved": True,
+        "anatomical_masks_created": False,
+        "pivots_measured": False,
+        "reason": "The source manifest passed the technical and declared-permission gate. This script still prepares review evidence only; it does not create anatomical masks or pivots. Human source-rights review remains required."
     }
     (OUT / "source-inspection.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("BROLY SEGMENTATION PREP: PASS (review pack generated)")
