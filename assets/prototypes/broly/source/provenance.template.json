@@ -21,8 +21,15 @@
   ],
   "automated_source_collection": false,
   "ai_processing": "not_used",
-  "notes": "Template only. Do not set rights_status to approved until both DBLegends site permission (when this source is DBLegends-derived) and the applicable game-art rightsholder permission have been reviewed. Do not put confidential contracts or personal data in this public repository.",
+  "notes": "Template only. Do not set rights_status to approved until both DBLegends site permission (when this source is DBLegends-derived) and the applicable game-art rightsholder permission have been reviewed. Do not put confidential contracts or personal data in this public repository. A separate human_rights_review attestation is mandatory; technical preflight alone must not trigger production rendering.",
   "source_origin": "https://dblegends.net/character/730",
   "site_permission_evidence": "REPLACE_WITH_DBLEGENDS_ADMIN_PERMISSION_REFERENCE",
-  "rights_holder_permission_evidence": "REPLACE_WITH_BANDAI_NAMCO_OR_APPLICABLE_RIGHTSHOLDER_PERMISSION_REFERENCE"
+  "rights_holder_permission_evidence": "REPLACE_WITH_BANDAI_NAMCO_OR_APPLICABLE_RIGHTSHOLDER_PERMISSION_REFERENCE",
+  "human_rights_review": {
+    "status": "not_approved",
+    "reviewer": "REPLACE_WITH_HUMAN_REVIEWER",
+    "reviewed_on": "YYYY-MM-DD",
+    "evidence_reference": "REPLACE_WITH_NON_SENSITIVE_REVIEW_RECORD",
+    "permission_scope_checked": false
+  }
 }
