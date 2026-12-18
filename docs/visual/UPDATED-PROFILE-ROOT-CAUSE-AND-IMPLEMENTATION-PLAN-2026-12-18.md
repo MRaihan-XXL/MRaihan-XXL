@@ -427,3 +427,13 @@ The README previously displayed the stale concept file `assets/prototypes/roster
 PR #33 changes only the README media reference to that existing canonical generated GIF and adds `.github/scripts/validate_readme_media.py` to check local README image paths, GIF decoding/frame counts, the media size budget and the absence of the stale prototype reference.
 
 This is a visible presentation improvement, not body articulation: the canonical GIF still animates aura/particles around still character cutouts. The README structure and character artwork remain unchanged.
+
+
+### Rig coverage validation correction (PR #33)
+
+The same PR adds explicit rig coverage metadata to `generated/character-showcase.svg` and updates `.github/scripts/validate_showcase.py`:
+- The generator records the number of actual `rigged-character` cards.
+- The validator counts real rigged groups, compares them with the declared count, and prints both articulated rigs and whole-cutout fallbacks.
+- `--require-full-rigs` is available for a future strict visual-release gate.
+
+Current expected state is 0/8 part rigs and 8/8 whole-cutout fallback cards. Ordinary CI can pass while accurately reporting this incomplete stage; a strict full-rig check must fail until all eight have reviewed part manifests.
