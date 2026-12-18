@@ -65,7 +65,7 @@
     "Only then trace nine anatomical regions, record pivots/z-order, reconstruct hidden joint pixels and pass rest-pose reconstruction.",
     "Approve the rear-frame/body/front-occluder still before adding independent body, aura, lightning and particle animation."
   ],
-  "last_change": "Fail-closed source gate merged in PR #23. Follow-up workflow correction separates source annotation preparation from legacy concept renderers, which use the old 320x400 cutout.",
+  "last_change": "Broly production intake now requires separate artwork-source permission, underlying Dragon Ball character IP permission for every source origin, and additional DBLegends administrator permission for DBLegends-derived sources. Human review remains mandatory.",
   "last_verified_commit": "5ea72c2da34245e957bdb17e0488838b8073227d",
   "pipeline_fix": {
     "status": "verified by GitHub Actions",
@@ -523,14 +523,18 @@
       "public_display_permission",
       "public_repository_distribution_permission",
       "no_automated_source_collection",
-      "no_ai_processing"
+      "no_ai_processing",
+      "underlying_character_rightsholder_permission_evidence",
+      "underlying_character_rightsholder_permission_approved",
+      "dblegends_site_permission_evidence_and_approval_when_origin_is_db_legends"
     ],
     "human_rights_review_required": true,
     "production_approved": false,
     "current_blockers": [
       "no approved high-resolution master in any production intake path",
       "no provenance.json sidecar or permission evidence",
-      "existing 320x400 cutout is pose-proof only"
+      "existing 320x400 cutout is pose-proof only",
+      "no explicit permission evidence from the underlying Dragon Ball character IP rightsholder"
     ],
     "automated_source_collection": false,
     "ai_processing": "not_used",
@@ -545,7 +549,22 @@
       "image_geometry_and_alpha_checked",
       "license_and_permissions_checked",
       "no_upscale_from_poseproof"
-    ]
+    ],
+    "permission_scopes": {
+      "artwork_source_owner": [
+        "local_processing",
+        "modification",
+        "public_display",
+        "public_repository_distribution"
+      ],
+      "underlying_character_ip_rightsholder": [
+        "local_processing",
+        "modification",
+        "public_display",
+        "public_repository_distribution"
+      ],
+      "dblegends_site": "additional permission required only when the source origin is dblegends.net or a subdomain"
+    }
   },
   "last_observed_main_head": "003e2fb2085a41aa923aec44f31d611dc807b5e6",
   "workflow_policy": {
