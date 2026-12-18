@@ -11,8 +11,9 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 README = ROOT / "README.md"
-REQUIRED = {
-    "assets/cover-animated.gif": (1000, 500, 2),
+HERO_SVG = "assets/cover-editorial.svg"
+HERO_GIF_FALLBACK = "assets/cover-animated.gif"
+REQUIRED_GIFS = {
     "assets/character-showcase-animated.gif": (1000, 700, 8),
     "assets/intel-dashboard-animated.gif": (1000, 500, 8),
 }
@@ -44,9 +45,10 @@ def main() -> None:
 
     if "assets/prototypes/roster/preview/roster-showcase.gif" in paths:
         fail("README still embeds the stale prototype roster GIF")
-    for required in REQUIRED:
-        if required not in paths:
-            fail(f"README must embed generated media: {required}")
+    if HERO_SVG not in paths:
+        fail(f"README must embed the layered hero SVG: {HERO_SVG}")
+    if "assets/cover-animated.gif" not in markdown:
+        fail("README must retain the aura-only GIF fallback link")
 
     for path in paths:
         target = (ROOT / path).resolve()
@@ -57,7 +59,34 @@ def main() -> None:
         if not target.is_file():
             fail(f"README references a missing local media file: {path}")
 
-    for path, (min_width, min_height, min_frames) in REQUIRED.items():
+    # The hero SVG is the primary layered visual; validate its registered
+    # source parts, embedded artwork, native animation and reduced-motion path.
+    hero_path = ROOT / HERO_SVG
+    try:
+        import xml.etree.ElementTree as ET
+        svg_root = ET.parse(hero_path).getroot()
+    except (OSError, ET.ParseError) as exc:
+        fail(f"{HERO_SVG} is not a valid SVG: {exc}")
+    parts = {
+        node.attrib.get("data-part")
+        for node in svg_root.iter()
+        if node.tag.endswith("image") and node.attrib.get("data-part")
+    }
+    expected_parts = {"hair_head", "arm_left", "torso", "arm_hands", "lower_body", "legs"}
+    if parts != expected_parts:
+        fail(f"{HERO_SVG} registered parts mismatch: {sorted(parts)}")
+    animation_nodes = [
+        node for node in svg_root.iter()
+        if node.tag.endswith("animate") or node.tag.endswith("animateTransform")
+    ]
+    svg_text = hero_path.read_text(encoding="utf-8")
+    if len(animation_nodes) < 6 or "prefers-reduced-motion" not in svg_text:
+        fail(f"{HERO_SVG} must retain layer animation and reduced-motion support")
+    fallback = ROOT / HERO_GIF_FALLBACK
+    if not fallback.is_file():
+        fail(f"README hero GIF fallback is missing: {HERO_GIF_FALLBACK}")
+
+    for path, (min_width, min_height, min_frames) in REQUIRED_GIFS.items():
         target = ROOT / path
         if target.stat().st_size > 8 * 1024 * 1024:
             fail(f"{path} exceeds the 8 MiB README media budget")
@@ -74,7 +103,9 @@ def main() -> None:
 
     print("README MEDIA: PASS")
     print(f"  local README media references: {len(paths)}")
-    print("  canonical hero, roster and data GIFs: present, decodable and animated")
+    print("  layered hero SVG: six registered parts, animation and reduced-motion support")
+    print("  aura-only hero GIF fallback: present")
+    print("  canonical roster and data GIFs: present, decodable and animated")
     print("  stale prototype roster reference: absent")
 
 
