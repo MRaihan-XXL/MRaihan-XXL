@@ -190,3 +190,10 @@ The browser regression now uses a production-sized synthetic 1400x900 source and
 - PR #18 remains draft/on hold; do not merge catalog-derived DBLegends snapshot work without resolving source permissions and removing prohibited collection/AI-input material.
 
 The next safe production action is to supply an exact-pose, high-resolution source and its written permissions through the documented intake, then run the gated annotation workflow. Until then, using the low-resolution cutout or automated DBLegends collection as a substitute would violate the production-source rules recorded in this checkpoint.
+
+
+## Final main verification — 2026-12-18
+
+The documentation checkpoint PR #26 is merged. Current `main` is `35223cfc094f19fb2004623cda4af7b7dcea7fca`. The complete `Validate profile artwork` workflow run `50213506697` completed successfully, including Python compilation, asset provenance audit, registered-layer compositor tests, Broly source-gate tests, JavaScript syntax checks, Chromium browser tests, player contract validation, artwork generation and SVG/showcase invariants.
+
+The ledger now records this exact main commit and validation run. Production artwork status is intentionally unchanged: Broly still has no approved high-resolution PNG/WebP master, provenance evidence or human rights review. No anatomy rig or 98% visual acceptance is claimed.
