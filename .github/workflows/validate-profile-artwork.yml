@@ -47,6 +47,11 @@ jobs:
           grep -q 'player.css' player/index.html
           grep -q 'rig-annotator.js' tools/rig-annotator/index.html
           grep -q 'rig-annotator.css' tools/rig-annotator/index.html
+          grep -q 'MAX_FILE_BYTES = 32' tools/rig-annotator/rig-annotator.js
+          grep -q 'MAX_CANVAS_PIXELS = 16_000_000' tools/rig-annotator/rig-annotator.js
+          grep -q 'MAX_POLYGON_POINTS = 1000' tools/rig-annotator/rig-annotator.js
+          grep -q 'compositor_mapping' tools/rig-annotator/rig-annotator.js
+          grep -q 'polygonInsidePolygon' tools/rig-annotator/rig-annotator.js
           ! grep -Eq '(fetch|XMLHttpRequest|WebSocket)[[:space:]]*\\(' tools/rig-annotator/rig-annotator.js
 
       - name: Validate standalone player contract
