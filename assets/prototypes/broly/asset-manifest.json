@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "status": "native-web-showcase-concept-retained; production-source-preflight-blocked; human-rights-review-required; anatomical-rig-pending",
+  "status": "source-intake-hardened; Broly template-import-integrated; production-source-blocked; anatomical-rig-pending",
   "character": {
     "name": "Broly: Fury",
     "display": "BROLY: FURY",
@@ -239,5 +239,26 @@
       "PNG",
       "WebP"
     ]
+  },
+  "pipeline_status": {
+    "source_intake_gate": "implemented_and_CI_verified",
+    "approved_master_present": false,
+    "legacy_poseproof_allowed_as_production": false,
+    "source_consistent_annotation_workflow": "implemented_and_CI_verified",
+    "rig_annotator_template_import": "implemented_merged_and_CI_verified",
+    "real_anatomy_masks": false,
+    "real_pivots": false,
+    "rest_pose_reconstruction": false,
+    "independent_body_animation": false,
+    "final_98_percent_visual_approval": false
+  },
+  "latest_execution": {
+    "pr23": "12e1b517313df201cf82b38477515f445a0c87f5",
+    "pr24": "9716cb93984599b58c28e704eda3dcfb6b6ab9bb",
+    "pr25": "42ddde1df483099f28230895e892da5f7c95ae2b",
+    "main_validation_run": 50210100732,
+    "main_validation": "success",
+    "main_live_profile_run": 50210100830,
+    "main_live_profile": "success"
   }
 }
