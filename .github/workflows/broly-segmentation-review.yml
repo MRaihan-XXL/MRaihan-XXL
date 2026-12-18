@@ -3,22 +3,9 @@ name: Broly segmentation review pack
 on:
   workflow_dispatch:
   push:
-    branches: [feat/broly-visual-quality-gate-v1]
+    branches: [main]
     paths:
-      - '.github/scripts/prepare_broly_segmentation.py'
-      - '.github/scripts/broly_source_gate.py'
-      - '.github/workflows/broly-segmentation-review.yml'
-      - 'assets/characters/cut_730.webp'
       - 'assets/prototypes/broly/source/**'
-      - 'assets/prototypes/broly/asset-manifest.json'
-      - '.github/scripts/render_broly_popout_concept.py'
-      - '.github/scripts/render_broly_web_showcase.py'
-      - '.github/scripts/audit_showcase_artwork.py'
-      - '.github/scripts/render_ssb_hero_concept.py'
-      - '.github/scripts/render_roster_showcase.py'
-      - '.github/scripts/validate_profile_assets.py'
-      - 'assets/characters/cut_554.webp'
-      - 'data/characters.json'
 
 permissions:
   contents: write
