@@ -57,7 +57,7 @@ def main() -> None:
             "high-resolution master and its provenance.json sidecar first."
         )
     source_gate = inspect_master(SOURCE, MANIFEST, ROOT)
-    if not source_gate["production_eligible"]:
+    if not source_gate["source_preflight_passed"]:
         fail("production source intake is BLOCKED: " + "; ".join(source_gate["errors"]))
     source = Image.open(SOURCE).convert("RGBA")
     width, height = source.size
