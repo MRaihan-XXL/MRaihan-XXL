@@ -160,3 +160,33 @@ Still blocked or not completed:
 7. 98% is an aspirational human-review target, not a current measured acceptance score.
 
 The README layout and selected main hero direction remain unchanged.
+
+
+## Final checkpoint — PR #25 and current main (2026-12-18)
+
+- PR #25 is merged: https://github.com/MRaihan-XXL/MRaihan-XXL/pull/25
+- Merge commit: `42ddde1df483099f28230895e892da5f7c95ae2b`.
+- Final PR head: `e0b893bba43f78e386993ad5f7668740f6a0d1d1`.
+- Full validation runs for the final PR head: `50209812865` and `50209821613`, both successful. Browser test, including the Broly source-locked template import/rejection cases, passed.
+- Post-merge main validation: `50210100732`, successful.
+- Post-merge Live Profile workflow: `50210100830`, successful.
+- Latest observed main checkpoint commit: `00fb780d62955e751456aadcdefe7e8de90cd2a8`; Validate profile artwork run `50210404606` completed successfully.
+
+### Implemented in PR #25
+
+The existing Local Rig Annotator has a local-only Broly template import. It verifies the loaded PNG/WebP bytes by SHA-256, exact canvas, Broly identity, production resolution, source-gate status, production approval/human-review record, and the complete nine-region schema. Wrong checksums or unapproved templates are rejected before existing annotations are modified. The output JSON retains the source checksum.
+
+The browser regression now uses a production-sized synthetic 1400x900 source and a separate 512x512 study fixture. It tests successful nine-layer import, invalid checksum rejection, unapproved template rejection, preset tracing/export, low-resolution production-import blocking, and no external network requests. No game character art or DBLegends database content is used in these tests.
+
+### Current state
+
+- Existing README/profile structure and the eight supporting cards remain intact.
+- Main hero remains SSB Vegito (DBL61-01U).
+- Broly remains the first intended half-body 2.5D anatomy/pop-out production benchmark.
+- Current Broly 320x400 asset remains historical pose-proof only.
+- Broly production-source gate remains BLOCKED: no approved high-resolution PNG/WebP master, no provenance sidecar with underlying character IP permission, and no human rights-review approval are present.
+- Real Broly anatomy contours, pivots, hidden-pixel reconstruction, frame occlusion, independent body animation, aura/lightning motion, and human 98% visual acceptance are not complete.
+- Eight-card production animation polish and final human source/pose review remain.
+- PR #18 remains draft/on hold; do not merge catalog-derived DBLegends snapshot work without resolving source permissions and removing prohibited collection/AI-input material.
+
+The next safe production action is to supply an exact-pose, high-resolution source and its written permissions through the documented intake, then run the gated annotation workflow. Until then, using the low-resolution cutout or automated DBLegends collection as a substitute would violate the production-source rules recorded in this checkpoint.
