@@ -39,6 +39,8 @@ class BrolySourceGateTests(unittest.TestCase):
             "source_origin": "https://dblegends.net/character/730",
             "site_permission_evidence": "synthetic-test-fixture:dblegends-admin-grant",
             "rights_holder_permission_evidence": "synthetic-test-fixture:rightsholder-grant",
+            "rights_holder_permission_status": "approved",
+            "site_permission_status": "approved",
             "rights_status": "approved",
             "human_rights_review": {
                 "status": "approved",
@@ -158,6 +160,29 @@ class BrolySourceGateTests(unittest.TestCase):
         report = self.gate()
         self.assertEqual(report["status"], "BLOCKED")
         self.assertTrue(any("site_permission_evidence" in error for error in report["errors"]))
+
+    def test_all_sources_require_underlying_character_rights_permission(self) -> None:
+        self.manifest["source_origin"] = "commissioned-original"
+        self.manifest.pop("site_permission_evidence")
+        self.manifest.pop("site_permission_status")
+        self.manifest.pop("rights_holder_permission_evidence")
+        self.write_manifest()
+        report = self.gate()
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertTrue(any("rights_holder_permission_evidence" in error for error in report["errors"]))
+
+    def test_unapproved_underlying_character_rights_are_blocked(self) -> None:
+        self.manifest["rights_holder_permission_status"] = "review_required"
+        self.write_manifest()
+        self.assertEqual(self.gate()["status"], "BLOCKED")
+
+    def test_commissioned_original_still_requires_character_ip_permission(self) -> None:
+        self.manifest["source_origin"] = "commissioned-original"
+        self.manifest.pop("site_permission_evidence")
+        self.manifest.pop("site_permission_status")
+        self.write_manifest()
+        report = self.gate()
+        self.assertEqual(report["status"], "PASS")
 
     def test_db_legends_origin_requires_rightsholder_permission(self) -> None:
         self.manifest.pop("rights_holder_permission_evidence")
