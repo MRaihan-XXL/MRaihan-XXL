@@ -53,12 +53,12 @@ jobs:
           grep -q 'MAX_POLYGON_POINTS = 1000' tools/rig-annotator/rig-annotator.js
           grep -q 'compositor_mapping' tools/rig-annotator/rig-annotator.js
           grep -q 'polygonInsidePolygon' tools/rig-annotator/rig-annotator.js
-          ! grep -Eq '(fetch|XMLHttpRequest|WebSocket)[[:space:]]*\\(' tools/rig-annotator/rig-annotator.js
+          ! grep -Eq 'fetch|XMLHttpRequest|WebSocket' tools/rig-annotator/rig-annotator.js
 
       - name: Browser-test local rig annotator
         run: |
           PLAYWRIGHT_DIR="$RUNNER_TEMP/rig-annotator-playwright"
-          npm install --prefix "$PLAYWRIGHT_DIR" --no-save playwright@1.57.0
+          npm install --prefix "$PLAYWRIGHT_DIR" --no-save playwright@1.61.0
           "$PLAYWRIGHT_DIR/node_modules/.bin/playwright" install --with-deps chromium
           python - "$RUNNER_TEMP/rig-annotator-source.png" <<'PY'
           import sys
