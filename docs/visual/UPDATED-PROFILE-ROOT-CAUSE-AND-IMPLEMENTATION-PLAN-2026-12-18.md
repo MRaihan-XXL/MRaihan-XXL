@@ -458,3 +458,16 @@ Correction in PR #33:
 - GitHub telemetry SVGs and the snapshot-backed Developer Intelligence dashboard continue to refresh.
 
 This freezes existing public character media in place; it does not remove or claim permission for those existing files. New character derivatives remain blocked until the provenance gate is cleared.
+
+
+## 9. Developer Intelligence Play/Pause implementation in PR #33
+
+The data-player stage is now implemented as a standalone companion page:
+- `player/data/index.html`, `dashboard.css`, and `dashboard.js` create a responsive SSB-styled dashboard.
+- It fetches the latest public `generated/snapshot.json` from this repository at runtime; values are not invented or hardcoded.
+- Play/Pause, seek, loop, 0.5×–2× speed, keyboard controls and reduced-motion behavior are implemented.
+- Contributions, language mix, activity heatmap and repository rows progressively reveal from the snapshot.
+- `.github/scripts/test_data_dashboard_browser.cjs` uses the existing Playwright CI browser to test snapshot loading, play, pause, seek, speed, loop, real metrics and reduced-motion fallback.
+- `.github/workflows/deploy-data-player.yml` deploys the companion page to GitHub Pages and requests Pages enablement. A public URL must not be announced or linked in README until the deployment workflow succeeds.
+
+The README GIF remains the no-JavaScript fallback. This interactive page is a data player only; the character scene player remains separate and awaits real approved character frames.
