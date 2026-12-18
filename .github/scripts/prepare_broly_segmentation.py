@@ -167,10 +167,10 @@ def main() -> None:
         "annotation_template": str(template_path.relative_to(ROOT)),
         "anatomical_masks_created": False,
         "pivots_measured": False,
-        "production_master_approved": True,
-        "anatomical_masks_created": False,
-        "pivots_measured": False,
-        "reason": "The source manifest passed the technical and declared-permission gate. This script still prepares review evidence only; it does not create anatomical masks or pivots. Human source-rights review remains required."
+        "source_preflight_passed": True,
+        "production_master_approved": False,
+        "human_source_rights_review_passed": False,
+        "reason": "The source manifest passed technical and declared-permission preflight. This script still prepares review evidence only; it does not approve rights, create anatomical masks, measure pivots, or approve a rig. Human review of the underlying permission evidence remains required."
     }
     (OUT / "source-inspection.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("BROLY SEGMENTATION PREP: PASS (review pack generated)")
