@@ -183,53 +183,120 @@ def render_showcase(characters):
         frames.append(canvas)
     return frames
 
+def load_registered_hero_layers():
+    """Load the six explicitly registered Vegito cutout layers used by the SVG compositor."""
+    parts_dir=ROOT/"assets"/"characters"/"parts"
+    layout=json.loads((parts_dir/"parts_layout.json").read_text(encoding="utf-8"))
+    names=("legs","lower_body","torso","arm_left","arm_hands","hair_head")
+    scale=490/629
+    origin=(625,20)  # matches the upper-body hero crop in the README cover
+    layers={}
+    for name in names:
+        if name not in layout:
+            raise ValueError(f"Missing registered hero layout entry: {name}")
+        meta=layout[name]
+        left,top,right,bottom=meta["bbox"]
+        expected=(right-left,bottom-top)
+        path=parts_dir/f"veg_{name}.webp"
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing registered hero layer: {path}")
+        source=Image.open(path).convert("RGBA")
+        if source.size!=expected:
+            raise ValueError(f"Hero layer {name} has size {source.size}; expected {expected}")
+        size=(max(1,round(expected[0]*scale)),max(1,round(expected[1]*scale)))
+        resized=source.resize(size,Image.Resampling.LANCZOS)
+        layer=Image.new("RGBA",(W,H),(0,0,0,0))
+        pos=(round(origin[0]+left*scale),round(origin[1]+top*scale))
+        layer.alpha_composite(resized,pos)
+        layers[name]=layer
+    return layers,scale,origin
+
+
 def render_hero(hero):
-    """Minimal profile hero: original still character, animated aura and selective card pop-out."""
+    """Render the Vegito hero with restrained motion on six registered source-alpha layers.
+
+    This is a registered cutout-part animation, not a full skeletal reconstruction:
+    all movement stays deliberately small and no hidden anatomy is fabricated.
+    """
     frames=[]
     primary=tuple(bytes.fromhex(hero["aura"].lstrip("#")))
     secondary=tuple(bytes.fromhex(hero.get("aura_secondary","#b9eaff").lstrip("#")))
-    art=portrait_art(hero,(490,470),fill=True)
+    registered,scale,origin=load_registered_hero_layers()
+    x1,y1,x2,y2=625,72,1125,510
+    clip=Image.new("L",(W,H),0)
+    ImageDraw.Draw(clip).rectangle((x1-26,y1-62,x2+26,y2-3),fill=255)
+    # Convert the authored SVG pivots back to source-image coordinates, then
+    # into the current README hero placement.
+    def pivot(svg_x,svg_y):
+        source_x=(svg_x-535)/(430/629)
+        source_y=(svg_y-42)/(430/629)
+        return (origin[0]+source_x*scale,origin[1]+source_y*scale)
+    pivots={
+        "arm_left":pivot(725,131),
+        "arm_hands":pivot(871,355),
+        "hair_head":pivot(829,222),
+    }
     for frame in range(FRAMES):
         phase=math.tau*frame/FRAMES
-        canvas=Image.new("RGBA",(1200,560),(0,0,0,0))
+        canvas=Image.new("RGBA",(W,H),(0,0,0,0))
         d=ImageDraw.Draw(canvas)
-        # Left identity panel is restrained and remains static across frames.
+        # Left identity panel remains fixed.
         d.rounded_rectangle((48,112,438,408),radius=5,fill=(9,17,31,232),outline=(94,160,225,210),width=2)
         d.text((78,162),"REY",font=font(92,True),fill=ICE)
         d.rounded_rectangle((78,250,294,256),radius=2,fill=CYAN)
         d.text((78,282),"EMBEDDED / WEB / AI TOOLING",font=font(13),fill=SKY)
         d.text((78,334),"Still building.",font=font(21),fill=(190,208,232,255))
         d.text((78,372),"MRAIHAN-XXL  ·  PROFILE 2026",font=FONT_SMALL,fill=(139,148,158,255))
-        # Photo-card base and aura behind the cutout.
-        x1,y1,x2,y2=625,72,1125,510
-        d=ImageDraw.Draw(canvas)
+        # Card, atmospheric aura and open top frame.
         card_shadow=Image.new("RGBA",canvas.size,(0,0,0,0))
         ImageDraw.Draw(card_shadow).rounded_rectangle((x1+9,y1+12,x2+9,y2+12),radius=8,fill=(0,0,0,125))
         canvas.alpha_composite(card_shadow.filter(ImageFilter.GaussianBlur(10)))
+        d=ImageDraw.Draw(canvas)
         d.rounded_rectangle((x1,y1,x2,y2),radius=6,fill=(6,12,22,238))
-        aura=aura_ribbons((x2-x1+70,y2-y1+58),primary,secondary,phase,.95,hero.get("aura_motion","swirl"))
+        aura=aura_ribbons((x2-x1+70,y2-y1+58),primary,secondary,phase,.98,hero.get("aura_motion","swirl"))
         canvas.alpha_composite(aura,(x1-35,y1-24))
-        # Open top rail creates a real out-of-bounds silhouette break.
         d=ImageDraw.Draw(canvas)
         d.line((x1,y1,x1+92,y1),fill=CYAN,width=5)
         d.line((x1+408,y1,x2,y1),fill=CYAN,width=5)
         d.line((x1,y1,x1,y2),fill=(135,190,245,230),width=3)
         d.line((x2,y1,x2,y2),fill=(135,190,245,230),width=3)
         d.line((x1,y2,x2,y2),fill=CYAN,width=3)
-        # Character artwork remains pixel-static; only aura ribbons animate.
-        ax=x1+(x2-x1-art.width)//2
-        ay=y1-52
-        layer=Image.new("RGBA",canvas.size,(0,0,0,0))
-        layer.alpha_composite(art,(ax,ay))
-        clip=Image.new("L",canvas.size,0)
-        ImageDraw.Draw(clip).rectangle((x1-26,y1-62,x2+26,y2-3),fill=255)
-        transparent=Image.new("RGBA",canvas.size,(0,0,0,0))
-        sh=layer.getchannel("A").filter(ImageFilter.GaussianBlur(7))
-        shadow=Image.new("RGBA",canvas.size,(0,0,0,0))
-        shadow.paste((0,0,0,135),(0,0,canvas.width,canvas.height))
-        shadow.putalpha(sh)
-        canvas.alpha_composite(ImageChops.offset(Image.composite(shadow,transparent,clip),6,8))
-        canvas.alpha_composite(Image.composite(layer,transparent,clip))
+        # Independent, sub-pixel-to-1px motion on registered cutout parts.
+        motion={
+            "legs":(0.0,0.55*math.sin(phase)),
+            "lower_body":(0.65*math.sin(phase+.35),0.0),
+            "torso":(0.0,-1.0*math.sin(phase+.8)),
+            "arm_left":(0.0,0.0),
+            "arm_hands":(0.8*math.sin(phase+.5),-0.45*math.sin(phase+.5)),
+            "hair_head":(0.0,0.0),
+        }
+        angles={
+            "arm_left":0.28*math.sin(phase+.2),
+            "arm_hands":0.24*math.sin(phase+1.1),
+            "hair_head":0.18*math.sin(phase+.6),
+        }
+        body=Image.new("RGBA",(W,H),(0,0,0,0))
+        for name in ("legs","lower_body","torso","arm_left","arm_hands","hair_head"):
+            layer=registered[name].copy()
+            if name in pivots and angles.get(name,0):
+                layer=layer.rotate(angles[name],resample=Image.Resampling.BICUBIC,center=pivots[name])
+            dx,dy=motion[name]
+            if dx or dy:
+                layer=layer.transform((W,H),Image.Transform.AFFINE,(1,0,-dx,0,1,-dy),resample=Image.Resampling.BICUBIC)
+            body.alpha_composite(layer)
+        # Keep all source-supported anatomy inside the designed viewport.
+        body.putalpha(ImageChops.multiply(body.getchannel("A"),clip))
+        # One restrained group breath ties the registered layers together.
+        group_dy=-0.8*math.sin(phase+.4)
+        if group_dy:
+            body=body.transform((W,H),Image.Transform.AFFINE,(1,0,0,0,1,-group_dy),resample=Image.Resampling.BICUBIC)
+        shadow_alpha=body.getchannel("A").filter(ImageFilter.GaussianBlur(7))
+        shadow=Image.new("RGBA",(W,H),(0,0,0,0))
+        shadow.paste((0,0,0,135),(0,0,W,H))
+        shadow.putalpha(shadow_alpha)
+        shadow=shadow.transform((W,H),Image.Transform.AFFINE,(1,0,-6,0,1,-8),resample=Image.Resampling.BICUBIC)
+        canvas.alpha_composite(shadow)
+        canvas.alpha_composite(body)
         d=ImageDraw.Draw(canvas)
         d.text((48,474),"SUPER SAIYAN GOD SS VEGITO",font=FONT_NAME,fill=ICE)
         d.text((48,500),"ULTRA  ·  DBL61-01U  ·  MAIN IDENTITY",font=FONT_META,fill=SKY)
