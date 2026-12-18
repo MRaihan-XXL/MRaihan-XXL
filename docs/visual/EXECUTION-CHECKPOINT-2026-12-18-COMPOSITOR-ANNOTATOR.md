@@ -116,3 +116,32 @@ Passing CI means code and structural invariants passed. It does not mean a chara
 - Post-merge main validation completed successfully on that exact commit: workflow run `50195596525` (2026-12-18). It passed Python compilation, provenance inventory, synthetic 2.5D compositor tests, JavaScript syntax checks for both the player and local annotator, player contract validation, artwork generation, and SVG/showcase invariants.
 - Browser interaction of the annotator has not yet been manually tested with a permitted source image. CI confirms static code/contract behavior, not user interaction quality or export fidelity.
 - Main now contains this checkpoint update in commit history. Current artwork rights inventory remains 0/9 rights-cleared; no production character art or character animation scene has been newly published.
+
+
+## PR #21 — Rig Annotator hardening, compositor export bridge and visual acceptance protocol
+
+Merged to main as `ac930f885326753c56ca7078be3fe80fdaa812a4`.
+
+Changes:
+- Source file ceiling 32 MB; canvas edge ceiling 4096 px; canvas area ceiling 16 MP.
+- Images below the 900 px short-edge / 1400 px long-edge target are explicitly study-only, not final masters.
+- Polygon input limited to 1000 points; degenerate contours rejected.
+- Pivot placement must be inside its anatomy contour.
+- Pop-out mask vertices and edge midpoints must remain within the anatomy contour.
+- Polygon completion uses an explicit button to avoid duplicate point insertion from double-click event sequences.
+- Export JSON now includes compositor-compatible anatomy layer and pop-out pass entries, suggested front-frame/pop-out z-values, missing pivot/contour checks, and required missing background/frame/aura layers.
+- Added a human 98% visual-acceptance protocol with weighted criteria and critical veto defects.
+- CI now installs Playwright 1.61.0 (supports the GitHub Ubuntu 26.04 runner), runs a real Chromium smoke test with a synthetic 512x512 raster, checks polygon/pivot/mask interaction, and verifies local JSON/PNG downloads.
+
+CI evidence:
+- Latest PR #21 head workflow run `50198169022` completed successfully. The browser smoke test and all remaining profile checks passed.
+- The earlier browser run `50197954607` failed on an overly strict test assertion requiring exact integer pivot coordinates; the actual browser correctly returned a fractional sub-pixel coordinate. The assertion was corrected to a <0.5 px tolerance and re-run successfully.
+- Earlier setup attempt `50197871685` exposed Ubuntu 26.04 incompatibility in Playwright 1.57 and an over-escaped grep expression. The workflow now pins Playwright 1.61.0, which officially supports Ubuntu 26.04, and uses a simpler network-API guard. These were corrected rather than ignored.
+
+## Latest live repository state
+
+- Current main head after PR #21: `ac930f885326753c56ca7078be3fe80fdaa812a4`.
+- PR #19, #20 and #21 are merged.
+- PR #18 remains open as a draft/on-hold; it must not be merged. The DBLegends.net Terms of Service prohibit automated access and use of database content as AI input/datasets, and listing third-party game artwork does not confer redistribution rights. Do not use this branch to feed AI or publish its data/assets. The owner may continue personal manual browsing and link to individual pages within the site's permitted-use conditions.
+- Post-merge main validation for PR #21 was queued when this checkpoint was updated; do not label post-merge validation complete until its workflow succeeds.
+- No actual Broly or Vegito rig, character animation scene, or final README artwork has been produced in this stage. The tools are now stronger, and the next production gate remains a permitted high-resolution master plus owner-reviewed anatomy masks/pivots/hidden-pixel reconstruction.
