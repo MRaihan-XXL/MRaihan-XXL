@@ -34,6 +34,7 @@ jobs:
           python .github/scripts/validate_asset_provenance.py
           python .github/scripts/validate_character_metadata.py
           python .github/scripts/validate_readme_media.py
+          python .github/scripts/validate_profile_assets.py
           python .github/scripts/fetch_character_art.py && exit 1 || test $? -eq 2
 
       - name: Test registered-layer 2.5D compositor
