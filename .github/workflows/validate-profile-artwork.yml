@@ -39,6 +39,7 @@ jobs:
         run: |
           node --check player/player.js
           node --check tools/rig-annotator/rig-annotator.js
+          node --check .github/scripts/test_rig_annotator_browser.cjs
           test -s player/index.html
           test -s player/player.css
           test -s tools/rig-annotator/index.html
@@ -47,7 +48,30 @@ jobs:
           grep -q 'player.css' player/index.html
           grep -q 'rig-annotator.js' tools/rig-annotator/index.html
           grep -q 'rig-annotator.css' tools/rig-annotator/index.html
-          ! grep -Eq '(fetch|XMLHttpRequest|WebSocket)[[:space:]]*\\(' tools/rig-annotator/rig-annotator.js
+          grep -q 'MAX_FILE_BYTES = 32' tools/rig-annotator/rig-annotator.js
+          grep -q 'MAX_CANVAS_PIXELS = 16_000_000' tools/rig-annotator/rig-annotator.js
+          grep -q 'MAX_POLYGON_POINTS = 1000' tools/rig-annotator/rig-annotator.js
+          grep -q 'compositor_mapping' tools/rig-annotator/rig-annotator.js
+          grep -q 'polygonInsidePolygon' tools/rig-annotator/rig-annotator.js
+          ! grep -Eq 'fetch|XMLHttpRequest|WebSocket' tools/rig-annotator/rig-annotator.js
+
+      - name: Browser-test local rig annotator
+        run: |
+          PLAYWRIGHT_DIR="$RUNNER_TEMP/rig-annotator-playwright"
+          npm install --prefix "$PLAYWRIGHT_DIR" --no-save playwright@1.61.0
+          "$PLAYWRIGHT_DIR/node_modules/.bin/playwright" install --with-deps chromium
+          python - "$RUNNER_TEMP/rig-annotator-source.png" <<'PY'
+          import sys
+          from PIL import Image, ImageDraw
+          image = Image.new("RGBA", (512, 512), (18, 24, 36, 255))
+          draw = ImageDraw.Draw(image)
+          draw.ellipse((100, 80, 400, 410), fill=(75, 170, 205, 255))
+          draw.rectangle((180, 160, 320, 360), fill=(220, 90, 70, 255))
+          image.save(sys.argv[1], optimize=True)
+          PY
+          PLAYWRIGHT_MODULE_PATH="$PLAYWRIGHT_DIR/node_modules/playwright" \
+          RIG_SOURCE_IMAGE="$RUNNER_TEMP/rig-annotator-source.png" \
+          node .github/scripts/test_rig_annotator_browser.cjs
 
       - name: Validate standalone player contract
         run: |

@@ -8,6 +8,10 @@
   let sourceImage = null, sourceName = "", parts = [], selectedId = null;
   let mode = "idle", draft = [], pivotMode = false;
   const palette = ["#65ddff", "#c58cff", "#8ce7a6", "#ffc875", "#ff8a9b", "#9db8ff"];
+  const MAX_FILE_BYTES = 32 * 1024 * 1024;
+  const MAX_CANVAS_EDGE = 4096;
+  const MAX_CANVAS_PIXELS = 16_000_000;
+  const MAX_POLYGON_POINTS = 1000;
   const colorFor = (index) => palette[index % palette.length];
   const selectedPart = () => parts.find((part) => part.id === selectedId) || null;
   const slug = (value) => value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 48);
@@ -127,19 +131,41 @@
       sourceInput.value = "";
       return;
     }
+    if (file.size > MAX_FILE_BYTES) {
+      setStatus("Image exceeds the 32 MB file-size limit. Use a smaller lossless master.");
+      sourceInput.value = "";
+      return;
+    }
     const objectUrl = URL.createObjectURL(file);
     const image = new Image();
     image.onload = () => {
+      const width = image.naturalWidth, height = image.naturalHeight;
+      if (!width || !height || width > MAX_CANVAS_EDGE || height > MAX_CANVAS_EDGE ||
+          width * height > MAX_CANVAS_PIXELS) {
+        URL.revokeObjectURL(objectUrl);
+        sourceInput.value = "";
+        setStatus("Image dimensions exceed the 4096 px edge / 16 MP canvas limit.");
+        return;
+      }
       sourceImage = image; sourceName = file.name;
-      canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+      canvas.width = width; canvas.height = height;
       canvas.hidden = false; emptyState.hidden = true;
-      meta.textContent = image.naturalWidth + " × " + image.naturalHeight + " · " + file.name;
+      meta.textContent = width + " × " + height + " · " + file.name;
       parts = []; selectedId = null; draft = []; mode = "idle"; pivotMode = false;
       renderPartList(); render(); updateButtons();
-      setStatus("Image loaded locally. Create an anatomy layer to start tracing.");
+      const shortEdge = Math.min(width, height), longEdge = Math.max(width, height);
+      if (shortEdge < 900 || longEdge < 1400) {
+        setStatus("Image loaded locally, but below the production source gate (short edge 900 px / long edge 1400 px). Use for a layout study only; do not upscale and treat it as final.");
+      } else {
+        setStatus("Image loaded locally. Create an anatomy layer to start tracing.");
+      }
       URL.revokeObjectURL(objectUrl);
     };
-    image.onerror = () => { URL.revokeObjectURL(objectUrl); setStatus("Unable to decode this image."); };
+    image.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      sourceInput.value = "";
+      setStatus("Unable to decode this image.");
+    };
     image.src = objectUrl;
   });
 
@@ -150,16 +176,21 @@
       setStatus("Layer ID must be unique and use lowercase letters, numbers or underscores.");
       return;
     }
+    const zIndex = Number($("z-index").value);
+    if (!Number.isInteger(zIndex) || zIndex < -1000 || zIndex > 1000) {
+      setStatus("Z-index must be a whole number from -1000 to 1000.");
+      return;
+    }
     const part = {
       id,
       label: $("part-label").value,
-      z_index: Number($("z-index").value) || 20,
+      z_index: zIndex,
       polygon: [],
       pivot: null,
       popout_polygon: [],
     };
     parts.push(part); selectedId = id; draft = []; mode = "part"; pivotMode = false;
-    renderPartList(); render(); setStatus("Trace the visible contour for " + id + ". Finish with the button or double-click.");
+    renderPartList(); render(); setStatus("Trace the visible contour for " + id + ". Finish using the Finish polygon button.");
   });
 
   $("pivot-mode").addEventListener("click", () => {
@@ -189,6 +220,10 @@
     if (!sourceImage || !selectedPart()) return;
     const point = canvasPoint(event);
     if (mode === "pivot") {
+      if (!pointInsidePolygon(point, selectedPart().polygon)) {
+        setStatus("Pivot must be placed inside the selected anatomy contour.");
+        return;
+      }
       selectedPart().pivot = point;
       pivotMode = false; mode = "idle";
       setStatus("Pivot recorded. Review the crosshair before exporting.");
@@ -198,23 +233,77 @@
       setStatus("Select Create anatomy layer or Draw pop-out mask first.");
       return;
     }
+    if (draft.length >= MAX_POLYGON_POINTS) {
+      setStatus("A polygon is limited to 1000 points. Finish it or simplify the contour.");
+      return;
+    }
     draft.push(point);
     render(); updateButtons();
   });
 
-  canvas.addEventListener("dblclick", (event) => {
-    if (mode !== "part" && mode !== "popout") return;
-    event.preventDefault();
-    if (draft.length >= 3) finishPolygon();
-  });
+  function polygonArea(points) {
+    let area = 0;
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i], b = points[(i + 1) % points.length];
+      area += a.x * b.y - b.x * a.y;
+    }
+    return Math.abs(area) / 2;
+  }
+
+  function pointOnSegment(point, a, b) {
+    const cross = (point.y - a.y) * (b.x - a.x) - (point.x - a.x) * (b.y - a.y);
+    if (Math.abs(cross) > 0.01) return false;
+    const dot = (point.x - a.x) * (b.x - a.x) + (point.y - a.y) * (b.y - a.y);
+    if (dot < -0.01) return false;
+    const lengthSquared = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
+    return dot <= lengthSquared + 0.01;
+  }
+
+  function pointInsidePolygon(point, polygon) {
+    let inside = false;
+    for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+      const a = polygon[i], b = polygon[j];
+      if (pointOnSegment(point, a, b)) return true;
+      const crosses = ((a.y > point.y) !== (b.y > point.y)) &&
+        (point.x < (b.x - a.x) * (point.y - a.y) / ((b.y - a.y) || Number.EPSILON) + a.x);
+      if (crosses) inside = !inside;
+    }
+    return inside;
+  }
+
+  function polygonInsidePolygon(inner, outer) {
+    if (!inner.every((point) => pointInsidePolygon(point, outer))) return false;
+    for (let i = 0; i < inner.length; i++) {
+      const a = inner[i], b = inner[(i + 1) % inner.length];
+      const midpoint = {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2};
+      if (!pointInsidePolygon(midpoint, outer)) return false;
+    }
+    return true;
+  }
 
   function finishPolygon() {
-    if (draft.length < 3 || !selectedPart()) return;
+    const part = selectedPart();
+    if (draft.length < 3 || !part) return;
+    const unique = new Set(draft.map((point) => point.x.toFixed(2) + "," + point.y.toFixed(2)));
+    if (unique.size < 3 || polygonArea(draft) < 4) {
+      setStatus("Polygon is degenerate. Add at least three distinct points enclosing a visible area.");
+      return;
+    }
     if (mode === "popout") {
-      selectedPart().popout_polygon = draft.map((point) => ({...point}));
+      if (!part.polygon.length) {
+        setStatus("Create and finish the anatomy contour before drawing its pop-out mask.");
+        return;
+      }
+      if (!polygonInsidePolygon(draft, part.polygon)) {
+        setStatus("Pop-out mask must remain inside the selected anatomy contour.");
+        return;
+      }
+      part.popout_polygon = draft.map((point) => ({...point}));
       setStatus("Pop-out mask saved for " + selectedId + ".");
     } else if (mode === "part") {
-      selectedPart().polygon = draft.map((point) => ({...point}));
+      part.polygon = draft.map((point) => ({...point}));
+      part.popout_polygon = [];
+      part.pivot = null;
       setStatus("Anatomy contour saved for " + selectedId + ". Set the pivot, then draw its optional pop-out mask.");
     }
     draft = []; mode = "idle"; pivotMode = false;
@@ -266,6 +355,32 @@
   });
 
   $("export-json").addEventListener("click", () => {
+    const sceneBase = slug(sourceName.replace(/\.[^.]+$/, "")) || "source-character";
+    const sceneId = ("character-" + sceneBase).slice(0, 64);
+    const assetRoot = "assets/prototypes/" + sceneId;
+    const maxBodyZ = Math.max(0, ...parts.map((part) => part.z_index));
+    const recommendedFrameZ = maxBodyZ + 50;
+    const recommendedPopoutZ = maxBodyZ + 100;
+    const compositorLayers = parts.filter((part) => part.polygon.length >= 3).map((part) => {
+      const layer = {
+        id: part.id,
+        kind: "anatomy",
+        part: part.label,
+        asset: assetRoot + "/layers/" + part.id + ".png",
+        z: part.z_index,
+        opacity: 1,
+      };
+      if (part.pivot) layer.pivot = [part.pivot.x, part.pivot.y];
+      return layer;
+    });
+    const compositorPopouts = parts.filter((part) => part.popout_polygon.length >= 3).map((part) => ({
+      id: part.id + "_popout",
+      part_id: part.id,
+      mask: assetRoot + "/masks/" + part.id + "-popout-mask.png",
+      z: recommendedPopoutZ,
+    }));
+    const missingPivots = parts.filter((part) => part.polygon.length >= 3 && !part.pivot).map((part) => part.id);
+    const missingContours = parts.filter((part) => part.polygon.length < 3).map((part) => part.id);
     const payload = {
       schema_version: 1,
       status: "annotation-export-not-yet-rig-approved",
@@ -275,25 +390,38 @@
       parts: parts.map((part) => ({
         id: part.id,
         label: part.label,
-        asset: "layers/" + part.id + ".png",
+        asset: assetRoot + "/layers/" + part.id + ".png",
         z_index: part.z_index,
         polygon: part.polygon,
         pivot: part.pivot,
-        popout_mask_asset: part.popout_polygon.length ? "masks/" + part.id + "-popout-mask.png" : null,
+        popout_mask_asset: part.popout_polygon.length ? assetRoot + "/masks/" + part.id + "-popout-mask.png" : null,
         popout_polygon: part.popout_polygon,
         hidden_pixel_reconstruction_required: true,
       })),
+      compositor_mapping: {
+        scene_id: sceneId,
+        canvas: {width: canvas.width, height: canvas.height},
+        layers: compositorLayers,
+        popout_passes: compositorPopouts,
+        recommended_frame_front_z: recommendedFrameZ,
+        recommended_popout_z: recommendedPopoutZ,
+        missing_pivots: missingPivots,
+        missing_anatomy_contours: missingContours,
+        missing_required_visual_layers: ["background", "frame_front", "aura_back"],
+        ready_to_render: false,
+        integration_note: "Copy these layer and popout entries into a scene manifest only after exporting PNGs into the indicated paths, repairing hidden joint pixels, setting all pivots, and adding real background/frame/aura layers. Keep frame_front z below popout z and above the body layers.",
+      },
       review: {
         mask_reviewed: false,
-        pivots_reviewed: parts.every((part) => Boolean(part.pivot)),
+        pivots_reviewed: missingPivots.length === 0,
         rest_pose_reconstruction_passed: false,
         animation_approved: false,
       },
-      warning: "This annotation export is not a production rig. Rebuild hidden joint pixels and verify rest-pose reconstruction before animation.",
+      warning: "This annotation export is not a production rig or a ready-to-render scene. Rebuild hidden joint pixels and verify rest-pose reconstruction before animation.",
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {type: "application/json"});
-    downloadBlob(blob, "rig-annotations.json");
-    setStatus("Annotation JSON exported. Export each layer and mask PNG separately.");
+    downloadBlob(blob, sceneId + "-rig-annotations.json");
+    setStatus("Annotation JSON exported with compositor mapping. Export every anatomy PNG and pop-out mask PNG separately, then complete the missing integration steps.");
   });
 
   updateButtons();

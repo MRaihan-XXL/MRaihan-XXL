@@ -42,7 +42,7 @@
 
       <div class="canvas-footer">
         <span id="mode-status">Load an image to begin.</span>
-        <span>Click to add points · double-click to finish · click pivot mode to set a joint anchor</span>
+        <span>Click to add points · use Finish polygon to close · use Set pivot to place a joint anchor</span>
       </div>
     </section>
 
@@ -65,7 +65,7 @@
           <option value="custom">Custom part</option>
         </select>
         <label for="z-index">Z-index (body pass)</label>
-        <input id="z-index" type="number" value="20" min="-1000" max="1000">
+        <input id="z-index" type="number" value="20" min="-1000" max="1000" step="1">
         <button id="new-part" class="primary full" disabled>＋ Create anatomy layer</button>
         <div class="button-row">
           <button id="pivot-mode" class="secondary" disabled>Set pivot</button>
