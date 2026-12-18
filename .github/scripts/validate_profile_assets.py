@@ -46,20 +46,32 @@ def main():
    unreadable.append(path)
   checked.append(row)
  roster_path=ROOT/"assets/prototypes/roster/preview/roster-showcase-report.json"
+ data_path=ROOT/"data/characters.json"
  roster=json.loads(roster_path.read_text(encoding="utf-8")) if roster_path.exists() else {}
+ dataset=json.loads(data_path.read_text(encoding="utf-8")) if data_path.exists() else {}
  chars=roster.get("characters",[])
+ metadata=dataset.get("characters",[])
+ metadata_heroes=[c for c in metadata if c.get("role")=="hero"]
+ metadata_support=[c for c in metadata if c.get("role")=="support"]
  counts={}
  for c in chars: counts[c.get("rarity","UNKNOWN")]=counts.get(c.get("rarity","UNKNOWN"),0)+1
+ report_signature=[(c.get("id"),c.get("dbl_id"),c.get("rarity")) for c in chars]
+ metadata_signature=[(c.get("id"),c.get("code"),c.get("rarity")) for c in metadata_support]
  invariants={
   "eight_supporting_units":len(chars)==8,
   "all_rarities_allowed":all(c.get("rarity") in ("ULTRA","LEGEND") for c in chars),
   "unique_dbl_ids":len({c.get("dbl_id") for c in chars})==len(chars),
   "main_hero_not_in_supporting_roster":roster.get("main_hero_separate")=="DBL61-01U / character 554",
+  "canonical_dataset_has_one_separate_hero":len(metadata_heroes)==1 and metadata_heroes[0].get("code")=="DBL61-01U" and metadata_heroes[0].get("id")==554,
+  "canonical_dataset_has_eight_supporters":len(metadata_support)==8,
+  "canonical_support_rarities_allowed":all(c.get("rarity") in ("ULTRA","LEGEND") for c in metadata_support),
+  "showcase_report_matches_canonical_dataset":report_signature==metadata_signature,
+  "support_art_paths_exist":all((ROOT/c.get("art","")).is_file() for c in metadata_support),
   "profile_showcase_referenced_once":text.count("assets/character-showcase-animated.gif")==1,
-  "roster_report_is_the_validated_metadata_source":roster_path.is_file() and len(chars)==8
+  "roster_report_and_canonical_dataset_exist":roster_path.is_file() and data_path.is_file()
  }
  passed=not missing and not oversized and not escaped and not unreadable and all(invariants.values())
- report={"schema_version":1,"status":"PASS" if passed else "FAIL","readme_local_images_checked":len(checked),"checked_images":checked,"missing_paths":missing,"oversized_paths":oversized,"escaped_paths":escaped,"unreadable_paths":unreadable,"roster_counts":counts,"invariants":invariants}
+ report={"schema_version":2,"status":"PASS" if passed else "FAIL","readme_local_images_checked":len(checked),"checked_images":checked,"missing_paths":missing,"oversized_paths":oversized,"escaped_paths":escaped,"unreadable_paths":unreadable,"roster_counts":counts,"canonical_support_count":len(metadata_support),"invariants":invariants}
  OUT.mkdir(parents=True,exist_ok=True)
  (OUT/"profile-asset-validation.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
  print(json.dumps(report,indent=2))
