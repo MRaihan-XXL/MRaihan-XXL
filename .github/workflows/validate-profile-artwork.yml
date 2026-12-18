@@ -27,7 +27,7 @@ jobs:
 
       - name: Compile profile generators
         run: |
-          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_animated_assets.py .github/scripts/analytics/renderer.py .github/scripts/validate_asset_provenance.py .github/scripts/validate_player_contract.py .github/scripts/character_scene_pipeline.py .github/scripts/test_character_scene_pipeline.py .github/scripts/broly_source_gate.py .github/scripts/test_broly_source_gate.py
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_animated_assets.py .github/scripts/analytics/renderer.py .github/scripts/validate_asset_provenance.py .github/scripts/validate_player_contract.py .github/scripts/character_scene_pipeline.py .github/scripts/test_character_scene_pipeline.py .github/scripts/broly_source_gate.py .github/scripts/test_broly_source_gate.py .github/scripts/prepare_broly_segmentation.py
 
       - name: Audit character asset provenance
         run: python .github/scripts/validate_asset_provenance.py
