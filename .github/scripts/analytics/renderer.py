@@ -6,7 +6,8 @@ dash, never as a fabricated zero. Deterministic output keeps bot commits quiet.
 from __future__ import annotations
 
 import html
-from datetime import datetime
+import math
+from datetime import datetime, timezone
 
 NAVY = "#080b12"
 PANEL = "#0d1424"
@@ -151,7 +152,7 @@ def render_intel_trend(snapshot: dict) -> str:
         peak = max(values) or 1
         x0, x1, y0, y1 = 44, 536, 150, 300
         step = (x1 - x0) / max(1, len(values) - 1)
-        pts = " ".join(f"{x0 + i * step:.1f},{y1 - (v / peak) * (y1 - y0):.1f}" for i, v in enumerate(values))
+        pts = " ".join(f"{x0 + i * step:.1f},{y1 - math.sqrt(v / peak) * (y1 - y0):.1f}" for i, v in enumerate(values))
         area = f"{x0},{y1} {pts} {x1},{y1}"
         chart = f'''
 <polygon points="{area}" fill="url(#fillblue)"/>
@@ -168,7 +169,7 @@ def render_intel_trend(snapshot: dict) -> str:
     delta_color = CYAN if delta is not None and delta >= 0 else BRIGHT
     body = f'''
 <text x="40" y="42" font-family="{DISPLAY}" font-size="30" fill="{ICE}">CONTRIBUTION TREND</text>
-<text x="40" y="64" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{CYAN}">30 / 90 / 365 DAY WINDOWS &#183; UTC</text>
+<text x="40" y="64" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{CYAN}">30 / 90 / 365 DAY WINDOWS &#183; UTC &#183; SQRT-SCALED DAILY PLOT</text>
 <text x="40" y="106" font-family="{MONO}" font-size="10" fill="{SLATE}">30D</text>
 <text x="40" y="134" font-family="{DISPLAY}" font-size="30" fill="{CYAN}">{dash(d30)}</text>
 <text x="200" y="106" font-family="{MONO}" font-size="10" fill="{SLATE}">90D</text>
@@ -282,7 +283,7 @@ def render_dev_journey(snapshot: dict) -> str:
 
 
 def render_repo_ranking(snapshot: dict) -> str:
-    """Real repository performance: stars, forks, last update — no combat stats."""
+    """Rank owned repositories by stars; when all are zero, show real push recency."""
     light = snapshot.get("light") or {}
     repos = [
         r for r in (light.get("repos") or [])
@@ -290,33 +291,53 @@ def render_repo_ranking(snapshot: dict) -> str:
     ]
     rows = []
     if repos:
-        by_stars = sorted(repos, key=lambda r: (r.get("stars") or 0), reverse=True)[:6]
-        peak = max((r.get("stars") or 0) for r in by_stars) or 1
+        by_stars = sorted(repos, key=lambda r: (r.get("stars") or 0, r.get("pushed_at") or ""), reverse=True)[:6]
+        peak = max((r.get("stars") or 0) for r in by_stars) or 0
+        try:
+            stamp = datetime.fromisoformat(str(snapshot.get("generated_at", "")).replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=timezone.utc)
+        except ValueError:
+            stamp = datetime.now(timezone.utc)
         for i, r in enumerate(by_stars):
             y = 96 + i * 44
             stars = r.get("stars") or 0
-            width = max(3, int(220 * stars / peak))
+            try:
+                pushed = datetime.fromisoformat(str(r.get("pushed_at", "")).replace("Z", "+00:00"))
+                age = max(0, (stamp - pushed).days)
+            except ValueError:
+                age = None
+            if peak:
+                width = max(3, int(220 * stars / peak))
+                value = f"★ {stars}"
+            else:
+                recency = 0 if age is None else max(0, min(1, 1 - age / 90))
+                width = int(220 * recency)
+                value = f"★ {stars} · {age}d" if age is not None else f"★ {stars} · —"
             color = LANG_COLORS.get(r.get("language"), BLUE)
+            bar = f'<rect x="210" y="{y + 1}" width="{width}" height="14" fill="{color}" class="telemetry-value"/>' if width else ""
             rows.append(f'''
 <text x="28" y="{y + 12}" font-family="{MONO}" font-size="11" fill="{ICE}">{esc(r["name"][:22])}</text>
 <rect x="210" y="{y + 1}" width="220" height="14" fill="{PANEL}"/>
-<rect x="210" y="{y + 1}" width="{width}" height="14" fill="{color}" class="telemetry-value"/>
-<text x="446" y="{y + 13}" font-family="{MONO}" font-size="11" fill="{SKY}">&#9733; {stars}</text>
+{bar}
+<text x="446" y="{y + 13}" font-family="{MONO}" font-size="11" fill="{SKY}">{esc(value)}</text>
 <text x="552" y="{y + 13}" text-anchor="end" font-family="{MONO}" font-size="9" fill="{SLATE}">{esc(dash(_short_date(r.get("pushed_at"))))}</text>
 ''')
         active = sorted(repos, key=lambda r: r.get("pushed_at") or "", reverse=True)[:3]
         lines = " · ".join(r["name"] for r in active)
+        metric_label = "STARS · OWNED NON-FORK REPOSITORIES" if peak else "PUSH RECENCY · 90D WINDOW · STAR COUNTS SHOWN"
     else:
         lines = "unavailable"
+        metric_label = "NO VERIFIED REPOSITORY DATA"
         rows.append(
             f'<text x="290" y="200" text-anchor="middle" font-family="{MONO}" '
             f'font-size="13" fill="{SLATE}">repository data unavailable — will retry</text>'
         )
     body = f'''
-<text x="28" y="36" font-family="{DISPLAY}" font-size="28" fill="{ICE}">REPOSITORY PERFORMANCE</text>
-<text x="28" y="56" font-family="{MONO}" font-size="10" letter-spacing="1" fill="{CYAN}">STARS &#183; OWNED NON-FORK REPOSITORIES</text>
+<text x="28" y="36" font-family="{DISPLAY}" font-size="28" fill="{ICE}">REPOSITORY ACTIVITY</text>
+<text x="28" y="56" font-family="{MONO}" font-size="10" letter-spacing="1" fill="{CYAN}">{metric_label}</text>
 {"".join(rows)}
 <text x="28" y="378" font-family="{MONO}" font-size="9" fill="{SLATE}">MOST RECENTLY PUSHED: {esc(lines[:70])}</text>
 <text x="28" y="398" font-family="{MONO}" font-size="9" fill="{SLATE}">SNAPSHOT {esc(_stamp(snapshot))} &#183; SOURCE: REST REPOSITORIES</text>
 '''
-    return _shell(580, 420, "Repository performance by stars and last update", body)
+    return _shell(580, 420, "Repository activity by stars or push recency and last update", body)
