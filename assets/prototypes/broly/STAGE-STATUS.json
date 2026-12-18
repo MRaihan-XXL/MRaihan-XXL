@@ -551,7 +551,7 @@
   "workflow_policy": {
     "status": "source-review-only",
     "expected_behavior": "No master or incomplete permission review means the workflow must block before preparation. A passing workflow prepares only a coordinate grid and anatomy annotation template from the same approved source.",
-    "artifact": "generated/broly-segmentation/ uploaded as a private Actions artifact with 30-day retention",
+    "artifact": "generated/broly-segmentation/ uploaded as a GitHub Actions artifact with 30-day retention; it is not committed to the repository and inherits the repository's artifact access policy",
     "forbidden_steps": [
       "render_broly_popout_concept.py",
       "render_broly_web_showcase.py",
