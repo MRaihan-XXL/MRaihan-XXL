@@ -1,23 +1,71 @@
 # Broly source intake specification
 
-Drop an exact-pose, high-resolution transparent master into this branch at one of these paths (first existing path wins):
+Status: fail-closed intake contract. No production master is currently accepted.
+
+Character target: Broly: Fury / DBL95-02L / character ID 730.
+
+## Approved local intake paths
+
+Place one manually supplied, authorized source master at the first available path:
+
 1. `assets/prototypes/broly/source/master.png`
 2. `assets/prototypes/broly/source/master.webp`
 3. `assets/prototypes/broly/source/master.tif`
 
-Requirements:
-- Exact unit and pose: Broly: Fury, DBL95-02L / character ID 730, forward-fist pose matching the approved reference.
-- Transparent RGBA/alpha background; no screenshot border, watermark removal, or flattened card UI.
-- Minimum short edge 900 px and long edge 1400 px. Prefer substantially higher resolution where a lawful, original source is available.
-- Preserve the downloaded/original file bytes. Do not upscale the 320 × 400 preview and label it as original.
-- Record source URL, acquisition date, creator/rightsholder, usage terms, and SHA-256 in the asset provenance record before production use.
-- A third-party archive is not approved merely because it is downloadable; inspect package contents and terms first.
-- If exact-pose source or intended use cannot be verified, keep it as reference-only and do not create a production rig.
+The source must be accompanied by:
 
-The existing preparation workflow automatically prefers the files above. If none exists, it falls back to `assets/characters/cut_730.webp` and correctly reports the production resolution gate as BLOCKED. A successful workflow run only means the review pack was generated; it does not mean the artwork passed the production gate.
+`assets/prototypes/broly/source/provenance.json`
 
-## What happens after intake
-1. Workflow records source dimensions, alpha bounds, visible occupancy, and SHA-256.
-2. Coordinate grid and anatomical annotation template are regenerated against the selected master.
-3. Human review traces the nine anatomical regions and frame-crossing occlusion groups.
-4. Rig creation remains blocked until masks, pivots, rest-pose reconstruction and source provenance are approved.
+A blank structure is provided in `provenance.template.json`. It is intentionally not approved and will fail the gate until every field is completed with real evidence.
+
+## Technical gates
+
+- Exact selected character and pose: Broly: Fury, DBL95-02L, forward-fist pose.
+- PNG, WebP or TIFF with a real transparent alpha channel.
+- Minimum short edge 900 px and long edge 1400 px.
+- Maximum 4096 px per edge, 16 megapixels total, and 32 MB file size.
+- SHA-256 must match the source bytes exactly.
+- Manifest dimensions and source path must match the decoded image.
+- The source must not be upscaled from `assets/characters/cut_730.webp` and relabelled as an original master.
+
+## Required provenance and permissions
+
+The sidecar must record:
+- exact source filename, SHA-256 and dimensions;
+- origin type (user-owned, commissioned, licensed or supplied by the rights holder);
+- creator/rightsholder;
+- the permission or licence basis and an evidence reference;
+- rights status set to `approved`;
+- permission scope covering local processing, modification, public display and public repository distribution;
+- that the source was supplied manually, not collected through automated requests;
+- that AI processing is not used by this pipeline.
+
+The source gate checks the declared information and technical properties; it does not make a legal determination or independently verify a licence. Keep the underlying permission evidence available for human review. Do not put confidential contracts, private contact details or personal data in the public repository; use a non-sensitive evidence reference and retain the original evidence privately.
+
+## DBLegends source boundary
+
+The owner may read DBLegends pages personally and link to individual pages. Its Terms also allow sharing an individual page, screenshot or gameplay clip with a clear link back. They prohibit automated scraping, crawling, bulk downloading, mirroring, automated requests, bulk reuse to build another app/database/dataset, and use of the site's database/content as AI input. Third-party Dragon Ball art and models remain with their rights holders; availability on DBLegends does not grant redistribution rights.
+
+Reference terms: https://dblegends.net/terms
+
+This repository must not fetch the DBLegends catalogue or API, bulk-copy unit records, extract/download proprietary game assets, hotlink DBLegends assets, or feed its screenshots/assets to AI. A manually viewed reference page is not by itself permission to extract, modify, or publish game artwork. For a public production master, obtain explicit written permission covering the intended processing and distribution from the applicable rights holders and, where DBLegends material is being reused, the DBLegends administrators.
+
+No other catalogue or asset site is substituted as a new content source. Other apps may be used only for supplemental authoring/QA after the source itself is authorized.
+
+## Fail-closed behavior
+
+- The production workflow runs `.github/scripts/broly_source_gate.py --require-production` before any character concept renderer.
+- Missing source, missing sidecar, checksum mismatch, inadequate resolution, invalid alpha, or incomplete permission scope blocks the production workflow.
+- The 320x400 `assets/characters/cut_730.webp` file remains a historical pose-proof asset only. It is not a fallback production master.
+- The segmentation preparation script refuses to create a review pack without an accepted production master.
+- No anatomical masks, hidden pixels, pivots, body rig, or game-animation claims are fabricated to bypass a failed gate.
+
+## What happens after acceptance
+
+1. Human reviewer checks source and permission evidence.
+2. The gate verifies the image dimensions, alpha channel, SHA-256, manifest fields and permission scope.
+3. A coordinate grid and nine-part annotation template are generated.
+4. A human traces the nine anatomical regions and frame-crossing occlusion groups.
+5. Every pivot and z-order is reviewed against the actual pose.
+6. Hidden joint pixels are reconstructed only where necessary and with defensible source evidence.
+7. The assembled rest pose must match the untouched master before animation is allowed.
