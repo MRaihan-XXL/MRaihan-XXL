@@ -21,7 +21,7 @@ from character_scene_pipeline import SceneError, _check_rest_pose, render_frame,
 
 def expect_failure(scene: dict, fragment: str) -> None:
     try:
-        validate_scene(scene, check_assets=False)
+        validate_scene(scene, check_assets=True)
     except SceneError as exc:
         if fragment not in str(exc):
             raise AssertionError(f"expected error containing {fragment!r}, got {exc}") from exc
