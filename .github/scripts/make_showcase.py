@@ -298,6 +298,7 @@ def main() -> None:
         ]
 
     parts += [
+      f'<metadata id="rig-status" data-rigged-count="{rigged_count}" data-support-count="{len(supports)}"/>',
       f'<text x="28" y="766" font-family="{MONO}" font-size="9" letter-spacing=".4" fill="{SLATE}">VERIFIED TRANSPARENT ART &#183; CHARACTER-SPECIFIC ENERGY &#183; LAYERED POP-OUT DEPTH &#183; REDUCED-MOTION SAFE</text>',
       '</svg>'
     ]
