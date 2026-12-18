@@ -105,7 +105,7 @@ def main() -> None:
         # The same body pixels reappear above the frame only inside the mask.
         assert first.getpixel((32, 32))[:3] == (230, 55, 45), first.getpixel((32, 32))
         second = render_frame(scene, 1)
-        assert ImageChops.difference(first, second).getbbox() is not None, "body/aura tracks did not change output"
+        assert ImageChops.difference(first.convert("RGB"), second.convert("RGB")).getbbox() is not None, "body/aura tracks did not change output"
 
         bad_path = copy.deepcopy(scene)
         bad_path["layers"][0]["asset"] = "../README.md"
