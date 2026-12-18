@@ -35,7 +35,7 @@ The new pipeline is fail-closed. It does not collect assets, scrape DBLegends, u
 - `.github/workflows/broly-segmentation-review.yml`
   - runs `broly_source_gate.py --require-production`;
   - prepares only a coordinate grid and nine-part annotation template from the exact same approved source;
-  - uploads a private Actions review artifact and does not render character concepts, update README assets or push generated art.
+  - uploads a GitHub Actions review artifact (access follows repository visibility/permissions) and does not render character concepts, update README assets or push generated art.
 - `.github/workflows/validate-profile-artwork.yml`
   - compiles the new gate, test and preparation script;
   - runs the synthetic source-gate tests;
