@@ -8,7 +8,7 @@ The profile README now integrates the eight-character showcase on `main`. SSB Ve
 - Each character has an individual aura profile, color pair, cadence, lightning treatment and particle placement.
 - Transparent character cutouts are retained at native scale or downscaled; the renderer does not upscale compact sources as if they were high-resolution masters.
 - The open-frame card uses a controlled silhouette crossing. Without a reviewed per-character rig manifest, body art remains a source cutout with restrained whole-cutout motion; this is not anatomical skeletal animation.
-- `assets/character-showcase-animated.gif` is the raster README fallback generated from the same character data. The SVG remains the primary layered showcase.
+- `assets/character-showcase-animated.gif` is the primary README roster visual, rendered from the same canonical character data with character-specific aura choreography and silhouette pop-out. `generated/character-showcase.svg` is the layered vector showcase source used for structural and motion QA.
 
 ## Roster integrity
 
