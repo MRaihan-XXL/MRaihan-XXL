@@ -487,3 +487,8 @@ Current status:
 - Real snapshot fetch: implemented.
 - Play/Pause/seek/speed/loop/reduced motion: browser-tested.
 - Public hosted URL: blocked by hosting authorization, not by dashboard code.
+
+
+Vercel fallback preparation:
+- `vercel.json` now declares `player/data/` as the static output directory.
+- The page and all source files remain in GitHub; the Vercel connector must be connected by the owner before a deployment can be performed through that service.
