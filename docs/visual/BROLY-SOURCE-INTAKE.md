@@ -40,7 +40,7 @@ The sidecar must record:
 - that the source was supplied manually, not collected through automated requests;
 - that AI processing is not used by this pipeline.
 
-The source gate checks the declared information and technical properties; it does not make a legal determination or independently verify a licence. Keep the underlying permission evidence available for human review. Do not put confidential contracts, private contact details or personal data in the public repository; use a non-sensitive evidence reference and retain the original evidence privately.
+The source gate checks declared information and technical properties and requires a human-review attestation before allowing production rendering. It does not make a legal determination or independently verify a licence. The attestation must be completed only after a person inspects the underlying evidence; CI cannot certify that evidence by itself. Keep the underlying permission evidence available for human review. Do not put confidential contracts, private contact details or personal data in the public repository; use a non-sensitive evidence reference and retain the original evidence privately.
 
 ## DBLegends source boundary
 
@@ -55,7 +55,7 @@ No other catalogue or asset site is substituted as a new content source. Other a
 ## Fail-closed behavior
 
 - The production workflow runs `.github/scripts/broly_source_gate.py --require-production` before any character concept renderer.
-- Missing source, missing sidecar, checksum mismatch, inadequate resolution, invalid alpha, or incomplete permission scope blocks the production workflow.
+- Missing source, missing sidecar, checksum mismatch, inadequate resolution, invalid alpha, incomplete permission scope, or missing human-review attestation blocks the production workflow.
 - The 320x400 `assets/characters/cut_730.webp` file remains a historical pose-proof asset only. It is not a fallback production master.
 - The segmentation preparation script refuses to create a review pack without an accepted production master.
 - No anatomical masks, hidden pixels, pivots, body rig, or game-animation claims are fabricated to bypass a failed gate.
