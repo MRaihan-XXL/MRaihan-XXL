@@ -69,6 +69,18 @@ class BrolySourceGateTests(unittest.TestCase):
         self.assertEqual(report["status"], "BLOCKED")
         self.assertTrue(any("manifest is missing" in error for error in report["errors"]))
 
+    def test_empty_manifest_object_is_blocked(self) -> None:
+        self.manifest_path.write_text("{}", encoding="utf-8")
+        report = self.gate()
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertTrue(any("schema_version" in error for error in report["errors"]))
+
+    def test_oversized_manifest_is_blocked(self) -> None:
+        self.manifest_path.write_text(" " * (64 * 1024 + 1), encoding="utf-8")
+        report = self.gate()
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertTrue(any("64 KB" in error for error in report["errors"]))
+
     def test_checksum_mismatch_is_blocked(self) -> None:
         self.manifest["source_sha256"] = "0" * 64
         self.write_manifest()
