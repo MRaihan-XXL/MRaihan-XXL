@@ -17,7 +17,7 @@ The SSB Vegito hero stays at the center; these eight ULTRA and LEGEND units form
 <p align="center">
   <img src="generated/character-showcase.svg?v=20261218-vector" width="100%" alt="Eight ULTRA and LEGEND characters in an animated vector showcase with individual energy effects, open-frame depth and consistent transparent portrait framing" />
 
-<p align="center"><sub>Layered animated SVG · <a href="assets/character-showcase-animated.gif">GIF fallback</a></sub></p>
+<p align="center"><sub>Layered animated vector showcase · individual character effects · reduced-motion safe</sub></p>
 </p>
 
 <details>
