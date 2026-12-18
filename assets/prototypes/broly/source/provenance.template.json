@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "character_id": 730,
+  "dbl_id": "DBL95-02L",
+  "source_file": "assets/prototypes/broly/source/master.png",
+  "source_sha256": "REPLACE_WITH_SHA256_OF_THE_EXACT_FILE_BYTES",
+  "dimensions": [
+    1400,
+    2000
+  ],
+  "origin_type": "REPLACE_WITH_user_owned_commissioned_licensed_or_rights_holder_supplied",
+  "rights_holder": "REPLACE_WITH_CREATOR_OR_RIGHTSHOLDER",
+  "permission_basis": "REPLACE_WITH_LICENSE_OR_WRITTEN_PERMISSION_SCOPE",
+  "permission_evidence": "REPLACE_WITH_NON_SENSITIVE_EVIDENCE_REFERENCE",
+  "rights_status": "not_approved",
+  "permitted_operations": [
+    "local_processing",
+    "modification",
+    "public_display",
+    "public_repository_distribution"
+  ],
+  "automated_source_collection": false,
+  "ai_processing": "not_used",
+  "notes": "Template only. Do not set rights_status to approved until both DBLegends site permission (when this source is DBLegends-derived) and the applicable game-art rightsholder permission have been reviewed. Do not put confidential contracts or personal data in this public repository. A separate human_rights_review attestation is mandatory; technical preflight alone must not trigger production rendering.",
+  "source_origin": "https://dblegends.net/character/730",
+  "site_permission_evidence": "REPLACE_WITH_DBLEGENDS_ADMIN_PERMISSION_REFERENCE",
+  "rights_holder_permission_evidence": "REPLACE_WITH_BANDAI_NAMCO_OR_APPLICABLE_RIGHTSHOLDER_PERMISSION_REFERENCE",
+  "human_rights_review": {
+    "status": "not_approved",
+    "reviewer": "REPLACE_WITH_HUMAN_REVIEWER",
+    "reviewed_on": "YYYY-MM-DD",
+    "evidence_reference": "REPLACE_WITH_NON_SENSITIVE_REVIEW_RECORD",
+    "permission_scope_checked": false,
+    "character_identity_and_pose_checked": false,
+    "image_geometry_and_alpha_checked": false,
+    "license_and_permissions_checked": false,
+    "no_upscale_from_poseproof": false
+  }
+}

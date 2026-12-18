@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Prepare a measurable, non-destructive Broly segmentation review pack.
+"""Prepare a measurable Broly review pack from a preflight-approved master.
 
-This tool does not invent anatomical masks. It inspects the verified source
-cutout and exports a coordinate grid/contact sheet plus an annotation template.
-A human must approve masks and pivots before a rig is built.
+This tool never selects the old 320x400 pose-proof cutout as a production
+fallback. A source manifest must pass the local provenance and quality gate
+before a coordinate grid or annotation template is emitted. It does not
+approve rights, invent anatomical masks, or measure pivots.
 """
 from __future__ import annotations
 import hashlib
@@ -11,14 +12,15 @@ import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
+from broly_source_gate import (
+    MANIFEST_RELATIVE_PATH,
+    discover_master,
+    inspect_master,
+)
+
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE_CANDIDATES = [
-    ROOT / "assets/prototypes/broly/source/master.png",
-    ROOT / "assets/prototypes/broly/source/master.webp",
-    ROOT / "assets/prototypes/broly/source/master.tif",
-    ROOT / "assets/characters/cut_730.webp",  # pose-proof fallback only
-]
-SOURCE = next((candidate for candidate in SOURCE_CANDIDATES if candidate.is_file()), SOURCE_CANDIDATES[-1])
+SOURCE = discover_master(ROOT)
+MANIFEST = ROOT / MANIFEST_RELATIVE_PATH
 OUT = ROOT / "generated/broly-segmentation"
 GRID_SPACING = 64
 MIN_SOURCE_SHORT_EDGE = 900
@@ -49,8 +51,15 @@ def font(size: int):
     return ImageFont.load_default()
 
 def main() -> None:
-    if not SOURCE.is_file():
-        fail(f"verified source artwork is missing: {SOURCE}")
+    if SOURCE is None:
+        fail(
+            "no production master is installed. The 320x400 repository cutout is pose-proof only; "
+            "it is not used to generate new segmentation or production artwork. Add a permitted "
+            "high-resolution master and its provenance.json sidecar first."
+        )
+    source_gate = inspect_master(SOURCE, MANIFEST, ROOT)
+    if not source_gate["source_preflight_passed"]:
+        fail("production source intake is BLOCKED: " + "; ".join(source_gate["errors"]))
     source = Image.open(SOURCE).convert("RGBA")
     width, height = source.size
     source_bytes = SOURCE.read_bytes()
@@ -138,7 +147,8 @@ def main() -> None:
     template_path.write_text(json.dumps(template, indent=2) + "\n", encoding="utf-8")
     report = {
         "source": str(SOURCE.relative_to(ROOT)),
-        "source_role": "production_candidate" if "prototypes/broly/source/" in str(SOURCE) else "pose_proof_fallback",
+        "source_role": "rights-documented-production-master",
+        "source_gate": source_gate,
         "dimensions": [width, height],
         "source_sha256": source_sha256,
         "resolution_gate": {
@@ -158,12 +168,14 @@ def main() -> None:
         "annotation_template": str(template_path.relative_to(ROOT)),
         "anatomical_masks_created": False,
         "pivots_measured": False,
+        "source_preflight_passed": True,
         "production_master_approved": False,
-        "reason": "This script prepares review evidence only. It does not create anatomical masks or pivots. A low-resolution pose proof remains blocked from production use."
+        "human_source_rights_review_passed": False,
+        "reason": "The source manifest passed technical and declared-permission preflight. This script still prepares review evidence only; it does not approve rights, create anatomical masks, measure pivots, or approve a rig. Human review of the underlying permission evidence remains required."
     }
     (OUT / "source-inspection.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("BROLY SEGMENTATION PREP: PASS (review pack generated)")
-    print("BROLY PRODUCTION SOURCE GATE: " + report["resolution_gate"]["status"])
+    print("BROLY PRODUCTION SOURCE PREFLIGHT: " + report["source_gate"]["status"])
     print(json.dumps(report, indent=2))
 
 if __name__ == "__main__":

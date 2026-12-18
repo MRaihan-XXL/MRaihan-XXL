@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "status": "native-web-showcase-visual-QA-passed; large-hero-master-blocked; anatomical-rig-pending",
+  "status": "native-web-showcase-concept-retained; production-source-preflight-blocked; human-rights-review-required; anatomical-rig-pending",
   "character": {
     "name": "Broly: Fury",
     "display": "BROLY: FURY",
@@ -207,5 +207,35 @@
     ],
     "readme_integrated": true,
     "aura_style": "irregular open arcs; no closed radar rings"
+  },
+  "source_intake_policy": {
+    "script": ".github/scripts/broly_source_gate.py",
+    "manifest": "assets/prototypes/broly/source/provenance.json",
+    "template": "assets/prototypes/broly/source/provenance.template.json",
+    "approved_master_paths": [
+      "assets/prototypes/broly/source/master.png",
+      "assets/prototypes/broly/source/master.webp",
+      "assets/prototypes/broly/source/master.tif"
+    ],
+    "minimum_resolution_px": {
+      "short_edge": 900,
+      "long_edge": 1400
+    },
+    "maximum_resolution": {
+      "edge": 4096,
+      "pixels": 16000000
+    },
+    "maximum_file_bytes": 33554432,
+    "required_permissions": [
+      "local_processing",
+      "modification",
+      "public_display",
+      "public_repository_distribution"
+    ],
+    "automated_source_collection": false,
+    "ai_processing": "not_used",
+    "current_status": "BLOCKED — no production master and no permission manifest",
+    "old_cutout_policy": "assets/characters/cut_730.webp is pose-proof only and cannot be selected as production fallback",
+    "human_rights_review_required": true
   }
 }
