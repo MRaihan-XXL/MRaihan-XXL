@@ -48,7 +48,7 @@ The owner may read DBLegends pages personally and link to individual pages. Its 
 
 Reference terms: https://dblegends.net/terms
 
-This repository must not fetch the DBLegends catalogue or API, bulk-copy unit records, extract/download proprietary game assets, hotlink DBLegends assets, or feed its screenshots/assets to AI. A manually viewed reference page is not by itself permission to extract, modify, or publish game artwork. For a public production master, obtain explicit written permission covering the intended processing and distribution from the applicable rights holders and, where DBLegends material is being reused, the DBLegends administrators.
+This repository must not fetch the DBLegends catalogue or API, bulk-copy unit records, extract/download proprietary game assets, hotlink DBLegends assets, or feed its screenshots/assets to AI. A manually viewed reference page is not by itself permission to extract, modify, or publish game artwork. For a public production master derived from DBLegends, obtain explicit written permission covering the intended processing and distribution both from the applicable Dragon Ball game-art rightsholder and from the DBLegends administrators. A permission reference for only one of those parties is insufficient.
 
 No other catalogue or asset site is substituted as a new content source. Other apps may be used only for supplemental authoring/QA after the source itself is authorized.
 
