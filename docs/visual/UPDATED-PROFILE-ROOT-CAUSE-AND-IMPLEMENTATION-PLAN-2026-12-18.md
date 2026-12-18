@@ -377,3 +377,34 @@ The user has no separate Broly master. Do not turn that into repeated requests t
 ## 5. No-false-completion rule
 
 A green Actions run, a generated GIF, a moving aura, a broad silhouette overlay, a passing SVG validator or a player shell is not a completed 2.5D character animation. Only the evidence and human acceptance criteria above can close a stage.
+
+
+## 6. Execution progress after the audit (2026-12-18)
+
+### Stage A — Audit
+- Completed and persisted in this document.
+- Audit PR: #31, open draft at the time of this update.
+
+### Stage B — Metadata and source safety
+Implementation branch: `fix/profile-source-metadata-2026-12-18`
+Implementation PR: #32 (open draft; CI pending at the time of this update).
+
+Completed code changes on the branch:
+1. `.github/scripts/fetch_character_art.py` is now a fail-closed deprecation stub; it no longer downloads from X or runs a segmentation model on a remote image.
+2. `.github/workflows/live-profile.yml` now requires the checked-in local DBL85-01U cutout and fails with a clear message if it is missing.
+3. `data/characters.json` now distinguishes source-animation references from local scene availability, rendered README motion and anatomical-rig status. Missing local scenes are represented as null rather than implied as bundled files.
+4. `.github/scripts/validate_character_metadata.py` validates the structured metadata and ensures non-null local scene paths actually exist.
+5. `.github/workflows/validate-profile-artwork.yml` runs the metadata validator and asserts the remote artwork fetcher remains disabled.
+6. `.github/workflows/release-provenance-gate.yml` adds a strict tag/manual release gate using `validate_asset_provenance.py --strict`. It is expected to block release while the nine character assets remain unresolved.
+
+Validation at update time:
+- Workflow #50217502843: Python compilation, provenance/metadata inventory, compositor tests, Broly source gate and JavaScript syntax checks passed; browser smoke test was still running.
+- Do not merge PR #32 until its latest full workflow is green and the PR head is rechecked.
+
+No README artwork, GIF, profile layout or telemetry asset was modified by this implementation branch.
+
+### Remaining immediate work
+- Consolidate the README hero and roster output pipelines so the visible GIFs use the same scene definitions as the more advanced SVG/rig previews.
+- Build an interactive Developer Intelligence player from the real snapshot; confirm GitHub Pages availability before claiming a hosted URL.
+- Broly high-resolution source, permission evidence, anatomical masks and body rig remain blocked. The user has no separate master; do not ask them to produce one again.
+- Vegito and the eight-character body rigs remain incomplete; continue source-independent code and QA work without claiming final 98% acceptance.
