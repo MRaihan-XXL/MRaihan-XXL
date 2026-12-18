@@ -217,7 +217,7 @@ def inspect_master(
         if not isinstance(ai_processing, str) or ai_processing not in {"not_used", "not_authorized"}:
             errors.append('ai_processing must be "not_used" or "not_authorized" for this pipeline')
 
-    review_attestation_recorded = not human_review_errors
+    review_attestation_recorded = manifest is not None and not human_review_errors
     production_approved = not errors and review_attestation_recorded
     report = {
         "schema_version": 1,
