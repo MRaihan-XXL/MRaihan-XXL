@@ -93,12 +93,14 @@ def validate_provenance(path: Path) -> dict[str, Any]:
 
 def validate_source(input_dir: Path, root: Path = ROOT) -> dict[str, Any]:
     try:
+        if input_dir.is_symlink():
+            raise IntakeError("input directory must not be a symlink")
         source_dir = input_dir.resolve(strict=True)
         approved_root = (root / "assets" / "approved-scenes").resolve()
         source_dir.relative_to(approved_root)
     except (OSError, ValueError) as exc:
         raise IntakeError("input must be inside assets/approved-scenes/<scene-id>/source") from exc
-    if source_dir.is_symlink() or not source_dir.is_dir():
+    if not source_dir.is_dir():
         raise IntakeError("input directory must be a real local directory, not a symlink")
     sidecar = source_dir.parent / "provenance.json"
     provenance = validate_provenance(sidecar)
@@ -158,6 +160,11 @@ def import_scene(input_dir: Path, scene_id: str, title: str, fps: int, root: Pat
     report = validate_source(input_dir, root)
     player_dir = root / "player"
     frames_dir = player_dir / "frames" / scene_id
+    manifest_path = player_dir / "scene.json"
+    if manifest_path.exists():
+        raise IntakeError("player/scene.json already exists; review it before replacing an installed scene")
+    if frames_dir.exists() and any(frames_dir.iterdir()):
+        raise IntakeError(f"player/frames/{scene_id} already contains files; review it before replacing")
     frames_dir.mkdir(parents=True, exist_ok=True)
     frame_paths: list[str] = []
     for index, record in enumerate(report["frames"]):
@@ -167,9 +174,6 @@ def import_scene(input_dir: Path, scene_id: str, title: str, fps: int, root: Pat
         shutil.copyfile(record["path"], destination)
         frame_paths.append(f"frames/{scene_id}/{output_name}")
     scene = {"title": title.strip(), "fps": fps, "frames": frame_paths}
-    manifest_path = player_dir / "scene.json"
-    if manifest_path.exists():
-        raise IntakeError("player/scene.json already exists; review it before replacing an installed scene")
     manifest_path.write_text(json.dumps(scene, indent=2) + "\n", encoding="utf-8")
     return {"scene": scene, "manifest": manifest_path, "frame_count": len(frame_paths),
             "dimensions": report["dimensions"], "rights_holder": report["provenance"]["rights_holder"]}
