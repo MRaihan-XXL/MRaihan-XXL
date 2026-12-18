@@ -172,7 +172,7 @@
 <g id="live-bar">
 <rect x="520" y="526" width="652" height="28" fill="#0a1220" stroke="#39c5ff" stroke-opacity="0.55" stroke-width="1"/>
 <text x="532" y="545" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1" fill="#39c5ff">STREAK &#183; 7d</text>
-<text x="700" y="545" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1" fill="#79c0ff">30D &#183; 367</text>
+<text x="700" y="545" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1" fill="#79c0ff">30D &#183; 372</text>
 <text x="864" y="545" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="1" fill="#e6f1ff">LAST PUSH &#183; all-in-one / 0d</text>
 <text x="1160" y="545" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">LIVE</text>
 </g>
