@@ -7,7 +7,6 @@ on:
     paths:
       - 'assets/prototypes/broly/source/master.png'
       - 'assets/prototypes/broly/source/master.webp'
-      - 'assets/prototypes/broly/source/master.tif'
       - 'assets/prototypes/broly/source/provenance.json'
 
 permissions:

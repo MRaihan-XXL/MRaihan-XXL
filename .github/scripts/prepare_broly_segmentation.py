@@ -27,15 +27,15 @@ MIN_SOURCE_SHORT_EDGE = 900
 MIN_SOURCE_LONG_EDGE = 1400
 PREVIEW_MAX = (900, 1100)
 PARTS = [
-    ("hair_foreground", "hair/head silhouette crossing the upper frame"),
-    ("head_face", "face and head; preserve the original expression"),
-    ("forward_hand_fist", "foreshortened foreground hand/fist"),
-    ("near_forearm", "arm segment connected to the foreground hand"),
-    ("far_arm", "opposite/back arm"),
-    ("torso", "chest, abdomen and upper body"),
-    ("waist_fur", "green waist fur / belt region"),
-    ("lower_body", "purple trousers / hips"),
-    ("legs", "lower legs and boots"),
+    ("hair_foreground", "hair/head silhouette crossing the upper frame", 60),
+    ("head_face", "face and head; preserve the original expression", 50),
+    ("forward_hand_fist", "foreshortened foreground hand/fist", 80),
+    ("near_forearm", "arm segment connected to the foreground hand", 70),
+    ("far_arm", "opposite/back arm", 35),
+    ("torso", "chest, abdomen and upper body", 40),
+    ("waist_fur", "green waist fur / belt region", 45),
+    ("lower_body", "purple trousers / hips", 30),
+    ("legs", "lower legs and boots", 20),
 ]
 
 def fail(message: str) -> None:
@@ -118,10 +118,14 @@ def main() -> None:
     ]
     template = {
         "schema_version": 1,
+        "template_type": "broly-anatomy-annotations",
         "status": "annotation-required",
         "character": {"name": "Broly: Fury", "character_id": 730, "dbl_id": "DBL95-02L"},
         "source": str(SOURCE.relative_to(ROOT)),
         "source_sha256": source_sha256,
+        "source_gate_status": source_gate["status"],
+        "production_approved": source_gate["production_approved"],
+        "human_rights_review_recorded": source_gate["human_rights_review_recorded"],
         "canvas": [width, height],
         "coordinate_system": "source-master-pixels; origin top-left",
         "alpha_bbox": list(bbox),
@@ -135,8 +139,8 @@ def main() -> None:
         ],
         "parts": [
             {"name": name, "description": description, "polygon": [], "pivot": None,
-             "z_index": None, "asset": None, "status": "not-annotated"}
-            for name, description in PARTS
+             "z_index": z_index, "asset": None, "status": "not-annotated"}
+            for name, description, z_index in PARTS
         ],
         "occlusion_groups": [
             {"name": "hair_crosses_front_frame", "front_parts": ["hair_foreground"], "status": "not-annotated"},

@@ -10,7 +10,7 @@ Place one manually supplied, authorized source master at the first available pat
 
 1. `assets/prototypes/broly/source/master.png`
 2. `assets/prototypes/broly/source/master.webp`
-3. `assets/prototypes/broly/source/master.tif`
+3. 
 
 The source must be accompanied by:
 
@@ -21,7 +21,7 @@ A blank structure is provided in `provenance.template.json`. It is intentionally
 ## Technical gates
 
 - Exact selected character and pose: Broly: Fury, DBL95-02L, forward-fist pose.
-- PNG, WebP or TIFF with a real transparent alpha channel.
+- PNG or WebP with a real transparent alpha channel. These are the only production master formats accepted by the source gate and the browser-local annotator; JPEG is excluded because it cannot preserve transparency.
 - Minimum short edge 900 px and long edge 1400 px.
 - Maximum 4096 px per edge, 16 megapixels total, and 32 MB file size.
 - SHA-256 must match the source bytes exactly.

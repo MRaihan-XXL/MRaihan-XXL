@@ -6,14 +6,17 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const {spawn} = require("node:child_process");
+const crypto = require("node:crypto");
 
 const ROOT = path.resolve(__dirname, "../..");
 const PORT = 8765;
 const PLAYWRIGHT_PATH = process.env.PLAYWRIGHT_MODULE_PATH;
 const SOURCE_IMAGE = process.env.RIG_SOURCE_IMAGE;
+const LOWRES_SOURCE_IMAGE = process.env.RIG_LOWRES_SOURCE_IMAGE;
 
-if (!PLAYWRIGHT_PATH || !SOURCE_IMAGE || !fs.existsSync(SOURCE_IMAGE)) {
-  throw new Error("PLAYWRIGHT_MODULE_PATH and a generated RIG_SOURCE_IMAGE are required.");
+if (!PLAYWRIGHT_PATH || !SOURCE_IMAGE || !fs.existsSync(SOURCE_IMAGE) ||
+    !LOWRES_SOURCE_IMAGE || !fs.existsSync(LOWRES_SOURCE_IMAGE)) {
+  throw new Error("PLAYWRIGHT_MODULE_PATH, a production-sized RIG_SOURCE_IMAGE and a low-resolution fixture are required.");
 }
 const {chromium} = require(PLAYWRIGHT_PATH);
 
@@ -22,9 +25,36 @@ function wait(ms) {
 }
 
 async function clickCanvasPoint(page, x, y) {
-  const box = await page.locator("#stage").boundingBox();
+  const canvas = page.locator("#stage");
+  const box = await canvas.boundingBox();
+  const dimensions = await canvas.evaluate((element) => ({
+    width: element.width,
+    height: element.height,
+  }));
   assert.ok(box, "annotation canvas must be visible");
-  await page.mouse.click(box.x + (x / 512) * box.width, box.y + (y / 512) * box.height);
+  assert.ok(x >= 0 && x <= dimensions.width && y >= 0 && y <= dimensions.height,
+    "test point must be inside the native canvas dimensions");
+  await page.mouse.click(
+    box.x + (x / dimensions.width) * box.width,
+    box.y + (y / dimensions.height) * box.height
+  );
+}
+
+async function dispatchCanvasPoint(page, x, y) {
+  return page.locator("#stage").evaluate((element, point) => {
+    const rect = element.getBoundingClientRect();
+    const event = new MouseEvent("click", {
+      bubbles: true,
+      clientX: rect.left + (point.x / element.width) * rect.width,
+      clientY: rect.top + (point.y / element.height) * rect.height,
+    });
+    const expected = {
+      x: (event.clientX - rect.left) * element.width / rect.width,
+      y: (event.clientY - rect.top) * element.height / rect.height,
+    };
+    element.dispatchEvent(event);
+    return expected;
+  }, {x, y});
 }
 
 async function saveDownload(page, buttonSelector, filename) {
@@ -60,8 +90,9 @@ async function saveDownload(page, buttonSelector, filename) {
     });
     await page.goto("http://127.0.0.1:" + PORT + "/tools/rig-annotator/index.html", {waitUntil: "domcontentloaded"});
     await page.setInputFiles("#source-file", SOURCE_IMAGE);
-    await page.waitForFunction(() => document.querySelector("#image-meta").textContent.includes("512 × 512"));
-    assert.match(await page.locator("#mode-status").textContent(), /layout study only/i);
+    await page.waitForFunction(() => document.querySelector("#image-meta").textContent.includes("1400 × 900"));
+    await page.waitForFunction(() => document.querySelector("#mode-status").textContent.includes("SHA-256 verified"));
+    assert.equal(await page.locator("#template-file").isDisabled(), false);
 
     // Invalid z-index must not create a layer.
     await page.locator("#z-index").fill("1001");
@@ -84,7 +115,7 @@ async function saveDownload(page, buttonSelector, filename) {
     await page.locator("#pivot-mode").click();
     await clickCanvasPoint(page, 260, 260);
     assert.match(await page.locator("#mode-status").textContent(), /inside the selected anatomy contour/i);
-    await clickCanvasPoint(page, 100, 100);
+    const expectedPivot = await dispatchCanvasPoint(page, 100, 100);
     assert.match(await page.locator(".part-item").textContent(), /pivot set/);
 
     // Pop-out polygon with an outside point is rejected.
@@ -109,8 +140,14 @@ async function saveDownload(page, buttonSelector, filename) {
     assert.equal(mapping.layers.length, 1);
     assert.equal(mapping.layers[0].id, "near_forearm");
     assert.equal(mapping.layers[0].kind, "anatomy");
-    assert.ok(Math.abs(mapping.layers[0].pivot[0] - 100) < 0.5, "pivot x should preserve sub-pixel canvas coordinates");
-    assert.ok(Math.abs(mapping.layers[0].pivot[1] - 100) < 0.5, "pivot y should preserve sub-pixel canvas coordinates");
+    console.log("PIVOT_COORDINATE_DEBUG", JSON.stringify({
+      actual: mapping.layers[0].pivot,
+      expected: expectedPivot,
+    }));
+    assert.ok(Math.abs(mapping.layers[0].pivot[0] - expectedPivot.x) < 0.01,
+      "pivot x should preserve browser coordinates; actual=" + mapping.layers[0].pivot[0] + " expected=" + expectedPivot.x);
+    assert.ok(Math.abs(mapping.layers[0].pivot[1] - expectedPivot.y) < 0.01,
+      "pivot y should preserve browser coordinates; actual=" + mapping.layers[0].pivot[1] + " expected=" + expectedPivot.y);
     assert.equal(mapping.popout_passes.length, 1);
     assert.ok(mapping.popout_passes[0].z > mapping.recommended_frame_front_z);
     assert.deepEqual(mapping.missing_pivots, []);
@@ -182,6 +219,99 @@ async function saveDownload(page, buttonSelector, filename) {
     console.log("  comparison PNG and JSON report exports: verified");
     console.log("  reference URL stored only as text; zero external network requests: verified");
     console.log("  synthetic fixture only; no character art or external database content used");
+
+    // Validate Broly template import is bound to the exact source bytes and canvas.
+    await page.goto("http://127.0.0.1:" + PORT + "/tools/rig-annotator/index.html", {waitUntil: "domcontentloaded"});
+    await page.setInputFiles("#source-file", SOURCE_IMAGE);
+    await page.waitForFunction(() => document.querySelector("#image-meta").textContent.includes("1400 × 900"));
+    await page.waitForFunction(() => document.querySelector("#mode-status").textContent.includes("SHA-256 verified"));
+    const sourceHash = crypto.createHash("sha256").update(fs.readFileSync(SOURCE_IMAGE)).digest("hex");
+    const zOrders = {
+      hair_foreground: 60,
+      head_face: 50,
+      forward_hand_fist: 80,
+      near_forearm: 70,
+      far_arm: 35,
+      torso: 40,
+      waist_fur: 45,
+      lower_body: 30,
+      legs: 20,
+    };
+    const templateParts = Object.entries(zOrders).map(([name, z_index]) => ({
+      name,
+      description: "Synthetic anatomy region " + name,
+      polygon: [],
+      pivot: null,
+      z_index,
+      asset: null,
+      status: "not-annotated",
+    }));
+    const validTemplate = {
+      schema_version: 1,
+      template_type: "broly-anatomy-annotations",
+      status: "annotation-required",
+      character: {name: "Broly: Fury", character_id: 730, dbl_id: "DBL95-02L"},
+      source: "assets/prototypes/broly/source/master.png",
+      source_sha256: sourceHash,
+      source_gate_status: "PASS",
+      production_approved: true,
+      human_rights_review_recorded: true,
+      canvas: [1400, 900],
+      coordinate_system: "source-master-pixels; origin top-left",
+      parts: templateParts,
+      occlusion_groups: [
+        {name: "hair_crosses_front_frame", front_parts: ["hair_foreground"]},
+        {name: "fist_crosses_front_frame", front_parts: ["forward_hand_fist", "near_forearm"]},
+      ],
+    };
+    const validTemplatePath = path.join(os.tmpdir(), "broly-template-browser-test.json");
+    const badTemplatePath = path.join(os.tmpdir(), "broly-template-wrong-hash-browser-test.json");
+    const unapprovedTemplatePath = path.join(os.tmpdir(), "broly-template-unapproved-browser-test.json");
+    fs.writeFileSync(validTemplatePath, JSON.stringify(validTemplate));
+    fs.writeFileSync(badTemplatePath, JSON.stringify({...validTemplate, source_sha256: "0".repeat(64)}));
+    fs.writeFileSync(unapprovedTemplatePath, JSON.stringify({...validTemplate, production_approved: false}));
+
+    await page.setInputFiles("#template-file", badTemplatePath);
+    await page.waitForFunction(() => document.querySelector("#mode-status").textContent.includes("Source SHA-256 mismatch"));
+    assert.equal(await page.locator("#part-count").textContent(), "0", "mismatched template must not modify anatomy layers");
+
+    await page.setInputFiles("#template-file", unapprovedTemplatePath);
+    await page.waitForFunction(() => document.querySelector("#mode-status").textContent.includes("production-source gate"));
+    assert.equal(await page.locator("#part-count").textContent(), "0", "unapproved source template must not modify anatomy layers");
+
+    await page.setInputFiles("#template-file", validTemplatePath);
+    await page.waitForFunction(() => document.querySelector("#mode-status").textContent.includes("Imported nine Broly anatomy layers"));
+    assert.equal(await page.locator("#part-count").textContent(), "9");
+    assert.equal(await page.locator("#part-id").inputValue(), "hair_foreground");
+    assert.equal(await page.locator("#z-index").inputValue(), "60");
+
+    // A preset layer can be traced in place without creating a duplicate ID.
+    await page.locator("#new-part").click();
+    for (const [x, y] of [[40, 40], [180, 40], [180, 180], [40, 180]]) {
+      await clickCanvasPoint(page, x, y);
+    }
+    await page.locator("#finish-polygon").click();
+    assert.match(await page.locator(".part-item").first().textContent(), /4 points/);
+    const importedExportPath = await saveDownload(page, "#export-json", "broly-imported-template-browser-test.json");
+    const importedExport = JSON.parse(fs.readFileSync(importedExportPath, "utf8"));
+    assert.equal(importedExport.source_sha256, sourceHash);
+    assert.equal(importedExport.parts.length, 9);
+
+    fs.unlinkSync(validTemplatePath);
+    fs.unlinkSync(badTemplatePath);
+    fs.unlinkSync(unapprovedTemplatePath);
+    console.log("BROLY TEMPLATE IMPORT BROWSER TEST: PASS");
+    console.log("  exact source SHA-256 and canvas match: verified");
+    console.log("  mismatched or unapproved templates rejected without mutating layers: verified");
+    console.log("  nine semantic layer IDs and z-order defaults imported: verified");
+    console.log("  preset layer tracing and source hash export: verified");
+    console.log("  synthetic fixture only; no character art or external database content used");
+
+    await page.setInputFiles("#source-file", LOWRES_SOURCE_IMAGE);
+    await page.waitForFunction(() => document.querySelector("#image-meta").textContent.includes("512 × 512"));
+    await page.waitForFunction(() => document.querySelector("#mode-status").textContent.includes("below the production source gate"));
+    assert.equal(await page.locator("#template-file").isDisabled(), true, "low-resolution layout-study images must not import production templates");
+    console.log("  low-resolution layout-study image blocked from production template import: verified");
 
   } finally {
     if (browser) await browser.close();

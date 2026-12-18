@@ -138,6 +138,15 @@ class BrolySourceGateTests(unittest.TestCase):
         self.write_manifest()
         self.assertEqual(self.gate()["status"], "BLOCKED")
 
+    def test_tiff_is_not_a_production_master_format(self) -> None:
+        tiff_path = self.source.with_suffix(".tif")
+        image = Image.new("RGBA", (1600, 1000), (0, 0, 0, 0))
+        ImageDraw.Draw(image).ellipse((250, 100, 1350, 900), fill=(80, 180, 80, 255))
+        image.save(tiff_path, format="TIFF")
+        report = inspect_master(tiff_path, self.manifest_path, self.root)
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertTrue(any("approved Broly master intake paths" in error for error in report["errors"]))
+
     def test_low_resolution_master_is_blocked(self) -> None:
         image = Image.new("RGBA", (320, 400), (0, 0, 0, 0))
         ImageDraw.Draw(image).rectangle((40, 30, 280, 360), fill=(20, 150, 70, 255))
