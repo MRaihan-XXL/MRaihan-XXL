@@ -471,3 +471,19 @@ The data-player stage is now implemented as a standalone companion page:
 - `.github/workflows/deploy-data-player.yml` deploys the companion page to GitHub Pages and requests Pages enablement. A public URL must not be announced or linked in README until the deployment workflow succeeds.
 
 The README GIF remains the no-JavaScript fallback. This interactive page is a data player only; the character scene player remains separate and awaits real approved character frames.
+
+
+## 10. Data player hosting status
+
+The interactive data dashboard implementation and Playwright browser tests pass. The first GitHub Pages deployment attempt (`50218895694`) failed at `actions/configure-pages` with `Resource not accessible by integration` while trying to create the Pages site. The repository's current GitHub Actions token does not have repository-administration permission to enable Pages.
+
+Correction:
+- Keep the deploy workflow manual-only until hosting permission is available, avoiding repeated red workflow runs.
+- Do not add a live URL to README until a deployment has succeeded.
+- The Vercel connector is an alternative host and has been surfaced for the owner to connect. After connection, deploy the existing `player/data/` page without changing the repository's profile architecture.
+
+Current status:
+- Dashboard HTML/CSS/JS: implemented.
+- Real snapshot fetch: implemented.
+- Play/Pause/seek/speed/loop/reduced motion: browser-tested.
+- Public hosted URL: blocked by hosting authorization, not by dashboard code.
