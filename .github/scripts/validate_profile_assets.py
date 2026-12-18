@@ -55,8 +55,8 @@ def main():
   "all_rarities_allowed":all(c.get("rarity") in ("ULTRA","LEGEND") for c in chars),
   "unique_dbl_ids":len({c.get("dbl_id") for c in chars})==len(chars),
   "main_hero_not_in_supporting_roster":roster.get("main_hero_separate")=="DBL61-01U / character 554",
-  "roster_gif_referenced_in_readme":text.count("assets/prototypes/roster/preview/roster-showcase.gif")==1,
-  "legacy_duplicate_showcase_removed":"assets/character-showcase-animated.gif" not in text
+  "profile_showcase_referenced_once":text.count("assets/character-showcase-animated.gif")==1,
+  "roster_report_is_the_validated_metadata_source":roster_path.is_file() and len(chars)==8
  }
  passed=not missing and not oversized and not escaped and not unreadable and all(invariants.values())
  report={"schema_version":1,"status":"PASS" if passed else "FAIL","readme_local_images_checked":len(checked),"checked_images":checked,"missing_paths":missing,"oversized_paths":oversized,"escaped_paths":escaped,"unreadable_paths":unreadable,"roster_counts":counts,"invariants":invariants}
