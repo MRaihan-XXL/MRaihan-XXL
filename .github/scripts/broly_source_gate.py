@@ -78,7 +78,7 @@ def inspect_master(
     alpha_extrema: list[int] | None = None
     source_hash: str | None = None
     source_relative: str | None = None
-    manifest: dict[str, Any] = {}
+    manifest: dict[str, Any] | None = None
 
     try:
         source_relative = source_path.resolve().relative_to(root.resolve()).as_posix()
@@ -136,7 +136,7 @@ def inspect_master(
         except (OSError, json.JSONDecodeError) as exc:
             errors.append(f"permission manifest is not valid JSON: {exc}")
 
-    if manifest:
+    if manifest is not None:
         if manifest.get("schema_version") != 1:
             errors.append("permission manifest schema_version must be 1")
         if manifest.get("character_id") != 730 or manifest.get("dbl_id") != "DBL95-02L":
@@ -162,7 +162,8 @@ def inspect_master(
         if not isinstance(permitted, list) or not all(isinstance(item, str) for item in permitted):
             errors.append("permitted_operations must be an array of strings")
             permitted = []
-        missing_operations = sorted(REQUIRED_OPERATIONS - set(permitted))
+        permitted_set = set(permitted)
+        missing_operations = sorted(REQUIRED_OPERATIONS - permitted_set)
         if missing_operations:
             errors.append("permission evidence does not cover required operations: " + ", ".join(missing_operations))
         if manifest.get("automated_source_collection") is not False:
@@ -192,8 +193,8 @@ def inspect_master(
             if manifest_path.exists() and manifest_path.resolve().is_relative_to(root.resolve())
             else str(manifest_path)
         ),
-        "permission_evidence_reference": manifest.get("permission_evidence"),
-        "permitted_operations": manifest.get("permitted_operations", []),
+        "permission_evidence_reference": manifest.get("permission_evidence") if manifest else None,
+        "permitted_operations": manifest.get("permitted_operations", []) if manifest else [],
         "automated_source_collection": False,
         "ai_processing": "not_used",
         "errors": errors,
