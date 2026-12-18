@@ -437,3 +437,24 @@ The same PR adds explicit rig coverage metadata to `generated/character-showcase
 - `--require-full-rigs` is available for a future strict visual-release gate.
 
 Current expected state is 0/8 part rigs and 8/8 whole-cutout fallback cards. Ordinary CI can pass while accurately reporting this incomplete stage; a strict full-rig check must fail until all eight have reviewed part manifests.
+
+
+## 8. Scheduled publication workflow and provenance mismatch
+
+A further audit of `.github/workflows/live-profile.yml` found that the five-minute scheduled workflow was rebuilding and publishing the character hero, roster, aura plates and SVG previews, then uploading those character previews as workflow artifacts. The strict provenance gate only ran on tagged/manual release; it did not stop the scheduled public regeneration path.
+
+Cause:
+- Character media generation and real-data dashboard refresh shared one script and one write workflow.
+- The workflow had no branch between snapshot-backed data visuals and character-art derivatives.
+
+Impact:
+- Unresolved character art could be regenerated and published on every live-profile cycle despite `release_blocker: true`.
+
+Correction in PR #33:
+- `render_animated_assets.py` now supports `--dashboard-only`.
+- The scheduled live-profile workflow uses that mode after collecting the real snapshot.
+- The scheduled workflow no longer regenerates or commits the hero/roster character GIFs, SVGs, aura plates or remote character artwork.
+- Character preview artifacts are no longer uploaded by the scheduled workflow.
+- GitHub telemetry SVGs and the snapshot-backed Developer Intelligence dashboard continue to refresh.
+
+This freezes existing public character media in place; it does not remove or claim permission for those existing files. New character derivatives remain blocked until the provenance gate is cleared.
