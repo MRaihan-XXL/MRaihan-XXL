@@ -115,3 +115,48 @@ The follow-up branch `fix/broly-review-workflow-source-consistency-2026-12-18` c
 - stage ledger is synchronized to `main` and marks all unresolved production steps explicitly.
 
 This keeps the existing profile layout intact while preventing an approved master from being silently bypassed by old renderers.
+
+
+## PR #25 — source-locked template import (2026-12-18)
+
+Merged PR: https://github.com/MRaihan-XXL/MRaihan-XXL/pull/25
+Merge commit: `42ddde1df483099f28230895e892da5f7c95ae2b`
+
+The existing Local Rig Annotator now imports the nine-part Broly annotation template from the approved-source review artifact. It checks:
+- exact Broly: Fury / DBL95-02L identity and template type;
+- source path and source SHA-256 against the exact locally loaded PNG/WebP bytes;
+- exact master canvas dimensions;
+- recorded source-gate PASS, production approval and human-rights-review attestation;
+- production resolution thresholds;
+- nine unique semantic anatomy region IDs, z-indexes, and valid polygon/pivot data.
+
+Browser tests use synthetic images only and verify successful import, wrong checksum rejection without mutation, missing production approval rejection, stable IDs/z-order, preset tracing, annotation export preserving source SHA, and the 512x512 layout-study image being blocked from production template import. The local annotator performs no remote asset requests.
+
+The workflow validation on the final PR head completed successfully twice:
+- `50209812865`: success;
+- `50209821613`: success.
+
+Post-merge validation on `main`:
+- `50210100732`: Validate profile artwork — success;
+- `50210100830`: Live profile cards — success.
+The subsequent live automation produced telemetry head `60b68018b6f09478621c43601c9a4c7c65346654`; the README structure and character artwork were not redesigned in this stage.
+
+## Current progress after PR #25
+
+Completed engineering stages:
+1. Fail-closed Broly source intake and separate permissions.
+2. Source-consistent annotation preparation workflow.
+3. Local Rig Annotator hardening and source-locked template import.
+4. Local Visual QA comparator with manual weighted acceptance rubric.
+5. Feature/fix branch validation on push; Live Profile publishing restricted to `main`.
+
+Still blocked or not completed:
+1. No authorized high-resolution exact-pose Broly master exists in the repository intake path.
+2. No `provenance.json` with underlying Dragon Ball character IP permission and human reviewer approval exists.
+3. The 320x400 cutout is pose-proof only; do not segment, upscale or build a final rig from it.
+4. Actual masks, pivots, hidden-pixel reconstruction and true 2.5D front-frame occlusion are not yet created.
+5. Independent anatomical body animation remains unbuilt; aura motion is not a substitute.
+6. SSB Vegito's final production master/rig, eight final character source/rights checks, and playable frame sequence remain.
+7. 98% is an aspirational human-review target, not a current measured acceptance score.
+
+The README layout and selected main hero direction remain unchanged.
