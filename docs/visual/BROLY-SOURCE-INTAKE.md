@@ -57,7 +57,7 @@ No other catalogue or asset site is substituted as a new content source. Other a
 - The production workflow runs `.github/scripts/broly_source_gate.py --require-production` before any character concept renderer.
 - Missing source, missing sidecar, checksum mismatch, inadequate resolution, invalid alpha, incomplete permission scope, or missing human-review attestation blocks the production workflow.
 - The 320x400 `assets/characters/cut_730.webp` file remains a historical pose-proof asset only. It is not a fallback production master.
-- The segmentation preparation script refuses to create a review pack without an accepted production master.
+- The segmentation preparation script refuses to create a review pack unless the master and declared permission evidence pass technical checks and a human reviewer attestation is recorded.
 - No anatomical masks, hidden pixels, pivots, body rig, or game-animation claims are fabricated to bypass a failed gate.
 
 ## What happens after acceptance
