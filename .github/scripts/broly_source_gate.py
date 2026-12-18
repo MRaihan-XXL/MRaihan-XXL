@@ -97,30 +97,32 @@ def inspect_master(
         if source_path.suffix.lower() not in ALLOWED_SUFFIXES:
             errors.append("source file extension must be PNG, WebP or TIFF")
         try:
-            source_hash = sha256_file(source_path)
-            with Image.open(source_path) as image:
-                image.load()
-                width, height = image.size
-                dimensions = [int(width), int(height)]
-                if image.format not in {"PNG", "WEBP", "TIFF"}:
-                    errors.append(f"unsupported decoded image format: {image.format}")
-                if width <= 0 or height <= 0 or width > MAX_EDGE or height > MAX_EDGE:
-                    errors.append(f"source edge dimensions must be within 1–{MAX_EDGE}px")
-                if width * height > MAX_PIXELS:
-                    errors.append(f"source canvas must not exceed {MAX_PIXELS} pixels")
-                short_edge, long_edge = sorted((width, height))
-                if short_edge < MIN_SHORT_EDGE or long_edge < MIN_LONG_EDGE:
-                    errors.append(
-                        f"source resolution is {width}x{height}; requires short edge "
-                        f">={MIN_SHORT_EDGE}px and long edge >={MIN_LONG_EDGE}px"
-                    )
-                if image.mode not in {"RGBA", "LA"}:
-                    errors.append("source master must preserve a transparent alpha channel (RGBA or LA)")
-                alpha = image.convert("RGBA").getchannel("A")
-                alpha_min, alpha_max = alpha.getextrema()
-                alpha_extrema = [int(alpha_min), int(alpha_max)]
-                if alpha_max == 0 or alpha_min == 255:
-                    errors.append("source alpha must contain both transparent and visible pixels")
+            if 0 < size <= MAX_FILE_BYTES:
+                source_hash = sha256_file(source_path)
+            if 0 < size <= MAX_FILE_BYTES:
+                with Image.open(source_path) as image:
+                    image.load()
+                    width, height = image.size
+                    dimensions = [int(width), int(height)]
+                    if image.format not in {"PNG", "WEBP", "TIFF"}:
+                        errors.append(f"unsupported decoded image format: {image.format}")
+                    if width <= 0 or height <= 0 or width > MAX_EDGE or height > MAX_EDGE:
+                        errors.append(f"source edge dimensions must be within 1–{MAX_EDGE}px")
+                    if width * height > MAX_PIXELS:
+                        errors.append(f"source canvas must not exceed {MAX_PIXELS} pixels")
+                    short_edge, long_edge = sorted((width, height))
+                    if short_edge < MIN_SHORT_EDGE or long_edge < MIN_LONG_EDGE:
+                        errors.append(
+                            f"source resolution is {width}x{height}; requires short edge "
+                            f">={MIN_SHORT_EDGE}px and long edge >={MIN_LONG_EDGE}px"
+                        )
+                    if image.mode not in {"RGBA", "LA"}:
+                        errors.append("source master must preserve a transparent alpha channel (RGBA or LA)")
+                    alpha = image.convert("RGBA").getchannel("A")
+                    alpha_min, alpha_max = alpha.getextrema()
+                    alpha_extrema = [int(alpha_min), int(alpha_max)]
+                    if alpha_max == 0 or alpha_min == 255:
+                        errors.append("source alpha must contain both transparent and visible pixels")
         except Exception as exc:
             errors.append(f"source image could not be decoded safely: {exc}")
 
@@ -176,7 +178,9 @@ def inspect_master(
         "schema_version": 1,
         "gate": "BROLY_PRODUCTION_SOURCE_INTAKE",
         "status": "PASS" if not errors else "BLOCKED",
-        "production_eligible": not errors,
+        "source_preflight_passed": not errors,
+        "human_rights_review_required": True,
+        "production_approved": False,
         "source_file": source_relative,
         "source_sha256": source_hash,
         "dimensions": dimensions,
@@ -223,7 +227,9 @@ def main() -> int:
             "schema_version": 1,
             "gate": "BROLY_PRODUCTION_SOURCE_INTAKE",
             "status": "BLOCKED",
-            "production_eligible": False,
+            "source_preflight_passed": False,
+            "human_rights_review_required": True,
+            "production_approved": False,
             "source_file": None,
             "errors": ["no production master exists at any approved intake path"],
             "limits": {
@@ -243,7 +249,7 @@ def main() -> int:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(encoded, encoding="utf-8")
     print(encoded, end="")
-    if args.require_production and not report["production_eligible"]:
+    if args.require_production and not report["source_preflight_passed"]:
         return 1
     return 0
 
