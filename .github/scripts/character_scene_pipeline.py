@@ -28,6 +28,7 @@ MAX_CANVAS = 4096
 MAX_PIXELS = 16_000_000
 MAX_FRAMES = 600
 MAX_SCENE_BYTES = 128 * 1024
+MAX_GIF_PIXELS = 24_000_000
 
 
 class SceneError(ValueError):
@@ -58,6 +59,9 @@ def _asset_path(value: Any, name: str) -> Path:
         _fail(f"{name} must be a non-empty repository-relative path")
     if "\\" in value or value.startswith("/") or "://" in value or "?" in value or "#" in value:
         _fail(f"{name} must be a local repository-relative path")
+    raw_parts = value.split("/")
+    if any(part in ("", ".", "..") for part in raw_parts):
+        _fail(f"{name} contains an invalid path segment")
     parts = PurePosixPath(value).parts
     if not parts or any(part in ("", ".", "..") for part in parts):
         _fail(f"{name} contains an invalid path segment")
@@ -220,6 +224,9 @@ def validate_scene(scene: dict[str, Any], check_assets: bool = True) -> None:
         for key_index, key in enumerate(keyframes):
             if not isinstance(key, dict):
                 _fail(f"{prefix}.keyframes[{key_index}] must be an object")
+            unknown = set(key) - {"frame", "x", "y", "rotation", "scale_x", "scale_y"}
+            if unknown:
+                _fail(f"{prefix}.keyframes[{key_index}] has unsupported fields: {sorted(unknown)}")
             frame = _integer(key.get("frame"), f"{prefix}.keyframes[{key_index}].frame", 0, frame_count - 1)
             if frame <= previous:
                 _fail(f"{prefix}.keyframes must be strictly increasing")
@@ -261,9 +268,11 @@ def validate_scene(scene: dict[str, Any], check_assets: bool = True) -> None:
             _fail(f"{popout_id}.z must be above its source anatomy layer")
         mask_path = _asset_path(popout.get("mask"), f"{popout_id}.mask") if check_assets else None
         if check_assets:
-            mask = _load_rgba(mask_path, size, f"{popout_id}.mask")
-            if mask.getchannel("A").getbbox() is None:
+            mask = _load_mask(mask_path, size)
+            if mask.getbbox() is None:
                 _fail(f"{popout_id}.mask has no visible pixels")
+            if z_values[part_id] >= max_front_frame_z:
+                _fail(f"{popout_id}.part_id must be behind the foreground frame before its pop-out pass")
 
     policy = scene.get("animation_policy", {})
     if not isinstance(policy, dict):
@@ -317,8 +326,7 @@ def _interpolate(track: dict[str, Any] | None, frame: int) -> dict[str, float]:
     return output
 
 
-def _transform(image: Image.Image, pivot: tuple[float, float], state: dict[str, float]) -> Image.Image:
-    width, height = image.size
+def _affine_coefficients(pivot: tuple[float, float], state: dict[str, float]) -> tuple[float, float, float, float, float, float]:
     px, py = pivot
     radians = math.radians(state["rotation"])
     cosine, sine = math.cos(radians), math.sin(radians)
@@ -328,8 +336,13 @@ def _transform(image: Image.Image, pivot: tuple[float, float], state: dict[str, 
     d, e = -sine / sy, cosine / sy
     c = px - a * (px + tx) - b * (py + ty)
     f = py - d * (px + tx) - e * (py + ty)
+    return a, b, c, d, e, f
+
+
+def _transform(image: Image.Image, pivot: tuple[float, float], state: dict[str, float]) -> Image.Image:
+    coefficients = _affine_coefficients(pivot, state)
     return image.transform(
-        (width, height), Image.Transform.AFFINE, (a, b, c, d, e, f),
+        image.size, Image.Transform.AFFINE, coefficients,
         resample=Image.Resampling.BICUBIC, fillcolor=(0, 0, 0, 0),
     )
 
@@ -385,7 +398,11 @@ def render_frame(scene: dict[str, Any], frame_index: int) -> Image.Image:
             image = _transform(image, (float(pivot[0]), float(pivot[1])), state)
             mask_path = _asset_path(item["mask"], f"{item_id}.mask")
             mask = _load_mask(mask_path, size)
-            transformed_mask = _transform(mask.convert("RGBA"), (float(pivot[0]), float(pivot[1])), state).getchannel("A")
+            transformed_mask = mask.transform(
+                size, Image.Transform.AFFINE,
+                _affine_coefficients((float(pivot[0]), float(pivot[1])), state),
+                resample=Image.Resampling.BICUBIC, fillcolor=0,
+            )
             image.putalpha(ImageChops.multiply(image.getchannel("A"), transformed_mask))
             image = _apply_opacity(image, float(source_part.get("opacity", 1.0)))
         canvas.alpha_composite(image)
@@ -407,9 +424,10 @@ def _check_rest_pose(scene: dict[str, Any]) -> dict[str, float] | None:
     source = _load_rgba(_asset_path(validation["source_asset"], "rest_pose_validation.source_asset"),
                         (width, height), "rest_pose_validation.source_asset")
     difference = ImageChops.difference(source, reconstructed)
-    stats = ImageStat.Stat(difference)
-    rgb_error = sum(stats.mean[:3]) / 3.0
-    alpha_error = stats.mean[3]
+    visible = ImageChops.lighter(source.getchannel("A"), reconstructed.getchannel("A"))
+    rgb_difference = ImageChops.multiply(difference.convert("RGB"), Image.merge("RGB", (visible, visible, visible)))
+    rgb_error = sum(ImageStat.Stat(rgb_difference).mean) / 3.0
+    alpha_error = ImageStat.Stat(difference.getchannel("A")).mean[0]
     if rgb_error > float(validation.get("max_mean_rgb_error", 8.0)):
         _fail(f"rest-pose RGB reconstruction error {rgb_error:.2f} exceeds limit")
     if alpha_error > float(validation.get("max_mean_alpha_error", 3.0)):
@@ -432,12 +450,17 @@ def render_sequence(scene: dict[str, Any], output_dir: str | Path, make_gif: boo
     rest_pose = _check_rest_pose(scene)
     count = scene["timeline"]["frame_count"]
     fps = scene["timeline"]["fps"]
+    width, height = scene["canvas"]["width"], scene["canvas"]["height"]
+    if make_gif and count * width * height > MAX_GIF_PIXELS:
+        _fail(f"GIF would exceed the {MAX_GIF_PIXELS:,}-pixel memory budget; use --no-gif or reduce the scene size/frame count")
     frames: list[Image.Image] = []
     for index in range(count):
         image = render_frame(scene, index)
         image.save(output / f"frame-{index:04d}.png", optimize=True)
-        frames.append(image)
-    frames[0].save(output / "poster.png", optimize=True)
+        if make_gif:
+            frames.append(image)
+        if index == 0:
+            image.save(output / "poster.png", optimize=True)
     gif_path = None
     if make_gif:
         gif_path = output / "preview.gif"
