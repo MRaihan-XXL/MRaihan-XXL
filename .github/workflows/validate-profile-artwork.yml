@@ -63,6 +63,8 @@ jobs:
           ! grep -Eq 'fetch|XMLHttpRequest|WebSocket' tools/visual-qa/visual-qa.js
           grep -q 'never fetched' tools/visual-qa/visual-qa.js
           grep -q 'weighted_human_score' tools/visual-qa/visual-qa.js
+          ! grep -Eq 'urllib\\.request|urlopen|requests\\.(get|post)|httpx\\.' .github/scripts/broly_source_gate.py
+          grep -q 'source_preflight_passed' .github/scripts/broly_source_gate.py
 
       - name: Browser-test local rig annotator
         run: |
