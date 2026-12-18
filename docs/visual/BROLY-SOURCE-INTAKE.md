@@ -40,7 +40,7 @@ The sidecar must record:
 - that the source was supplied manually, not collected through automated requests;
 - that AI processing is not used by this pipeline.
 
-The source gate checks declared information and technical properties and requires a human-review attestation before allowing production rendering. It does not make a legal determination or independently verify a licence. The attestation must be completed only after a person inspects the underlying evidence; CI cannot certify that evidence by itself. Keep the underlying permission evidence available for human review. Do not put confidential contracts, private contact details or personal data in the public repository; use a non-sensitive evidence reference and retain the original evidence privately.
+The source gate checks declared information and technical properties and requires a human-review attestation before allowing production rendering. The reviewer must explicitly affirm exact Broly identity/pose, image geometry/alpha, underlying licence/permission evidence, and that the file was not upscaled from the low-resolution pose-proof cutout. It does not make a legal determination or independently verify a licence. The attestation must be completed only after a person inspects the underlying evidence; CI cannot certify that evidence by itself. Keep the underlying permission evidence available for human review. Do not put confidential contracts, private contact details or personal data in the public repository; use a non-sensitive evidence reference and retain the original evidence privately.
 
 ## DBLegends source boundary
 
