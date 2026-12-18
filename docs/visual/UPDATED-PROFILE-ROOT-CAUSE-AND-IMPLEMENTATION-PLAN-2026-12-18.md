@@ -492,3 +492,28 @@ Current status:
 Vercel fallback preparation:
 - `vercel.json` now declares `player/data/` as the static output directory.
 - The page and all source files remain in GitHub; the Vercel connector must be connected by the owner before a deployment can be performed through that service.
+
+
+## 11. Verified execution checkpoint — after PR #33
+
+- PR #33 merged into `main`; README now points at the existing canonical animated roster GIF.
+- Validation workflow `50218685207` completed successfully for the PR #33 head. It passed README media validation, metadata/provenance checks, rig-status validation, the dashboard-only non-mutation test, browser playback tests and the full artwork validation suite.
+- Live profile workflow `50218895750` completed successfully after merge.
+- Post-run SHA checks confirm `assets/cover-animated.gif` and `assets/character-showcase-animated.gif` remained unchanged while `assets/intel-dashboard-animated.gif` and `generated/snapshot.json` refreshed. This verifies the scheduled workflow now updates data without regenerating character derivatives.
+- GitHub Pages run `50218895694` did not deploy because the current GitHub Actions integration token cannot create the Pages site. The workflow is changed to manual-only in PR #34; `vercel.json` prepares the Vercel static deployment path.
+
+Current stage snapshot:
+| Stage | Status |
+|---|---|
+| Root-cause audit and ordered plan | merged |
+| Metadata/source-fetch safety | merged |
+| README roster media reference | merged |
+| Rig coverage false-positive correction | merged |
+| Data dashboard Play/Pause implementation | browser-tested |
+| Public hosting for data player | waiting on Vercel connector or Pages admin permission |
+| Broly production anatomy | blocked by absent high-resolution, permission-cleared source |
+| Vegito full anatomical motion | incomplete; six rough registered regions only |
+| Eight support-character anatomical rigs | 0/8 |
+| 98/100 visual acceptance | not achieved |
+
+Do not convert the above into a completion percentage. The visual stages have different dependencies and only close on their own acceptance criteria.
