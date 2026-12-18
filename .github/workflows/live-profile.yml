@@ -12,6 +12,9 @@ on:
       - '.github/scripts/prepare_broly_segmentation.py'
       - '.github/workflows/broly-segmentation-review.yml'
       - '.github/workflows/live-profile.yml'
+      - '.github/workflows/validate-profile-artwork.yml'
+      - '.github/scripts/character_scene_pipeline.py'
+      - '.github/scripts/test_character_scene_pipeline.py'
 
 permissions:
   contents: write
