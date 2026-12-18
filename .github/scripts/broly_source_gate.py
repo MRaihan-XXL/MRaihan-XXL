@@ -153,7 +153,7 @@ def inspect_master(
             errors.append('rights_status must be exactly "approved"')
 
         origin_type = manifest.get("origin_type")
-        if origin_type not in ALLOWED_ORIGIN_TYPES:
+        if not isinstance(origin_type, str) or origin_type not in ALLOWED_ORIGIN_TYPES:
             errors.append(f"origin_type must be one of {sorted(ALLOWED_ORIGIN_TYPES)}")
         _text(manifest.get("rights_holder"), "rights_holder", errors)
         _text(manifest.get("permission_basis"), "permission_basis", errors)
@@ -167,7 +167,8 @@ def inspect_master(
             errors.append("permission evidence does not cover required operations: " + ", ".join(missing_operations))
         if manifest.get("automated_source_collection") is not False:
             errors.append("automated_source_collection must be false; provide the source manually")
-        if manifest.get("ai_processing") not in {"not_used", "not_authorized"}:
+        ai_processing = manifest.get("ai_processing")
+        if not isinstance(ai_processing, str) or ai_processing not in {"not_used", "not_authorized"}:
             errors.append('ai_processing must be "not_used" or "not_authorized" for this pipeline')
 
     report = {
