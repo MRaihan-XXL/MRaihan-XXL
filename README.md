@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/cover-animated.gif?v=20261217r" width="100%" alt="Super Saiyan God SS Vegito upper-body portrait with a static original cutout, smooth animated aura ribbons and an open-frame 3D pop-out" />
+  <img src="assets/cover-editorial.svg?v=20261218-layered" width="100%" alt="SSB Vegito with six registered transparent source-art layers, restrained independent micro-motion, animated cyan energy and an open-frame pop-out; not a full skeletal rig" />
 </p>
 
-<p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. Original still character artwork, irregular animated flame aura and a selective 3D out-of-bounds portrait card.</sub></p>
+<p align="center"><sub>Featured identity: ULTRA Super Saiyan God SS Vegito · DBL61-01U. Six registered source-art regions use restrained independent micro-motion; the cyan aura, lightning and energy arcs are animated separately. This is not a full skeletal rig. <a href="assets/cover-animated.gif">Open the GIF fallback (aura motion)</a>.</sub></p>
 <p align="center">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
   <img src="https://img.shields.io/github/followers/MRaihan-XXL?style=flat-square&label=followers&color=1f6feb&labelColor=161b22" alt="Followers" />
