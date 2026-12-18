@@ -165,13 +165,16 @@ def inspect_master(
         _text(manifest.get("permission_evidence"), "permission_evidence", errors)
         source_origin = _text(manifest.get("source_origin"), "source_origin", errors)
         origin_host = ""
-        if source_origin.lower().startswith(("http://", "https://")):
+        if source_origin in {"user-created", "commissioned-original"}:
+            origin_host = ""
+        else:
             try:
-                origin_host = (urlsplit(source_origin).hostname or "").lower()
+                candidate_url = source_origin if "://" in source_origin else "//" + source_origin
+                origin_host = (urlsplit(candidate_url).hostname or "").lower()
             except ValueError:
                 errors.append("source_origin URL is malformed")
             if not origin_host:
-                errors.append("source_origin URL must include a hostname")
+                errors.append("source_origin must be a known origin label or a URL with a hostname")
         if origin_host == "dblegends.net" or origin_host.endswith(".dblegends.net"):
             _text(manifest.get("site_permission_evidence"), "site_permission_evidence", errors)
             _text(
