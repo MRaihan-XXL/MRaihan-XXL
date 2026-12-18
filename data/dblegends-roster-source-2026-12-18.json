@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-18",
+  "source": {
+    "name": "DBLegends character database",
+    "canonical_filter_url": "https://dblegends.net/characters?rar=LEGEND%2CULTRA",
+    "ultra_filter_url": "https://dblegends.net/trait.php?id=12003",
+    "legend_filter_url": "https://www.dblegends.net/trait/12004",
+    "catalogue_counts": {
+      "ULTRA": 32,
+      "LEGEND": 17,
+      "total": 49
+    },
+    "count_note": "Counts are the indexed catalogue counts observed on 2026-12-18. The database may change when new units are added or rarity records are updated.",
+    "scope_note": "Only this Dblegends LEGEND/ULTRA catalogue is used to establish roster eligibility. No external tier list, ranking site, or inferred strength score is used."
+  },
+  "selection_policy": {
+    "hero": "Keep the already-established SSB Vegito hero identity separate from the eight support slots.",
+    "support": "Preserve the existing four ULTRA + four LEGEND support composition only where every selected unit is present in the supplied Dblegends rarity-filtered catalogue.",
+    "ranking": "No claim that these are the strongest eight. The supplied catalogue is a roster/rarity source, not a power ranking.",
+    "artwork": "Character detail pages identify the unit and source reference; they do not grant redistribution rights to game artwork or animation."
+  },
+  "selected_roster": [
+    {
+      "id": 554,
+      "code": "DBL61-01U",
+      "name": "Super Saiyan God SS Vegito",
+      "rarity": "ULTRA",
+      "role": "hero",
+      "detail_url": "https://dblegends.net/character/554"
+    },
+    {
+      "id": 508,
+      "code": "DBL54-05U",
+      "name": "Super Saiyan God SS Gogeta",
+      "rarity": "ULTRA",
+      "role": "support",
+      "detail_url": "https://dblegends.net/character/508"
+    },
+    {
+      "id": 495,
+      "code": "DBL51-03U",
+      "name": "Legendary Super Saiyan Broly",
+      "rarity": "ULTRA",
+      "role": "support",
+      "detail_url": "https://dblegends.net/character/495"
+    },
+    {
+      "id": 586,
+      "code": "DBL66-04U",
+      "name": "Ultra Instinct -Sign- Goku",
+      "rarity": "ULTRA",
+      "role": "support",
+      "detail_url": "https://dblegends.net/character/586"
+    },
+    {
+      "id": 680,
+      "code": "DBL85-01U",
+      "name": "Super Saiyan Goku",
+      "rarity": "ULTRA",
+      "role": "support",
+      "detail_url": "https://dblegends.net/character/680"
+    },
+    {
+      "id": 730,
+      "code": "DBL95-02L",
+      "name": "Broly: Fury",
+      "rarity": "LEGEND",
+      "role": "support",
+      "detail_url": "https://dblegends.net/character/730"
+    },
+    {
+      "id": 748,
+      "code": "DBL100-01L",
+      "name": "Super Saiyan God SS Vegeta",
+      "rarity": "LEGEND",
+      "role": "support",
+      "detail_url": "https://dblegends.net/character/748"
+    },
+    {
+      "id": 754,
+      "code": "DBL102-02L",
+      "name": "Majin Vegeta",
+      "rarity": "LEGEND",
+      "role": "support",
+      "detail_url": "https://dblegends.net/character/754"
+    },
+    {
+      "id": 717,
+      "code": "DBL92-01L",
+      "name": "Super Vegito",
+      "rarity": "LEGEND",
+      "role": "support",
+      "detail_url": "https://dblegends.net/character/717"
+    }
+  ],
+  "support_distribution": {
+    "ULTRA": 4,
+    "LEGEND": 4
+  },
+  "release_gates": [
+    "The selected roster records must match data/characters.json exactly by ID, card code, name, rarity, and role.",
+    "Every selected character detail URL must resolve to the same character ID.",
+    "No character art or animation is cleared for redistribution by this roster manifest.",
+    "Artwork release remains blocked until permission evidence is recorded or assets are replaced with cleared material."
+  ]
+}
