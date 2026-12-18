@@ -43,8 +43,13 @@ The source manifest preserves IDs, card codes, names, rarity, role and detail UR
    - Checks 1 hero + 8 supports and 4 ULTRA + 4 LEGEND distribution.
    - Checks IDs, codes, names, rarity, roles and detail URLs against `data/characters.json`.
    - Verifies rarity suffix in card codes and locks the Vegito hero.
-3. `.github/workflows/validate-profile-artwork.yml`
+3. `data/roster-ranking-snapshot-2026-12-18.json`
+   - Preserved for historical audit only and explicitly marked superseded for roster selection; it must not drive character eligibility or ranking.
+4. `.github/workflows/validate-profile-artwork.yml`
    - Compiles and runs the new roster validator before artwork generation.
+
+## Latest branch state
+The previous tier-ranking snapshot is now explicitly archival and excluded from roster selection. The canonical source for eligibility remains the exact DBLegends filter URL above. PR #18 is open as a draft; its latest CI run must complete before the validator is considered verified.
 
 ## Existing player hardening result
 PR #17 head `3a0733daeb28ffb9ef3ec28766c7524b89589f63` completed GitHub Actions successfully on 2026-12-18. JavaScript syntax, Python compilation, asset provenance inventory, player contract, artwork generation and SVG/showcase validation all passed.
