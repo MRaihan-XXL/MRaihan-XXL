@@ -227,14 +227,13 @@
     },
     "maximum_file_bytes": 33554432,
     "required_permissions": [
-      "local_processing",
-      "modification",
-      "public_display",
-      "public_repository_distribution"
+      "artwork_source_owner_permission",
+      "underlying_character_ip_rightsholder_permission",
+      "dblegends_site_permission_when_source_origin_is_dblegends"
     ],
     "automated_source_collection": false,
     "ai_processing": "not_used",
-    "current_status": "BLOCKED — no production master and no permission manifest",
+    "current_status": "BLOCKED — no production master, no provenance sidecar, and no source/underlying IP/conditional DBLegends permission evidence",
     "old_cutout_policy": "assets/characters/cut_730.webp is pose-proof only and cannot be selected as production fallback",
     "human_rights_review_required": true
   }
