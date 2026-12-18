@@ -30,6 +30,10 @@
     "reviewer": "REPLACE_WITH_HUMAN_REVIEWER",
     "reviewed_on": "YYYY-MM-DD",
     "evidence_reference": "REPLACE_WITH_NON_SENSITIVE_REVIEW_RECORD",
-    "permission_scope_checked": false
+    "permission_scope_checked": false,
+    "character_identity_and_pose_checked": false,
+    "image_geometry_and_alpha_checked": false,
+    "license_and_permissions_checked": false,
+    "no_upscale_from_poseproof": false
   }
 }
