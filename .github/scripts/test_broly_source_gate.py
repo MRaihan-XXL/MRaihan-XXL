@@ -36,6 +36,9 @@ class BrolySourceGateTests(unittest.TestCase):
             "rights_holder": "Synthetic test fixture owner",
             "permission_basis": "Synthetic fixture used only to test the gate",
             "permission_evidence": "synthetic-test-fixture:source-intake",
+            "source_origin": "https://dblegends.net/character/730",
+            "site_permission_evidence": "synthetic-test-fixture:dblegends-admin-grant",
+            "rights_holder_permission_evidence": "synthetic-test-fixture:rightsholder-grant",
             "rights_status": "approved",
             "permitted_operations": [
                 "local_processing",
@@ -101,6 +104,28 @@ class BrolySourceGateTests(unittest.TestCase):
         self.manifest["rights_status"] = "review_required"
         self.write_manifest()
         self.assertEqual(self.gate()["status"], "BLOCKED")
+
+    def test_db_legends_origin_requires_site_permission(self) -> None:
+        self.manifest.pop("site_permission_evidence")
+        self.write_manifest()
+        report = self.gate()
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertTrue(any("site_permission_evidence" in error for error in report["errors"]))
+
+    def test_db_legends_origin_requires_rightsholder_permission(self) -> None:
+        self.manifest.pop("rights_holder_permission_evidence")
+        self.write_manifest()
+        report = self.gate()
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertTrue(any("rights_holder_permission_evidence" in error for error in report["errors"]))
+
+    def test_db_legends_subdomain_is_also_gated(self) -> None:
+        self.manifest["source_origin"] = "jp.dblegends.net/character/730"
+        self.manifest.pop("site_permission_evidence")
+        self.write_manifest()
+        report = self.gate()
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertTrue(any("site_permission_evidence" in error for error in report["errors"]))
 
     def test_missing_public_distribution_scope_is_blocked(self) -> None:
         self.manifest["permitted_operations"].remove("public_repository_distribution")
