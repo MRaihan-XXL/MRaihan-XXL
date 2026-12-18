@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "annotation-required",
+  "status": "pose-proof-only-template-not-for-production",
   "character": {
     "name": "Broly: Fury",
     "character_id": 730,
@@ -130,5 +130,8 @@
     "mask_reviewed": false,
     "pivots_reviewed": false,
     "rest_pose_reconstruction_passed": false
-  }
+  },
+  "source_role": "historical-pose-proof-only",
+  "production_eligible": false,
+  "blocked_reason": "This annotation template was generated from the 320x400 pose-proof cutout. Do not use it for production segmentation, large hero output or rig generation. Generate a new template from a rights-reviewed production master through the source-intake workflow."
 }
