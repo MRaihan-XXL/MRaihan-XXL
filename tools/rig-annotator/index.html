@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b13">
+  <meta name="description" content="Local-only polygon and pivot annotator for registered 2.5D character layers.">
+  <title>Local Rig Annotator · MRaihan-XXL</title>
+  <link rel="stylesheet" href="./rig-annotator.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PROJECT SANG PANGERAN · VISUAL PIPELINE</p>
+      <h1>Local Rig Annotator</h1>
+      <p class="subhead">trace anatomy · define pivots · author frame-crossing masks</p>
+    </div>
+    <div class="privacy"><span class="dot"></span> local-only · no upload</div>
+  </header>
+
+  <main class="app">
+    <section class="workspace">
+      <div class="toolbar">
+        <label class="file-button">
+          <input id="source-file" type="file" accept="image/png,image/webp,image/jpeg">
+          <span>Open local image</span>
+        </label>
+        <span id="image-meta" class="meta">No image loaded</span>
+        <span class="toolbar-spacer"></span>
+        <button id="undo-point" class="secondary" disabled>Undo point</button>
+        <button id="finish-polygon" class="primary" disabled>Finish polygon</button>
+      </div>
+
+      <div class="canvas-wrap" id="canvas-wrap">
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">＋</div>
+          <strong>Open a permitted master image</strong>
+          <span>PNG, WebP or JPEG · processed only in this browser tab</span>
+        </div>
+        <canvas id="stage" aria-label="Image annotation canvas" hidden></canvas>
+      </div>
+
+      <div class="canvas-footer">
+        <span id="mode-status">Load an image to begin.</span>
+        <span>Click to add points · double-click to finish · click pivot mode to set a joint anchor</span>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Layer setup</h2>
+        <label for="part-id">Layer ID</label>
+        <input id="part-id" type="text" value="near_fist" maxlength="48">
+        <label for="part-label">Anatomy label</label>
+        <select id="part-label">
+          <option value="hair_foreground">Hair — foreground</option>
+          <option value="head_face">Head / face</option>
+          <option value="forward_hand_fist" selected>Forward hand / fist</option>
+          <option value="near_forearm">Near forearm</option>
+          <option value="far_arm">Far arm</option>
+          <option value="shoulder">Shoulder</option>
+          <option value="torso">Torso / chest</option>
+          <option value="waist_fur">Waist / belt / fur</option>
+          <option value="lower_body">Lower body</option>
+          <option value="custom">Custom part</option>
+        </select>
+        <label for="z-index">Z-index (body pass)</label>
+        <input id="z-index" type="number" value="20" min="-1000" max="1000">
+        <button id="new-part" class="primary full" disabled>＋ Create anatomy layer</button>
+        <div class="button-row">
+          <button id="pivot-mode" class="secondary" disabled>Set pivot</button>
+          <button id="popout-mode" class="secondary" disabled>Draw pop-out mask</button>
+        </div>
+        <p class="hint">Create a part, trace its visible contour, finish the polygon, then set its pivot. A pop-out mask is a separate polygon for the portion that must appear above the front frame.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Annotated parts</h2>
+          <span id="part-count" class="count">0</span>
+        </div>
+        <div id="part-list" class="part-list">
+          <p class="empty-list">No anatomy layers yet.</p>
+        </div>
+      </section>
+
+      <section class="panel export-panel">
+        <h2>Export</h2>
+        <button id="export-json" class="primary full" disabled>Export annotation JSON</button>
+        <button id="export-layer" class="secondary full" disabled>Export selected anatomy PNG</button>
+        <button id="export-mask" class="secondary full" disabled>Export selected pop-out mask</button>
+        <p class="hint warning">Important: polygon extraction does not reconstruct hidden pixels beneath joints. Repair those regions manually in an image editor before rigging or animating.</p>
+      </section>
+
+      <section class="panel compact">
+        <h2>Authoring gates</h2>
+        <ul>
+          <li>Use an image you own or are authorized to process and publish.</li>
+          <li>Trace anatomical boundaries, not rectangular crops.</li>
+          <li>Keep every layer on the same registered canvas.</li>
+          <li>Record a real pivot at each visible joint.</li>
+          <li>Approve the assembled rest pose before animation.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+  <script src="./rig-annotator.js" defer></script>
+</body>
+</html>

@@ -35,13 +35,19 @@ jobs:
       - name: Test registered-layer 2.5D compositor
         run: python .github/scripts/test_character_scene_pipeline.py
 
-      - name: Check standalone player JavaScript
+      - name: Check standalone player and local rig annotator JavaScript
         run: |
           node --check player/player.js
+          node --check tools/rig-annotator/rig-annotator.js
           test -s player/index.html
           test -s player/player.css
+          test -s tools/rig-annotator/index.html
+          test -s tools/rig-annotator/rig-annotator.css
           grep -q 'player.js' player/index.html
           grep -q 'player.css' player/index.html
+          grep -q 'rig-annotator.js' tools/rig-annotator/index.html
+          grep -q 'rig-annotator.css' tools/rig-annotator/index.html
+          ! grep -Eq '(fetch|XMLHttpRequest|WebSocket)[[:space:]]*\\(' tools/rig-annotator/rig-annotator.js
 
       - name: Validate standalone player contract
         run: |
