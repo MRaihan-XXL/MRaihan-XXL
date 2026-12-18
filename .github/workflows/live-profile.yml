@@ -41,14 +41,13 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Prepare verified DBL85-01U character artwork
+      - name: Verify reviewed local character artwork
         run: |
-          if [ ! -f assets/characters/cut_680.webp ]; then
-            python -m pip install --disable-pip-version-check rembg[cpu]==2.0.67
-            python .github/scripts/fetch_character_art.py
-          else
-            echo "Reusing the checked-in, alpha-validated DBL85-01U cutout"
+          if [ ! -s assets/characters/cut_680.webp ]; then
+            echo "::error::DBL85-01U local cutout is missing. Automatic third-party artwork retrieval is disabled; restore a reviewed local asset with documented provenance."
+            exit 1
           fi
+          echo "Using the existing local DBL85-01U cutout; no remote artwork is fetched."
           python -m pip install --disable-pip-version-check Pillow==11.1.0
           python .github/scripts/make_aura_variants.py
 
