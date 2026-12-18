@@ -32,7 +32,7 @@ class BrolySourceGateTests(unittest.TestCase):
             "source_file": "assets/prototypes/broly/source/master.png",
             "source_sha256": hashlib.sha256(self.source.read_bytes()).hexdigest(),
             "dimensions": [1600, 1000],
-            "origin_type": "user_owned",
+            "origin_type": "licensed",
             "rights_holder": "Synthetic test fixture owner",
             "permission_basis": "Synthetic fixture used only to test the gate",
             "permission_evidence": "synthetic-test-fixture:source-intake",
@@ -163,6 +163,7 @@ class BrolySourceGateTests(unittest.TestCase):
 
     def test_all_sources_require_underlying_character_rights_permission(self) -> None:
         self.manifest["source_origin"] = "commissioned-original"
+        self.manifest["origin_type"] = "commissioned"
         self.manifest.pop("site_permission_evidence")
         self.manifest.pop("site_permission_status")
         self.manifest.pop("rights_holder_permission_evidence")
@@ -178,6 +179,7 @@ class BrolySourceGateTests(unittest.TestCase):
 
     def test_commissioned_original_still_requires_character_ip_permission(self) -> None:
         self.manifest["source_origin"] = "commissioned-original"
+        self.manifest["origin_type"] = "commissioned"
         self.manifest.pop("site_permission_evidence")
         self.manifest.pop("site_permission_status")
         self.write_manifest()
