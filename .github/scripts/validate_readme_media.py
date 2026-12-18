@@ -47,8 +47,9 @@ def main() -> None:
         fail("README still embeds the stale prototype roster GIF")
     if HERO_SVG not in paths:
         fail(f"README must embed the layered hero SVG: {HERO_SVG}")
-    if "assets/cover-animated.gif" not in markdown:
-        fail("README must retain the aura-only GIF fallback link")
+    # The fallback remains available in the repository, but the premium
+    # README presentation intentionally uses the layered SVG without a
+    # secondary link competing with the hero caption.
 
     for path in paths:
         target = (ROOT / path).resolve()
