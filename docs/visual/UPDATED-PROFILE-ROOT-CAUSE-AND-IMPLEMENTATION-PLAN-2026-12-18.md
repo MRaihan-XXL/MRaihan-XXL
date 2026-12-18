@@ -408,3 +408,22 @@ No README artwork, GIF, profile layout or telemetry asset was modified by this i
 - Build an interactive Developer Intelligence player from the real snapshot; confirm GitHub Pages availability before claiming a hosted URL.
 - Broly high-resolution source, permission evidence, anatomical masks and body rig remain blocked. The user has no separate master; do not ask them to produce one again.
 - Vegito and the eight-character body rigs remain incomplete; continue source-independent code and QA work without claiming final 98% acceptance.
+
+
+## 7. Additional renderer/validator finding and visible README fix
+
+A second pass through `make_showcase.py` and `validate_showcase.py` found that:
+- `make_showcase.py` looks for `assets/characters/rigs/<character-id>/rig.json`.
+- The current rig directory contains only the layer-contract README; no per-character rig manifests are present for the eight support characters.
+- Therefore all eight cards take the fallback branch: one complete character image receives whole-image hover/breath transforms. The SVG still contains a broad upper 42% pop-out clip.
+- `validate_showcase.py` checks that motion classes, two SMIL transforms and eight pop-out groups exist, but does not require or report a positive count of actual `rigged-character` cards. A passing showcase validation can therefore coexist with 0/8 articulated rigs.
+
+This is a validator semantic gap, not a Python/runtime failure. The next validation improvement must report the actual rigged count and distinguish whole-image fallback from part-by-part motion. A future strict visual release gate should require 8/8 rigs only after each character's layers, pivots and rights pass review.
+
+### README roster correction in PR #33
+
+The README previously displayed the stale concept file `assets/prototypes/roster/preview/roster-showcase.gif`. The repository already generated `assets/character-showcase-animated.gif` from the live profile workflow, with larger upper-body portraits, open-frame silhouette pop-out and per-character aura styles.
+
+PR #33 changes only the README media reference to that existing canonical generated GIF and adds `.github/scripts/validate_readme_media.py` to check local README image paths, GIF decoding/frame counts, the media size budget and the absence of the stale prototype reference.
+
+This is a visible presentation improvement, not body articulation: the canonical GIF still animates aura/particles around still character cutouts. The README structure and character artwork remain unchanged.
