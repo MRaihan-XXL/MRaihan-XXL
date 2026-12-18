@@ -60,7 +60,7 @@ class BrolySourceGateTests(unittest.TestCase):
     def test_valid_synthetic_master_passes(self) -> None:
         report = self.gate()
         self.assertEqual(report["status"], "PASS")
-        self.assertTrue(report["production_eligible"])
+        self.assertTrue(report["source_preflight_passed"])
         self.assertEqual(report["dimensions"], [1600, 1000])
 
     def test_missing_manifest_is_blocked(self) -> None:
