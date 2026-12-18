@@ -21,6 +21,7 @@ from PIL import Image, UnidentifiedImageError
 ROOT = Path(__file__).resolve().parents[2]
 MAX_FRAMES = 600
 MAX_FRAME_BYTES = 32 * 1024 * 1024
+MAX_TOTAL_BYTES = 256 * 1024 * 1024
 MAX_SCENE_BYTES = 64 * 1024
 MAX_EDGE = 4096
 MAX_PIXELS = 16_000_000
@@ -102,7 +103,11 @@ def validate_source(input_dir: Path, root: Path = ROOT) -> dict[str, Any]:
         raise IntakeError("input must be inside assets/approved-scenes/<scene-id>/source") from exc
     if not source_dir.is_dir():
         raise IntakeError("input directory must be a real local directory, not a symlink")
+    if source_dir.parent.name != source_dir.name and source_dir.name != "source":
+        raise IntakeError("input directory must be named source")
     sidecar = source_dir.parent / "provenance.json"
+    if sidecar.is_symlink():
+        raise IntakeError("provenance.json must not be a symlink")
     provenance = validate_provenance(sidecar)
 
     candidates = sorted(source_dir.iterdir(), key=lambda p: p.name)
@@ -114,6 +119,7 @@ def validate_source(input_dir: Path, root: Path = ROOT) -> dict[str, Any]:
     if len(files) != len(candidates):
         raise IntakeError("source directory may contain only frame files; remove subdirectories")
     frame_records: list[dict[str, Any]] = []
+    total_bytes = 0
     dimensions: tuple[int, int] | None = None
     for expected_index, path in enumerate(files):
         match = FRAME_RE.fullmatch(path.name)
@@ -124,6 +130,9 @@ def validate_source(input_dir: Path, root: Path = ROOT) -> dict[str, Any]:
         size = path.stat().st_size
         if size <= 0 or size > MAX_FRAME_BYTES:
             raise IntakeError(f"{path.name} must be 1 byte–32 MB")
+        total_bytes += size
+        if total_bytes > MAX_TOTAL_BYTES:
+            raise IntakeError("combined source frames exceed the 256 MB intake limit")
         try:
             with Image.open(path) as image:
                 image.load()
