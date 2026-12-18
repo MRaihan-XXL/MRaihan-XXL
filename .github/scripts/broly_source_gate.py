@@ -128,6 +128,8 @@ def inspect_master(
 
     if not manifest_path.is_file():
         errors.append(f"permission manifest is missing: {manifest_path}")
+    elif manifest_path.stat().st_size > 64 * 1024:
+        errors.append("permission manifest exceeds the 64 KB safety limit")
     else:
         try:
             loaded = json.loads(manifest_path.read_text(encoding="utf-8"))
