@@ -202,6 +202,14 @@ def inspect_master(
                 human_review_errors.append("human_rights_review.reviewed_on must use YYYY-MM-DD")
         if review.get("permission_scope_checked") is not True:
             human_review_errors.append("human_rights_review.permission_scope_checked must be true")
+        for review_field in (
+            "character_identity_and_pose_checked",
+            "image_geometry_and_alpha_checked",
+            "license_and_permissions_checked",
+            "no_upscale_from_poseproof",
+        ):
+            if review.get(review_field) is not True:
+                human_review_errors.append(f"human_rights_review.{review_field} must be true")
 
         permitted = manifest.get("permitted_operations")
         if not isinstance(permitted, list) or not all(isinstance(item, str) for item in permitted):
