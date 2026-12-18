@@ -37,10 +37,10 @@ Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
 </details>
 
 <details>
-<summary>Featured character study — Broly: Fury (2.5D pop-out)</summary>
+<summary>Featured character study — Broly: Fury (silhouette-based 2.5D concept; anatomy rig pending)</summary>
 
 <p align="center">
-  <img src="assets/prototypes/broly/preview/broly-web-showcase.gif?v=20261217-native" width="100%" alt="Broly Fury at native artwork scale with green and purple aura, lightning and a layered 2.5D frame crossing" />
+  <img src="assets/prototypes/broly/preview/broly-web-showcase.gif?v=20261217-native" width="100%" alt="Broly: Fury pose-proof cutout at native source resolution with green and purple aura, lightning and a silhouette overlay; not a production anatomical rig" />
 </p>
 
 </details>
