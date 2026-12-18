@@ -6,6 +6,7 @@ on:
     branches: [feat/broly-visual-quality-gate-v1]
     paths:
       - '.github/scripts/prepare_broly_segmentation.py'
+      - '.github/scripts/broly_source_gate.py'
       - '.github/workflows/broly-segmentation-review.yml'
       - 'assets/characters/cut_730.webp'
       - 'assets/prototypes/broly/source/**'
