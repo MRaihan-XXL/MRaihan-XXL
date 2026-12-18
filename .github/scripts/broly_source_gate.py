@@ -76,6 +76,7 @@ def inspect_master(
 ) -> dict[str, Any]:
     """Return a machine-readable gate report without modifying any source file."""
     errors: list[str] = []
+    human_review_errors: list[str] = []
     dimensions: list[int] | None = None
     alpha_extrema: list[int] | None = None
     source_hash: str | None = None
@@ -185,22 +186,22 @@ def inspect_master(
             )
         review = manifest.get("human_rights_review")
         if not isinstance(review, dict):
-            errors.append("human_rights_review must be an object signed off by a human reviewer")
+            human_review_errors.append("human_rights_review must be an object signed off by a human reviewer")
             review = {}
         if review.get("status") != "approved":
-            errors.append('human_rights_review.status must be exactly "approved"')
-        _text(review.get("reviewer"), "human_rights_review.reviewer", errors)
-        _text(review.get("evidence_reference"), "human_rights_review.evidence_reference", errors)
+            human_review_errors.append('human_rights_review.status must be exactly "approved"')
+        _text(review.get("reviewer"), "human_rights_review.reviewer", human_review_errors)
+        _text(review.get("evidence_reference"), "human_rights_review.evidence_reference", human_review_errors)
         reviewed_on = review.get("reviewed_on")
         if not isinstance(reviewed_on, str):
-            errors.append("human_rights_review.reviewed_on must be an ISO date")
+            human_review_errors.append("human_rights_review.reviewed_on must be an ISO date")
         else:
             try:
                 date.fromisoformat(reviewed_on)
             except ValueError:
-                errors.append("human_rights_review.reviewed_on must use YYYY-MM-DD")
+                human_review_errors.append("human_rights_review.reviewed_on must use YYYY-MM-DD")
         if review.get("permission_scope_checked") is not True:
-            errors.append("human_rights_review.permission_scope_checked must be true")
+            human_review_errors.append("human_rights_review.permission_scope_checked must be true")
 
         permitted = manifest.get("permitted_operations")
         if not isinstance(permitted, list) or not all(isinstance(item, str) for item in permitted):
@@ -216,18 +217,7 @@ def inspect_master(
         if not isinstance(ai_processing, str) or ai_processing not in {"not_used", "not_authorized"}:
             errors.append('ai_processing must be "not_used" or "not_authorized" for this pipeline')
 
-    review_attestation_recorded = bool(
-        manifest
-        and isinstance(manifest.get("human_rights_review"), dict)
-        and manifest["human_rights_review"].get("status") == "approved"
-        and manifest["human_rights_review"].get("permission_scope_checked") is True
-        and isinstance(manifest["human_rights_review"].get("reviewer"), str)
-        and bool(manifest["human_rights_review"].get("reviewer", "").strip())
-        and isinstance(manifest["human_rights_review"].get("evidence_reference"), str)
-        and bool(manifest["human_rights_review"].get("evidence_reference", "").strip())
-        and isinstance(manifest["human_rights_review"].get("reviewed_on"), str)
-        and bool(re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", manifest["human_rights_review"].get("reviewed_on", "")))
-    )
+    review_attestation_recorded = not human_review_errors
     production_approved = not errors and review_attestation_recorded
     report = {
         "schema_version": 1,
@@ -257,7 +247,9 @@ def inspect_master(
         "permitted_operations": manifest.get("permitted_operations", []) if manifest else [],
         "automated_source_collection": False,
         "ai_processing": "not_used",
-        "errors": errors,
+        "source_preflight_errors": errors,
+        "human_rights_review_errors": human_review_errors,
+        "errors": errors + human_review_errors,
         "note": (
             "This gate checks declared provenance and technical constraints; it does not make "
             "a legal determination or independently verify a license. The human_rights_review "
