@@ -197,3 +197,17 @@ The next safe production action is to supply an exact-pose, high-resolution sour
 The documentation checkpoint PR #26 is merged. Current `main` is `35223cfc094f19fb2004623cda4af7b7dcea7fca`. The complete `Validate profile artwork` workflow run `50213506697` completed successfully, including Python compilation, asset provenance audit, registered-layer compositor tests, Broly source-gate tests, JavaScript syntax checks, Chromium browser tests, player contract validation, artwork generation and SVG/showcase invariants.
 
 The ledger now records this exact main commit and validation run. Production artwork status is intentionally unchanged: Broly still has no approved high-resolution PNG/WebP master, provenance evidence or human rights review. No anatomy rig or 98% visual acceptance is claimed.
+
+
+## Latest main checkpoint — PR #27 (2026-12-18)
+
+- PR #27 merged as `2766524bc4a5d4d603c54c9f6f208a473eaf6997`.
+- The exact main commit passed `Validate profile artwork` run `50214120606`.
+- Full run steps passed: source inventory, compositor, Broly intake gate, annotator JS/browser tests, player contract, generator, SVG and showcase invariants.
+- Current stage ledger now points to this exact verified commit and run.
+
+### Source terms re-check
+
+DBLegends Terms of Service still identifies its latest update as October 27, 2026. It permits personal reading and sharing an individual page with a link back, but prohibits automated scraping/crawling/bulk downloads/mirroring, bulk reuse, and using database content as AI input. It also states that Dragon Ball assets remain the property of the respective rights holders and that availability on DBLegends does not grant redistribution rights. See https://dblegends.net/terms.
+
+No character catalog, API, card-render collection or asset was fetched or used as AI input in this checkpoint. The project keeps individual page links and a manual, local authoring workflow, while requiring appropriate written rights for public derivative use.
