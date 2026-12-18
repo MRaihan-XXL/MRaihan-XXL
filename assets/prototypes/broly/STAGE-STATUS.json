@@ -65,7 +65,7 @@
     "Only then trace nine anatomical regions, record pivots/z-order, reconstruct hidden joint pixels and pass rest-pose reconstruction.",
     "Approve the rear-frame/body/front-occluder still before adding independent body, aura, lightning and particle animation."
   ],
-  "last_change": "PR #26 merged; latest main head 35223cfc094f19fb2004623cda4af7b7dcea7fca passed full validation run 50213506697, including Chromium, source gate, compositor, player contract, generated-art checks, and showcase invariants. Production Broly artwork remains blocked by absent rights-cleared high-resolution master.",
+  "last_change": "PR #27 merged; final main head 2766524bc4a5d4d603c54c9f6f208a473eaf6997 passed complete validation run 50214120606. Core engineering and docs are merged. Production Broly character art, anatomical rig, body motion and 98% human QA remain blocked by missing high-resolution rights-cleared master and permission evidence.",
   "last_verified_commit": "42ddde1df483099f28230895e892da5f7c95ae2b",
   "pipeline_fix": {
     "status": "verified by GitHub Actions",
@@ -609,11 +609,13 @@
       "telemetry_head": "60b68018b6f09478621c43601c9a4c7c65346654"
     },
     "latest_main": {
-      "commit": "35223cfc094f19fb2004623cda4af7b7dcea7fca",
-      "validate_profile_run": 50213506697,
+      "commit": "2766524bc4a5d4d603c54c9f6f208a473eaf6997",
+      "validate_profile_run": 50214120606,
       "validate_profile_conclusion": "success",
-      "checkpoint_pr": 26,
-      "checkpoint_merge_commit": "35223cfc094f19fb2004623cda4af7b7dcea7fca",
+      "checkpoint_pr": 27,
+      "checkpoint_merge_commit": "2766524bc4a5d4d603c54c9f6f208a473eaf6997",
+      "previous_checkpoint_pr": 26,
+      "previous_checkpoint_merge_commit": "35223cfc094f19fb2004623cda4af7b7dcea7fca",
       "pr25_merge_commit": "42ddde1df483099f28230895e892da5f7c95ae2b",
       "pr25_head": "e0b893bba43f78e386993ad5f7668740f6a0d1d1",
       "pr25_premerge_runs": [
