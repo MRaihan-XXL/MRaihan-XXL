@@ -108,3 +108,11 @@ Therefore:
 ## Release / merge rule
 
 Passing CI means code and structural invariants passed. It does not mean a character looks like Dragon Ball Legends, that an animation is finished, or that asset redistribution rights exist. Preserve current live profile assets until a replacement is visually accepted. A generated image, a green workflow, and a merged PR are not final visual acceptance.
+
+
+## Post-merge verification update
+
+- Local Rig Annotator PR #20 was merged into main as `d698c1e74ffe486a2dcba2d5cfd6217350b2a92c`.
+- Post-merge main validation completed successfully on that exact commit: workflow run `50195596525` (2026-12-18). It passed Python compilation, provenance inventory, synthetic 2.5D compositor tests, JavaScript syntax checks for both the player and local annotator, player contract validation, artwork generation, and SVG/showcase invariants.
+- Browser interaction of the annotator has not yet been manually tested with a permitted source image. CI confirms static code/contract behavior, not user interaction quality or export fidelity.
+- Main now contains this checkpoint update in commit history. Current artwork rights inventory remains 0/9 rights-cleared; no production character art or character animation scene has been newly published.
