@@ -46,6 +46,10 @@ class BrolySourceGateTests(unittest.TestCase):
                 "reviewed_on": "2026-12-18",
                 "evidence_reference": "synthetic-test-fixture:human-review",
                 "permission_scope_checked": True,
+                "character_identity_and_pose_checked": True,
+                "image_geometry_and_alpha_checked": True,
+                "license_and_permissions_checked": True,
+                "no_upscale_from_poseproof": True,
             },
             "permitted_operations": [
                 "local_processing",
@@ -149,6 +153,13 @@ class BrolySourceGateTests(unittest.TestCase):
         self.manifest["human_rights_review"]["permission_scope_checked"] = False
         self.write_manifest()
         self.assertFalse(self.gate()["production_approved"])
+
+    def test_human_review_requires_pose_and_license_checks(self) -> None:
+        self.manifest["human_rights_review"]["character_identity_and_pose_checked"] = False
+        self.write_manifest()
+        report = self.gate()
+        self.assertFalse(report["production_approved"])
+        self.assertTrue(any("character_identity_and_pose_checked" in error for error in report["errors"]))
 
     def test_missing_public_distribution_scope_is_blocked(self) -> None:
         self.manifest["permitted_operations"].remove("public_repository_distribution")
