@@ -1,12 +1,8 @@
 name: Deploy Developer Intelligence player
 
+# Manual only until repository Pages administration permission is granted.
+# The interactive dashboard itself is browser-tested in the main validation workflow.
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "player/data/**"
-      - ".github/workflows/deploy-data-player.yml"
   workflow_dispatch:
 
 permissions:
