@@ -67,7 +67,7 @@ def main():
   "canonical_support_rarities_allowed":all(c.get("rarity") in ("ULTRA","LEGEND") for c in metadata_support),
   "showcase_report_matches_canonical_dataset":report_signature==metadata_signature,
   "support_art_paths_exist":all((ROOT/c.get("art","")).is_file() for c in metadata_support),
-  "profile_showcase_referenced_once":text.count("assets/character-showcase-animated.gif")==1,
+  "profile_showcase_referenced_once":text.count("generated/character-showcase.svg")==1,
   "roster_report_and_canonical_dataset_exist":roster_path.is_file() and data_path.is_file()
  }
  passed=not missing and not oversized and not escaped and not unreadable and all(invariants.values())
