@@ -3,7 +3,7 @@
 Repository: `MRaihan-XXL/MRaihan-XXL`
 Execution branch: `main`
 Delivery mode: direct commits to `main`; no new pull request or merge step.
-Last verified main head before this status update: `5a120debe84bbfbadd8f74de7e457a6fb27b8faf`
+Current main head at this checkpoint: `2467bafd16551d8c49a4cf40c9b07a643faa60b9`
 Direct execution-policy commit: `b230717bd7a062cbcbff273f0515ae88863d2676`
 
 ## User-locked outcome
@@ -40,6 +40,42 @@ Direct execution-policy commit: `b230717bd7a062cbcbff273f0515ae88863d2676`
 3. `data/characters.json` records that character scene references are not bundled and body art is static or only micro-transformed. Do not describe these as original DB Legends animation playback.
 4. The Broly source gate intentionally blocks production use of the 320 × 400 cutout. The current rig file is a schema shell, not an anatomical rig.
 5. A previous direct-main commit updated the delivery contract to require direct commits without new PR/merge steps. No new PR is to be created for this execution.
+
+## Progress update — direct-main execution (2026-12-18)
+
+Additional commits made directly on `main`:
+- `03ea691` — validator cross-checks the showcase report against the canonical character dataset.
+- `f935315` — documented Broly poster visual QA findings and corrective actions.
+- `8e94bae` — updated the hero GIF renderer to compose six registered Vegito source-alpha layers with restrained independent micro-motion. This is not a full skeletal rig.
+- `abfd328` — switched the README hero to the existing layered `assets/cover-editorial.svg`; retained the aura-only GIF as a fallback link.
+- `c9dc0d8` — aligned the Vegito animation metadata with the README's layered SVG.
+- `442b54d` — updated README media validation to verify six registered SVG parts, animation, reduced-motion support and the GIF fallback.
+- `8993894` — reconciled roster showcase documentation with the README's current integration.
+- `2467bafd` — live telemetry/developer-intelligence bot refresh.
+
+Latest confirmed CI:
+- Validate profile artwork run **347**: success.
+- Validate profile artwork run **348**: success.
+- Validate profile artwork run **349** (`50222530557`): success; all 13 steps passed.
+- Live profile cards run **435** (`50221523483`): success.
+- Live profile cards run for `442b54d` (`50222530494`): success.
+
+Run 349 verified:
+- Asset provenance inventory and character metadata parse successfully.
+- README media validation passes with the layered hero SVG and GIF fallback.
+- Browser tests pass for the local rig annotator, visual QA tool, data player and reduced-motion behavior.
+- Player contract and offline scene intake tests pass.
+- Artwork generators complete; SVG and roster invariants pass.
+- Showcase contains eight eligible units (4 ULTRA + 4 LEGEND), with eight 2.5D fallback cards and zero full articulated rigs.
+- All three generated GIFs decode, loop and contain 12 frames.
+
+Important interpretation:
+- The visual QA browser test's 98/100 score is calculated from a synthetic fixture only. It is not a 98/100 score for the actual Vegito or Broly artwork.
+- The provenance inventory still reports **0 rights-cleared assets and 9 requiring rights review**. The public-release rights gate remains blocked.
+- The player contract passes, but `player/scene.json` is intentionally not installed because no approved real frame sequence is present.
+- Broly remains blocked at 320 × 400 px; the source is pose-proof only, not a production master.
+- The README's Vegito SVG contains six registered source-alpha regions and restrained micro-transforms; it is not a full reconstructed skeletal rig.
+- Direct-main delivery is being used; no new PR or merge step was created.
 
 ## Blocking causes and fixes
 
