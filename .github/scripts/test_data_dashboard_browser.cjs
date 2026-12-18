@@ -32,7 +32,7 @@ const MIME = {
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await page.route("https://raw.githubusercontent.com/MRaihan-XXL/MRaihan-XXL/main/generated/snapshot.json", (route) =>
-      route.fulfill({ status: 200, contentType: "application/json", body: SNAPSHOT })
+      route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: SNAPSHOT })
     );
     await page.goto(`http://127.0.0.1:${address.port}/`);
     await page.waitForFunction(() => document.querySelector("#status-text")?.textContent === "Snapshot connected");
