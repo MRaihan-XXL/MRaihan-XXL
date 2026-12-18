@@ -45,6 +45,7 @@ jobs:
       - name: Check standalone player and local rig annotator JavaScript
         run: |
           node --check player/player.js
+          node --check player/data/dashboard.js
           node --check tools/rig-annotator/rig-annotator.js
           node --check tools/visual-qa/visual-qa.js
           node --check .github/scripts/test_rig_annotator_browser.cjs
@@ -96,6 +97,8 @@ jobs:
           RIG_SOURCE_IMAGE="$RUNNER_TEMP/rig-annotator-source.png" \
           RIG_LOWRES_SOURCE_IMAGE="$RUNNER_TEMP/rig-annotator-lowres-source.png" \
           node .github/scripts/test_rig_annotator_browser.cjs
+          PLAYWRIGHT_MODULE_PATH="$PLAYWRIGHT_DIR/node_modules/playwright" \
+          node .github/scripts/test_data_dashboard_browser.cjs
 
       - name: Validate standalone player contract and offline scene intake
         run: |
