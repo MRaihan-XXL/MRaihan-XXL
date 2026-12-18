@@ -2069,9 +2069,9 @@
     ]
   },
   "heavy": {
-    "fetched_at": "2026-12-17T22:47:01Z",
-    "prs_opened_30d": 13,
-    "prs_merged_30d": 10,
+    "fetched_at": "2026-12-18T18:51:31Z",
+    "prs_opened_30d": 36,
+    "prs_merged_30d": 33,
     "issues_opened_30d": 2,
     "issues_closed_30d": 0,
     "languages": [
@@ -3770,7 +3770,7 @@
       "period": "30 days vs previous 30 days",
       "method": "GraphQL contribution calendar, UTC, 30-day windows",
       "metric": "contributions_30d=440; prev_30d=16",
-      "timestamp": "2026-12-18T14:09:11Z",
+      "timestamp": "2026-12-18T18:51:33Z",
       "status": "available"
     },
     {
@@ -3778,7 +3778,7 @@
       "period": "365 days",
       "method": "Sum of contribution counts grouped by UTC weekday",
       "metric": "busiest_weekday=Thu; count=329",
-      "timestamp": "2026-12-18T14:09:11Z",
+      "timestamp": "2026-12-18T18:51:33Z",
       "status": "available"
     },
     {
@@ -3786,7 +3786,7 @@
       "period": "last daily language refresh",
       "method": "GitHub languages API, byte totals on owned non-fork repositories",
       "metric": "language=JavaScript; share=64%; repos=9",
-      "timestamp": "2026-12-18T14:09:11Z",
+      "timestamp": "2026-12-18T18:51:33Z",
       "status": "available"
     },
     {
@@ -3794,7 +3794,7 @@
       "period": "latest public push",
       "method": "REST repositories list sorted by pushed_at; age in UTC",
       "metric": "repo=all-in-one; pushed_at=2026-12-18T09:25:24Z",
-      "timestamp": "2026-12-18T14:09:11Z",
+      "timestamp": "2026-12-18T18:51:33Z",
       "status": "available"
     },
     {
@@ -3802,11 +3802,11 @@
       "period": "365 days",
       "method": "GraphQL contribution calendar, UTC",
       "metric": "active_days_365=70",
-      "timestamp": "2026-12-18T14:09:11Z",
+      "timestamp": "2026-12-18T18:51:33Z",
       "status": "available"
     }
   ],
-  "generated_at": "2026-12-18T14:09:11Z",
-  "last_success_at": "2026-12-18T14:09:11Z",
+  "generated_at": "2026-12-18T18:51:33Z",
+  "last_success_at": "2026-12-18T18:51:33Z",
   "status": "ok"
 }
