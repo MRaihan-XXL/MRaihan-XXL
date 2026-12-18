@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "character_id": 730,
+  "dbl_id": "DBL95-02L",
+  "source_file": "assets/prototypes/broly/source/master.png",
+  "source_sha256": "REPLACE_WITH_SHA256_OF_THE_EXACT_FILE_BYTES",
+  "dimensions": [
+    1400,
+    2000
+  ],
+  "origin_type": "REPLACE_WITH_user_owned_commissioned_licensed_or_rights_holder_supplied",
+  "rights_holder": "REPLACE_WITH_CREATOR_OR_RIGHTSHOLDER",
+  "permission_basis": "REPLACE_WITH_LICENSE_OR_WRITTEN_PERMISSION_SCOPE",
+  "permission_evidence": "REPLACE_WITH_NON_SENSITIVE_EVIDENCE_REFERENCE",
+  "rights_status": "not_approved",
+  "permitted_operations": [
+    "local_processing",
+    "modification",
+    "public_display",
+    "public_repository_distribution"
+  ],
+  "automated_source_collection": false,
+  "ai_processing": "not_used",
+  "notes": "Template only. Do not set rights_status to approved until the cited evidence has been reviewed by a human. Do not place confidential contracts or personal data in this public repository."
+}
