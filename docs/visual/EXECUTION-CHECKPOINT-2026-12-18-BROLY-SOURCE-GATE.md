@@ -19,7 +19,9 @@ The new pipeline is fail-closed. It does not collect assets, scrape DBLegends, u
   - requires 900 px short edge / 1400 px long edge minimum;
   - enforces 4096 px maximum edge, 16 MP maximum canvas and 32 MB maximum file;
   - requires a provenance sidecar with approved status, named rights holder, permission basis and evidence reference;
-  - requires declared permission for local processing, modification, public display and public repository distribution;
+  - requires declared permission for local processing, modification, public display and public repository distribution from the artwork source owner;
+- requires explicit permission evidence from the underlying Dragon Ball character IP rightsholder for every source origin;
+- if the source origin is DBLegends.net or a subdomain, additionally requires separate DBLegends administrator permission;
 - requires a separate human reviewer attestation recording reviewer, date, evidence reference and confirmation that the permission scope, exact character/pose identity, image geometry/alpha, licence evidence and non-upscaling were checked;
 - if the source origin is DBLegends.net or a subdomain, requires separate permission evidence from both the DBLegends administrators and the applicable Dragon Ball game-art rightsholder;
   - rejects automated source collection and AI-processed input;
@@ -33,7 +35,9 @@ The new pipeline is fail-closed. It does not collect assets, scrape DBLegends, u
   - refuses to prepare a review pack without a master that passes source preflight;
   - keeps human rights review, mask review, pivot review and rig approval as separate gates.
 - `.github/workflows/broly-segmentation-review.yml`
-  - runs `broly_source_gate.py --require-production` before any character concept renderer.
+  - runs `broly_source_gate.py --require-production`;
+  - prepares only a coordinate grid and nine-part annotation template from the exact same approved source;
+  - uploads a GitHub Actions review artifact (access follows repository visibility/permissions) and does not render character concepts, update README assets or push generated art.
 - `.github/workflows/validate-profile-artwork.yml`
   - compiles the new gate, test and preparation script;
   - runs the synthetic source-gate tests;
@@ -88,7 +92,26 @@ No README layout or character artwork is redesigned in this stage. Existing stru
 - Passed: Python compilation; provenance inventory; compositor tests; 18 synthetic Broly source-gate tests; static no-network checks; Rig Annotator + Visual QA Chromium smoke test; player contract; artwork generation; SVG/showcase invariants.
 - The source gate's final policy explicitly distinguishes technical/declaration preflight from human signoff. Production approval requires:
   - complete technical/source and declared permission fields;
-  - separate DBLegends administrator and Dragon Ball rightsholder permission evidence when source origin is DBLegends;
+  - underlying Dragon Ball character IP permission evidence for every source origin, plus separate DBLegends administrator permission when the source origin is DBLegends;
   - human reviewer, date, non-sensitive review evidence reference, permission-scope confirmation, and explicit checks for exact character/pose, image geometry/alpha, license, and no upscaling.
-- The Broly review workflow now triggers on `main` only when files under `assets/prototypes/broly/source/**` change. Manual dispatch remains available. This avoids running renderers or producing false CI failures for unrelated code changes while no production master exists.
+- The Broly review workflow now triggers on `main` only when one of the three exact master paths or `provenance.json` changes. Manual dispatch remains available.
+- The post-merge workflow run `50203355630` stopped at the gate because there was no production master; every render and upload step was skipped. This was the expected fail-closed result, not a segmentation failure.
+- A follow-up correction removes all legacy Broly/Vegito/roster renderers from this workflow. Those scripts used repository cutouts; they must not be allowed to produce output from a different source than the one approved by intake.
+- The corrected workflow only prepares a coordinate grid and nine-part annotation template from the same approved master, then uploads the review pack as a 30-day GitHub Actions artifact. It has read-only repository permissions and never pushes generated visuals.
 - No production master or provenance sidecar has been supplied. Broly production source status remains BLOCKED; this PR fixes the unsafe intake path, it does not generate a source asset.
+
+
+## Follow-on correction — source consistency (2026-12-18)
+
+A second audit found that the old Broly workflow still called legacy concept scripts after the new master gate. Those scripts explicitly read `assets/characters/cut_730.webp` (320x400), independent of the newly accepted master path. This would have allowed a source mismatch after the gate passed.
+
+The follow-up branch `fix/broly-review-workflow-source-consistency-2026-12-18` corrects this:
+- segmentation preparation now requires `production_approved`, not only technical preflight;
+- the Broly workflow runs only the gate and coordinate-grid/annotation-template preparation;
+- no stale concept renderer, Vegito renderer, roster renderer, README mutation, or Git push runs in this workflow;
+- generated source-review files are uploaded only as a private Actions artifact;
+- CI tests enforce the workflow shape and source-approval condition;
+- README copy now labels the current Broly display as a silhouette-based concept, not a completed anatomical rig;
+- stage ledger is synchronized to `main` and marks all unresolved production steps explicitly.
+
+This keeps the existing profile layout intact while preventing an approved master from being silently bypassed by old renderers.

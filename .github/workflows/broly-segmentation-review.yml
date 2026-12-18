@@ -1,4 +1,4 @@
-name: Broly segmentation review pack
+name: Broly authorized-source annotation pack
 
 on:
   workflow_dispatch:
@@ -11,102 +11,38 @@ on:
       - 'assets/prototypes/broly/source/provenance.json'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: broly-segmentation-review-${{ github.ref }}
+  group: broly-source-annotation-pack-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  prepare-review-pack:
+  prepare-annotation-pack:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout selected branch
+      - name: Checkout selected revision
         uses: actions/checkout@v5
-        with:
-          ref: ${{ github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install image tooling
+      - name: Install local image tooling
         run: python -m pip install --disable-pip-version-check Pillow==11.1.0
 
-      - name: Gate production source and permissions before rendering
+      - name: Validate production source and human permission review
         run: |
           python .github/scripts/broly_source_gate.py --require-production --report generated/broly-segmentation/source-gate.json
 
-      - name: Inspect source and prepare coordinate grid
+      - name: Prepare registered coordinate grid and anatomy annotation template
         run: python .github/scripts/prepare_broly_segmentation.py
 
-      - name: Render 2.5D pop-out motion concept
-        run: python .github/scripts/render_broly_popout_concept.py
-
-      - name: Render native-resolution Broly web showcase
-        run: python .github/scripts/render_broly_web_showcase.py
-
-      - name: Audit showcase artwork sources
-        run: python .github/scripts/audit_showcase_artwork.py
-
-      - name: Render SSB Vegito main hero concept
-        run: python .github/scripts/render_ssb_hero_concept.py
-
-      - name: Render eight-character editorial roster
-        run: python .github/scripts/render_roster_showcase.py
-
-      - name: Stage visual QA evidence
-        run: |
-          mkdir -p assets/prototypes/broly/preview
-          cp generated/broly-segmentation/broly-popout-concept-poster.png assets/prototypes/broly/preview/broly-popout-concept-poster.png
-          cp generated/broly-segmentation/broly-popout-concept.gif assets/prototypes/broly/preview/broly-popout-concept.gif
-          cp generated/broly-segmentation/broly-popout-concept-report.json assets/prototypes/broly/preview/broly-popout-concept-report.json
-          cp generated/broly-web-showcase/broly-web-showcase-poster.png assets/prototypes/broly/preview/broly-web-showcase-poster.png
-          cp generated/broly-web-showcase/broly-web-showcase.gif assets/prototypes/broly/preview/broly-web-showcase.gif
-          cp generated/broly-web-showcase/broly-web-showcase-report.json assets/prototypes/broly/preview/broly-web-showcase-report.json
-          cp generated/broly-segmentation/showcase-artwork-audit.json assets/prototypes/broly/preview/showcase-artwork-audit.json
-          cp generated/broly-segmentation/showcase-artwork-audit.md assets/prototypes/broly/preview/showcase-artwork-audit.md
-          mkdir -p assets/prototypes/ssb-hero/preview
-          cp generated/ssb-hero/ssb-vegito-hero-poster.png assets/prototypes/ssb-hero/preview/ssb-vegito-hero-poster.png
-          cp generated/ssb-hero/ssb-vegito-hero-report.json assets/prototypes/ssb-hero/preview/ssb-vegito-hero-report.json
-          mkdir -p assets/prototypes/roster/preview
-          cp generated/roster-showcase/roster-showcase-poster.png assets/prototypes/roster/preview/roster-showcase-poster.png
-          cp generated/roster-showcase/roster-showcase-report.json assets/prototypes/roster/preview/roster-showcase-report.json
-          cp generated/roster-showcase/roster-showcase.gif assets/prototypes/roster/preview/roster-showcase.gif
-
-      - name: Validate README assets and roster invariants
-        run: python .github/scripts/validate_profile_assets.py
-
-      - name: Upload review pack
+      - name: Upload review artifact (not committed to repository)
         uses: actions/upload-artifact@v4
         with:
-          name: broly-segmentation-review-${{ github.run_number }}
-          path: |
-            generated/broly-segmentation/
-            generated/broly-web-showcase/
-            generated/ssb-hero/
-            generated/roster-showcase/
-            generated/profile-qa/
+          name: broly-authorized-source-annotation-${{ github.run_number }}
+          path: generated/broly-segmentation/
           if-no-files-found: error
           retention-days: 30
-
-      - name: Commit visual QA evidence
-        run: |
-          cp generated/profile-qa/profile-asset-validation.json assets/prototypes/roster/preview/profile-asset-validation.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/prototypes/broly/preview/ assets/prototypes/ssb-hero/preview/ assets/prototypes/roster/preview/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(art): persist validated visual QA evidence"
-            for attempt in 1 2 3; do
-              git fetch origin "${{ github.ref_name }}"
-              git rebase "origin/${{ github.ref_name }}"
-              if git push origin HEAD:"${{ github.ref_name }}"; then
-                exit 0
-              fi
-            done
-            echo "Could not persist visual QA evidence after three safe rebase attempts."
-            exit 1
-          fi
-

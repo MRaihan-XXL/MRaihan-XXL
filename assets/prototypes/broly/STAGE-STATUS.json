@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-18",
-  "branch": "feat/broly-visual-quality-gate-v1",
+  "branch": "main",
   "stage": "stage-1-broly-source-segmentation-rig",
   "state": "BROLY_SOURCE_INTAKE_FAIL_CLOSED; PRODUCTION_MASTER_AND_HUMAN_RIGHTS_REVIEW_BLOCKED",
   "source": {
@@ -65,8 +65,8 @@
     "Only then trace nine anatomical regions, record pivots/z-order, reconstruct hidden joint pixels and pass rest-pose reconstruction.",
     "Approve the rear-frame/body/front-occluder still before adding independent body, aura, lightning and particle animation."
   ],
-  "last_change": "Added fail-closed Broly master intake: source file existence alone no longer authorizes production processing; rights evidence and technical checks are required before any renderer runs.",
-  "last_verified_commit": "902cd1c4281b5f01449c92f85de3ca1b765163ee",
+  "last_change": "Broly production intake now requires separate artwork-source permission, underlying Dragon Ball character IP permission for every source origin, and additional DBLegends administrator permission for DBLegends-derived sources. Human review remains mandatory.",
+  "last_verified_commit": "5ea72c2da34245e957bdb17e0488838b8073227d",
   "pipeline_fix": {
     "status": "verified by GitHub Actions",
     "commit": "dd7b34f9f15cbc3603c5f430054e6bd9a891c22b",
@@ -98,10 +98,10 @@
       "assets/prototypes/broly/source/master.webp",
       "assets/prototypes/broly/source/master.tif"
     ],
-    "fallback": "assets/characters/cut_730.webp",
+    "fallback": null,
     "requirements_doc": "docs/visual/BROLY-SOURCE-INTAKE.md",
-    "automatic_selection": "first existing preferred source, otherwise pose-proof fallback",
-    "workflow_trigger": "push to source path runs segmentation review pack"
+    "automatic_selection": "no fallback; use a master only when its provenance sidecar and human review pass; otherwise BLOCKED",
+    "workflow_trigger": "main push to an exact master path or provenance.json only; manual dispatch; preparation artifact only"
   },
   "external_source_research": {
     "db_legends_hub_page": "https://dblegendshub.com/characters/base/730",
@@ -523,16 +523,73 @@
       "public_display_permission",
       "public_repository_distribution_permission",
       "no_automated_source_collection",
-      "no_ai_processing"
+      "no_ai_processing",
+      "underlying_character_rightsholder_permission_evidence",
+      "underlying_character_rightsholder_permission_approved",
+      "dblegends_site_permission_evidence_and_approval_when_origin_is_db_legends"
     ],
     "human_rights_review_required": true,
     "production_approved": false,
     "current_blockers": [
       "no approved high-resolution master in any production intake path",
       "no provenance.json sidecar or permission evidence",
-      "existing 320x400 cutout is pose-proof only"
+      "existing 320x400 cutout is pose-proof only",
+      "no explicit permission evidence from the underlying Dragon Ball character IP rightsholder"
     ],
     "automated_source_collection": false,
-    "ai_processing": "not_used"
+    "ai_processing": "not_used",
+    "production_workflow_output": "private GitHub Actions review artifact: source-gate report, coordinate grid, nine-part annotation template; no public commit or README integration",
+    "automatic_source_collection": false,
+    "human_review_required_fields": [
+      "reviewer",
+      "reviewed_on",
+      "evidence_reference",
+      "permission_scope_checked",
+      "character_identity_and_pose_checked",
+      "image_geometry_and_alpha_checked",
+      "license_and_permissions_checked",
+      "no_upscale_from_poseproof"
+    ],
+    "permission_scopes": {
+      "artwork_source_owner": [
+        "local_processing",
+        "modification",
+        "public_display",
+        "public_repository_distribution"
+      ],
+      "underlying_character_ip_rightsholder": [
+        "local_processing",
+        "modification",
+        "public_display",
+        "public_repository_distribution"
+      ],
+      "dblegends_site": "additional permission required only when the source origin is dblegends.net or a subdomain"
+    }
+  },
+  "last_observed_main_head": "003e2fb2085a41aa923aec44f31d611dc807b5e6",
+  "workflow_policy": {
+    "status": "source-review-only",
+    "expected_behavior": "No master or incomplete permission review means the workflow must block before preparation. A passing workflow prepares only a coordinate grid and anatomy annotation template from the same approved source.",
+    "artifact": "generated/broly-segmentation/ uploaded as a GitHub Actions artifact with 30-day retention; it is not committed to the repository and inherits the repository's artifact access policy",
+    "forbidden_steps": [
+      "render_broly_popout_concept.py",
+      "render_broly_web_showcase.py",
+      "render_ssb_hero_concept.py",
+      "render_roster_showcase.py",
+      "README or preview image commit"
+    ],
+    "note": "The previous post-merge run 50203355630 was triggered by the newly added source path and correctly stopped at the source gate because no production master existed; all later rendering steps were skipped. The workflow has now been narrowed to source-intake review only."
+  },
+  "validation": {
+    "pull_request": 23,
+    "merge_commit": "12e1b517313df201cf82b38477515f445a0c87f5",
+    "pull_request_workflow_run": 50203178385,
+    "pull_request_conclusion": "success",
+    "main_profile_validation_run": 50203406535,
+    "main_profile_validation_conclusion": "success",
+    "main_live_profile_run": 50204257590,
+    "main_live_profile_conclusion": "success",
+    "latest_validated_code_commit": "5ea72c2da34245e957bdb17e0488838b8073227d",
+    "latest_observed_main_head": "003e2fb2085a41aa923aec44f31d611dc807b5e6"
   }
 }

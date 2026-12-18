@@ -58,8 +58,9 @@ def main() -> None:
             "high-resolution master and its provenance.json sidecar first."
         )
     source_gate = inspect_master(SOURCE, MANIFEST, ROOT)
-    if not source_gate["source_preflight_passed"]:
-        fail("production source intake is BLOCKED: " + "; ".join(source_gate["errors"]))
+    if not source_gate["production_approved"]:
+        gate_errors = source_gate.get("errors", []) or source_gate.get("human_rights_review_errors", [])
+        fail("production source is not approved: " + "; ".join(gate_errors))
     source = Image.open(SOURCE).convert("RGBA")
     width, height = source.size
     source_bytes = SOURCE.read_bytes()
@@ -147,7 +148,7 @@ def main() -> None:
     template_path.write_text(json.dumps(template, indent=2) + "\n", encoding="utf-8")
     report = {
         "source": str(SOURCE.relative_to(ROOT)),
-        "source_role": "rights-documented-production-master",
+        "source_role": "human-reviewed-production-master",
         "source_gate": source_gate,
         "dimensions": [width, height],
         "source_sha256": source_sha256,
@@ -168,10 +169,10 @@ def main() -> None:
         "annotation_template": str(template_path.relative_to(ROOT)),
         "anatomical_masks_created": False,
         "pivots_measured": False,
-        "source_preflight_passed": True,
-        "production_master_approved": False,
-        "human_source_rights_review_passed": False,
-        "reason": "The source manifest passed technical and declared-permission preflight. This script still prepares review evidence only; it does not approve rights, create anatomical masks, measure pivots, or approve a rig. Human review of the underlying permission evidence remains required."
+        "source_preflight_passed": source_gate["source_preflight_passed"],
+        "production_master_approved": source_gate["production_approved"],
+        "human_source_rights_review_passed": source_gate["human_rights_review_recorded"],
+        "reason": "The source passed the technical intake gate and contains a human reviewer attestation. This script still prepares review evidence only; it does not create anatomical masks, measure pivots, approve segmentation, or approve a rig."
     }
     (OUT / "source-inspection.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("BROLY SEGMENTATION PREP: PASS (review pack generated)")

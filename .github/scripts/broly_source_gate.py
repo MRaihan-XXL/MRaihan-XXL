@@ -165,6 +165,13 @@ def inspect_master(
         _text(manifest.get("rights_holder"), "rights_holder", errors)
         _text(manifest.get("permission_basis"), "permission_basis", errors)
         _text(manifest.get("permission_evidence"), "permission_evidence", errors)
+        _text(
+            manifest.get("rights_holder_permission_evidence"),
+            "rights_holder_permission_evidence",
+            errors,
+        )
+        if manifest.get("rights_holder_permission_status") != "approved":
+            errors.append('rights_holder_permission_status must be exactly "approved" for the underlying Dragon Ball character IP')
         source_origin = _text(manifest.get("source_origin"), "source_origin", errors)
         origin_host = ""
         if source_origin in {"user-created", "commissioned-original"}:
@@ -179,11 +186,8 @@ def inspect_master(
                 errors.append("source_origin must be a known origin label or a URL with a hostname")
         if origin_host == "dblegends.net" or origin_host.endswith(".dblegends.net"):
             _text(manifest.get("site_permission_evidence"), "site_permission_evidence", errors)
-            _text(
-                manifest.get("rights_holder_permission_evidence"),
-                "rights_holder_permission_evidence",
-                errors,
-            )
+            if manifest.get("site_permission_status") != "approved":
+                errors.append('site_permission_status must be exactly "approved" for DBLegends-derived content')
         review = manifest.get("human_rights_review")
         if not isinstance(review, dict):
             human_review_errors.append("human_rights_review must be an object signed off by a human reviewer")

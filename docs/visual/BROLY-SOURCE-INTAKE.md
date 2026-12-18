@@ -40,7 +40,7 @@ The sidecar must record:
 - that the source was supplied manually, not collected through automated requests;
 - that AI processing is not used by this pipeline.
 
-The source gate checks declared information and technical properties and requires a human-review attestation before allowing production rendering. The reviewer must explicitly affirm exact Broly identity/pose, image geometry/alpha, underlying licence/permission evidence, and that the file was not upscaled from the low-resolution pose-proof cutout. It does not make a legal determination or independently verify a licence. The attestation must be completed only after a person inspects the underlying evidence; CI cannot certify that evidence by itself. Keep the underlying permission evidence available for human review. Do not put confidential contracts, private contact details or personal data in the public repository; use a non-sensitive evidence reference and retain the original evidence privately.
+The source gate checks declared information and technical properties and requires explicit permission evidence from the underlying Dragon Ball character IP rightsholder for every source origin. DBLegends-derived sources additionally require DBLegends administrator permission. It also requires a human-review attestation before allowing production rendering. The reviewer must explicitly affirm exact Broly identity/pose, image geometry/alpha, underlying licence/permission evidence, and that the file was not upscaled from the low-resolution pose-proof cutout. It does not make a legal determination or independently verify a licence. The attestation must be completed only after a person inspects the underlying evidence; CI cannot certify that evidence by itself. Keep the underlying permission evidence available for human review. Do not put confidential contracts, private contact details or personal data in the public repository; use a non-sensitive evidence reference and retain the original evidence privately.
 
 ## DBLegends source boundary
 
@@ -48,7 +48,7 @@ The owner may read DBLegends pages personally and link to individual pages. Its 
 
 Reference terms: https://dblegends.net/terms
 
-This repository must not fetch the DBLegends catalogue or API, bulk-copy unit records, extract/download proprietary game assets, hotlink DBLegends assets, or feed its screenshots/assets to AI. A manually viewed reference page is not by itself permission to extract, modify, or publish game artwork. For a public production master derived from DBLegends, obtain explicit written permission covering the intended processing and distribution both from the applicable Dragon Ball game-art rightsholder and from the DBLegends administrators. A permission reference for only one of those parties is insufficient.
+This repository must not fetch the DBLegends catalogue or API, bulk-copy unit records, extract/download proprietary game assets, hotlink DBLegends assets, or feed its screenshots/assets to AI. A manually viewed reference page is not by itself permission to extract, modify, or publish game artwork. For a public production master, obtain explicit written permission covering the intended processing and distribution from the applicable Dragon Ball character IP rightsholder. When the source itself is DBLegends-derived, obtain separate written permission from the DBLegends administrators as well. A commission from an illustrator or ownership of a source file does not by itself document rights to the underlying Dragon Ball character.
 
 No other catalogue or asset site is substituted as a new content source. Other apps may be used only for supplemental authoring/QA after the source itself is authorized.
 
@@ -57,7 +57,8 @@ No other catalogue or asset site is substituted as a new content source. Other a
 - The production workflow runs `.github/scripts/broly_source_gate.py --require-production` before any character concept renderer.
 - Missing source, missing sidecar, checksum mismatch, inadequate resolution, invalid alpha, incomplete permission scope, or missing human-review attestation blocks the production workflow.
 - The 320x400 `assets/characters/cut_730.webp` file remains a historical pose-proof asset only. It is not a fallback production master.
-- The segmentation preparation script refuses to create a review pack without an accepted production master.
+- `assets/prototypes/broly/segmentation-annotations.template.json` is explicitly marked pose-proof-only; `assets/prototypes/broly/rig.json` has no production master assigned until a new source passes intake.
+- The segmentation preparation script refuses to create a review pack unless the master and declared permission evidence pass technical checks and a human reviewer attestation is recorded.
 - No anatomical masks, hidden pixels, pivots, body rig, or game-animation claims are fabricated to bypass a failed gate.
 
 ## What happens after acceptance

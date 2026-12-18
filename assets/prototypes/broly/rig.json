@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "status": "unrigged-template",
+  "status": "unrigged-template-source-blocked",
   "character_id": 730,
   "dbl_id": "DBL95-02L",
   "canvas": null,
   "coordinate_system": "source-master-pixels",
-  "source_master": "assets/characters/cut_730.webp",
+  "source_master": null,
   "parts": [],
   "occlusion_groups": [],
   "motion_constraints": {
@@ -17,8 +17,20 @@
   },
   "notes": [
     "This is a schema shell, not a usable rig.",
-    "Do not invent canvas dimensions, pivots, masks, or hidden anatomy.",
-    "The source pose is verified against the user's supplied Broly reference; layer extraction and joint segmentation are not yet performed.",
-    "Every layer must use the same registered canvas coordinate system."
-  ]
+    "No production master is currently approved; source_master is intentionally null.",
+    "The 320x400 cutout is a historical pose-proof only and must not be used for production segmentation, upscaled hero output or rig generation.",
+    "Do not invent canvas dimensions, pivots, masks or hidden anatomy.",
+    "Do not create a rig until an exact-pose source master and its rights evidence pass the fail-closed source gate and human review.",
+    "Every production layer must use the same registered canvas coordinate system."
+  ],
+  "pose_proof_source": {
+    "path": "assets/characters/cut_730.webp",
+    "dimensions": [
+      320,
+      400
+    ],
+    "sha256": "50ece63b9da51b1290a4259178caa195192eceeb7692995a08459e5ed4240de0",
+    "allowed_use": "historical pose-proof only",
+    "production_eligible": false
+  }
 }
