@@ -19,7 +19,9 @@ The new pipeline is fail-closed. It does not collect assets, scrape DBLegends, u
   - requires 900 px short edge / 1400 px long edge minimum;
   - enforces 4096 px maximum edge, 16 MP maximum canvas and 32 MB maximum file;
   - requires a provenance sidecar with approved status, named rights holder, permission basis and evidence reference;
-  - requires declared permission for local processing, modification, public display and public repository distribution;
+  - requires declared permission for local processing, modification, public display and public repository distribution from the artwork source owner;
+- requires explicit permission evidence from the underlying Dragon Ball character IP rightsholder for every source origin;
+- if the source origin is DBLegends.net or a subdomain, additionally requires separate DBLegends administrator permission;
 - requires a separate human reviewer attestation recording reviewer, date, evidence reference and confirmation that the permission scope, exact character/pose identity, image geometry/alpha, licence evidence and non-upscaling were checked;
 - if the source origin is DBLegends.net or a subdomain, requires separate permission evidence from both the DBLegends administrators and the applicable Dragon Ball game-art rightsholder;
   - rejects automated source collection and AI-processed input;
@@ -90,7 +92,7 @@ No README layout or character artwork is redesigned in this stage. Existing stru
 - Passed: Python compilation; provenance inventory; compositor tests; 18 synthetic Broly source-gate tests; static no-network checks; Rig Annotator + Visual QA Chromium smoke test; player contract; artwork generation; SVG/showcase invariants.
 - The source gate's final policy explicitly distinguishes technical/declaration preflight from human signoff. Production approval requires:
   - complete technical/source and declared permission fields;
-  - separate DBLegends administrator and Dragon Ball rightsholder permission evidence when source origin is DBLegends;
+  - underlying Dragon Ball character IP permission evidence for every source origin, plus separate DBLegends administrator permission when the source origin is DBLegends;
   - human reviewer, date, non-sensitive review evidence reference, permission-scope confirmation, and explicit checks for exact character/pose, image geometry/alpha, license, and no upscaling.
 - The Broly review workflow now triggers on `main` only when one of the three exact master paths or `provenance.json` changes. Manual dispatch remains available.
 - The post-merge workflow run `50203355630` stopped at the gate because there was no production master; every render and upload step was skipped. This was the expected fail-closed result, not a segmentation failure.
