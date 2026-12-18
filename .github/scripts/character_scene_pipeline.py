@@ -362,7 +362,10 @@ def _load_mask(path: Path, size: tuple[int, int]) -> Image.Image:
         if opened.size != size:
             _fail(f"pop-out mask dimensions {opened.size} do not match {size}")
         if "A" in opened.getbands():
-            return opened.getchannel("A")
+            alpha = opened.getchannel("A")
+            # Accept either alpha masks or opaque black/white RGB(A) masks.
+            if alpha.getextrema() != (255, 255):
+                return alpha
         return opened.convert("L")
 
 
