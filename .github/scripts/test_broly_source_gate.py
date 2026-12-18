@@ -40,6 +40,13 @@ class BrolySourceGateTests(unittest.TestCase):
             "site_permission_evidence": "synthetic-test-fixture:dblegends-admin-grant",
             "rights_holder_permission_evidence": "synthetic-test-fixture:rightsholder-grant",
             "rights_status": "approved",
+            "human_rights_review": {
+                "status": "approved",
+                "reviewer": "Synthetic test reviewer",
+                "reviewed_on": "2026-12-18",
+                "evidence_reference": "synthetic-test-fixture:human-review",
+                "permission_scope_checked": True,
+            },
             "permitted_operations": [
                 "local_processing",
                 "modification",
@@ -64,6 +71,8 @@ class BrolySourceGateTests(unittest.TestCase):
         report = self.gate()
         self.assertEqual(report["status"], "PASS")
         self.assertTrue(report["source_preflight_passed"])
+        self.assertTrue(report["human_rights_review_recorded"])
+        self.assertTrue(report["production_approved"])
         self.assertEqual(report["dimensions"], [1600, 1000])
 
     def test_missing_manifest_is_blocked(self) -> None:
@@ -126,6 +135,20 @@ class BrolySourceGateTests(unittest.TestCase):
         report = self.gate()
         self.assertEqual(report["status"], "BLOCKED")
         self.assertTrue(any("site_permission_evidence" in error for error in report["errors"]))
+
+    def test_missing_human_review_attestation_is_blocked(self) -> None:
+        self.manifest.pop("human_rights_review")
+        self.write_manifest()
+        report = self.gate()
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertTrue(report["source_preflight_passed"])
+        self.assertFalse(report["production_approved"])
+        self.assertTrue(any("human_rights_review" in error for error in report["errors"]))
+
+    def test_human_review_requires_permission_scope_confirmation(self) -> None:
+        self.manifest["human_rights_review"]["permission_scope_checked"] = False
+        self.write_manifest()
+        self.assertFalse(self.gate()["production_approved"])
 
     def test_missing_public_distribution_scope_is_blocked(self) -> None:
         self.manifest["permitted_operations"].remove("public_repository_distribution")
