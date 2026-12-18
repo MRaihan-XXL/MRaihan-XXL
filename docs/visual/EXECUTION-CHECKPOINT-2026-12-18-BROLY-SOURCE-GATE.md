@@ -67,7 +67,7 @@ The required GitHub Actions validation is the existing `Validate profile artwork
 2. Synthetic-only tests for all source gate cases.
 3. Existing compositor, browser tool, player, artwork and SVG/showcase regression suites.
 
-The Broly review workflow is intentionally blocked until an authorized, sufficiently large source plus provenance sidecar is supplied. No new character artwork is rendered or committed by this source-intake change.
+The Broly review workflow is intentionally blocked until an authorized, sufficiently large source plus provenance sidecar is supplied. Its automatic push trigger is now limited to source intake path changes on `main`, so code changes do not produce a misleading failed build when no source has been supplied. No new character artwork is rendered or committed by this source-intake change.
 
 ## Remaining production work
 
@@ -80,3 +80,15 @@ The Broly review workflow is intentionally blocked until an authorized, sufficie
 7. Port the proven pipeline to SSB Vegito, then the eight supporting cards and interactive player.
 
 No README layout or character artwork is redesigned in this stage. Existing structure and the user's target remain unchanged.
+
+
+## Latest PR head validation (2026-12-18)
+
+- Latest full head workflow run `50202949135` completed successfully.
+- Passed: Python compilation; provenance inventory; compositor tests; 18 synthetic Broly source-gate tests; static no-network checks; Rig Annotator + Visual QA Chromium smoke test; player contract; artwork generation; SVG/showcase invariants.
+- The source gate's final policy explicitly distinguishes technical/declaration preflight from human signoff. Production approval requires:
+  - complete technical/source and declared permission fields;
+  - separate DBLegends administrator and Dragon Ball rightsholder permission evidence when source origin is DBLegends;
+  - human reviewer, date, non-sensitive review evidence reference, permission-scope confirmation, and explicit checks for exact character/pose, image geometry/alpha, license, and no upscaling.
+- The Broly review workflow now triggers on `main` only when files under `assets/prototypes/broly/source/**` change. Manual dispatch remains available. This avoids running renderers or producing false CI failures for unrelated code changes while no production master exists.
+- No production master or provenance sidecar has been supplied. Broly production source status remains BLOCKED; this PR fixes the unsafe intake path, it does not generate a source asset.
