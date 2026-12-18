@@ -39,11 +39,14 @@ jobs:
         run: |
           node --check player/player.js
           node --check tools/rig-annotator/rig-annotator.js
+          node --check tools/visual-qa/visual-qa.js
           node --check .github/scripts/test_rig_annotator_browser.cjs
           test -s player/index.html
           test -s player/player.css
           test -s tools/rig-annotator/index.html
           test -s tools/rig-annotator/rig-annotator.css
+          test -s tools/visual-qa/index.html
+          test -s tools/visual-qa/visual-qa.css
           grep -q 'player.js' player/index.html
           grep -q 'player.css' player/index.html
           grep -q 'rig-annotator.js' tools/rig-annotator/index.html
@@ -54,6 +57,9 @@ jobs:
           grep -q 'compositor_mapping' tools/rig-annotator/rig-annotator.js
           grep -q 'polygonInsidePolygon' tools/rig-annotator/rig-annotator.js
           ! grep -Eq 'fetch|XMLHttpRequest|WebSocket' tools/rig-annotator/rig-annotator.js
+          ! grep -Eq 'fetch|XMLHttpRequest|WebSocket' tools/visual-qa/visual-qa.js
+          grep -q 'never fetched' tools/visual-qa/visual-qa.js
+          grep -q 'weighted_human_score' tools/visual-qa/visual-qa.js
 
       - name: Browser-test local rig annotator
         run: |
