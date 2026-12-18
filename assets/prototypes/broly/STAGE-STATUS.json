@@ -65,8 +65,8 @@
     "Only then trace nine anatomical regions, record pivots/z-order, reconstruct hidden joint pixels and pass rest-pose reconstruction.",
     "Approve the rear-frame/body/front-occluder still before adding independent body, aura, lightning and particle animation."
   ],
-  "last_change": "Broly production intake now requires separate artwork-source permission, underlying Dragon Ball character IP permission for every source origin, and additional DBLegends administrator permission for DBLegends-derived sources. Human review remains mandatory.",
-  "last_verified_commit": "5ea72c2da34245e957bdb17e0488838b8073227d",
+  "last_change": "PR #25 merged: Local Rig Annotator now imports the Broly nine-layer anatomy template only when the exact PNG/WebP source SHA-256 and canvas dimensions match, source gate and human approval are recorded, and production resolution is met. Chromium browser tests and post-merge validation passed. No production Broly source is currently present.",
+  "last_verified_commit": "42ddde1df483099f28230895e892da5f7c95ae2b",
   "pipeline_fix": {
     "status": "verified by GitHub Actions",
     "commit": "dd7b34f9f15cbc3603c5f430054e6bd9a891c22b",
@@ -569,7 +569,7 @@
   "workflow_policy": {
     "status": "source-review-only",
     "expected_behavior": "No master or incomplete permission review means the workflow must block before preparation. A passing workflow prepares only a coordinate grid and anatomy annotation template from the same approved source.",
-    "artifact": "generated/broly-segmentation/ uploaded as a GitHub Actions artifact with 30-day retention; it is not committed to the repository and inherits the repository's artifact access policy",
+    "artifact": "generated/broly-segmentation/ uploaded as a GitHub Actions artifact with 30-day retention; it is not committed to the repository and access follows repository visibility and Actions artifact permissions",
     "forbidden_steps": [
       "render_broly_popout_concept.py",
       "render_broly_web_showcase.py",
@@ -577,18 +577,129 @@
       "render_roster_showcase.py",
       "README or preview image commit"
     ],
-    "note": "The previous post-merge run 50203355630 was triggered by the newly added source path and correctly stopped at the source gate because no production master existed; all later rendering steps were skipped. The workflow has now been narrowed to source-intake review only."
+    "note": "The previous post-merge run 50203355630 was triggered by the newly added source path and correctly stopped at the source gate because no production master existed; all later rendering steps were skipped. The workflow has now been narrowed to source-intake review only.",
+    "live_profile_push": "main only; telemetry/visual snapshot automation no longer writes to feat/** branches"
   },
   "validation": {
-    "pull_request": 23,
-    "merge_commit": "12e1b517313df201cf82b38477515f445a0c87f5",
-    "pull_request_workflow_run": 50203178385,
-    "pull_request_conclusion": "success",
-    "main_profile_validation_run": 50203406535,
-    "main_profile_validation_conclusion": "success",
-    "main_live_profile_run": 50204257590,
-    "main_live_profile_conclusion": "success",
-    "latest_validated_code_commit": "5ea72c2da34245e957bdb17e0488838b8073227d",
-    "latest_observed_main_head": "003e2fb2085a41aa923aec44f31d611dc807b5e6"
-  }
+    "pull_request_23": {
+      "merge_commit": "12e1b517313df201cf82b38477515f445a0c87f5",
+      "workflow_run": 50203178385,
+      "conclusion": "success"
+    },
+    "pull_request_24": {
+      "merge_commit": "9716cb93984599b58c28e704eda3dcfb6b6ab9bb",
+      "workflow_run": 50206878534,
+      "conclusion": "success"
+    },
+    "pull_request_25": {
+      "merge_commit": "42ddde1df483099f28230895e892da5f7c95ae2b",
+      "head": "e0b893bba43f78e386993ad5f7668740f6a0d1d1",
+      "premerge_runs": [
+        50209812865,
+        50209821613
+      ],
+      "premerge_conclusion": "success"
+    },
+    "post_merge_main": {
+      "code_commit": "42ddde1df483099f28230895e892da5f7c95ae2b",
+      "validation_run": 50210100732,
+      "validation_conclusion": "success",
+      "live_profile_run": 50210100830,
+      "live_profile_conclusion": "success",
+      "telemetry_head": "60b68018b6f09478621c43601c9a4c7c65346654"
+    }
+  },
+  "latest_observed_main_head": "60b68018b6f09478621c43601c9a4c7c65346654",
+  "stage_7_annotator_template_import": {
+    "status": "implemented_merged_and_CI_verified",
+    "pr": 25,
+    "merge_commit": "42ddde1df483099f28230895e892da5f7c95ae2b",
+    "tool": "tools/rig-annotator/",
+    "implementation": [
+      "Broly anatomy template local import",
+      "nine semantic anatomy layer IDs and z-index defaults",
+      "browser Web Crypto SHA-256 source matching",
+      "exact source canvas validation",
+      "source-gate and human-rights approval metadata validation",
+      "production minimum resolution gate",
+      "low-resolution study image remains available but production import disabled",
+      "annotation JSON exports the exact source SHA-256"
+    ],
+    "browser_tests": [
+      "valid exact master/template SHA and canvas import",
+      "wrong SHA rejected without changing existing layers",
+      "unapproved template rejected",
+      "nine layers loaded with stable semantic IDs and z-order",
+      "preset layer can be traced without duplicate ID",
+      "annotation export retains source SHA",
+      "512x512 study image cannot import production template",
+      "no off-origin HTTP requests from local tools"
+    ],
+    "test_runs": [
+      50208766998,
+      50209812865,
+      50209821613
+    ],
+    "human_visual_artwork_run": "not applicable; synthetic browser fixtures only",
+    "real_broly_template_available": false,
+    "reason": "No authorized high-resolution production master or human-reviewed provenance sidecar exists yet."
+  },
+  "progress_summary": {
+    "completed": [
+      "source intake fail-closed gate",
+      "source-consistent Broly annotation workflow",
+      "Local Rig Annotator hardening",
+      "local Visual QA comparator and weighted human acceptance rubric",
+      "source-locked nine-layer Broly template import integration",
+      "feature-branch validation on push",
+      "live profile telemetry automation restricted to main"
+    ],
+    "current_blocker": "No approved high-resolution Broly master and permission evidence. Existing 320x400 cutout is pose-proof only.",
+    "not_completed": [
+      "high-resolution exact-pose master acquisition and provenance review",
+      "human-reviewed nine-part anatomical masks",
+      "measured pivots and z-order from real pose",
+      "hidden joint pixel reconstruction",
+      "rest-pose reconstruction with seam/alpha QA",
+      "true rear-frame/body/front-occluder 2.5D composite",
+      "independent body motion separate from aura/lightning/particles",
+      "real scene manifest and playable frame sequence",
+      "SSB Vegito hero source and full rig QA",
+      "final eight-character roster selection/live source audit and source rights",
+      "desktop/mobile integrated final visual review and 98% human rubric approval",
+      "final README visual integration after user review"
+    ]
+  },
+  "remaining_stages": [
+    {
+      "stage": "A — authorized Broly production master",
+      "status": "BLOCKED",
+      "exit": "exact-pose PNG/WebP >=900px short edge and >=1400px long edge; alpha; checksum; source-owner and Dragon Ball IP permission; extra DBLegends permission when applicable; human reviewer signoff"
+    },
+    {
+      "stage": "B — nine-part anatomy segmentation",
+      "status": "NOT_STARTED",
+      "exit": "trace nine actual anatomy regions in annotator; pivots and z-order measured; pop-out masks; exact source SHA match"
+    },
+    {
+      "stage": "C — body/foreground rest-pose reconstruction",
+      "status": "NOT_STARTED",
+      "exit": "hidden joint reconstruction where justified; composited rest pose matches source; no seams/halos; frame front z strictly between body and pop-out passes"
+    },
+    {
+      "stage": "D — Broly motion",
+      "status": "NOT_STARTED",
+      "exit": "body/anatomy motion independently authored from aura, lightning and particles; seamless 24fps loop; reduced-motion fallback"
+    },
+    {
+      "stage": "E — hero and roster",
+      "status": "PARTIAL",
+      "exit": "authorized SSB Vegito hero master and rig; select eight ULTRA/LEGEND supporting units using current source; per-character art/FX and motion; rights review"
+    },
+    {
+      "stage": "F — player and final profile",
+      "status": "PARTIAL",
+      "exit": "real authorized frame sequence + manifest; browser playback, seek, loop, speed, keyboard, reduced motion; desktop/mobile visual acceptance; merge visual integration only after review"
+    }
+  ]
 }
