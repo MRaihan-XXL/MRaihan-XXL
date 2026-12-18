@@ -52,3 +52,22 @@ The test fixture contains only abstract synthetic geometry; it does not include 
 ## Current status
 
 Implementation is on a dedicated feature branch. No README/profile art, character data, candidate artwork or player scene has been changed. CI must pass before merge. Browser smoke tests demonstrate application behavior with synthetic assets only; human visual judgment and public-use rights review remain the owner's responsibility for every actual candidate.
+
+
+## Merge and post-merge verification update
+
+- PR #22 merged to main as `9511987df0928286fd01e78e012162219e624f8e`.
+- Latest PR #22 feature-branch browser test passed on run `50199039257`. It verified the Rig Annotator and Visual Reference QA pages with synthetic images only, produced a controlled 98.0/100 rubric result, exported comparison PNG and JSON, and observed no HTTP(S) request to an external origin.
+- Post-merge `Validate profile artwork` completed successfully on the exact merge commit `9511987df0928286fd01e78e012162219e624f8e`: run `50199266075`.
+- Post-merge `Live profile cards` completed successfully on the exact merge commit: run `50199266074`.
+- The live-profile workflow then generated a telemetry-only bot commit `1373e70260da7f8327bc4c8a25aa81129f2779ed`. Its changed files were telemetry SVG/JSON and the developer-intelligence GIF; it did not modify character artwork, character data, or the README layout.
+- Current main head after that telemetry refresh: `1373e70260da7f8327bc4c8a25aa81129f2779ed`.
+- PR #18 remains open as a draft/on-hold and is not merged. Do not use it to ingest DBLegends data with AI or publish its catalogue snapshot/assets.
+- No Broly or Vegito production rig, final 2.5D character scene, or new character-specific animation has been created by these tool PRs. The next content-production stage still requires a source master that is legitimately usable for the intended processing/publication, human-approved masks/pivots, hidden-pixel reconstruction, and character-specific visual QA.
+
+## Available local tools
+
+- Rig annotation: `tools/rig-annotator/index.html`
+- Manual reference comparison and human rubric: `tools/visual-qa/index.html`
+- 2.5D compositor: `.github/scripts/character_scene_pipeline.py`
+- Player: `player/index.html` (still has no production scene/frame sequence)
