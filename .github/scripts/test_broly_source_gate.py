@@ -71,6 +71,26 @@ class BrolySourceGateTests(unittest.TestCase):
     def gate(self):
         return inspect_master(self.source, self.manifest_path, self.root)
 
+    def test_segmentation_prep_requires_final_production_approval(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        source = (root / ".github/scripts/prepare_broly_segmentation.py").read_text(encoding="utf-8")
+        self.assertIn('source_gate["production_approved"]', source)
+        self.assertNotIn('if not source_gate["source_preflight_passed"]:', source)
+
+    def test_broly_workflow_never_renders_or_publishes_stale_fallback_concepts(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        workflow = (root / ".github/workflows/broly-segmentation-review.yml").read_text(encoding="utf-8")
+        self.assertIn("contents: read", workflow)
+        self.assertIn("broly_source_gate.py --require-production", workflow)
+        self.assertIn("prepare_broly_segmentation.py", workflow)
+        self.assertIn("actions/upload-artifact@v4", workflow)
+        self.assertNotIn("render_broly_popout_concept.py", workflow)
+        self.assertNotIn("render_broly_web_showcase.py", workflow)
+        self.assertNotIn("render_ssb_hero_concept.py", workflow)
+        self.assertNotIn("render_roster_showcase.py", workflow)
+        self.assertNotIn("Commit visual QA evidence", workflow)
+        self.assertNotIn("git push", workflow)
+
     def test_valid_synthetic_master_passes(self) -> None:
         report = self.gate()
         self.assertEqual(report["status"], "PASS")
