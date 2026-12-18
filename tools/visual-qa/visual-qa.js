@@ -118,16 +118,15 @@
     const right={x:margin+panelW+gap,y:panelY,w:panelW,h:panelH};
     checker(ctx,left.x,left.y,left.w,left.h);
     checker(ctx,right.x,right.y,right.w,right.h);
-    framePanel(ctx,left.x,left.y,left.w,left.h,"REFERENCE · "+(referenceName||"not loaded"));
-    framePanel(ctx,right.x,right.y,right.w,right.h,"CANDIDATE · "+(candidateName||"not loaded"));
     if(reference) drawImageContained(ctx,reference,{x:left.x+10,y:left.y+45,w:left.w-20,h:left.h-55});
     if(candidate) drawImageContained(ctx,candidate,{x:right.x+10,y:right.y+45,w:right.w-20,h:right.h-55},Number($("scale").value)/100);
+    framePanel(ctx,left.x,left.y,left.w,left.h,"REFERENCE · "+(referenceName||"not loaded"));
+    framePanel(ctx,right.x,right.y,right.w,right.h,"CANDIDATE · "+(candidateName||"not loaded"));
   }
 
   function renderOverlay() {
     const box={x:80,y:70,w:1440,h:760};
     checker(ctx,box.x,box.y,box.w,box.h);
-    framePanel(ctx,box.x,box.y,box.w,box.h,"OVERLAY · align landmarks before judging");
     if(reference) drawImageContained(ctx,reference,{x:box.x+12,y:box.y+45,w:box.w-24,h:box.h-55});
     if(candidate) drawImageContained(
       ctx,candidate,{x:box.x+12,y:box.y+45,w:box.w-24,h:box.h-55},
@@ -136,6 +135,7 @@
       Number($("offset-y").value),
       Number($("blend").value)/100
     );
+    framePanel(ctx,box.x,box.y,box.w,box.h,"OVERLAY · align landmarks before judging");
   }
 
   function renderDifference() {
