@@ -39,7 +39,7 @@ jobs:
       - name: Prepare registered coordinate grid and anatomy annotation template
         run: python .github/scripts/prepare_broly_segmentation.py
 
-      - name: Upload private review artifact
+      - name: Upload review artifact (not committed to repository)
         uses: actions/upload-artifact@v4
         with:
           name: broly-authorized-source-annotation-${{ github.run_number }}
