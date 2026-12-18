@@ -73,7 +73,7 @@ def main() -> None:
         if item.get("detail_url") != expected_url or current_item.get("source") != expected_url:
             fail(f"{character_id}: character detail URL does not match the selected ID")
         suffix = "U" if item["rarity"] == "ULTRA" else "L" if item["rarity"] == "LEGEND" else ""
-        if not suffix or not re.fullmatch(r"DBL\\d{2,3}-\\d{2}[UL]", item["code"]):
+        if not suffix or not re.fullmatch(r"DBL\d{2,3}-\\d{2}[UL]", item["code"]):
             fail(f"{character_id}: unsupported rarity or card code format")
         if not item["code"].endswith(suffix):
             fail(f"{character_id}: card code suffix conflicts with rarity")
