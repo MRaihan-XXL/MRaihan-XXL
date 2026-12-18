@@ -15,7 +15,7 @@
 The SSB Vegito hero stays at the center; these eight ULTRA and LEGEND units form the supporting cast.
 
 <p align="center">
-  <img src="assets/prototypes/roster/preview/roster-showcase.gif?v=20261217" width="100%" alt="Eight-character Dragon Ball Legends ULTRA and LEGEND editorial roster with subtle character-specific aura motion" />
+  <img src="assets/character-showcase-animated.gif?v=20261218" width="100%" alt="Eight ULTRA and LEGEND characters in upper-body cards with animated character-specific aura and open-frame pop-out" />
 </p>
 
 <details>

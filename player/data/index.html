@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <title>Developer Intelligence · MRaihan-XXL</title>
+  <link rel="stylesheet" href="./dashboard.css">
+  <script src="./dashboard.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MRaihan-XXL / DEVELOPER INTELLIGENCE</p>
+        <h1>Activity, rendered in motion.</h1>
+        <p class="subhead">A playback-controlled view of the latest public GitHub snapshot.</p>
+      </div>
+      <div class="live-state" id="live-state" data-state="loading">
+        <span class="live-dot"></span>
+        <span id="status-text">Loading snapshot</span>
+      </div>
+    </header>
+
+    <section class="metrics" aria-label="GitHub summary metrics">
+      <article class="metric"><span>Contributions · 30d</span><strong id="metric-30d">—</strong><small>Current rolling window</small></article>
+      <article class="metric"><span>Contributions · 365d</span><strong id="metric-365d">—</strong><small>Public activity snapshot</small></article>
+      <article class="metric"><span>Active days</span><strong id="metric-active">—</strong><small>Last 365 days</small></article>
+      <article class="metric"><span>Current streak</span><strong id="metric-streak">—</strong><small>Consecutive active days</small></article>
+    </section>
+
+    <section class="control-panel" aria-label="Animation playback controls">
+      <button id="play-toggle" class="play-button" type="button" disabled>
+        <span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Play</span>
+      </button>
+      <div class="timeline">
+        <label for="timeline">Timeline</label>
+        <input id="timeline" type="range" min="0" max="1000" value="1000" step="1" disabled>
+        <div class="timeline-meta"><span id="timeline-state">Complete</span><span id="snapshot-time">Snapshot —</span></div>
+      </div>
+      <label class="speed-control">Speed
+        <select id="speed" disabled>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+      </label>
+      <label class="loop-control"><input id="loop" type="checkbox" checked disabled> Loop</label>
+    </section>
+    <p id="motion-note" class="motion-note">Use Play to reveal the snapshot progressively. Pause, scrub or change speed at any time.</p>
+
+    <section class="dashboard-grid">
+      <article class="panel contribution-panel">
+        <div class="panel-heading"><div><p class="eyebrow">01 / CONTRIBUTIONS</p><h2>Daily pulse</h2></div><span id="contribution-total" class="panel-value">—</span></div>
+        <div id="contribution-bars" class="contribution-bars" aria-label="Daily contributions"></div>
+        <div class="axis-labels"><span>90 days ago</span><span>Today</span></div>
+      </article>
+
+      <article class="panel language-panel">
+        <div class="panel-heading"><div><p class="eyebrow">02 / LANGUAGE MIX</p><h2>Code distribution</h2></div><span id="language-count" class="panel-value">—</span></div>
+        <div id="language-list" class="language-list"></div>
+      </article>
+
+      <article class="panel heatmap-panel">
+        <div class="panel-heading"><div><p class="eyebrow">03 / CONSISTENCY</p><h2>Activity map</h2></div><span id="active-days" class="panel-value">—</span></div>
+        <div id="heatmap" class="heatmap" aria-label="Daily activity heatmap"></div>
+        <div class="heatmap-legend"><span>Less</span><i class="heat-0"></i><i class="heat-1"></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i><span>More</span></div>
+      </article>
+
+      <article class="panel repo-panel">
+        <div class="panel-heading"><div><p class="eyebrow">04 / REPOSITORIES</p><h2>Public projects</h2></div><span id="repo-count" class="panel-value">—</span></div>
+        <div id="repo-list" class="repo-list"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>REAL SNAPSHOT DATA · NO SYNTHETIC METRICS</span>
+      <a href="https://github.com/MRaihan-XXL/MRaihan-XXL/blob/main/generated/snapshot.json" target="_blank" rel="noreferrer">View source snapshot ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

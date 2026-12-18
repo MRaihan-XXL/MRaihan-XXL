@@ -2,6 +2,7 @@
 """Structural and asset QA for the generated Legends Showcase."""
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import xml.etree.ElementTree as ET
@@ -17,6 +18,9 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--require-full-rigs", action="store_true", help="fail unless all eight support cards have validated part rigs")
+    args = parser.parse_args()
     if not SVG.is_file():
         fail("generated SVG is missing")
     raw = SVG.read_text(encoding="utf-8")
@@ -84,6 +88,26 @@ def main() -> None:
     if len(set(rendered_ids)) != 8:
         fail("duplicate character IDs detected")
 
+    rig_status = root.find('.//svg:metadata[@id="rig-status"]', NS)
+    if rig_status is None:
+        fail("rig-status metadata is missing; the validator cannot distinguish part rigs from whole-image fallback")
+    try:
+        declared_rigged = int(rig_status.attrib.get("data-rigged-count", "-1"))
+        declared_supports = int(rig_status.attrib.get("data-support-count", "-1"))
+    except ValueError:
+        fail("rig-status counts must be integers")
+    actual_rigged = sum(
+        any("rigged-character" in node.attrib.get("class", "").split() for node in card.iter())
+        for card in cards
+    )
+    if declared_supports != len(cards) or declared_rigged != actual_rigged:
+        fail(
+            "rig-status metadata does not match rendered cards: "
+            f"declared {declared_rigged}/{declared_supports}, actual {actual_rigged}/{len(cards)}"
+        )
+    if args.require_full_rigs and actual_rigged != len(cards):
+        fail(f"strict rig gate requires 8/8 articulated characters; found {actual_rigged}/8")
+
     ids = [node.attrib["id"] for node in root.findall(".//*[@id]")]
     if len(ids) != len(set(ids)):
         fail("duplicate SVG IDs detected")
@@ -147,6 +171,8 @@ def main() -> None:
     print("SHOWCASE QA: PASS")
     print("  cards: 8 (4 ULTRA + 4 LEGEND)")
     print(f"  bundled images: {len(images)}")
+    print(f"  articulated character rigs: {actual_rigged}/8")
+    print(f"  whole-cutout fallback cards: {len(cards)-actual_rigged}/8")
     print(f"  distinct silhouette-derived base plates: {len(aura_payloads)}")
     print(f"  original vector energy groups: {len(fx_nodes)}")
     print(f"  foreground pop-out layers: {len(popouts)}")

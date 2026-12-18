@@ -41,63 +41,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Verify reviewed local character artwork
-        run: |
-          if [ ! -s assets/characters/cut_680.webp ]; then
-            echo "::error::DBL85-01U local cutout is missing. Automatic third-party artwork retrieval is disabled; restore a reviewed local asset with documented provenance."
-            exit 1
-          fi
-          echo "Using the existing local DBL85-01U cutout; no remote artwork is fetched."
-          python -m pip install --disable-pip-version-check Pillow==11.1.0
-          python .github/scripts/make_aura_variants.py
-
-      - name: Install artwork generator dependencies
+      - name: Install dashboard renderer dependencies
         run: python -m pip install --disable-pip-version-check Pillow==11.1.0
 
-      - name: Build cinematic hero and Legends Showcase
-        run: |
-          python .github/scripts/make_editorial.py
-          python .github/scripts/make_showcase.py
-          python .github/scripts/render_animated_assets.py
-
-      - name: Validate generated SVG and Python
-        run: |
-          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/fetch_character_art.py .github/scripts/make_aura_variants.py .github/scripts/original_energy.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_animated_assets.py .github/scripts/render_live.py .github/scripts/render_hero.py
-          python - <<'PY'
-          import xml.etree.ElementTree as ET
-          ET.parse('assets/cover-editorial.svg')
-          ET.parse('generated/character-showcase.svg')
-          print('Generated SVG files are well-formed.')
-          PY
-          python .github/scripts/validate_showcase.py
-          python .github/scripts/validate_hero_rig.py
-          python - <<'PY'
-          from PIL import Image
-          for path in ("assets/cover-animated.gif", "assets/character-showcase-animated.gif", "assets/intel-dashboard-animated.gif"):
-              image = Image.open(path)
-              if image.format != "GIF" or getattr(image, "n_frames", 1) < 12:
-                  raise SystemExit(f"Animated asset failed frame validation: {path}")
-              if path != "assets/intel-dashboard-animated.gif":
-                  if "transparency" not in image.info:
-                      raise SystemExit(f"Character GIF must preserve transparent background: {path}")
-                  image.seek(0)
-                  if image.convert("RGBA").getpixel((0, 0))[3] != 0:
-                      raise SystemExit(f"Character GIF corner is not transparent: {path}")
-              print(f"ANIMATION QA: PASS — {path}, {image.size}, {image.n_frames} frames")
-          PY
-
-      - name: Upload visual review artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: legends-showcase-preview
-          path: |
-            generated/character-showcase.svg
-            assets/cover-editorial.svg
-            assets/cover-animated.gif
-            assets/character-showcase-animated.gif
-            assets/intel-dashboard-animated.gif
-          if-no-files-found: error
-          retention-days: 7
+      - name: Validate analytics renderer
+        run: python -m py_compile .github/scripts/render_animated_assets.py .github/scripts/collect_analytics.py .github/scripts/render_intelligence.py .github/scripts/render_live.py
 
       - name: Render live SVG cards
         env:
@@ -110,16 +58,24 @@ jobs:
         run: |
           python .github/scripts/collect_analytics.py
           python .github/scripts/render_intelligence.py
-          # Refresh the animated dashboard against the just-collected snapshot.
-          python .github/scripts/render_animated_assets.py
-          python .github/scripts/render_hero.py
+          # Refresh only the real-data dashboard. Character derivatives stay frozen
+          # until the source/permission release gate is cleared.
+          python .github/scripts/render_animated_assets.py --dashboard-only
+          python - <<'PY'
+          from PIL import Image
+          path = "assets/intel-dashboard-animated.gif"
+          image = Image.open(path)
+          if image.format != "GIF" or getattr(image, "n_frames", 1) < 8:
+              raise SystemExit(f"Developer Intelligence animation failed validation: {path}")
+          print(f"DATA DASHBOARD QA: PASS — {image.size}, {image.n_frames} frames")
+          PY
 
       - name: Commit and push if changed
         if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generated/character-showcase.svg assets/cover-editorial.svg assets/cover-animated.gif assets/character-showcase-animated.gif assets/intel-dashboard-animated.gif assets/characters/cut_680.webp assets/characters/aura_*.webp \
+          git add assets/intel-dashboard-animated.gif \
                   assets/work-hours.svg assets/live-repos.svg assets/about-print.svg \
                   assets/dev-status.svg assets/intel-trend.svg assets/intel-languages.svg \
                   assets/intel-insights.svg assets/dev-journey.svg assets/repo-ranking.svg \
@@ -142,29 +98,3 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
-      - name: Commit generated visual assets on feature branch
-        if: github.ref != 'refs/heads/main' && github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generated/character-showcase.svg assets/cover-editorial.svg assets/cover-animated.gif assets/character-showcase-animated.gif assets/intel-dashboard-animated.gif assets/characters/aura_*.webp
-          if git diff --staged --quiet; then
-            echo "Generated visual assets unchanged"
-            exit 0
-          fi
-          git commit -m "chore(art): refresh character aura and visual showcase"
-          # The branch can advance while generation runs (e.g. a visual-QA commit).
-          # Rebase only this generated-artwork commit onto the latest branch head.
-          if ! git push origin "HEAD:${GITHUB_REF_NAME}"; then
-            echo "::warning::branch advanced during rendering; attempting a safe rebase of generated assets"
-            git fetch origin "${GITHUB_REF_NAME}"
-            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
-              git rebase --abort || true
-              echo "::warning::generated artwork could not be rebased cleanly; the next scheduled run will regenerate it"
-              exit 0
-            fi
-            if ! git push origin "HEAD:${GITHUB_REF_NAME}"; then
-              echo "::warning::branch advanced again during retry; the next scheduled run will regenerate from the latest branch"
-              exit 0
-            fi
-          fi

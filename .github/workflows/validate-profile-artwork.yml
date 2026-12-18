@@ -27,12 +27,13 @@ jobs:
 
       - name: Compile profile generators
         run: |
-          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_animated_assets.py .github/scripts/analytics/renderer.py .github/scripts/validate_asset_provenance.py .github/scripts/validate_player_contract.py .github/scripts/character_scene_pipeline.py .github/scripts/test_character_scene_pipeline.py .github/scripts/broly_source_gate.py .github/scripts/test_broly_source_gate.py .github/scripts/prepare_broly_segmentation.py .github/scripts/import_approved_scene.py .github/scripts/test_import_approved_scene.py .github/scripts/validate_character_metadata.py
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_animated_assets.py .github/scripts/analytics/renderer.py .github/scripts/validate_asset_provenance.py .github/scripts/validate_player_contract.py .github/scripts/character_scene_pipeline.py .github/scripts/test_character_scene_pipeline.py .github/scripts/broly_source_gate.py .github/scripts/test_broly_source_gate.py .github/scripts/prepare_broly_segmentation.py .github/scripts/import_approved_scene.py .github/scripts/test_import_approved_scene.py .github/scripts/validate_character_metadata.py .github/scripts/validate_readme_media.py .github/scripts/test_dashboard_only_render.py
 
       - name: Audit character asset provenance and metadata
         run: |
           python .github/scripts/validate_asset_provenance.py
           python .github/scripts/validate_character_metadata.py
+          python .github/scripts/validate_readme_media.py
           python .github/scripts/fetch_character_art.py && exit 1 || test $? -eq 2
 
       - name: Test registered-layer 2.5D compositor
@@ -44,6 +45,7 @@ jobs:
       - name: Check standalone player and local rig annotator JavaScript
         run: |
           node --check player/player.js
+          node --check player/data/dashboard.js
           node --check tools/rig-annotator/rig-annotator.js
           node --check tools/visual-qa/visual-qa.js
           node --check .github/scripts/test_rig_annotator_browser.cjs
@@ -95,6 +97,8 @@ jobs:
           RIG_SOURCE_IMAGE="$RUNNER_TEMP/rig-annotator-source.png" \
           RIG_LOWRES_SOURCE_IMAGE="$RUNNER_TEMP/rig-annotator-lowres-source.png" \
           node .github/scripts/test_rig_annotator_browser.cjs
+          PLAYWRIGHT_MODULE_PATH="$PLAYWRIGHT_DIR/node_modules/playwright" \
+          node .github/scripts/test_data_dashboard_browser.cjs
 
       - name: Validate standalone player contract and offline scene intake
         run: |
@@ -108,6 +112,7 @@ jobs:
           python .github/scripts/make_editorial.py
           python .github/scripts/make_showcase.py
           python .github/scripts/render_animated_assets.py
+          python .github/scripts/test_dashboard_only_render.py
 
       - name: Validate SVG and showcase invariants
         run: |

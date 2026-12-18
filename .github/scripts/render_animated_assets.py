@@ -327,12 +327,24 @@ def render_dashboard():
     return frames
 
 def main():
-    data=json.loads((ROOT/"data"/"characters.json").read_text(encoding="utf-8"))
-    supports=[c for c in data["characters"] if c["role"]=="support"]
-    hero=next(c for c in data["characters"] if c["role"]=="hero")
-    if len(supports)!=8: raise SystemExit(f"Expected 8 showcase characters, got {len(supports)}")
-    save_gif(render_showcase(supports),OUT/"character-showcase-animated.gif")
-    save_gif(render_hero(hero),OUT/"cover-animated.gif")
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Render character media and the real-data Developer Intelligence dashboard.")
+    parser.add_argument(
+        "--dashboard-only",
+        action="store_true",
+        help="render only the snapshot-backed dashboard; do not regenerate third-party character derivatives",
+    )
+    args = parser.parse_args()
+
+    if not args.dashboard_only:
+        data=json.loads((ROOT/"data"/"characters.json").read_text(encoding="utf-8"))
+        supports=[c for c in data["characters"] if c["role"]=="support"]
+        hero=next(c for c in data["characters"] if c["role"]=="hero")
+        if len(supports)!=8: raise SystemExit(f"Expected 8 showcase characters, got {len(supports)}")
+        save_gif(render_showcase(supports),OUT/"character-showcase-animated.gif")
+        save_gif(render_hero(hero),OUT/"cover-animated.gif")
+
     save_gif(render_dashboard(),OUT/"intel-dashboard-animated.gif")
 
 if __name__=="__main__":
