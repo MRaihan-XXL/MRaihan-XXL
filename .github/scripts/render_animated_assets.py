@@ -2,6 +2,7 @@
 """Single-source renderer for transparent character aura GIFs and live data animation."""
 from __future__ import annotations
 import json, math
+from datetime import datetime, timezone
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
 
@@ -105,10 +106,10 @@ def aura_ribbons(size,primary,secondary,phase,strength=1.0,style="swirl"):
         draw.line(points,fill=(*hot,int(142*strength*alpha_scale*pulse)),width=2)
     return out
 
-def portrait_art(character,target=(254,252),fill=False):
-    """Use per-character upper-body framing and a pose-aware horizontal focus."""
+def portrait_art(character,target=(270,280),fill=False):
+    """Fit the transparent portrait inside a fixed card viewport without cutting the silhouette."""
     art=load_art(ROOT/character["art"])
-    ratio=float(character.get("portrait_crop",.74))
+    ratio=float(character.get("portrait_crop",.88))
     ratio=max(.48,min(.94,ratio))
     l,t,r,b=art.getchannel("A").getbbox()
     crop_bottom=min(b,t+max(1,int((b-t)*ratio)))
@@ -124,7 +125,11 @@ def portrait_art(character,target=(254,252),fill=False):
         if nh<th:
             top=max(0,(nh-th)//2)
         return art.crop((left,top,left+tw,top+th))
-    return art
+    # Fixed transparent viewport: center horizontally and align to the lower
+    # edge so different source aspect ratios never crop heads, shoulders or fists.
+    viewport=Image.new("RGBA",(tw,th),(0,0,0,0))
+    viewport.alpha_composite(art,((tw-nw)//2,th-nh))
+    return viewport
 
 
 def add_popout_card(canvas,character,x,y,phase,index):
@@ -150,9 +155,9 @@ def add_popout_card(canvas,character,x,y,phase,index):
     d.line((x+card_w-70,y+38,x+card_w-7,y+38),fill=(*primary,235),width=3)
     d.line((x+12,y+29,x+card_w-12,y+29),fill=(110,150,195,75),width=1)
     # The portrait is cover-fitted individually; its upper silhouette exits the frame.
-    art=portrait_art(character,(270,286),fill=True)
+    art=portrait_art(character,(270,280),fill=False)
     ax=x+(card_w-art.width)//2
-    ay=y-34
+    ay=y-22
     layer=Image.new("RGBA",canvas.size,(0,0,0,0))
     layer.alpha_composite(art,(ax,ay))
     visible=Image.new("L",canvas.size,0)
@@ -351,7 +356,7 @@ def render_dashboard():
         d.text((29, 64), "LIVE SNAPSHOT  ·  VERIFIED GITHUB DATA  ·  UTC", font=FONT_SMALL, fill=CYAN)
         d.line((28, 82, 1172, 82), fill=(31, 111, 235), width=2)
         panels = [(28,104,570,350),(602,104,1172,350),(28,374,570,620),(602,374,1172,620)]
-        titles = ["CONTRIBUTION TREND","LANGUAGE BYTES","PUSH ACTIVITY · 90 DAYS","REPOSITORY PERFORMANCE"]
+        titles = ["CONTRIBUTION TREND","LANGUAGE BYTES","PUSH ACTIVITY · 90 DAYS","REPOSITORY ACTIVITY · LAST PUSH"]
         for box, title in zip(panels, titles):
             d.rounded_rectangle(box, radius=4, fill=(11,20,35), outline=(41,73,109), width=2)
             d.text((box[0]+18,box[1]+14), title, font=FONT_NAME, fill=ICE)
@@ -360,9 +365,15 @@ def render_dashboard():
         vals = [max(0, int(x.get("count",0))) for x in daily]
         vmax = max(vals or [1]) or 1
         n = max(2, int(len(vals)*progress))
-        pts = [(int(54+494*i/max(1,len(vals)-1)), int(308-130*v/vmax)) for i,v in enumerate(vals[:n])]
+        # Square-root scaling keeps ordinary days visible when one or two
+        # unusually large days dominate the 90-day maximum.
+        for fraction in (0,.25,.5,.75,1):
+            gy=308-int(130*fraction)
+            d.line((54,gy,548,gy),fill=(28,48,72),width=1)
+        pts = [(int(54+494*i/max(1,len(vals)-1)), int(308-130*math.sqrt(v/vmax))) for i,v in enumerate(vals[:n])]
         if len(pts)>1: d.line(pts, fill=CYAN, width=3)
         d.text((54,148), f"30D CONTRIBUTIONS  {light.get('contributions_30d','—')}", font=FONT_META, fill=SKY)
+        d.text((54,164), f"90D DAILY · SQRT SCALE · PEAK {vmax}/DAY", font=FONT_META, fill=(139,148,158))
         # Language shares from GitHub's byte totals.
         colors = [(255,220,88),(88,166,255),(57,197,255),(255,130,80),(80,205,180),(208,120,220),(180,190,210),(120,150,180)]
         max_share = max([float(x.get("share",0)) for x in languages] or [1]) or 1
@@ -381,14 +392,27 @@ def render_dashboard():
             shade=int(25+180*alpha*pulse); xx=54+col*26; yy=438+row*30
             d.rounded_rectangle((xx,yy,xx+17,yy+17),radius=2,fill=(20,shade//2,min(255,shade+30)))
         d.text((54,592),f"ACTIVE DAYS  {light.get('active_days_365','—')}  ·  STREAK  {light.get('current_streak','—')} DAYS",font=FONT_META,fill=SKY)
-        # Current repository ranking; values are never fabricated.
-        max_stars=max([int(x.get("stars",0)) for x in repos] or [1]) or 1
-        for i,item in enumerate(repos):
+        # Rank by actual push recency; show stars as a separate factual count.
+        # This avoids eight meaningless zero-width star bars when all repos have 0 stars.
+        try:
+            snapshot_time=datetime.fromisoformat(str(snap.get("generated_at","")).replace("Z","+00:00"))
+            if snapshot_time.tzinfo is None: snapshot_time=snapshot_time.replace(tzinfo=timezone.utc)
+        except ValueError:
+            snapshot_time=datetime.now(timezone.utc)
+        ranked=sorted(repos,key=lambda item:item.get("pushed_at") or "",reverse=True)
+        for i,item in enumerate(ranked):
             yy=440+i*27; stars=int(item.get("stars",0))
+            try:
+                pushed=datetime.fromisoformat(str(item.get("pushed_at","")).replace("Z","+00:00"))
+                age=max(0,(snapshot_time-pushed).days)
+            except ValueError:
+                age=None
+            recency=0 if age is None else max(0,min(1,1-age/90))
+            bw=int(285*recency*progress)
             d.text((622,yy),str(item.get("name",""))[:21],font=FONT_SMALL,fill=ICE)
-            bw=int(285*(stars/max_stars)*progress)
-            d.rectangle((825,yy+3,825+max(2,bw),yy+14),fill=CYAN)
-            d.text((1120,yy),f"★ {stars}",font=FONT_SMALL,fill=SKY)
+            if bw:
+                d.rounded_rectangle((825,yy+3,825+bw,yy+14),radius=3,fill=CYAN)
+            d.text((1120,yy),f"★ {stars} · {age}d" if age is not None else f"★ {stars} · —",font=FONT_SMALL,fill=SKY)
         d.text((28,642),"SOURCE: GENERATED/SNAPSHOT.JSON  ·  METRICS ARE NOT SYNTHETIC",font=FONT_SMALL,fill=(139,148,158))
         frames.append(canvas)
     return frames
