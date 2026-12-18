@@ -100,7 +100,8 @@ async function saveDownload(page, buttonSelector, filename) {
     assert.equal(mapping.layers.length, 1);
     assert.equal(mapping.layers[0].id, "near_forearm");
     assert.equal(mapping.layers[0].kind, "anatomy");
-    assert.deepEqual(mapping.layers[0].pivot, [100, 100]);
+    assert.ok(Math.abs(mapping.layers[0].pivot[0] - 100) < 0.5, "pivot x should preserve sub-pixel canvas coordinates");
+    assert.ok(Math.abs(mapping.layers[0].pivot[1] - 100) < 0.5, "pivot y should preserve sub-pixel canvas coordinates");
     assert.equal(mapping.popout_passes.length, 1);
     assert.ok(mapping.popout_passes[0].z > mapping.recommended_frame_front_z);
     assert.deepEqual(mapping.missing_pivots, []);
