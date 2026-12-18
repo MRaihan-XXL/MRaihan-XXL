@@ -95,8 +95,7 @@
   "source_intake": {
     "preferred_paths": [
       "assets/prototypes/broly/source/master.png",
-      "assets/prototypes/broly/source/master.webp",
-      "assets/prototypes/broly/source/master.tif"
+      "assets/prototypes/broly/source/master.webp"
     ],
     "fallback": null,
     "requirements_doc": "docs/visual/BROLY-SOURCE-INTAKE.md",
@@ -496,8 +495,7 @@
     "manifest_template": "assets/prototypes/broly/source/provenance.template.json",
     "approved_master_paths": [
       "assets/prototypes/broly/source/master.png",
-      "assets/prototypes/broly/source/master.webp",
-      "assets/prototypes/broly/source/master.tif"
+      "assets/prototypes/broly/source/master.webp"
     ],
     "current_master": null,
     "legacy_pose_proof": "assets/characters/cut_730.webp",
@@ -526,7 +524,8 @@
       "no_ai_processing",
       "underlying_character_rightsholder_permission_evidence",
       "underlying_character_rightsholder_permission_approved",
-      "dblegends_site_permission_evidence_and_approval_when_origin_is_db_legends"
+      "dblegends_site_permission_evidence_and_approval_when_origin_is_db_legends",
+      "browser_compatible_png_or_webp_master_format"
     ],
     "human_rights_review_required": true,
     "production_approved": false,

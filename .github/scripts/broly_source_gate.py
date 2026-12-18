@@ -23,10 +23,9 @@ ROOT = Path(__file__).resolve().parents[2]
 MASTER_RELATIVE_PATHS = (
     "assets/prototypes/broly/source/master.png",
     "assets/prototypes/broly/source/master.webp",
-    "assets/prototypes/broly/source/master.tif",
-)
+ )
 MANIFEST_RELATIVE_PATH = "assets/prototypes/broly/source/provenance.json"
-ALLOWED_SUFFIXES = {".png", ".webp", ".tif"}
+ALLOWED_SUFFIXES = {".png", ".webp"}
 MAX_FILE_BYTES = 32 * 1024 * 1024
 MAX_EDGE = 4096
 MAX_PIXELS = 16_000_000
@@ -98,7 +97,7 @@ def inspect_master(
         if size <= 0 or size > MAX_FILE_BYTES:
             errors.append(f"source file size must be 1–{MAX_FILE_BYTES} bytes")
         if source_path.suffix.lower() not in ALLOWED_SUFFIXES:
-            errors.append("source file extension must be PNG, WebP or TIFF")
+            errors.append("source file extension must be PNG or WebP")
         try:
             if 0 < size <= MAX_FILE_BYTES:
                 source_hash = sha256_file(source_path)
@@ -107,7 +106,7 @@ def inspect_master(
                     image.load()
                     width, height = image.size
                     dimensions = [int(width), int(height)]
-                    if image.format not in {"PNG", "WEBP", "TIFF"}:
+                    if image.format not in {"PNG", "WEBP"}:
                         errors.append(f"unsupported decoded image format: {image.format}")
                     if width <= 0 or height <= 0 or width > MAX_EDGE or height > MAX_EDGE:
                         errors.append(f"source edge dimensions must be within 1–{MAX_EDGE}px")

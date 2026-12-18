@@ -2,7 +2,7 @@ name: Validate profile artwork
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feat/**", "fix/**"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -74,14 +74,23 @@ jobs:
           python - "$RUNNER_TEMP/rig-annotator-source.png" <<'PY'
           import sys
           from PIL import Image, ImageDraw
-          image = Image.new("RGBA", (512, 512), (18, 24, 36, 255))
+          image = Image.new("RGBA", (1400, 900), (0, 0, 0, 0))
           draw = ImageDraw.Draw(image)
-          draw.ellipse((100, 80, 400, 410), fill=(75, 170, 205, 255))
-          draw.rectangle((180, 160, 320, 360), fill=(220, 90, 70, 255))
+          draw.ellipse((250, 100, 1150, 820), fill=(75, 170, 205, 255))
+          draw.rectangle((500, 240, 900, 720), fill=(220, 90, 70, 255))
+          image.save(sys.argv[1], optimize=True)
+          PY
+          python - "$RUNNER_TEMP/rig-annotator-lowres-source.png" <<'PY'
+          import sys
+          from PIL import Image, ImageDraw
+          image = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+          draw = ImageDraw.Draw(image)
+          draw.ellipse((80, 60, 430, 450), fill=(95, 160, 220, 255))
           image.save(sys.argv[1], optimize=True)
           PY
           PLAYWRIGHT_MODULE_PATH="$PLAYWRIGHT_DIR/node_modules/playwright" \
           RIG_SOURCE_IMAGE="$RUNNER_TEMP/rig-annotator-source.png" \
+          RIG_LOWRES_SOURCE_IMAGE="$RUNNER_TEMP/rig-annotator-lowres-source.png" \
           node .github/scripts/test_rig_annotator_browser.cjs
 
       - name: Validate standalone player contract

@@ -214,8 +214,7 @@
     "template": "assets/prototypes/broly/source/provenance.template.json",
     "approved_master_paths": [
       "assets/prototypes/broly/source/master.png",
-      "assets/prototypes/broly/source/master.webp",
-      "assets/prototypes/broly/source/master.tif"
+      "assets/prototypes/broly/source/master.webp"
     ],
     "minimum_resolution_px": {
       "short_edge": 900,
@@ -235,6 +234,10 @@
     "ai_processing": "not_used",
     "current_status": "BLOCKED — no production master, no provenance sidecar, and no source/underlying IP/conditional DBLegends permission evidence",
     "old_cutout_policy": "assets/characters/cut_730.webp is pose-proof only and cannot be selected as production fallback",
-    "human_rights_review_required": true
+    "human_rights_review_required": true,
+    "formats": [
+      "PNG",
+      "WebP"
+    ]
   }
 }

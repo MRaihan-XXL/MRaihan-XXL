@@ -2,11 +2,12 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const canvas = $("stage"), context = canvas.getContext("2d");
-  const sourceInput = $("source-file"), emptyState = $("empty-state");
+  const sourceInput = $("source-file"), templateInput = $("template-file"), emptyState = $("empty-state");
   const meta = $("image-meta"), modeStatus = $("mode-status");
   const partList = $("part-list"), partCount = $("part-count");
-  let sourceImage = null, sourceName = "", parts = [], selectedId = null;
+  let sourceImage = null, sourceName = "", sourceSha256 = null, parts = [], selectedId = null;
   let mode = "idle", draft = [], pivotMode = false;
+  let sourceGeneration = 0;
   const palette = ["#65ddff", "#c58cff", "#8ce7a6", "#ffc875", "#ff8a9b", "#9db8ff"];
   const MAX_FILE_BYTES = 32 * 1024 * 1024;
   const MAX_CANVAS_EDGE = 4096;
@@ -17,10 +18,20 @@
   const slug = (value) => value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 48);
 
   function setStatus(message) { modeStatus.textContent = message; }
+  async function sha256File(file) {
+    if (!window.crypto || !window.crypto.subtle || typeof file.arrayBuffer !== "function") {
+      return null;
+    }
+    const digest = await window.crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+    return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  }
   function updateButtons() {
     const loaded = Boolean(sourceImage);
     const current = Boolean(selectedPart());
     $("new-part").disabled = !loaded;
+    const shortEdge = Math.min(canvas.width || 0, canvas.height || 0);
+    const longEdge = Math.max(canvas.width || 0, canvas.height || 0);
+    templateInput.disabled = !loaded || !sourceSha256 || shortEdge < 900 || longEdge < 1400;
     $("undo-point").disabled = !loaded || draft.length === 0;
     $("finish-polygon").disabled = !loaded || draft.length < 3;
     $("pivot-mode").disabled = !current || !selectedPart().polygon.length;
@@ -120,13 +131,22 @@
 
   function selectPart(id) {
     selectedId = id; draft = []; mode = "idle"; pivotMode = false;
+    const part = selectedPart();
+    if (part) {
+      $("part-id").value = part.id;
+      $("part-label").value = part.label;
+      $("z-index").value = String(part.z_index);
+    }
     renderPartList(); render();
   }
 
   sourceInput.addEventListener("change", () => {
     const file = sourceInput.files && sourceInput.files[0];
     if (!file) return;
-    if (!/^image\/(png|webp|jpeg)$/.test(file.type)) {
+    const generation = ++sourceGeneration;
+    sourceSha256 = null;
+    updateButtons();
+    if (!["image/png", "image/webp", "image/jpeg"].includes(file.type)) {
       setStatus("Unsupported file type. Choose PNG, WebP or JPEG.");
       sourceInput.value = "";
       return;
@@ -138,7 +158,11 @@
     }
     const objectUrl = URL.createObjectURL(file);
     const image = new Image();
-    image.onload = () => {
+    image.onload = async () => {
+      if (generation !== sourceGeneration) {
+        URL.revokeObjectURL(objectUrl);
+        return;
+      }
       const width = image.naturalWidth, height = image.naturalHeight;
       if (!width || !height || width > MAX_CANVAS_EDGE || height > MAX_CANVAS_EDGE ||
           width * height > MAX_CANVAS_PIXELS) {
@@ -147,7 +171,7 @@
         setStatus("Image dimensions exceed the 4096 px edge / 16 MP canvas limit.");
         return;
       }
-      sourceImage = image; sourceName = file.name;
+      sourceImage = image; sourceName = file.name; sourceSha256 = null;
       canvas.width = width; canvas.height = height;
       canvas.hidden = false; emptyState.hidden = true;
       meta.textContent = width + " × " + height + " · " + file.name;
@@ -157,23 +181,170 @@
       if (shortEdge < 900 || longEdge < 1400) {
         setStatus("Image loaded locally, but below the production source gate (short edge 900 px / long edge 1400 px). Use for a layout study only; do not upscale and treat it as final.");
       } else {
-        setStatus("Image loaded locally. Create an anatomy layer to start tracing.");
+        setStatus("Image loaded locally. Verifying source SHA-256 before template import…");
+      }
+      try {
+        const digest = await sha256File(file);
+        if (generation !== sourceGeneration) {
+          URL.revokeObjectURL(objectUrl);
+          return;
+        }
+        sourceSha256 = digest;
+      } catch {
+        if (generation === sourceGeneration) sourceSha256 = null;
+      }
+      if (generation === sourceGeneration) {
+        updateButtons();
+        if (shortEdge >= 900 && longEdge >= 1400) {
+          setStatus(sourceSha256
+            ? "Image loaded locally · SHA-256 verified in this tab. Import the matching Broly anatomy template or create layers manually."
+            : "Image loaded locally, but this browser cannot verify SHA-256. Importing a production anatomy template is disabled.");
+        }
       }
       URL.revokeObjectURL(objectUrl);
     };
     image.onerror = () => {
       URL.revokeObjectURL(objectUrl);
-      sourceInput.value = "";
-      setStatus("Unable to decode this image.");
+      if (generation === sourceGeneration) {
+        sourceInput.value = "";
+        sourceImage = null; sourceName = ""; sourceSha256 = null;
+        parts = []; selectedId = null; draft = []; mode = "idle"; pivotMode = false;
+        renderPartList(); render(); updateButtons();
+        setStatus("Unable to decode this image.");
+      }
     };
     image.src = objectUrl;
+  });
+
+  templateInput.addEventListener("change", async () => {
+    const file = templateInput.files && templateInput.files[0];
+    if (!file) return;
+    try {
+      if (!sourceImage) throw new Error("Load the exact source master before importing its anatomy template.");
+      if (file.size <= 0 || file.size > 512 * 1024) {
+        throw new Error("Template must be a non-empty JSON file no larger than 512 KB.");
+      }
+      if (!sourceSha256) {
+        throw new Error("This browser cannot verify SHA-256. Use a browser with Web Crypto to import a production template.");
+      }
+      const template = JSON.parse(await file.text());
+      if (!template || typeof template !== "object" || Array.isArray(template) ||
+          template.schema_version !== 1 || template.template_type !== "broly-anatomy-annotations") {
+        throw new Error("Unsupported template. Import the Broly anatomy annotation template generated by the approved-source workflow.");
+      }
+      if (!template.character || template.character.character_id !== 730 || template.character.dbl_id !== "DBL95-02L") {
+        throw new Error("Template character identity does not match Broly: Fury / DBL95-02L.");
+      }
+      if (template.status !== "annotation-required" || template.source_gate_status !== "PASS" ||
+          template.production_approved !== true || template.human_rights_review_recorded !== true) {
+        throw new Error("Template does not record a passed production-source gate and human rights review.");
+      }
+      const allowedSources = new Set([
+        "assets/prototypes/broly/source/master.png",
+        "assets/prototypes/broly/source/master.webp",
+      ]);
+      if (!allowedSources.has(template.source)) {
+        throw new Error("Template source is not an approved Broly production-master path.");
+      }
+      if (typeof template.source_sha256 !== "string" || !/^[a-f0-9]{64}$/.test(template.source_sha256) ||
+          template.source_sha256 !== sourceSha256) {
+        throw new Error("Source SHA-256 mismatch. Load the exact master image used to create this template.");
+      }
+      if (!Array.isArray(template.canvas) || template.canvas.length !== 2 ||
+          template.canvas[0] !== canvas.width || template.canvas[1] !== canvas.height) {
+        throw new Error("Template canvas dimensions do not match the currently loaded master.");
+      }
+      const shortEdge = Math.min(canvas.width, canvas.height);
+      const longEdge = Math.max(canvas.width, canvas.height);
+      if (shortEdge < 900 || longEdge < 1400) {
+        throw new Error("Loaded source is below the production resolution gate (short edge 900 px / long edge 1400 px).");
+      }
+      if (!Array.isArray(template.parts) || template.parts.length !== 9) {
+        throw new Error("Broly template must contain exactly nine anatomy regions.");
+      }
+      const expectedParts = new Set([
+        "hair_foreground", "head_face", "forward_hand_fist", "near_forearm",
+        "far_arm", "torso", "waist_fur", "lower_body", "legs",
+      ]);
+      const nextParts = [];
+      const seen = new Set();
+      for (const part of template.parts) {
+        if (!part || typeof part !== "object" ||
+            typeof part.name !== "string" || !/^[a-z][a-z0-9_]{1,47}$/.test(part.name) ||
+            !expectedParts.has(part.name) || seen.has(part.name)) {
+          throw new Error("Template contains a missing, duplicate or unsupported anatomy layer ID.");
+        }
+        if (typeof part.description !== "string" || !part.description.trim() || part.description.length > 200) {
+          throw new Error("Every anatomy layer must include a description of at most 200 characters.");
+        }
+        if (!Number.isInteger(part.z_index) || part.z_index < -1000 || part.z_index > 1000) {
+          throw new Error("Every anatomy layer must include a valid integer z-index.");
+        }
+        if (!Array.isArray(part.polygon) || (part.polygon.length > 0 && part.polygon.length < 3) ||
+            part.polygon.length > MAX_POLYGON_POINTS) {
+          throw new Error("An anatomy polygon must be empty or contain 3–1000 points.");
+        }
+        for (const point of part.polygon) {
+          if (!point || !Number.isFinite(point.x) || !Number.isFinite(point.y) ||
+              point.x < 0 || point.x > canvas.width || point.y < 0 || point.y > canvas.height) {
+            throw new Error("Template polygon points must be finite and inside the registered canvas.");
+          }
+        }
+        if (part.polygon.length >= 3) {
+          const uniquePoints = new Set(part.polygon.map((point) => point.x.toFixed(2) + "," + point.y.toFixed(2)));
+          if (uniquePoints.size < 3 || polygonArea(part.polygon) < 4) {
+            throw new Error("Template contains a degenerate anatomy polygon.");
+          }
+        }
+        const pivot = part.pivot || null;
+        if (pivot && (!Number.isFinite(pivot.x) || !Number.isFinite(pivot.y) ||
+            pivot.x < 0 || pivot.x > canvas.width || pivot.y < 0 || pivot.y > canvas.height ||
+            (part.polygon.length >= 3 && !pointInsidePolygon(pivot, part.polygon)))) {
+          throw new Error("Template pivot must be inside the registered canvas and its anatomy contour.");
+        }
+        nextParts.push({
+          id: part.name,
+          label: part.name,
+          description: part.description,
+          z_index: part.z_index,
+          polygon: part.polygon.map((point) => ({x: point.x, y: point.y})),
+          pivot: pivot ? {x: pivot.x, y: pivot.y} : null,
+          popout_polygon: [],
+        });
+        seen.add(part.name);
+      }
+      if (seen.size !== expectedParts.size) throw new Error("Template is missing one or more required Broly anatomy regions.");
+      parts = nextParts;
+      selectedId = parts[0].id;
+      draft = []; mode = "idle"; pivotMode = false;
+      $("part-id").value = parts[0].id;
+      $("part-label").value = parts[0].label;
+      $("z-index").value = String(parts[0].z_index);
+      renderPartList(); render(); updateButtons();
+      setStatus("Imported nine Broly anatomy layers. Source SHA-256 and canvas match. Trace each contour, set pivots and add only the frame-crossing masks.");
+    } catch (error) {
+      setStatus("Template import blocked: " + error.message);
+    } finally {
+      templateInput.value = "";
+    }
   });
 
   $("new-part").addEventListener("click", () => {
     if (!sourceImage) return;
     const id = slug($("part-id").value);
-    if (!id || parts.some((part) => part.id === id)) {
-      setStatus("Layer ID must be unique and use lowercase letters, numbers or underscores.");
+    if (!id) {
+      setStatus("Layer ID must use lowercase letters, numbers or underscores.");
+      return;
+    }
+    const existing = parts.find((part) => part.id === id);
+    if (existing) {
+      if (existing.id !== selectedId) {
+        setStatus("Layer ID already exists. Select the existing layer to trace or edit it.");
+        return;
+      }
+      draft = []; mode = "part"; pivotMode = false;
+      setStatus("Trace the visible contour for " + id + ". Finishing the polygon replaces its current contour.");
+      render(); updateButtons();
       return;
     }
     const zIndex = Number($("z-index").value);
@@ -385,6 +556,7 @@
       schema_version: 1,
       status: "annotation-export-not-yet-rig-approved",
       source_file_name: sourceName,
+      source_sha256: sourceSha256,
       canvas: {width: canvas.width, height: canvas.height},
       coordinate_system: "source-master-pixels; origin top-left; registered full-canvas layers",
       parts: parts.map((part) => ({

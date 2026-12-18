@@ -49,6 +49,11 @@
     <aside class="sidebar">
       <section class="panel">
         <h2>Layer setup</h2>
+        <label class="file-button template-import">
+          <input id="template-file" type="file" accept="application/json,.json" disabled>
+          <span>Import Broly anatomy template JSON</span>
+        </label>
+        <p class="hint">Loads the nine named anatomy regions and their z-order only when the source SHA-256 and canvas match the exact production master.</p>
         <label for="part-id">Layer ID</label>
         <input id="part-id" type="text" value="near_fist" maxlength="48">
         <label for="part-label">Anatomy label</label>
