@@ -2,7 +2,7 @@
 
 Repository: `MRaihan-XXL/MRaihan-XXL`
 Target deadline: **2026-12-18, 23:59 WIB (Asia/Jakarta)**
-Branch: `delivery/same-day-visual-finish-2026-12-18`
+Execution target: `main` (direct commits; no new pull request or merge step)
 
 ## 1. Deadline correction
 
@@ -62,12 +62,14 @@ A deadline is a delivery target, not permission to fabricate assets, bypass sour
 - Run code, asset, browser, responsive, animation-loop, file-size and provenance checks.
 - Capture final desktop/mobile previews and contact sheets.
 - Record a human review for each character. A 98/100 score requires the documented rubric and owner sign-off; any critical veto defect fails the scene.
-- Push the completed, validated branch and open/update the PR before 23:59 WIB. Merge only if required checks pass and release rights are clear.
+- Commit validated changes directly to `main` as requested; do not create a new pull request or add a merge step.
+- Direct pushes do not waive CI, provenance, source-resolution, browser, or human visual-acceptance gates.
+- If a gate remains blocked, publish only the verified safe improvements and record the exact unfinished deliverables; never label the profile 100% complete.
 
-## 4. Status ledger at branch creation
+## 4. Status ledger at direct-main execution
 
 - Repository audit and root-cause documentation: completed and present in `docs/visual/`.
-- Profile asset QA alignment: PR #35 exists; latest observed Validate profile artwork workflow on its head commit completed successfully.
+- Profile asset QA alignment is already wired into `.github/workflows/validate-profile-artwork.yml` on `main`; the workflow explicitly runs `.github/scripts/validate_profile_assets.py`.
 - DBLegends roster source-lock: PR #18 remains a separate open draft at last inspection.
 - Broly production master/anatomical rig: blocked by missing approved high-resolution source and unresolved permission evidence.
 - Vegito production anatomical rig: not yet accepted; existing concept is not proof of articulated animation.
