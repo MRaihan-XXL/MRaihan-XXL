@@ -51,7 +51,10 @@ async function saveDownload(page, buttonSelector, filename) {
     const externalRequests = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("request", (request) => {
-      if (!request.url().startsWith("http://127.0.0.1:" + PORT + "/")) {
+      const requestUrl = new URL(request.url());
+      const localOrigin = "http://127.0.0.1:" + PORT;
+      if ((requestUrl.protocol === "http:" || requestUrl.protocol === "https:") &&
+          requestUrl.origin !== localOrigin) {
         externalRequests.push(request.url());
       }
     });
