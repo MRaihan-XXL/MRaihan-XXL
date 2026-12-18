@@ -60,7 +60,7 @@ const MIME = {
     const reduced = await browser.newPage();
     await reduced.emulateMedia({ reducedMotion: "reduce" });
     await reduced.route("https://raw.githubusercontent.com/MRaihan-XXL/MRaihan-XXL/main/generated/snapshot.json", (route) =>
-      route.fulfill({ status: 200, contentType: "application/json", body: SNAPSHOT })
+      route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: SNAPSHOT })
     );
     await reduced.goto(`http://127.0.0.1:${address.port}/`);
     await reduced.waitForFunction(() => document.querySelector("#status-text")?.textContent === "Snapshot connected");
