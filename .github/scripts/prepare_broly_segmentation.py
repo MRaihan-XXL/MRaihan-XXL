@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Prepare a measurable, non-destructive Broly segmentation review pack.
+"""Prepare a measurable Broly review pack from a preflight-approved master.
 
-This tool does not invent anatomical masks. It inspects the verified source
-cutout and exports a coordinate grid/contact sheet plus an annotation template.
-A human must approve masks and pivots before a rig is built.
+This tool never selects the old 320x400 pose-proof cutout as a production
+fallback. A source manifest must pass the local provenance and quality gate
+before a coordinate grid or annotation template is emitted. It does not
+approve rights, invent anatomical masks, or measure pivots.
 """
 from __future__ import annotations
 import hashlib
@@ -174,7 +175,7 @@ def main() -> None:
     }
     (OUT / "source-inspection.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("BROLY SEGMENTATION PREP: PASS (review pack generated)")
-    print("BROLY PRODUCTION SOURCE GATE: " + report["resolution_gate"]["status"])
+    print("BROLY PRODUCTION SOURCE PREFLIGHT: " + report["source_gate"]["status"])
     print(json.dumps(report, indent=2))
 
 if __name__ == "__main__":
