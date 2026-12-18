@@ -20,6 +20,7 @@ The new pipeline is fail-closed. It does not collect assets, scrape DBLegends, u
   - enforces 4096 px maximum edge, 16 MP maximum canvas and 32 MB maximum file;
   - requires a provenance sidecar with approved status, named rights holder, permission basis and evidence reference;
   - requires declared permission for local processing, modification, public display and public repository distribution;
+- if the source origin is DBLegends.net or a subdomain, requires separate permission evidence from both the DBLegends administrators and the applicable Dragon Ball game-art rightsholder;
   - rejects automated source collection and AI-processed input;
   - caps the manifest at 64 KB;
   - distinguishes technical/declaration preflight from human production approval.
