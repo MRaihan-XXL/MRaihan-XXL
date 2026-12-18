@@ -29,10 +29,22 @@ def build(snapshot: dict) -> list[dict]:
     prev30 = light.get("prev_30d")
     delta = trends.pct_delta(d30, prev30)
     if d30 is not None and prev30 is not None and delta is not None:
-        phrase = "higher than" if delta > 0 else "lower than" if delta < 0 else "level with"
+        if prev30 <= 20:
+            change = d30 - prev30
+            direction = "up" if change > 0 else "down" if change < 0 else "unchanged"
+            sentence = (
+                f"The last 30 days recorded {d30} contributions, {direction} by "
+                f"{abs(change)} from the previous 30 days ({prev30})."
+            )
+        else:
+            phrase = "higher than" if delta > 0 else "lower than" if delta < 0 else "level with"
+            sentence = (
+                f"Contributions in the last 30 days ({d30}) are {phrase} "
+                f"the previous 30 days ({prev30}): {trends.label(delta)}."
+            )
         notes.append(
             _note(
-                f"Contributions in the last 30 days ({d30}) are {phrase} the previous 30 days ({prev30}): {trends.label(delta)}.",
+                sentence,
                 "30 days vs previous 30 days",
                 "GraphQL contribution calendar, UTC, 30-day windows",
                 f"contributions_30d={d30}; prev_30d={prev30}",
