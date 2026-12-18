@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "buildCommand": null,
+  "outputDirectory": "player/data",
+  "framework": null,
+  "cleanUrls": true,
+  "trailingSlash": false
+}
