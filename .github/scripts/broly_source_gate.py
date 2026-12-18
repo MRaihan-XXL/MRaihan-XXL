@@ -8,6 +8,7 @@ The low-resolution repository cutout is deliberately not accepted here.
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import hashlib
 import json
 import re
@@ -182,6 +183,25 @@ def inspect_master(
                 "rights_holder_permission_evidence",
                 errors,
             )
+        review = manifest.get("human_rights_review")
+        if not isinstance(review, dict):
+            errors.append("human_rights_review must be an object signed off by a human reviewer")
+            review = {}
+        if review.get("status") != "approved":
+            errors.append('human_rights_review.status must be exactly "approved"')
+        _text(review.get("reviewer"), "human_rights_review.reviewer", errors)
+        _text(review.get("evidence_reference"), "human_rights_review.evidence_reference", errors)
+        reviewed_on = review.get("reviewed_on")
+        if not isinstance(reviewed_on, str):
+            errors.append("human_rights_review.reviewed_on must be an ISO date")
+        else:
+            try:
+                date.fromisoformat(reviewed_on)
+            except ValueError:
+                errors.append("human_rights_review.reviewed_on must use YYYY-MM-DD")
+        if review.get("permission_scope_checked") is not True:
+            errors.append("human_rights_review.permission_scope_checked must be true")
+
         permitted = manifest.get("permitted_operations")
         if not isinstance(permitted, list) or not all(isinstance(item, str) for item in permitted):
             errors.append("permitted_operations must be an array of strings")
@@ -196,13 +216,27 @@ def inspect_master(
         if not isinstance(ai_processing, str) or ai_processing not in {"not_used", "not_authorized"}:
             errors.append('ai_processing must be "not_used" or "not_authorized" for this pipeline')
 
+    review_attestation_recorded = bool(
+        manifest
+        and isinstance(manifest.get("human_rights_review"), dict)
+        and manifest["human_rights_review"].get("status") == "approved"
+        and manifest["human_rights_review"].get("permission_scope_checked") is True
+        and isinstance(manifest["human_rights_review"].get("reviewer"), str)
+        and bool(manifest["human_rights_review"].get("reviewer", "").strip())
+        and isinstance(manifest["human_rights_review"].get("evidence_reference"), str)
+        and bool(manifest["human_rights_review"].get("evidence_reference", "").strip())
+        and isinstance(manifest["human_rights_review"].get("reviewed_on"), str)
+        and bool(re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", manifest["human_rights_review"].get("reviewed_on", "")))
+    )
+    production_approved = not errors and review_attestation_recorded
     report = {
         "schema_version": 1,
         "gate": "BROLY_PRODUCTION_SOURCE_INTAKE",
-        "status": "PASS" if not errors else "BLOCKED",
+        "status": "PASS" if production_approved else "BLOCKED",
         "source_preflight_passed": not errors,
-        "human_rights_review_required": True,
-        "production_approved": False,
+        "human_rights_review_required": not review_attestation_recorded,
+        "human_rights_review_recorded": review_attestation_recorded,
+        "production_approved": production_approved,
         "source_file": source_relative,
         "source_sha256": source_hash,
         "dimensions": dimensions,
@@ -226,8 +260,9 @@ def inspect_master(
         "errors": errors,
         "note": (
             "This gate checks declared provenance and technical constraints; it does not make "
-            "a legal determination or independently verify a license. Keep the underlying "
-            "permission evidence available for human review."
+            "a legal determination or independently verify a license. The human_rights_review "
+            "object is an explicit human attestation, not an automated verification. Keep the "
+            "underlying permission evidence available for human review."
         ),
     }
     return report
@@ -251,6 +286,7 @@ def main() -> int:
             "status": "BLOCKED",
             "source_preflight_passed": False,
             "human_rights_review_required": True,
+            "human_rights_review_recorded": False,
             "production_approved": False,
             "source_file": None,
             "errors": ["no production master exists at any approved intake path"],
@@ -271,7 +307,7 @@ def main() -> int:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(encoded, encoding="utf-8")
     print(encoded, end="")
-    if args.require_production and not report["source_preflight_passed"]:
+    if args.require_production and not report["production_approved"]:
         return 1
     return 0
 
