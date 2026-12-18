@@ -177,8 +177,8 @@
       return;
     }
     const zIndex = Number($("z-index").value);
-    if (!Number.isInteger(zIndex) || zIndex < -10000 || zIndex > 10000) {
-      setStatus("Z-index must be a whole number from -10000 to 10000.");
+    if (!Number.isInteger(zIndex) || zIndex < -1000 || zIndex > 1000) {
+      setStatus("Z-index must be a whole number from -1000 to 1000.");
       return;
     }
     const part = {
@@ -220,6 +220,10 @@
     if (!sourceImage || !selectedPart()) return;
     const point = canvasPoint(event);
     if (mode === "pivot") {
+      if (!pointInsidePolygon(point, selectedPart().polygon)) {
+        setStatus("Pivot must be placed inside the selected anatomy contour.");
+        return;
+      }
       selectedPart().pivot = point;
       pivotMode = false; mode = "idle";
       setStatus("Pivot recorded. Review the crosshair before exporting.");
@@ -246,15 +250,35 @@
     return Math.abs(area) / 2;
   }
 
+  function pointOnSegment(point, a, b) {
+    const cross = (point.y - a.y) * (b.x - a.x) - (point.x - a.x) * (b.y - a.y);
+    if (Math.abs(cross) > 0.01) return false;
+    const dot = (point.x - a.x) * (b.x - a.x) + (point.y - a.y) * (b.y - a.y);
+    if (dot < -0.01) return false;
+    const lengthSquared = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
+    return dot <= lengthSquared + 0.01;
+  }
+
   function pointInsidePolygon(point, polygon) {
     let inside = false;
     for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
       const a = polygon[i], b = polygon[j];
+      if (pointOnSegment(point, a, b)) return true;
       const crosses = ((a.y > point.y) !== (b.y > point.y)) &&
         (point.x < (b.x - a.x) * (point.y - a.y) / ((b.y - a.y) || Number.EPSILON) + a.x);
       if (crosses) inside = !inside;
     }
     return inside;
+  }
+
+  function polygonInsidePolygon(inner, outer) {
+    if (!inner.every((point) => pointInsidePolygon(point, outer))) return false;
+    for (let i = 0; i < inner.length; i++) {
+      const a = inner[i], b = inner[(i + 1) % inner.length];
+      const midpoint = {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2};
+      if (!pointInsidePolygon(midpoint, outer)) return false;
+    }
+    return true;
   }
 
   function finishPolygon() {
@@ -270,7 +294,7 @@
         setStatus("Create and finish the anatomy contour before drawing its pop-out mask.");
         return;
       }
-      if (!draft.every((point) => pointInsidePolygon(point, part.polygon))) {
+      if (!polygonInsidePolygon(draft, part.polygon)) {
         setStatus("Pop-out mask must remain inside the selected anatomy contour.");
         return;
       }
