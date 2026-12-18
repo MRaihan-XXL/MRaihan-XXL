@@ -15,11 +15,10 @@ const MIME = {
 (async () => {
   const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
-    const target = path.resolve(SITE, "." + pathname);
-    if (!target.startsWith(SITE + path.sep) && target !== path.join(SITE, "index.html")) {
+    const file = pathname === "/" ? path.join(SITE, "index.html") : path.resolve(SITE, "." + pathname);
+    if (!file.startsWith(SITE + path.sep)) {
       res.writeHead(403); res.end("forbidden"); return;
     }
-    const file = target === SITE ? path.join(SITE, "index.html") : target;
     fs.readFile(file, (error, bytes) => {
       if (error) { res.writeHead(404); res.end("not found"); return; }
       res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream" });
