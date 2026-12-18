@@ -53,16 +53,15 @@ The source manifest preserves IDs, card codes, names, rarity, role and detail UR
    - Compiles and runs the new roster validator before artwork generation.
 
 ## Latest branch state
-The previous tier-ranking snapshot is now explicitly archival and excluded from roster selection. The `characters.json` metadata now points to the exact user-provided filter URL and no longer implies that attribution alone grants artwork rights. The canonical source for eligibility remains the exact DBLegends filter URL above. PR #18 is open as a draft; its latest CI run must complete before the validator is considered verified.
+The previous tier-ranking snapshot is explicitly archival and excluded from roster selection. The `characters.json` metadata points to the exact user-provided filter URL and no longer implies that attribution alone grants artwork rights. PR #18 is open as a draft. The roster/artwork validation workflow passed on the latest source-metadata commit (`50192714142`). The Live Profile Cards workflow also completed successfully (`50192694434`): hero/showcase generation, SVG/Python validation, artifact upload, live SVG rendering, Developer Intelligence collection, and generated-assets push all passed. The generated-assets bot commit is `f4d365ab52840ab23b5ae126c5fdd8a75b50ebe3`; it modified `assets/cover-editorial.svg` and `assets/intel-dashboard-animated.gif`. Preview artifact `legends-showcase-preview` (about 10.3 MB) is retained until 2026-12-25. The canonical roster source remains the exact DBLegends filter URL above.
 
 ## Existing player hardening result
 PR #17 head `3a0733daeb28ffb9ef3ec28766c7524b89589f63` completed GitHub Actions successfully on 2026-12-18. JavaScript syntax, Python compilation, asset provenance inventory, player contract, artwork generation and SVG/showcase validation all passed.
 PR #17 remains a draft and has not been merged.
 
 ## Release blockers and next steps
-1. Run the new DBLegends roster validator in CI and fix any contract mismatch.
-2. Review selected roster and generated Showcase after the validator passes.
-3. Build Broly's approved high-resolution still compositor, then anatomy layers and motion.
+1. Inspect the uploaded preview artifact visually; automated SVG validation does not establish likeness, anatomy, frame-crossing quality or animation smoothness.
+2. Build Broly's approved high-resolution still compositor, then anatomy layers and motion.
 4. Apply the validated visual pipeline to SSB Vegito and the eight support units.
 5. Connect the player to real rendered frame sequences; no fake scene manifest.
 6. Perform browser tests and desktop/mobile visual QA.
