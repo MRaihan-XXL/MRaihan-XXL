@@ -14,6 +14,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from PIL import Image
 
@@ -162,6 +163,22 @@ def inspect_master(
         _text(manifest.get("rights_holder"), "rights_holder", errors)
         _text(manifest.get("permission_basis"), "permission_basis", errors)
         _text(manifest.get("permission_evidence"), "permission_evidence", errors)
+        source_origin = _text(manifest.get("source_origin"), "source_origin", errors)
+        origin_host = ""
+        if source_origin.lower().startswith(("http://", "https://")):
+            try:
+                origin_host = (urlsplit(source_origin).hostname or "").lower()
+            except ValueError:
+                errors.append("source_origin URL is malformed")
+            if not origin_host:
+                errors.append("source_origin URL must include a hostname")
+        if origin_host == "dblegends.net" or origin_host.endswith(".dblegends.net"):
+            _text(manifest.get("site_permission_evidence"), "site_permission_evidence", errors)
+            _text(
+                manifest.get("rights_holder_permission_evidence"),
+                "rights_holder_permission_evidence",
+                errors,
+            )
         permitted = manifest.get("permitted_operations")
         if not isinstance(permitted, list) or not all(isinstance(item, str) for item in permitted):
             errors.append("permitted_operations must be an array of strings")
