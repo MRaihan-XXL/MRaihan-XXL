@@ -91,6 +91,20 @@ class BrolySourceGateTests(unittest.TestCase):
         self.assertNotIn("Commit visual QA evidence", workflow)
         self.assertNotIn("git push", workflow)
 
+    def test_legacy_broly_rig_has_no_production_master_reference(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        rig = json.loads((root / "assets/prototypes/broly/rig.json").read_text(encoding="utf-8"))
+        self.assertIsNone(rig["source_master"])
+        self.assertFalse(rig["pose_proof_source"]["production_eligible"])
+        self.assertEqual(rig["status"], "unrigged-template-source-blocked")
+
+    def test_legacy_segmentation_template_is_poseproof_only(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        template = json.loads((root / "assets/prototypes/broly/segmentation-annotations.template.json").read_text(encoding="utf-8"))
+        self.assertFalse(template["production_eligible"])
+        self.assertEqual(template["source_role"], "historical-pose-proof-only")
+        self.assertIn("320x400", template["blocked_reason"])
+
     def test_valid_synthetic_master_passes(self) -> None:
         report = self.gate()
         self.assertEqual(report["status"], "PASS")
