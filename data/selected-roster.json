@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-19",
+  "project": "LEGENDS BREAKFRAME",
+  "source": "User-selected Dragon Ball Legends character records",
+  "main_hero": {
+    "id": 554,
+    "name": "Super Saiyan God SS Vegito",
+    "display": "SSB VEGITO",
+    "rarity": "ULTRA",
+    "source": "https://dblegends.net/character/554",
+    "role": "hero"
+  },
+  "supporting_roster": [
+    {
+      "order": 1,
+      "id": 508,
+      "name": "Super Saiyan God SS Gogeta",
+      "display": "GOGETA",
+      "rarity": "ULTRA",
+      "dbl_code": "DBL54-05U",
+      "source": "https://dblegends.net/character/508",
+      "existing_art": "assets/characters/cut_508.webp",
+      "asset_status": "existing_cutout",
+      "rights_status": "review_required"
+    },
+    {
+      "order": 2,
+      "id": 495,
+      "name": "Legendary Super Saiyan Broly",
+      "display": "LSS BROLY",
+      "rarity": "ULTRA",
+      "dbl_code": "DBL51-03U",
+      "source": "https://dblegends.net/character/495",
+      "existing_art": "assets/characters/cut_495.webp",
+      "asset_status": "existing_cutout",
+      "rights_status": "review_required"
+    },
+    {
+      "order": 3,
+      "id": 586,
+      "name": "Ultra Instinct -Sign- Goku",
+      "display": "UI SIGN GOKU",
+      "rarity": "ULTRA",
+      "dbl_code": "DBL66-04U",
+      "source": "https://dblegends.net/character/586",
+      "existing_art": "assets/characters/cut_586.webp",
+      "asset_status": "existing_cutout",
+      "rights_status": "review_required"
+    },
+    {
+      "order": 4,
+      "id": 680,
+      "name": "Super Saiyan Goku",
+      "display": "SSJ GOKU",
+      "rarity": "ULTRA",
+      "dbl_code": "DBL85-01U",
+      "source": "https://dblegends.net/character/680",
+      "existing_art": "assets/characters/cut_680.webp",
+      "asset_status": "existing_cutout",
+      "rights_status": "review_required"
+    },
+    {
+      "order": 5,
+      "id": 730,
+      "name": "Broly: Fury",
+      "display": "BROLY: FURY",
+      "rarity": "LEGEND",
+      "dbl_code": "DBL95-02L",
+      "source": "https://dblegends.net/character/730",
+      "existing_art": "assets/characters/cut_730.webp",
+      "asset_status": "existing_cutout",
+      "rights_status": "review_required"
+    },
+    {
+      "order": 6,
+      "id": 748,
+      "name": "Super Saiyan God SS Vegeta",
+      "display": "SSGSS VEGETA",
+      "rarity": "LEGEND",
+      "dbl_code": "DBL100-01L",
+      "source": "https://dblegends.net/character/748",
+      "existing_art": "assets/characters/cut_748.webp",
+      "asset_status": "existing_cutout",
+      "rights_status": "review_required"
+    },
+    {
+      "order": 7,
+      "id": 641,
+      "name": "Majin Vegeta",
+      "display": "MAJIN VEGETA",
+      "rarity": "ULTRA",
+      "dbl_code": "DBL76-04U",
+      "source": "https://dblegends.net/character/641",
+      "existing_art": null,
+      "asset_status": "missing_selected_character_art",
+      "replaces_previous_id": 754,
+      "rights_status": "not_assessed"
+    },
+    {
+      "order": 8,
+      "id": 717,
+      "name": "Super Vegito",
+      "display": "SUPER VEGITO",
+      "rarity": "LEGEND",
+      "dbl_code": "DBL92-01L",
+      "source": "https://dblegends.net/character/717",
+      "existing_art": "assets/characters/cut_717.webp",
+      "asset_status": "existing_cutout",
+      "rights_status": "review_required"
+    }
+  ],
+  "verified_rarity_distribution": {
+    "ULTRA": 5,
+    "LEGEND": 3
+  },
+  "selection_note": "The exact eight IDs supplied by the user are preserved. This selection is 5 ULTRA + 3 LEGEND, not the earlier 4 ULTRA + 4 LEGEND target. ID 641 is DBL76-04U (ULTRA); it must not be confused with the previous Majin Vegeta selection ID 754 (DBL102-02L, LEGEND).",
+  "implementation_guardrails": [
+    "Do not silently replace any selected character or ID.",
+    "Do not reuse cut_754.webp as artwork for ID 641.",
+    "Keep the main hero separate from the eight supporting characters.",
+    "Do not claim artwork permission based only on attribution or the database source URL.",
+    "Do not download or add new third-party artwork until the applicable rights/permission gate is resolved."
+  ]
+}
