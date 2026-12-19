@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover-editorial.svg?v=20261218-layered" width="100%" alt="SSB Vegito with six registered transparent source-art layers, restrained independent micro-motion, animated cyan energy and an open-frame pop-out; not a full skeletal rig" />
+  <img src="assets/cover-editorial.svg?v=20261218-layered" width="100%" alt="SSB Vegito with five visible registered transparent source-art layers (the sixth source sits outside the frame), restrained independent micro-motion, animated cyan energy and an open-frame pop-out; not a full skeletal rig" />
 </p>
 
 <p align="center"><sub>ULTRA SUPER SAIYAN GOD SS VEGITO · DBL61-01U · MAIN IDENTITY</sub></p>

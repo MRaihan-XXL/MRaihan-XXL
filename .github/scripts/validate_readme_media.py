@@ -60,29 +60,13 @@ def main() -> None:
         if not target.is_file():
             fail(f"README references a missing local media file: {path}")
 
-    # The hero SVG is the primary layered visual; validate its registered
-    # source parts, embedded artwork, native animation and reduced-motion path.
-    hero_path = ROOT / HERO_SVG
-    try:
-        import xml.etree.ElementTree as ET
-        svg_root = ET.parse(hero_path).getroot()
-    except (OSError, ET.ParseError) as exc:
-        fail(f"{HERO_SVG} is not a valid SVG: {exc}")
-    parts = {
-        node.attrib.get("data-part")
-        for node in svg_root.iter()
-        if node.tag.endswith("image") and node.attrib.get("data-part")
-    }
-    expected_parts = {"hair_head", "arm_left", "torso", "arm_hands", "lower_body", "legs"}
-    if parts != expected_parts:
-        fail(f"{HERO_SVG} registered parts mismatch: {sorted(parts)}")
-    animation_nodes = [
-        node for node in svg_root.iter()
-        if node.tag.endswith("animate") or node.tag.endswith("animateTransform")
-    ]
-    svg_text = hero_path.read_text(encoding="utf-8")
-    if len(animation_nodes) < 6 or "prefers-reduced-motion" not in svg_text:
-        fail(f"{HERO_SVG} must retain layer animation and reduced-motion support")
+    # The hero SVG is the primary layered visual; enforce the same motion,
+    # geometry and live-strip contract used by the rig validator.
+    from validate_hero_rig import hero_contract_errors
+
+    hero_errors = hero_contract_errors(ROOT / HERO_SVG)
+    if hero_errors:
+        fail(f"{HERO_SVG} violates the hero contract: {hero_errors[0]}")
     fallback = ROOT / HERO_GIF_FALLBACK
     if not fallback.is_file():
         fail(f"README hero GIF fallback is missing: {HERO_GIF_FALLBACK}")
@@ -104,7 +88,7 @@ def main() -> None:
 
     print("README MEDIA: PASS")
     print(f"  local README media references: {len(paths)}")
-    print("  layered hero SVG: six registered parts, animation and reduced-motion support")
+    print("  layered hero SVG: registered visible parts, contained motion and reduced-motion fallback")
     print("  aura-only hero GIF fallback: present")
     print("  canonical roster and data GIFs: present, decodable and animated")
     print("  stale prototype roster reference: absent")

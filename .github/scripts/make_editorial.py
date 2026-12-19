@@ -1,10 +1,12 @@
 """SSB Vegito hero with original procedural energy and layered 2.5D depth.
 
 The existing transparent cutout and registered image partitions are retained.
-Small, independent motions are deliberately restrained because these six
-registered regions are not a full reconstructed skeletal rig. All aura,
-lightning, particles, and shockwave choreography is authored as original SVG;
-no Spine scene, third-party animation atlas, or extracted animation frames are used.
+Five registered regions render inside the hero crop; the sixth (legs) is
+intentionally omitted because it lies outside the frame. Small, independent
+motions are deliberately restrained because these regions are not a full
+reconstructed skeletal rig. All aura, lightning, particles, and shockwave
+choreography is authored as original SVG; no Spine scene, third-party animation
+atlas, or extracted animation frames are used.
 
 Live strip markers are injected by render_hero.py and must survive regeneration.
 """
@@ -78,33 +80,88 @@ DEFS = f"""<defs>
 .floaty {{ animation:floaty 7s ease-in-out infinite; }}
 .arc {{ animation:dash 3.2s linear infinite; }}
 {energy_styles()}
-@media (prefers-reduced-motion: reduce) {{ .hero-motion {{ display:none !important; }} .hero-static {{ display:inline !important; }} .flick,.floaty,.arc,.vegito-breath,.hero-body-idle {{ animation:none !important; }} .fx-motion {{ display:inline !important; opacity:.9 !important; }} .fx-static {{ display:inline !important; opacity:1 !important; }} }}
+@media (prefers-reduced-motion: reduce) {{ .hero-motion {{ display:none !important; }} .hero-static {{ display:inline !important; }} .flick,.floaty,.arc,.vegito-breath,.hero-body-idle {{ animation:none !important; }} }}
 ]]></style>
 </defs>"""
 
+PARTICLES = [
+    (520, 110, 2.0, 0.0), (548, 52, 1.6, 1.1), (995, 96, 2.2, 0.5),
+    (1040, 250, 1.7, 2.0), (528, 340, 1.8, 3.1), (1002, 388, 2.1, 1.6),
+    (618, 450, 1.5, 2.5), (972, 28, 1.7, 0.9), (705, 30, 1.9, 1.8),
+]
 particles = "\n".join(
     f'<circle class="floaty" cx="{cx}" cy="{cy}" r="{r}" fill="{"#79c0ff" if i % 2 else "#39c5ff"}" opacity="0.8">'
     f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" '
     f'dur="6.4s" begin="-{d}s" repeatCount="indefinite"/></circle>'
-    for i, (cx, cy, r, d) in enumerate([
-        (520, 110, 2.0, 0.0), (548, 52, 1.6, 1.1), (995, 96, 2.2, 0.5),
-        (1040, 250, 1.7, 2.0), (528, 340, 1.8, 3.1), (1002, 388, 2.1, 1.6),
-        (618, 450, 1.5, 2.5), (972, 28, 1.7, 0.9), (705, 30, 1.9, 1.8),
-    ])
+    for i, (cx, cy, r, d) in enumerate(PARTICLES)
 )
+particles_static = "\n".join(
+    f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{"#79c0ff" if i % 2 else "#39c5ff"}" opacity="0.8"/>'
+    for i, (cx, cy, r, _delay) in enumerate(PARTICLES)
+)
+BOLTS = [
+    ("M505,40 L521,88 L507,96 L527,138", 0.0),
+    ("M1010,44 L998,88 L1012,96 L996,136", 0.5),
+    ("M462,196 L478,230 L466,238 L484,268", 1.1),
+]
 bolts = "\n".join(
     f'<path class="flick" d="{p}" fill="none" stroke="{CYAN}" stroke-width="2" stroke-opacity="0.72">'
     f'<animate attributeName="opacity" values="1;0.8;1;0.86;1" dur="6.4s" begin="-{d}s" repeatCount="indefinite"/></path>'
-    for p, d in [
-        ("M505,40 L521,88 L507,96 L527,138", 0.0),
-        ("M1010,44 L998,88 L1012,96 L996,136", 0.5),
-        ("M462,196 L478,230 L466,238 L484,268", 1.1),
-    ]
+    for p, d in BOLTS
+)
+bolts_static = "\n".join(
+    f'<path d="{p}" fill="none" stroke="{CYAN}" stroke-width="2" stroke-opacity="0.72"/>'
+    for p, _delay in BOLTS
 )
 
-# articulated body: each <use> is one registered original-alpha layer
+
+def hero_pair(motion: str, static: str) -> str:
+    """Normal-motion copy plus a static twin shown when reduced motion is requested."""
+    return f'<g class="hero-motion">{motion}</g>\n<g class="hero-static">{static}</g>'
+
+
+ORBIT_A = "M550,250 C605,82 890,32 965,220 C1002,312 930,430 798,462 C660,494 546,390 550,250Z"
+ORBIT_B = "M548,330 C570,250 548,170 608,98 L594,155 L646,92 L633,164 C700,72 820,54 898,110 L865,120 L948,188 L906,178 C970,245 964,326 930,382"
+AURA = hero_pair(
+    '<ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" opacity="0.7">'
+    '<animate attributeName="opacity" values="0.7;1;0.7" dur="6.4s" repeatCount="indefinite"/></ellipse>',
+    '<ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" opacity="0.85"/>',
+)
+ORBITS = hero_pair(
+    f'<path d="{ORBIT_A}" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.25" stroke-dasharray="26 18 5 30" filter="url(#auraglow)">'
+    '<animate attributeName="stroke-dashoffset" from="0" to="-158" dur="4.2s" repeatCount="indefinite"/>'
+    '<animate attributeName="opacity" values="0.12;0.46;0.12" dur="5.4s" repeatCount="indefinite"/></path>'
+    f'<path d="{ORBIT_B}" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.38" stroke-dasharray="18 26" filter="url(#auraglow)">'
+    '<animate attributeName="stroke-dashoffset" from="0" to="-176" dur="3.6s" repeatCount="indefinite"/>'
+    '<animate attributeName="opacity" values="0.18;0.55;0.18" dur="4.8s" repeatCount="indefinite"/></path>',
+    f'<path d="{ORBIT_A}" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.3" stroke-dasharray="26 18 5 30" filter="url(#auraglow)"/>'
+    f'<path d="{ORBIT_B}" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.4" stroke-dasharray="18 26" filter="url(#auraglow)"/>',
+)
+BOLT_GROUP = hero_pair(bolts, bolts_static)
+ARCS = hero_pair(
+    f'<path class="arc" d="M588,340 C650,438 900,438 962,296" fill="none" stroke="{CYAN}" stroke-width="3" stroke-opacity="0.5" stroke-dasharray="80 40">'
+    '<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.2s" repeatCount="indefinite"/></path>'
+    f'<path class="arc" d="M612,126 C700,52 890,62 952,182" fill="none" stroke="{BLUE}" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="60 50">'
+    '<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="6.4s" begin="-1.6s" repeatCount="indefinite"/></path>',
+    f'<path d="M588,340 C650,438 900,438 962,296" fill="none" stroke="{CYAN}" stroke-width="3" stroke-opacity="0.5" stroke-dasharray="80 40"/>'
+    f'<path d="M612,126 C700,52 890,62 952,182" fill="none" stroke="{BLUE}" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="60 50"/>',
+)
+SCANLINE = hero_pair(
+    f'<rect class="arc" x="576" y="76" width="368" height="2" fill="{CYAN}" opacity="0.25" clip-path="url(#inFrame)">'
+    '<animateTransform attributeName="transform" type="translate" values="0 70;0 470" dur="6.4s" repeatCount="indefinite"/></rect>',
+    f'<rect x="576" y="76" width="368" height="2" fill="{CYAN}" opacity="0.25" clip-path="url(#inFrame)"/>',
+)
+FINAL_ARC = hero_pair(
+    f'<path class="arc" d="M556,392 C620,470 880,472 968,380" fill="none" stroke="{ICE}" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="48 62">'
+    '<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.2s" begin="-2.3s" repeatCount="indefinite"/></path>',
+    f'<path d="M556,392 C620,470 880,472 968,380" fill="none" stroke="{ICE}" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="48 62"/>',
+)
+PARTICLE_GROUP = hero_pair(particles, particles_static)
+
+# articulated body: each <use> is one registered original-alpha layer.
+# The legs source is registered but sits fully outside the hero crop, so it is
+# not rendered as an active layer (see validate_hero_rig.py geometry contract).
 CHAR = f'''<g class="hero-body-idle">
-  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 1.2;0 0" dur="5.8s" begin="-1.1s" repeatCount="indefinite"/>{part_images["legs"]}</g>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;1.2 0;0 0" dur="5.6s" begin="-0.4s" repeatCount="indefinite"/>{part_images["lower_body"]}</g>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.8;0 0" dur="5.4s" begin="-0.8s" repeatCount="indefinite"/>{part_images["torso"].replace('<image data-part="torso"', '<image class="vegito-breath" data-part="torso"')}</g>
   <g><animateTransform attributeName="transform" type="rotate" values="-0.9 725 131;0.9 725 131;-0.9 725 131" dur="5.2s" begin="-0.2s" repeatCount="indefinite"/>{part_images["arm_left"]}</g>
@@ -142,22 +199,12 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <rect x="570" y="70" width="380" height="400" fill="{PANEL2}"/>
 <rect x="576" y="76" width="368" height="388" fill="none" stroke="{CYAN}" stroke-opacity="0.7" stroke-width="1.5"/>
 <text x="1170" y="170" text-anchor="end" font-family="{DISPLAY}" font-size="140" fill="none" stroke="{CYAN}" stroke-opacity="0.3" stroke-width="2">VEGITO</text>
-<ellipse cx="770" cy="230" rx="250" ry="210" fill="url(#aurag)" opacity="0.7">
-<animate attributeName="opacity" values="0.7;1;0.7" dur="6.4s" repeatCount="indefinite"/></ellipse>
+{AURA}
 {hero_energy}
-<path d="M550,250 C605,82 890,32 965,220 C1002,312 930,430 798,462 C660,494 546,390 550,250Z" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.25" stroke-dasharray="26 18 5 30" filter="url(#auraglow)">
-<animate attributeName="stroke-dashoffset" from="0" to="-158" dur="4.2s" repeatCount="indefinite"/>
-<animate attributeName="opacity" values="0.12;0.46;0.12" dur="5.4s" repeatCount="indefinite"/></path>
-<path d="M548,330 C570,250 548,170 608,98 L594,155 L646,92 L633,164 C700,72 820,54 898,110 L865,120 L948,188 L906,178 C970,245 964,326 930,382" fill="none" stroke="{CYAN}" stroke-width="4" stroke-opacity="0.38" stroke-dasharray="18 26" filter="url(#auraglow)">
-<animate attributeName="stroke-dashoffset" from="0" to="-176" dur="3.6s" repeatCount="indefinite"/>
-<animate attributeName="opacity" values="0.18;0.55;0.18" dur="4.8s" repeatCount="indefinite"/></path>
-{bolts}
-<path class="arc" d="M588,340 C650,438 900,438 962,296" fill="none" stroke="{CYAN}" stroke-width="3" stroke-opacity="0.5" stroke-dasharray="80 40">
-<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.2s" repeatCount="indefinite"/></path>
-<path class="arc" d="M612,126 C700,52 890,62 952,182" fill="none" stroke="{BLUE}" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="60 50">
-<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="6.4s" begin="-1.6s" repeatCount="indefinite"/></path>
-<rect class="arc" x="576" y="76" width="368" height="2" fill="{CYAN}" opacity="0.25" clip-path="url(#inFrame)">
-<animateTransform attributeName="transform" type="translate" values="0 70;0 470" dur="6.4s" repeatCount="indefinite"/></rect>
+{ORBITS}
+{BOLT_GROUP}
+{ARCS}
+{SCANLINE}
 
 <!-- L4/L5 registered articulated character: inside + outside frame -->
 <g class="hero-motion" clip-path="url(#inFrame)">{CHAR}</g>
@@ -182,9 +229,8 @@ cover = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width
 <g class="hero-motion hero-popout-shadow" clip-path="url(#heroPopout)" transform="translate(9 12)" opacity="0.16" filter="url(#softshadow)">{CHAR}</g>
 <g class="hero-motion" clip-path="url(#heroPopout)">{CHAR}</g>
 <g class="hero-static" clip-path="url(#heroPopout)"><image href="{uri(ROOT / "assets" / "characters" / "cut_554.webp")}" x="{SX}" y="{SY}" width="{SW}" height="{SW * 1353 / 629:.1f}" preserveAspectRatio="none"/></g>
-<path class="arc" d="M556,392 C620,470 880,472 968,380" fill="none" stroke="{ICE}" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="48 62">
-<animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3.2s" begin="-2.3s" repeatCount="indefinite"/></path>
-{particles}
+{FINAL_ARC}
+{PARTICLE_GROUP}
 
 <!-- L9 identity + live metadata -->
 <rect x="28" y="484" width="1144" height="76" fill="{NAVY}" fill-opacity="0.94"/>
