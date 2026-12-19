@@ -27,7 +27,7 @@ jobs:
 
       - name: Compile profile generators
         run: |
-          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_animated_assets.py .github/scripts/analytics/renderer.py .github/scripts/validate_asset_provenance.py .github/scripts/validate_player_contract.py .github/scripts/character_scene_pipeline.py .github/scripts/test_character_scene_pipeline.py .github/scripts/broly_source_gate.py .github/scripts/test_broly_source_gate.py .github/scripts/prepare_broly_segmentation.py .github/scripts/import_approved_scene.py .github/scripts/test_import_approved_scene.py .github/scripts/validate_character_metadata.py .github/scripts/validate_readme_media.py .github/scripts/test_dashboard_only_render.py
+          python -m py_compile .github/scripts/make_editorial.py .github/scripts/make_showcase.py .github/scripts/validate_showcase.py .github/scripts/validate_hero_rig.py .github/scripts/render_animated_assets.py .github/scripts/analytics/renderer.py .github/scripts/validate_asset_provenance.py .github/scripts/validate_player_contract.py .github/scripts/character_scene_pipeline.py .github/scripts/test_character_scene_pipeline.py .github/scripts/broly_source_gate.py .github/scripts/test_broly_source_gate.py .github/scripts/prepare_broly_segmentation.py .github/scripts/import_approved_scene.py .github/scripts/test_import_approved_scene.py .github/scripts/validate_character_metadata.py .github/scripts/validate_readme_media.py .github/scripts/test_dashboard_only_render.py .github/scripts/render_hero.py .github/scripts/test_hero_contract.py
 
       - name: Audit character asset provenance and metadata
         run: |
@@ -111,9 +111,15 @@ jobs:
       - name: Generate artwork
         run: |
           python .github/scripts/make_editorial.py
+          python .github/scripts/render_hero.py
           python .github/scripts/make_showcase.py
           python .github/scripts/render_animated_assets.py
           python .github/scripts/test_dashboard_only_render.py
+
+      - name: Validate hero motion and live-strip contract
+        run: |
+          python .github/scripts/validate_hero_rig.py
+          python .github/scripts/test_hero_contract.py
 
       - name: Validate SVG and showcase invariants
         run: |

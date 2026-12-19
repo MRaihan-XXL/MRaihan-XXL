@@ -10,7 +10,8 @@ Meaningful GitHub analytics (trend, languages, heatmap, repository ranking)
 are produced by render_intelligence.py from the verified snapshot.
 
 The Developer Intelligence cards are produced by collect_analytics.py +
-render_intelligence.py + render_hero.py (same workflow, same snapshot).
+render_intelligence.py; the hero live strip is refreshed by render_hero.py
+from the same verified snapshot.
 
 Stdlib only. Data: GitHub REST + GraphQL APIs.
 """
