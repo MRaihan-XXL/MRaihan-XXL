@@ -1,57 +1,62 @@
-# Legends roster refresh — asset intake
+# Legends roster refresh — source audit
 
-Status: **intake recorded; production assets are not yet release-cleared**.
+Updated: 2026-12-20  
+Branch: `feat/legends-roster-refresh`  
+Status: staging metadata only; production media is not yet activated.
 
-## Revised nine-character lineup
+## Scope
 
-| Role | Character | DBL ID | Rarity | Element | Source |
-|---|---|---:|---|---|---|
-| Main hero | Super Saiyan God SS Vegito | 554 | ULTRA | RED | [DBL61-01U](https://dblegends.net/character/554) |
-| Support | Super Saiyan God SS Gogeta | 508 | ULTRA | PUR | [DBL54-05U](https://dblegends.net/character/508) |
-| Support | Legendary Super Saiyan Broly | 495 | ULTRA | PUR | [DBL51-03U](https://dblegends.net/character/495) |
-| Support | Super Saiyan 3 & Super Saiyan 2 Goku & Vegeta | 735 | ULTRA | BLU | [DBL97-01U](https://dblegends.net/character/735) |
-| Support | Super Saiyan Goku | 680 | ULTRA | YEL | [DBL85-01U](https://dblegends.net/character/680) |
-| Support | Broly: Fury | 730 | LEGEND | GRN | [DBL95-02L](https://dblegends.net/character/730) |
-| Support | Super Saiyan 4 Goku & Vegeta | 751 | LEGEND | YEL | [DBL101-01L](https://dblegends.net/character/751) |
-| Support | Super Saiyan Rosé Ultra Supervillain Goku Black | 726 | LEGEND | BLU | [DBL94-04L](https://dblegends.net/character/726) |
-| Support | Super Vegito | 717 | LEGEND | PUR | [DBL92-01L](https://dblegends.net/character/717) |
+The nine supplied page bundles have been inventoried locally. Together they contain hundreds of image assets per page and include character renders, card art, backgrounds, effect textures, thumbnails, and third-party page dependencies. They are not a clean, permission-cleared export package.
 
-The eight supporting units remain balanced at four ULTRA and four LEGEND. Vegito 554 remains the separate main hero.
+The new roster is recorded in [`data/legends-roster-v2.json`](../data/legends-roster-v2.json). This staging manifest intentionally does not replace the active `data/characters.json` until the renderer, metadata validator, README media, and release gate are migrated together.
 
-## Uploaded archive intake
+## Roster
 
-Nine user-provided ZIP archives were inspected locally. Their archive SHA-256 values, file counts, uncompressed sizes, and selected asset counts are recorded in [`data/legends-roster-plan.json`](../../data/legends-roster-plan.json).
+| DBL ID | Unit | Role | Intended treatment |
+|---|---|---|---|
+| DBL54-05U / 508 | SSGSS Gogeta | Support | Forward attack pose; cyan electric aura |
+| DBL51-03U / 495 | LSS Broly | Support | Broad silhouette; green eruption, purple accents |
+| DBL97-01U / 735 | SSJ3 Goku & SSJ2 Vegeta | Support | Paired composition; independent silhouettes |
+| DBL85-01U / 680 | Super Saiyan Goku | Support | Golden flame aura |
+| DBL95-02L / 730 | Broly: Fury | Support | Distinct pose from LSS Broly; green-white fury |
+| DBL101-01L / 751 | SSJ4 Goku & Vegeta | Support | Paired composition; crimson/gold primal energy |
+| DBL94-04L / 726 | SSJ Rosé Goku Black | Support | Magenta/violet aura |
+| DBL92-01L / 717 | Super Vegito | Support | Gold/blue impact energy |
+| DBL61-01U / 554 | SSGSS Vegito | Main hero | Cyan-blue electric hero treatment |
 
-The archives contain a mixture of character layers, HopeCard images, background layers, effect textures, web assets, and other page resources. The inventory is not a grant of copyright or redistribution permission.
+The previous supporting entries 586, 748, and 754 are retired from the staging roster and replaced by 735, 751, and 726.
 
-## Public-repository boundary
+## Findings from the uploaded ZIPs
 
-The source site and game assets are third-party copyrighted material. The repository must not mirror or redistribute extracted character artwork, background plates, effect textures, animation timelines, atlases, HopeCards, or copied site bundles without documented permission covering public redistribution.
+- Gogeta 508: `0508_GogetaSSGSS_508_Character.png`, 1280×1280 RGBA with alpha.
+- LSS Broly 495: `0495_BrolySS1_495_Character.png`, 4096×4096 palette PNG; transparency needs conversion/verification.
+- SSGSS Vegito 554: `0554_VegitoSSGSS_554_Character.png`, 3880×8192 RGBA with alpha.
+- SSJ Goku 680: bundle contains multiple numbered card-art PNGs and a 512×1024 HopeCard; no simple `_Character.png` was identified in the initial inventory.
+- Super Vegito 717: multiple transparent character layers, three background layers, and a large effect texture sequence.
+- Goku Black Rosé 726: character variants, three background layers, and effect textures.
+- Broly: Fury 730: multiple character variants, seven background layers, and effect textures.
+- SSJ3/SSJ2 pair 735: paired character-design PNGs and a HopeCard; the visible page bundle does not expose a ready-made articulated rig.
+- SSJ4 pair 751: two character variants, multiple background layers, and effect textures; character thumbnails are not full-size masters.
 
-Until that evidence exists:
-- Keep original ZIPs and extracted proprietary assets in private local storage.
-- Keep only source URLs, IDs, technical metadata, hashes, and provenance notes in this public repository.
-- Use independently created artwork and effects for public previews, with clear fan-art attribution.
-- Do not claim official animation reproduction.
+## Publishing boundary
 
-## Visual direction
+The ZIPs include proprietary game artwork/effects and unrelated downloaded website dependencies. Do not commit the raw ZIPs, raw character PNGs, effect atlases, animation files, or copied page JavaScript/CSS to this public repository without explicit redistribution rights.
 
-- Replace the current generic neon rectangular frame with a restrained open-frame / broken-frame treatment.
-- Make the character the dominant visual element; the frame should support the pose, not compete with it.
-- Prefer a character-specific three-quarter crop where the source pose supports it.
-- Use per-character pose, silhouette, aura palette, energy rhythm, and foreground mask.
-- Build the depth order as rear atmosphere → rear frame accents → character → foreground body masks → front frame accents → particles.
-- Never fake 3D depth by uniformly scaling a flat image.
-- Keep README previews lightweight and place true Play/Pause, seeking, and speed controls in the GitHub Pages player.
+Safe repository work can include:
+- roster IDs and public source-page links;
+- a source inventory and SHA-256 audit report;
+- original project-owned rendering code;
+- original fan-art outputs only after reviewing applicable rights and repository policy;
+- rig manifests for artwork that the project is authorized to use.
 
-## Production gates
+## Next engineering steps
 
-1. Verify rights and intended public use for each asset.
-2. Inspect alpha, dimensions, crop, and silhouette.
-3. Identify pose and visible body regions before segmentation.
-4. Create character-specific rig/masks only when source pixels support them.
-5. Render a transparent animation and static fallback.
-6. Run frame-by-frame visual QA, loop checks, responsive checks, and player tests.
-7. Enable the new roster in `data/characters.json` only when all referenced public assets exist and the generator/validators pass.
+1. Keep this manifest as the new roster source of truth for the migration.
+2. Audit the nine source packages visually and identify the correct pose variant for each unit.
+3. Build one per-character scene manifest; paired units need two independently positioned subjects.
+4. Replace the current generic showcase frame with a restrained, character-specific frame system. The character silhouette—not a glowing rectangle—must drive the pop-out mask.
+5. Produce transparent GIFs with loop, alpha, crop, light/dark background, and file-size QA.
+6. Migrate `.github/scripts/make_showcase.py`, `validate_showcase.py`, metadata validation, and the README atomically before activating the roster.
+7. Keep the main hero (554) separate from the eight supporting units.
 
-This intake commit intentionally does **not** replace the production roster or remove current frame code; doing so before the new approved assets exist would break the current profile build.
+No production GIF or official game animation is claimed to be complete by this audit.
