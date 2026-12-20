@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1204" width="1000" height="1204" role="img" aria-label="Automatically updated project catalog of 13 public repositories">
+<defs>
+<pattern id="pd-halftone" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#39c5ff" opacity="0.16"/></pattern>
+<linearGradient id="pd-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6feb" stop-opacity="0.32"/><stop offset="100%" stop-color="#1f6feb" stop-opacity="0"/></linearGradient>
+</defs>
+<style><![CDATA[
+@keyframes pdPulse{0%,100%{opacity:.45}50%{opacity:1}}
+.pd-dot{animation:pdPulse 2.8s ease-in-out infinite}
+.pd-card{transition:stroke-opacity .2s ease}
+@media(prefers-reduced-motion:reduce){.pd-dot{animation:none}}
+]]></style>
+<rect width="1000" height="1204" fill="#080b12"/>
+<rect width="1000" height="1204" fill="url(#pd-halftone)"/>
+<rect width="1000" height="118" fill="url(#pd-fade)"/>
+<rect x="1" y="1" width="998" height="1202" rx="16" fill="none" stroke="#39c5ff" stroke-opacity="0.4" stroke-width="2"/>
+<circle class="pd-dot" cx="38" cy="32" r="5" fill="#39c5ff"/>
+<text x="52" y="37" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="2" fill="#39c5ff">LIVE · AUTO-DISCOVERED</text>
+<text x="28" y="76" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="34" fill="#e6f1ff">PROJECT DISCOVERY</text>
+<text x="28" y="101" font-family="'Courier New', Courier, monospace" font-size="11" fill="#8b949e">13 PUBLIC REPOSITORIES · 8 CATEGORIES · UPDATED Dec 20, 2026 · PRIVATE / FORK / ARCHIVED EXCLUDED</text>
+<line x1="28" y1="116" x2="972" y2="116" stroke="#1f6feb" stroke-width="2"/>
+<a href="https://github.com/MRaihan-XXL/prompt-mint" target="_blank" rel="noopener">
+<title>MRaihan-XXL/prompt-mint — AI &amp; Machine Learning</title>
+<rect class="pd-card" x="28" y="128" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="28" y="128" width="5" height="132" rx="2.5" fill="#c084fc"/>
+<text x="48" y="155" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">prompt-mint</text>
+<text x="477" y="154" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Oct 20, 2026</text>
+<text x="48" y="174" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#c084fc">AI &amp; Machine Learning</text>
+<circle cx="49" cy="188" r="4" fill="#f1e05a"/>
+<text x="59" y="192" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">JavaScript</text>
+<text x="178" y="192" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="477" y="192" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="48" y="214" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/all-in-one" target="_blank" rel="noopener">
+<title>MRaihan-XXL/all-in-one — Developer Tools &amp; Automation</title>
+<rect class="pd-card" x="509" y="128" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="509" y="128" width="5" height="132" rx="2.5" fill="#39c5ff"/>
+<text x="529" y="155" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">all-in-one</text>
+<text x="958" y="154" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Nov 12, 2026</text>
+<text x="529" y="174" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#39c5ff">Developer Tools &amp; Automation</text>
+<circle cx="530" cy="188" r="4" fill="#f1e05a"/>
+<text x="540" y="192" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">JavaScript</text>
+<text x="659" y="192" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="958" y="192" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="529" y="214" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">aio — one command wires 8 AI coding agents to one shared</text>
+<text x="529" y="231" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">context; live GitHub/npm/crates search on every prompt;…</text>
+<text x="529" y="250" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">#agent-orchestration · #ai · #ai-agents +17</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/H1H024056-Raihan-Pemweb2" target="_blank" rel="noopener">
+<title>MRaihan-XXL/H1H024056-Raihan-Pemweb2 — Web Development</title>
+<rect class="pd-card" x="28" y="274" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="28" y="274" width="5" height="132" rx="2.5" fill="#58a6ff"/>
+<text x="48" y="301" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">H1H024056-Raihan-Pemweb2</text>
+<text x="477" y="300" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Nov 12, 2026</text>
+<text x="48" y="320" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#58a6ff">Web Development</text>
+<circle cx="49" cy="334" r="4" fill="#4f5d95"/>
+<text x="59" y="338" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">PHP</text>
+<text x="178" y="338" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="477" y="338" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="48" y="360" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/MRaihan-XXL.github.io" target="_blank" rel="noopener">
+<title>MRaihan-XXL/MRaihan-XXL.github.io — Web Development</title>
+<rect class="pd-card" x="509" y="274" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="509" y="274" width="5" height="132" rx="2.5" fill="#58a6ff"/>
+<text x="529" y="301" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">MRaihan-XXL.github.io</text>
+<text x="958" y="300" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Oct 13, 2026</text>
+<text x="529" y="320" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#58a6ff">Web Development</text>
+<circle cx="530" cy="334" r="4" fill="#e34c26"/>
+<text x="540" y="338" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">HTML</text>
+<text x="659" y="338" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="958" y="338" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="529" y="360" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">GitHub Pages user site — OAuth URL verification endpoint</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/simple-webapp-docker" target="_blank" rel="noopener">
+<title>MRaihan-XXL/simple-webapp-docker — Web Development</title>
+<rect class="pd-card" x="28" y="420" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="28" y="420" width="5" height="132" rx="2.5" fill="#58a6ff"/>
+<text x="48" y="447" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">simple-webapp-docker</text>
+<text x="477" y="446" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Apr 28, 2026</text>
+<text x="48" y="466" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#58a6ff">Web Development</text>
+<circle cx="49" cy="480" r="4" fill="#8b949e"/>
+<text x="59" y="484" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">—</text>
+<text x="178" y="484" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="477" y="484" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="48" y="506" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/PHP-Collection-Framework" target="_blank" rel="noopener">
+<title>MRaihan-XXL/PHP-Collection-Framework — Backend Engineering</title>
+<rect class="pd-card" x="509" y="420" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="509" y="420" width="5" height="132" rx="2.5" fill="#2dd4bf"/>
+<text x="529" y="447" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">PHP-Collection-Framework</text>
+<text x="958" y="446" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Nov 08, 2025</text>
+<text x="529" y="466" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#2dd4bf">Backend Engineering</text>
+<circle cx="530" cy="480" r="4" fill="#4f5d95"/>
+<text x="540" y="484" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">PHP</text>
+<text x="659" y="484" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="958" y="484" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="529" y="506" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT" target="_blank" rel="noopener">
+<title>MRaihan-XXL/H1H024056_Praktikum_IoT — IoT &amp; Embedded Systems</title>
+<rect class="pd-card" x="28" y="566" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="28" y="566" width="5" height="132" rx="2.5" fill="#34d399"/>
+<text x="48" y="593" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">H1H024056_Praktikum_IoT</text>
+<text x="477" y="592" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Sep 22, 2026</text>
+<text x="48" y="612" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#34d399">IoT &amp; Embedded Systems</text>
+<circle cx="49" cy="626" r="4" fill="#f34b7d"/>
+<text x="59" y="630" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">C++</text>
+<text x="178" y="630" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="477" y="630" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="48" y="652" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/H1H024056_Praktikum-Sistem-Mikrokontroler" target="_blank" rel="noopener">
+<title>MRaihan-XXL/H1H024056_Praktikum-Sistem-Mikrokontroler — IoT &amp; Embedded Systems</title>
+<rect class="pd-card" x="509" y="566" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="509" y="566" width="5" height="132" rx="2.5" fill="#34d399"/>
+<text x="529" y="593" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">H1H024056_Praktikum-Sistem-Mi…</text>
+<text x="958" y="592" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">May 21, 2026</text>
+<text x="529" y="612" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#34d399">IoT &amp; Embedded Systems</text>
+<circle cx="530" cy="626" r="4" fill="#f34b7d"/>
+<text x="540" y="630" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">C++</text>
+<text x="659" y="630" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="958" y="630" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="529" y="652" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/Sistem-Parkir-Otomatis-Tugas-Laporan-Sistem-Mikrokontroller-" target="_blank" rel="noopener">
+<title>MRaihan-XXL/Sistem-Parkir-Otomatis-Tugas-Laporan-Sistem-Mikrokontroller- — IoT &amp; Embedded Systems</title>
+<rect class="pd-card" x="28" y="712" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="28" y="712" width="5" height="132" rx="2.5" fill="#34d399"/>
+<text x="48" y="739" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">Sistem-Parkir-Otomatis-Tugas-…</text>
+<text x="477" y="738" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Apr 25, 2026</text>
+<text x="48" y="758" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#34d399">IoT &amp; Embedded Systems</text>
+<circle cx="49" cy="772" r="4" fill="#f34b7d"/>
+<text x="59" y="776" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">C++</text>
+<text x="178" y="776" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="477" y="776" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="48" y="798" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/Tugas-Sistem-Mikrokontroler" target="_blank" rel="noopener">
+<title>MRaihan-XXL/Tugas-Sistem-Mikrokontroler — IoT &amp; Embedded Systems</title>
+<rect class="pd-card" x="509" y="712" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="509" y="712" width="5" height="132" rx="2.5" fill="#34d399"/>
+<text x="529" y="739" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">Tugas-Sistem-Mikrokontroler</text>
+<text x="958" y="738" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Apr 15, 2026</text>
+<text x="529" y="758" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#34d399">IoT &amp; Embedded Systems</text>
+<circle cx="530" cy="772" r="4" fill="#f34b7d"/>
+<text x="540" y="776" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">C++</text>
+<text x="659" y="776" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="958" y="776" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="529" y="798" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/automated-sorting-conveyor" target="_blank" rel="noopener">
+<title>MRaihan-XXL/automated-sorting-conveyor — Hardware &amp; Robotics</title>
+<rect class="pd-card" x="28" y="858" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="28" y="858" width="5" height="132" rx="2.5" fill="#fb923c"/>
+<text x="48" y="885" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">automated-sorting-conveyor</text>
+<text x="477" y="884" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Nov 27, 2026</text>
+<text x="48" y="904" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#fb923c">Hardware &amp; Robotics</text>
+<circle cx="49" cy="918" r="4" fill="#e34c26"/>
+<text x="59" y="922" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">HTML</text>
+<text x="178" y="922" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="477" y="922" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="48" y="944" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/invest-nyawit" target="_blank" rel="noopener">
+<title>MRaihan-XXL/invest-nyawit — Data &amp; Analytics</title>
+<rect class="pd-card" x="509" y="858" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="509" y="858" width="5" height="132" rx="2.5" fill="#facc15"/>
+<text x="529" y="885" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">invest-nyawit</text>
+<text x="958" y="884" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Oct 14, 2026</text>
+<text x="529" y="904" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#facc15">Data &amp; Analytics</text>
+<circle cx="530" cy="918" r="4" fill="#3572a5"/>
+<text x="540" y="922" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">Python</text>
+<text x="659" y="922" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="958" y="922" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="529" y="944" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/Muhammad-Raihan-Izzuddin-Ismadi_H1H024056_ResponsiPBO25" target="_blank" rel="noopener">
+<title>MRaihan-XXL/Muhammad-Raihan-Izzuddin-Ismadi_H1H024056_ResponsiPBO25 — Experiments &amp; Learning</title>
+<rect class="pd-card" x="28" y="1004" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="28" y="1004" width="5" height="132" rx="2.5" fill="#a3e635"/>
+<text x="48" y="1031" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">Muhammad-Raihan-Izzuddin-Isma…</text>
+<text x="477" y="1030" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Nov 29, 2025</text>
+<text x="48" y="1050" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#a3e635">Experiments &amp; Learning</text>
+<circle cx="49" cy="1064" r="4" fill="#4f5d95"/>
+<text x="59" y="1068" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">PHP</text>
+<text x="178" y="1068" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="477" y="1068" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="48" y="1090" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">a</text>
+</a>
+<text x="500.0" y="1184" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="9.5" fill="#8b949e">auto-generated from GitHub public repositories · classification is deterministic · do not edit manually</text>
+</svg>

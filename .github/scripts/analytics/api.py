@@ -79,6 +79,34 @@ def api_get(path: str, params: dict | None = None):
     return _request(f"{API}{path}{query}")
 
 
+def api_get_paginated(
+    path: str,
+    params: dict | None = None,
+    *,
+    per_page: int = 100,
+    max_pages: int = 50,
+    fetch=None,
+):
+    """Fetch every page of a list endpoint.
+
+    Returns None when any page fails (so callers keep the last valid cache)
+    instead of silently truncating at the first 100 items. ``fetch`` is
+    injectable for tests; it defaults to :func:`api_get`.
+    """
+    getter = fetch or api_get
+    items: list = []
+    for page in range(1, max_pages + 1):
+        query = dict(params or {})
+        query.update({"per_page": per_page, "page": page})
+        batch = getter(path, query)
+        if not isinstance(batch, list):
+            return None
+        items.extend(batch)
+        if len(batch) < per_page:
+            return items
+    return items
+
+
 def graphql(query: str, variables: dict | None = None) -> dict | None:
     """POST a GraphQL query. Returns the data object or None on failure."""
     if not token():

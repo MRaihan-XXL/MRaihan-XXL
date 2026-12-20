@@ -218,9 +218,23 @@ def fetch_push_events() -> list[dict]:
 
 
 def fetch_repos() -> list[dict]:
-    repos = api_get(f"/users/{USER}/repos", "per_page=100&sort=pushed")
-    # Exclude the profile repo itself (this workflow keeps updating it).
-    return [r for r in repos if r["name"] != USER]
+    """All public owned repositories (paginated; never stops at the first 100)."""
+    repos: list[dict] = []
+    for page in range(1, 51):
+        batch = api_get(f"/users/{USER}/repos", f"per_page=100&sort=pushed&type=owner&page={page}")
+        if not isinstance(batch, list):
+            break
+        repos.extend(batch)
+        if len(batch) < 100:
+            break
+    # Exclude the profile repo itself (this workflow keeps updating it) and
+    # reject any private/internal payload defensively.
+    return [
+        r for r in repos
+        if r.get("name") != USER
+        and not r.get("private")
+        and r.get("visibility") not in ("private", "internal")
+    ]
 
 
 def esc(text: str) -> str:

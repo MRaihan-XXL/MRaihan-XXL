@@ -96,6 +96,38 @@ Everything else is in [my repositories](https://github.com/MRaihan-XXL?tab=repos
 
 </details>
 
+## PROJECT DISCOVERY — AUTOMATICALLY UPDATED
+
+Every public repository owned by this profile is discovered from the GitHub REST API, classified deterministically, and rendered here without editing the README by hand. Private, internal, fork, archived and profile repositories are excluded. The manual **Project Spotlight** above stays curated by hand and is never overwritten.
+
+<!-- PROJECT_DISCOVERY:START -->
+<p align="center"><a href="assets/project-catalog.svg"><img src="assets/project-catalog.svg" width="100%" alt="Automatically updated project catalog: 13 public repositories classified by topic, language and README metadata" /></a></p>
+
+<details>
+<summary>Project index — clickable repository links (13 public projects, auto-updated)</summary>
+
+| Project | Category | Language | Updated |
+| --- | --- | --- | --- |
+| [prompt-mint](https://github.com/MRaihan-XXL/prompt-mint) | AI & Machine Learning | JavaScript | Oct 20, 2026 |
+| [all-in-one](https://github.com/MRaihan-XXL/all-in-one) | Developer Tools & Automation | JavaScript | Nov 12, 2026 |
+| [H1H024056-Raihan-Pemweb2](https://github.com/MRaihan-XXL/H1H024056-Raihan-Pemweb2) | Web Development | PHP | Nov 12, 2026 |
+| [MRaihan-XXL.github.io](https://github.com/MRaihan-XXL/MRaihan-XXL.github.io) | Web Development | HTML | Oct 13, 2026 |
+| [simple-webapp-docker](https://github.com/MRaihan-XXL/simple-webapp-docker) | Web Development | — | Apr 28, 2026 |
+| [PHP-Collection-Framework](https://github.com/MRaihan-XXL/PHP-Collection-Framework) | Backend Engineering | PHP | Nov 08, 2025 |
+| [H1H024056_Praktikum_IoT](https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT) | IoT & Embedded Systems | C++ | Sep 22, 2026 |
+| [H1H024056_Praktikum-Sistem-Mikrokontroler](https://github.com/MRaihan-XXL/H1H024056_Praktikum-Sistem-Mikrokontroler) | IoT & Embedded Systems | C++ | May 21, 2026 |
+| [Sistem-Parkir-Otomatis-Tugas-Laporan-Sistem-Mikrokontroller-](https://github.com/MRaihan-XXL/Sistem-Parkir-Otomatis-Tugas-Laporan-Sistem-Mikrokontroller-) | IoT & Embedded Systems | C++ | Apr 25, 2026 |
+| [Tugas-Sistem-Mikrokontroler](https://github.com/MRaihan-XXL/Tugas-Sistem-Mikrokontroler) | IoT & Embedded Systems | C++ | Apr 15, 2026 |
+| [automated-sorting-conveyor](https://github.com/MRaihan-XXL/automated-sorting-conveyor) | Hardware & Robotics | HTML | Nov 27, 2026 |
+| [invest-nyawit](https://github.com/MRaihan-XXL/invest-nyawit) | Data & Analytics | Python | Oct 14, 2026 |
+| [Muhammad-Raihan-Izzuddin-Ismadi_H1H024056_ResponsiPBO25](https://github.com/MRaihan-XXL/Muhammad-Raihan-Izzuddin-Ismadi_H1H024056_ResponsiPBO25) | Experiments & Learning | PHP | Nov 29, 2025 |
+
+<sub>Generated Dec 20, 2026 from public GitHub data. Edit `data/project-overrides.json`, not this block. Full data: [`generated/projects.json`](generated/projects.json).</sub>
+</details>
+<!-- PROJECT_DISCOVERY:END -->
+
+<sub>How discovery, classification and troubleshooting work: [docs/PROJECT_DISCOVERY.md](docs/PROJECT_DISCOVERY.md).</sub>
+
 ## Developer Intelligence
 
 Four views of the same verified GitHub snapshot: contribution trend, byte-based language distribution, daily activity rhythm, and owned-repository performance. The animated dashboard reveals the real snapshot values progressively; it does not invent or alter metrics.
@@ -158,10 +190,11 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 <summary>How the live layer works</summary>
 
 1. **Every 5 minutes** — GitHub Actions reads public REST + GraphQL data, recomputes the snapshot, and rewrites status, trend, language, heatmap, repository-ranking, insight and timeline cards only when rendered content changes.
-2. **Once daily** — heavier queries (per-repository languages, PR/issue search) refresh; the 3D contribution calendar is rebuilt with its redundant baked-in radar stripped.
-3. **Hero** — the cinematic cover is deterministic; a live strip is injected from the same snapshot, so the hero reads real data without a second API call.
-4. **Fallback** — failed or rate-limited requests never overwrite the last valid snapshot; unavailable values render as `—`, never as invented zeros.
-5. **No secrets** — public data plus the built-in workflow token; nothing is stored in this repository.
+2. **Project discovery** — every public owned repository is fetched with pagination, classified from topics, description, language and (for low-confidence repos) README metadata, then written to `generated/projects.json`, `assets/project-catalog.svg` and the auto-maintained catalog block above.
+3. **Once daily** — heavier queries (per-repository languages, PR/issue search) refresh; the 3D contribution calendar is rebuilt with its redundant baked-in radar stripped.
+4. **Hero** — the cinematic cover is deterministic; a live strip is injected from the same snapshot, so the hero reads real data without a second API call.
+5. **Fallback** — failed or rate-limited requests never overwrite the last valid snapshot or catalog; unavailable values render as `—`, never as invented zeros.
+6. **No secrets** — public data plus the built-in workflow token; nothing is stored in this repository.
 
 GitShine provides three external widgets that our own engine does not duplicate: rank percentile, night-sky and snake views, and the Wrapped story. The rest of the statistics are generated locally so a third-party outage cannot blank the profile.
 

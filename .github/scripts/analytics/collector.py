@@ -56,7 +56,9 @@ def _collect_light() -> tuple[dict, bool]:
         except (KeyError, TypeError):
             days = None
 
-    repos_raw = api.api_get(f"/users/{api.USER}/repos", {"per_page": 100, "sort": "pushed"})
+    repos_raw = api.api_get_paginated(
+        f"/users/{api.USER}/repos", {"sort": "pushed", "type": "owner"}
+    )
     repos = validator.valid_repos(repos_raw)
     # The profile repo is refreshed by this very workflow; its bot commits are not
     # evidence of what the developer is currently building.
