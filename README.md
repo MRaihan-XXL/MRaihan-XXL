@@ -1,8 +1,6 @@
-<p align="center">
-  <img src="assets/cover-editorial.svg?v=20261218-layered" width="100%" alt="SSB Vegito with six registered transparent source-art layers, restrained independent micro-motion, animated cyan energy and an open-frame pop-out; not a full skeletal rig" />
-</p>
+<h1 align="center">MRaihan-XXL</h1>
 
-<p align="center"><sub>ULTRA SUPER SAIYAN GOD SS VEGITO · DBL61-01U · MAIN IDENTITY</sub></p>
+<p align="center"><sub>ENGINEERING · SYSTEMS · TOOLING · DRAGON BALL LEGENDS FAN ART</sub></p>
 <p align="center">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
   <img src="https://img.shields.io/github/followers/MRaihan-XXL?style=flat-square&label=followers&color=1f6feb&labelColor=161b22" alt="Followers" />
@@ -10,42 +8,23 @@
   <img src="https://komarev.com/ghpvc/?username=MRaihan-XXL&color=1f6feb" alt="Profile views" />
 </p>
 
-## Legends Roster
+## Dragon Ball Legends Roster
 
-The SSB Vegito hero stays at the center; these eight ULTRA and LEGEND units form the supporting cast.
+Nine individual character animations are being prepared from the supplied DBL source assets. The roster keeps each character's original pose and silhouette; the final GIFs will use transparent backgrounds, restrained metallic corner hardware, character-specific aura, particles and independent motion.
 
-<p align="center">
-  <img src="generated/character-showcase.svg?v=20261218-vector" width="100%" alt="Eight ULTRA and LEGEND characters in an animated vector showcase with individual energy effects, open-frame depth and consistent transparent portrait framing" />
+| # | Character | DBL ID |
+| ---: | --- | --- |
+| 1 | Super Saiyan God SS Gogeta | DBL54-05U · 508 |
+| 2 | Legendary Super Saiyan Broly | DBL51-03U · 495 |
+| 3 | Super Saiyan 3 Goku & Super Saiyan 2 Vegeta | DBL97-01U · 735 |
+| 4 | Super Saiyan Goku | DBL85-01U · 680 |
+| 5 | Broly: Fury | DBL95-02L · 730 |
+| 6 | Super Saiyan 4 Goku & Vegeta | DBL101-01L · 751 |
+| 7 | Super Saiyan Rosé Ultra Supervillain Goku Black | DBL94-04L · 726 |
+| 8 | Super Vegito | DBL92-01L · 717 |
+| 9 | Super Saiyan God SS Vegito | DBL61-01U · 554 |
 
-<p align="center"><sub>Layered animated vector showcase · individual character effects · reduced-motion safe</sub></p>
-</p>
-
-<details>
-<summary>Roster metadata — names, rarity and verified DBL IDs</summary>
-
-| Supporting unit | Rarity | DBL ID | Element |
-| --- | --- | --- | --- |
-| SSB Gogeta (508) | ULTRA | DBL54-05U | PUR |
-| LSS Broly (495) | ULTRA | DBL51-03U | PUR |
-| UI Sign Goku (586) | ULTRA | DBL66-04U | YEL |
-| Super Saiyan Goku (680) | ULTRA | DBL85-01U | YEL |
-| Broly: Fury (730) | LEGEND | DBL95-02L | PUR |
-| SSGSS Vegeta (748) | LEGEND | DBL100-01L | YEL |
-| Majin Vegeta (754) | LEGEND | DBL102-02L | RED |
-| Super Vegito (717) | LEGEND | DBL92-01L | PUR |
-
-Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
-
-</details>
-
-<details>
-<summary>Featured character study — Broly: Fury (silhouette-based 2.5D concept; anatomy rig pending)</summary>
-
-<p align="center">
-  <img src="assets/prototypes/broly/preview/broly-web-showcase.gif?v=20261217-native" width="100%" alt="Broly: Fury pose-proof cutout at native source resolution with green and purple aura, lightning and a silhouette overlay; not a production anatomical rig" />
-</p>
-
-</details>
+Source asset registry: [Dragon Ball Legends source index](assets/dragonball/SOURCE_INDEX.md).
 
 ## Developer Status
 
