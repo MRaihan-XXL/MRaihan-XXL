@@ -2,10 +2,10 @@
   "light": {
     "contributions": 789,
     "contributions_30d": 441,
-    "contributions_90d": 641,
+    "contributions_90d": 639,
     "contributions_365d": 789,
-    "prev_30d": 13,
-    "delta_30d": 3292.3,
+    "prev_30d": 10,
+    "delta_30d": 4310.0,
     "commits_365d": null,
     "active_days_365": 71,
     "current_streak": 8,
@@ -15,10 +15,6 @@
       "contributions": 329
     },
     "daily_90d": [
-      {
-        "date": "2026-09-21",
-        "count": 2
-      },
       {
         "date": "2026-09-22",
         "count": 5
@@ -374,6 +370,10 @@
       {
         "date": "2026-12-19",
         "count": 1
+      },
+      {
+        "date": "2026-12-20",
+        "count": 0
       }
     ],
     "last_push": {
@@ -587,34 +587,6 @@
     ],
     "days": [
       {
-        "date": "2025-12-14",
-        "count": 0
-      },
-      {
-        "date": "2025-12-15",
-        "count": 0
-      },
-      {
-        "date": "2025-12-16",
-        "count": 0
-      },
-      {
-        "date": "2025-12-17",
-        "count": 0
-      },
-      {
-        "date": "2025-12-18",
-        "count": 0
-      },
-      {
-        "date": "2025-12-19",
-        "count": 0
-      },
-      {
-        "date": "2025-12-20",
-        "count": 0
-      },
-      {
         "date": "2025-12-21",
         "count": 0
       },
@@ -2069,6 +2041,10 @@
       {
         "date": "2026-12-19",
         "count": 1
+      },
+      {
+        "date": "2026-12-20",
+        "count": 0
       }
     ]
   },
@@ -2125,34 +2101,6 @@
   "cache": {
     "days": [
       {
-        "date": "2025-12-14",
-        "count": 0
-      },
-      {
-        "date": "2025-12-15",
-        "count": 0
-      },
-      {
-        "date": "2025-12-16",
-        "count": 0
-      },
-      {
-        "date": "2025-12-17",
-        "count": 0
-      },
-      {
-        "date": "2025-12-18",
-        "count": 0
-      },
-      {
-        "date": "2025-12-19",
-        "count": 0
-      },
-      {
-        "date": "2025-12-20",
-        "count": 0
-      },
-      {
         "date": "2025-12-21",
         "count": 0
       },
@@ -3607,6 +3555,10 @@
       {
         "date": "2026-12-19",
         "count": 1
+      },
+      {
+        "date": "2026-12-20",
+        "count": 0
       }
     ],
     "repos": [
@@ -3774,11 +3726,11 @@
   },
   "insights": [
     {
-      "text": "The last 30 days recorded 441 contributions, up by 428 from the previous 30 days (13).",
+      "text": "The last 30 days recorded 441 contributions, up by 431 from the previous 30 days (10).",
       "period": "30 days vs previous 30 days",
       "method": "GraphQL contribution calendar, UTC, 30-day windows",
-      "metric": "contributions_30d=441; prev_30d=13",
-      "timestamp": "2026-12-19T17:24:36Z",
+      "metric": "contributions_30d=441; prev_30d=10",
+      "timestamp": "2026-12-20T01:58:35Z",
       "status": "available"
     },
     {
@@ -3786,7 +3738,7 @@
       "period": "365 days",
       "method": "Sum of contribution counts grouped by UTC weekday",
       "metric": "busiest_weekday=Thu; count=329",
-      "timestamp": "2026-12-19T17:24:36Z",
+      "timestamp": "2026-12-20T01:58:35Z",
       "status": "available"
     },
     {
@@ -3794,7 +3746,7 @@
       "period": "last daily language refresh",
       "method": "GitHub languages API, byte totals on owned non-fork repositories",
       "metric": "language=JavaScript; share=64%; repos=9",
-      "timestamp": "2026-12-19T17:24:36Z",
+      "timestamp": "2026-12-20T01:58:35Z",
       "status": "available"
     },
     {
@@ -3802,7 +3754,7 @@
       "period": "latest public push",
       "method": "REST repositories list sorted by pushed_at; age in UTC",
       "metric": "repo=all-in-one; pushed_at=2026-12-19T09:04:21Z",
-      "timestamp": "2026-12-19T17:24:36Z",
+      "timestamp": "2026-12-20T01:58:35Z",
       "status": "available"
     },
     {
@@ -3810,11 +3762,11 @@
       "period": "365 days",
       "method": "GraphQL contribution calendar, UTC",
       "metric": "active_days_365=71",
-      "timestamp": "2026-12-19T17:24:36Z",
+      "timestamp": "2026-12-20T01:58:35Z",
       "status": "available"
     }
   ],
-  "generated_at": "2026-12-19T17:24:36Z",
-  "last_success_at": "2026-12-19T17:24:36Z",
+  "generated_at": "2026-12-20T01:58:35Z",
+  "last_success_at": "2026-12-20T01:58:35Z",
   "status": "ok"
 }
