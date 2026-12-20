@@ -1,0 +1,70 @@
+{
+  "project": "OLL.FX Dragon Ball Legends character animations",
+  "profile_repository": "MRaihan-XXL/MRaihan-XXL",
+  "working_branch": "feat/dragonball-legends-gif-assets",
+  "characters": [
+    {
+      "order": 1,
+      "name": "Super Saiyan God SS Gogeta",
+      "dbl_id": 508,
+      "code": "DBL54-05U",
+      "status": "pipeline-ready"
+    },
+    {
+      "order": 2,
+      "name": "Legendary Super Saiyan Broly",
+      "dbl_id": 495,
+      "code": "DBL51-03U",
+      "status": "source-available"
+    },
+    {
+      "order": 3,
+      "name": "Super Saiyan 3 Goku & Super Saiyan 2 Vegeta",
+      "dbl_id": 735,
+      "code": "DBL97-01U",
+      "status": "source-available"
+    },
+    {
+      "order": 4,
+      "name": "Super Saiyan Goku",
+      "dbl_id": 680,
+      "code": "DBL85-01U",
+      "status": "source-available"
+    },
+    {
+      "order": 5,
+      "name": "Broly: Fury",
+      "dbl_id": 730,
+      "code": "DBL95-02L",
+      "status": "source-available"
+    },
+    {
+      "order": 6,
+      "name": "Super Saiyan 4 Goku & Vegeta",
+      "dbl_id": 751,
+      "code": "DBL101-01L",
+      "status": "source-available"
+    },
+    {
+      "order": 7,
+      "name": "Super Saiyan Rosé Ultra Supervillain Goku Black",
+      "dbl_id": 726,
+      "code": "DBL94-04L",
+      "status": "source-available"
+    },
+    {
+      "order": 8,
+      "name": "Super Vegito",
+      "dbl_id": 717,
+      "code": "DBL92-01L",
+      "status": "source-available"
+    },
+    {
+      "order": 9,
+      "name": "Super Saiyan God SS Vegito",
+      "dbl_id": 554,
+      "code": "DBL61-01U",
+      "status": "source-available"
+    }
+  ]
+}

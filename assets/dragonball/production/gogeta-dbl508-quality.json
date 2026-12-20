@@ -1,0 +1,28 @@
+{
+  "character": "Super Saiyan God SS Gogeta",
+  "source": "DBL54-05U / DBL508",
+  "canvas": [
+    640,
+    720
+  ],
+  "frames": 24,
+  "frame_duration_ms": 90,
+  "loop": "infinite",
+  "transparent_gif": true,
+  "master": "APNG full alpha",
+  "motion": "subtle whole-cutout float; no anatomical rigging",
+  "effects": [
+    "cyan aura",
+    "sparse lightning filaments",
+    "orbiting particles",
+    "open metallic perspective frame"
+  ],
+  "pose_preserved": true,
+  "source_alpha_used": true,
+  "validation": {
+    "dark_preview": true,
+    "light_preview": true,
+    "transparent_gif": true,
+    "looping": true
+  }
+}
