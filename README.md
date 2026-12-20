@@ -12,29 +12,29 @@
 
 ## Legends Roster
 
-The SSB Vegito hero stays at the center; these eight ULTRA and LEGEND units form the supporting cast.
+The SSGSS Vegito remains the main hero. The supporting roster is being refreshed to the nine-unit lineup in the staged manifest.
 
-<p align="center">
-  <img src="generated/character-showcase.svg?v=20261218-vector" width="100%" alt="Eight ULTRA and LEGEND characters in an animated vector showcase with individual energy effects, open-frame depth and consistent transparent portrait framing" />
+<p align="center"><sub>Legacy generic card-frame showcase retired during the Legends motion-engine refresh. Character-specific transparent GIFs and the new breakframe player are being rebuilt from the approved per-character scene pipeline.</sub></p>
 
-<p align="center"><sub>Layered animated vector showcase · individual character effects · reduced-motion safe</sub></p>
-</p>
+See the [new nine-character roster and source audit](docs/legends-roster-refresh.md). The staging manifest is [data/legends-roster-v2.json](data/legends-roster-v2.json).
 
 <details>
 <summary>Roster metadata — names, rarity and verified DBL IDs</summary>
 
-| Supporting unit | Rarity | DBL ID | Element |
-| --- | --- | --- | --- |
-| SSB Gogeta (508) | ULTRA | DBL54-05U | PUR |
-| LSS Broly (495) | ULTRA | DBL51-03U | PUR |
-| UI Sign Goku (586) | ULTRA | DBL66-04U | YEL |
-| Super Saiyan Goku (680) | ULTRA | DBL85-01U | YEL |
-| Broly: Fury (730) | LEGEND | DBL95-02L | PUR |
-| SSGSS Vegeta (748) | LEGEND | DBL100-01L | YEL |
-| Majin Vegeta (754) | LEGEND | DBL102-02L | RED |
-| Super Vegito (717) | LEGEND | DBL92-01L | PUR |
+| Supporting unit | Rarity | DBL ID |
+| --- | --- | --- |
+| SSGSS Gogeta (508) | ULTRA | DBL54-05U |
+| Legendary Super Saiyan Broly (495) | ULTRA | DBL51-03U |
+| SSJ3 Goku & SSJ2 Vegeta (735) | ULTRA | DBL97-01U |
+| Super Saiyan Goku (680) | ULTRA | DBL85-01U |
+| Broly: Fury (730) | LEGEND | DBL95-02L |
+| SSJ4 Goku & Vegeta (751) | LEGEND | DBL101-01L |
+| SSJ Rosé Goku Black (726) | LEGEND | DBL94-04L |
+| Super Vegito (717) | LEGEND | DBL92-01L |
 
 Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
+
+Roster migration is staged; the old supporting lineup is not used as the source of truth.
 
 </details>
 
