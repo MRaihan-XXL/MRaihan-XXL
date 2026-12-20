@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "status": "intake_recorded_not_production_enabled",
+  "updated_on": "2026-12-20",
+  "repository": "MRaihan-XXL/MRaihan-XXL",
+  "source_site": "https://dblegends.net",
+  "source_policy": {
+    "uploaded_archives": "user-provided website asset bundles; inventoried locally",
+    "public_redistribution": "blocked_pending_permission",
+    "note": "Do not commit extracted game artwork, sprites, effect textures, backgrounds, HopeCards, atlases, animation timelines, or copied site bundles to this public repository without documented permission from the relevant rightsholder. Keep originals in local private working storage. Publish only original work, permitted assets, metadata, and tooling."
+  },
+  "visual_direction": {
+    "framing": "character-specific; default three-quarter body when compatible with the reference pose",
+    "frame": "replace the old generic neon rectangular frame with a minimal open-corner/broken-frame composition; frame must be subordinate to the character",
+    "depth_order": [
+      "background",
+      "rear energy",
+      "rear frame accents",
+      "character base",
+      "foreground body masks",
+      "front frame accents",
+      "particles"
+    ],
+    "motion": "character-specific aura and motion; do not reuse one generic aura profile for every character",
+    "deliverables": [
+      "transparent GIF preview",
+      "static poster fallback",
+      "interactive player scene manifest",
+      "source/provenance manifest"
+    ],
+    "quality_gate": "Do not mark production-ready until source permission, alpha quality, visual QA, and loop validation pass."
+  },
+  "characters": [
+    {
+      "id": 554,
+      "code": "DBL61-01U",
+      "name": "Super Saiyan God SS Vegito",
+      "display": "SSGSS VEGITO",
+      "rarity": "ULTRA",
+      "element": "RED",
+      "role": "hero",
+      "source": "https://dblegends.net/character/554",
+      "archive": "[DBL61-01U] Super Saiyan God SS Vegito - Dragon Ball Legends Database_files(2).zip",
+      "archive_sha256": "2bb0bf5c96518b7990212aa6a0ef13ffdf6e21ffca0c48aeb7cf9b1dc489644d",
+      "source_assets": [
+        "0554_VegitoSSGSS_554_Character.png"
+      ],
+      "asset_status": "reference_only_rights_review_required"
+    },
+    {
+      "id": 508,
+      "code": "DBL54-05U",
+      "name": "Super Saiyan God SS Gogeta",
+      "display": "SSGSS GOGETA",
+      "rarity": "ULTRA",
+      "element": "PUR",
+      "role": "support",
+      "source": "https://dblegends.net/character/508",
+      "archive": "[DBL54-05U] Super Saiyan God SS Gogeta - Dragon Ball Legends Database_files(2).zip",
+      "archive_sha256": "87939adfab66021ef7dce6b9d745c868477f7df0998ad79f75ea4adb4f506a35",
+      "source_assets": [
+        "0508_GogetaSSGSS_508_Character.png"
+      ],
+      "asset_status": "reference_only_rights_review_required"
+    },
+    {
+      "id": 495,
+      "code": "DBL51-03U",
+      "name": "Legendary Super Saiyan Broly",
+      "display": "LSS BROLY",
+      "rarity": "ULTRA",
+      "element": "PUR",
+      "role": "support",
+      "source": "https://dblegends.net/character/495",
+      "archive": "[DBL51-03U] Legendary Super Saiyan Broly - Dragon Ball Legends Database_files(2).zip",
+      "archive_sha256": "a7e582edce72d67f060fedc20e41d36ec03ebdbd3888b00395665fb75f5fe40f",
+      "source_assets": [
+        "0495_BrolySS1_495_Character.png"
+      ],
+      "asset_status": "reference_only_rights_review_required"
+    },
+    {
+      "id": 735,
+      "code": "DBL97-01U",
+      "name": "Super Saiyan 3 & Super Saiyan 2 Goku & Vegeta",
+      "display": "SSJ3 GOKU × SSJ2 VEGETA",
+      "rarity": "ULTRA",
+      "element": "BLU",
+      "role": "support",
+      "source": "https://dblegends.net/character/735",
+      "archive": "[DBL97-01U] Super Saiyan 3 & Super Saiyan 2 Goku & Vegeta - Dragon Ball Legends Database_files(1).zip",
+      "archive_sha256": "1e1ee9d8cf36ca8dd451e37a19d82c35aa3bf6136e2bdafb3983a395c402aa42",
+      "source_assets": [
+        "0735_GokuSS3_735_Chara.webp",
+        "0735_GokuSS3_735_Chara_KuwaDesigns.png",
+        "0735_GokuSS3_735_Chara1_KuwaDesigns.png",
+        "0735_GokuSS3_735_Chara2_KuwaDesigns.png"
+      ],
+      "asset_status": "reference_only_rights_review_required"
+    },
+    {
+      "id": 680,
+      "code": "DBL85-01U",
+      "name": "Super Saiyan Goku",
+      "display": "SSJ GOKU",
+      "rarity": "ULTRA",
+      "element": "YEL",
+      "role": "support",
+      "source": "https://dblegends.net/character/680",
+      "archive": "[DBL85-01U] Super Saiyan Goku - Dragon Ball Legends Database_files(1).zip",
+      "archive_sha256": "8a5801626fa4ace82fe0586b00c17fd310bc8d5ac683e2800895fbd308466670",
+      "source_assets": [
+        "0680_GokuSS1_680.png",
+        "0680_GokuSS1_680_0.png",
+        "0680_GokuSS1_680_2.png"
+      ],
+      "asset_status": "reference_only_rights_review_required"
+    },
+    {
+      "id": 730,
+      "code": "DBL95-02L",
+      "name": "Broly: Fury",
+      "display": "BROLY: FURY",
+      "rarity": "LEGEND",
+      "element": "GRN",
+      "role": "support",
+      "source": "https://dblegends.net/character/730",
+      "archive": "[DBL95-02L] Broly_ Fury - Dragon Ball Legends Database_files(1).zip",
+      "archive_sha256": "5f2c66c18b2cc802ff31137fc13a875ac028e94de444d967e45e06ed7469d56a",
+      "source_assets": [
+        "0730_BrolyB_730_01_Chara.png",
+        "0730_BrolyB_730_02_Chara.png",
+        "0730_BrolyB_730_Chara.png",
+        "0730_BrolyB_730_BG_00.png"
+      ],
+      "asset_status": "reference_only_rights_review_required"
+    },
+    {
+      "id": 751,
+      "code": "DBL101-01L",
+      "name": "Super Saiyan 4 Goku & Vegeta",
+      "display": "SSJ4 GOKU × VEGETA",
+      "rarity": "LEGEND",
+      "element": "YEL",
+      "role": "support",
+      "source": "https://dblegends.net/character/751",
+      "archive": "[DBL101-01L] Super Saiyan 4 Goku & Vegeta - Dragon Ball Legends Database_files(1).zip",
+      "archive_sha256": "e54762e83414c63017ca8e1f8d2d47293b6ad1781e73f5fd9e62837fa35363c3",
+      "source_assets": [
+        "0751_GokuSS4_751_Chara.webp",
+        "0751_GokuSS4_751_01_Chara.webp",
+        "0751_GokuSS4_751_02_Chara.webp"
+      ],
+      "asset_status": "reference_only_rights_review_required"
+    },
+    {
+      "id": 726,
+      "code": "DBL94-04L",
+      "name": "Super Saiyan Rosé Ultra Supervillain Goku Black",
+      "display": "SS ROSÉ GOKU BLACK",
+      "rarity": "LEGEND",
+      "element": "BLU",
+      "role": "support",
+      "source": "https://dblegends.net/character/726",
+      "archive": "[DBL94-04L] Super Saiyan Rosé Ultra Supervillain Goku Black - Dragon Ball Legends Database_files(1).zip",
+      "archive_sha256": "022d47245e7a348487b43417b7932a88f23fc442c837b6628584686710016c07",
+      "source_assets": [
+        "0726_GokuBlackXV2_726_Chara.png",
+        "0726_GokuBlackXV2_726_01_Chara.png",
+        "0726_GokuBlackXV2_726_02_Chara.png",
+        "0726_GokuBlackXV2_726_BG_00.png"
+      ],
+      "asset_status": "reference_only_rights_review_required"
+    },
+    {
+      "id": 717,
+      "code": "DBL92-01L",
+      "name": "Super Vegito",
+      "display": "SUPER VEGITO",
+      "rarity": "LEGEND",
+      "element": "PUR",
+      "role": "support",
+      "source": "https://dblegends.net/character/717",
+      "archive": "[DBL92-01L] Super Vegito - Dragon Ball Legends Database_files(1).zip",
+      "archive_sha256": "adb8c65edd8b886a3cf7ca96d1da30197991ef7cf5a323ae9d00572d85fcdff3",
+      "source_assets": [
+        "0717_VegitoSV_717_Chara.png",
+        "0717_VegitoSV_717_Chara_00.png",
+        "0717_VegitoSV_717_Chara_01.png",
+        "0717_VegitoSV_717_Chara_02.png"
+      ],
+      "asset_status": "reference_only_rights_review_required"
+    }
+  ],
+  "archive_inventory": [
+    {
+      "archive": "[DBL94-04L] Super Saiyan Rosé Ultra Supervillain Goku Black - Dragon Ball Legends Database_files(1).zip",
+      "sha256": "022d47245e7a348487b43417b7932a88f23fc442c837b6628584686710016c07",
+      "files": 506,
+      "uncompressed_bytes": 20887402,
+      "character_layers": 3,
+      "background_layers": 3,
+      "effect_textures": 5
+    },
+    {
+      "archive": "[DBL101-01L] Super Saiyan 4 Goku & Vegeta - Dragon Ball Legends Database_files(1).zip",
+      "sha256": "e54762e83414c63017ca8e1f8d2d47293b6ad1781e73f5fd9e62837fa35363c3",
+      "files": 558,
+      "uncompressed_bytes": 24022769,
+      "character_layers": 3,
+      "background_layers": 6,
+      "effect_textures": 9
+    },
+    {
+      "archive": "[DBL92-01L] Super Vegito - Dragon Ball Legends Database_files(1).zip",
+      "sha256": "adb8c65edd8b886a3cf7ca96d1da30197991ef7cf5a323ae9d00572d85fcdff3",
+      "files": 669,
+      "uncompressed_bytes": 62704926,
+      "character_layers": 6,
+      "background_layers": 3,
+      "effect_textures": 130
+    },
+    {
+      "archive": "[DBL95-02L] Broly_ Fury - Dragon Ball Legends Database_files(1).zip",
+      "sha256": "5f2c66c18b2cc802ff31137fc13a875ac028e94de444d967e45e06ed7469d56a",
+      "files": 725,
+      "uncompressed_bytes": 40959404,
+      "character_layers": 3,
+      "background_layers": 7,
+      "effect_textures": 11
+    },
+    {
+      "archive": "[DBL85-01U] Super Saiyan Goku - Dragon Ball Legends Database_files(1).zip",
+      "sha256": "8a5801626fa4ace82fe0586b00c17fd310bc8d5ac683e2800895fbd308466670",
+      "files": 508,
+      "uncompressed_bytes": 24174699,
+      "character_layers": 0,
+      "background_layers": 0,
+      "effect_textures": 0
+    },
+    {
+      "archive": "[DBL97-01U] Super Saiyan 3 & Super Saiyan 2 Goku & Vegeta - Dragon Ball Legends Database_files(1).zip",
+      "sha256": "1e1ee9d8cf36ca8dd451e37a19d82c35aa3bf6136e2bdafb3983a395c402aa42",
+      "files": 533,
+      "uncompressed_bytes": 20595045,
+      "character_layers": 2,
+      "background_layers": 0,
+      "effect_textures": 0
+    },
+    {
+      "archive": "[DBL51-03U] Legendary Super Saiyan Broly - Dragon Ball Legends Database_files(2).zip",
+      "sha256": "a7e582edce72d67f060fedc20e41d36ec03ebdbd3888b00395665fb75f5fe40f",
+      "files": 496,
+      "uncompressed_bytes": 29971392,
+      "character_layers": 1,
+      "background_layers": 0,
+      "effect_textures": 0
+    },
+    {
+      "archive": "[DBL54-05U] Super Saiyan God SS Gogeta - Dragon Ball Legends Database_files(2).zip",
+      "sha256": "87939adfab66021ef7dce6b9d745c868477f7df0998ad79f75ea4adb4f506a35",
+      "files": 521,
+      "uncompressed_bytes": 16686646,
+      "character_layers": 1,
+      "background_layers": 0,
+      "effect_textures": 0
+    },
+    {
+      "archive": "[DBL61-01U] Super Saiyan God SS Vegito - Dragon Ball Legends Database_files(2).zip",
+      "sha256": "2bb0bf5c96518b7990212aa6a0ef13ffdf6e21ffca0c48aeb7cf9b1dc489644d",
+      "files": 339,
+      "uncompressed_bytes": 34449604,
+      "character_layers": 1,
+      "background_layers": 0,
+      "effect_textures": 0
+    }
+  ]
+}
