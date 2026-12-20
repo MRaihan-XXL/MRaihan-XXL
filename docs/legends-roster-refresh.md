@@ -60,3 +60,15 @@ Safe repository work can include:
 7. Keep the main hero (554) separate from the eight supporting units.
 
 No production GIF or official game animation is claimed to be complete by this audit.
+
+## Archive animation-data verification — 2026-12-20
+
+A second pass inspected all nine uploaded ZIP archives by file extension and asset-name patterns. The archives contain character/card renders, transparent sprite variants, background plates, effect textures, thumbnails, and downloaded page dependencies. The following production animation source formats were not found in the supplied ZIPs: Spine scene JSON, skeleton JSON/binary, atlas descriptors, or a standalone character motion timeline. Therefore, the page's “View Assets” collection is useful for visual reference, layer selection, pose study, and compositing inputs, but it is not a complete, directly playable source animation project.
+
+The public repository already contains the staged nine-character roster manifest, the revised README roster, nine original vector concept SVGs, and a player selector. The canonical production generator still reads `data/characters.json` and requires per-character cutouts/aura textures; do not switch it to the staged roster until missing approved cutouts, aura assets, and per-character generator styles are supplied and validated. In particular, adding IDs 735, 751, and 726 to canonical metadata without those dependent assets would break generation and the current QA contract.
+
+The nine source archives remain private working references. Do not commit the ZIPs, copied page bundles, raw game artwork, HopeCards, effect atlases, or extracted proprietary textures to this public repository without documented redistribution permission. Generated public deliverables must be original/cleared artwork, or assets whose redistribution permission is documented. Preserve source-page links and SHA-256 inventory in the private intake record.
+
+## Local production handoff
+
+Use OpenCode v2 with a currently available free coding model selected from `/models`. Recommended first attempt: `opencode/hy4-flash-free`; free-model availability and limits can rotate, so verify the ID before starting. Work in small stages, use local Pillow/OpenCV for image inspection and rendering QA, and never ask the model to repeatedly read every file in the repository. First build a nine-character visual contact sheet and per-archive manifest, then create original/rights-cleared transparent masters and individual scenes. Commit binary GIFs with normal local Git only after alpha, loop, file-size, visual, and rights checks pass.
