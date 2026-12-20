@@ -1,0 +1,263 @@
+{
+  "schema_version": 2,
+  "updated_on": "2026-12-20",
+  "status": "staging_roster_not_yet_activated",
+  "source_site": "https://dblegends.net",
+  "policy": "The uploaded ZIPs are private working references. Do not commit raw game artwork, effect textures, animation files, page bundles, or extracted proprietary assets to the public repository without documented redistribution permission. Publish only original project code, metadata, and artwork with cleared rights.",
+  "counts": {
+    "total": 9,
+    "main_hero": 1,
+    "supporting": 8,
+    "support_ultra": 4,
+    "support_legend": 4
+  },
+  "characters": [
+    {
+      "id": 554,
+      "code": "DBL61-01U",
+      "name": "Super Saiyan God SS Vegito",
+      "display": "SSGSS VEGITO",
+      "rarity": "ULTRA",
+      "role": "hero",
+      "page": "https://dblegends.net/character/554",
+      "archive": "[DBL61-01U] Super Saiyan God SS Vegito",
+      "image_assets_in_archive": 313,
+      "reference_files": [
+        "0554_VegitoSSGSS_554_Character.png",
+        "0554_VegitoSSGSS_554.png"
+      ],
+      "available_categories": [
+        "high_resolution_character_png",
+        "character_cutout_webp",
+        "page_dependencies"
+      ],
+      "pose_plan": "hero-specific three-quarter crop; preserve forward attack silhouette",
+      "aura_plan": "cyan-blue electric aura with white-hot arcs",
+      "gif_target": "assets/legends/554-ssgss-vegito.gif",
+      "public_asset_status": "blocked_pending_rights_review"
+    },
+    {
+      "id": 508,
+      "code": "DBL54-05U",
+      "name": "Super Saiyan God SS Gogeta",
+      "display": "SSGSS GOGETA",
+      "rarity": "ULTRA",
+      "role": "support",
+      "page": "https://dblegends.net/character/508",
+      "archive": "[DBL54-05U] Super Saiyan God SS Gogeta",
+      "image_assets_in_archive": 495,
+      "reference_files": [
+        "0508_GogetaSSGSS_508_Character.png",
+        "0508_GogetaSSGSS_508.png"
+      ],
+      "available_categories": [
+        "1280x1280_rgba_character_png",
+        "character_cutout_webp",
+        "page_dependencies"
+      ],
+      "pose_plan": "use the uploaded DBL508 attack pose; preserve forward fist and bent leg",
+      "aura_plan": "electric cyan-blue ribbons, sharp lightning, impact sparks",
+      "gif_target": "assets/legends/508-gogeta.gif",
+      "public_asset_status": "blocked_pending_rights_review"
+    },
+    {
+      "id": 495,
+      "code": "DBL51-03U",
+      "name": "Legendary Super Saiyan Broly",
+      "display": "LSS BROLY",
+      "rarity": "ULTRA",
+      "role": "support",
+      "page": "https://dblegends.net/character/495",
+      "archive": "[DBL51-03U] Legendary Super Saiyan Broly",
+      "image_assets_in_archive": 470,
+      "reference_files": [
+        "0495_BrolySS1_495_Character.png",
+        "0495_BrolySS1_495.png"
+      ],
+      "available_categories": [
+        "4096x4096_character_png_palette_mode",
+        "character_cutout_webp",
+        "page_dependencies"
+      ],
+      "pose_plan": "wide muscular silhouette; keep shoulders and fists clear of the frame",
+      "aura_plan": "lime-green eruption, purple energy accents, heavy debris",
+      "gif_target": "assets/legends/495-lss-broly.gif",
+      "public_asset_status": "blocked_pending_rights_review"
+    },
+    {
+      "id": 735,
+      "code": "DBL97-01U",
+      "name": "Super Saiyan 3 Goku & Super Saiyan 2 Vegeta",
+      "display": "SSJ3 GOKU & SSJ2 VEGETA",
+      "rarity": "ULTRA",
+      "role": "support",
+      "page": "https://dblegends.net/character/735",
+      "archive": "[DBL97-01U] Super Saiyan 3 & Super Saiyan 2 Goku & Vegeta",
+      "image_assets_in_archive": 507,
+      "reference_files": [
+        "0735_GokuSS3_735.png",
+        "0735_GokuSS3_735_Chara1_KuwaDesigns.png",
+        "0735_GokuSS3_735_Chara2_KuwaDesigns.png",
+        "0735_GokuSS3_735_Chara_KuwaDesigns.png",
+        "0735_GokuSS3_735_HopeCard.webp"
+      ],
+      "available_categories": [
+        "tag_unit_card_art",
+        "three_character_design_pngs",
+        "character_icon_webp",
+        "page_dependencies"
+      ],
+      "pose_plan": "two-character composition; preserve each fighter's independent silhouette and overlap",
+      "aura_plan": "golden SSJ3 energy with blue-white SSJ2 contrast",
+      "gif_target": "assets/legends/735-ssj3-goku-ssj2-vegeta.gif",
+      "public_asset_status": "blocked_pending_rights_review"
+    },
+    {
+      "id": 680,
+      "code": "DBL85-01U",
+      "name": "Super Saiyan Goku",
+      "display": "SSJ GOKU",
+      "rarity": "ULTRA",
+      "role": "support",
+      "page": "https://dblegends.net/character/680",
+      "archive": "[DBL85-01U] Super Saiyan Goku",
+      "image_assets_in_archive": 482,
+      "reference_files": [
+        "0680_GokuSS1_680.png",
+        "0680_GokuSS1_680_0.png",
+        "0680_GokuSS1_680_2.png",
+        "0680_GokuSS1_680_3.png",
+        "0680_GokuSS1_680_HopeCard.png"
+      ],
+      "available_categories": [
+        "multiple_card_art_pngs",
+        "hope_card_png",
+        "character_cutout_webp",
+        "page_dependencies"
+      ],
+      "pose_plan": "character-specific upper-body/three-quarter composition based on selected DBL pose",
+      "aura_plan": "golden flame aura, amber sparks, restrained yellow lightning",
+      "gif_target": "assets/legends/680-ssj-goku.gif",
+      "public_asset_status": "blocked_pending_rights_review"
+    },
+    {
+      "id": 730,
+      "code": "DBL95-02L",
+      "name": "Broly: Fury",
+      "display": "BROLY: FURY",
+      "rarity": "LEGEND",
+      "role": "support",
+      "page": "https://dblegends.net/character/730",
+      "archive": "[DBL95-02L] Broly_ Fury",
+      "image_assets_in_archive": 700,
+      "reference_files": [
+        "0730_BrolyB_730_Chara.png",
+        "0730_BrolyB_730_01_Chara.png",
+        "0730_BrolyB_730_02_Chara.png",
+        "0730_BrolyB_730_HopeCard.png",
+        "0730_BrolyB_730_BG_00.png",
+        "0730_BrolyB_730_Effect_00"
+      ],
+      "available_categories": [
+        "character_sprite_variants",
+        "seven_background_layers",
+        "effect_textures",
+        "hope_card",
+        "page_dependencies"
+      ],
+      "pose_plan": "select pose variant after visual review; avoid reusing LSS Broly silhouette",
+      "aura_plan": "green-white fury aura with sharp energy spikes and dark debris",
+      "gif_target": "assets/legends/730-broly-fury.gif",
+      "public_asset_status": "blocked_pending_rights_review"
+    },
+    {
+      "id": 751,
+      "code": "DBL101-01L",
+      "name": "Super Saiyan 4 Goku & Vegeta",
+      "display": "SSJ4 GOKU & VEGETA",
+      "rarity": "LEGEND",
+      "role": "support",
+      "page": "https://dblegends.net/character/751",
+      "archive": "[DBL101-01L] Super Saiyan 4 Goku & Vegeta",
+      "image_assets_in_archive": 533,
+      "reference_files": [
+        "0751_GokuSS4_751_01_Chara.webp",
+        "0751_GokuSS4_751_02_Chara.webp",
+        "0751_GokuSS4_751_HopeCard.webp",
+        "0751_GokuSS4_751_BG_00.webp",
+        "0751_GokuSS4_751_Effect_00"
+      ],
+      "available_categories": [
+        "two_character_sprite_variants",
+        "background_layers",
+        "effect_textures",
+        "hope_card",
+        "page_dependencies"
+      ],
+      "pose_plan": "two-character paired composition; preserve red-fur silhouette and character spacing",
+      "aura_plan": "crimson-red and gold primal energy with sharp impact arcs",
+      "gif_target": "assets/legends/751-ssj4-goku-vegeta.gif",
+      "public_asset_status": "blocked_pending_rights_review"
+    },
+    {
+      "id": 726,
+      "code": "DBL94-04L",
+      "name": "Super Saiyan Rosé Ultra Supervillain Goku Black",
+      "display": "SSJ ROSÉ GOKU BLACK",
+      "rarity": "LEGEND",
+      "role": "support",
+      "page": "https://dblegends.net/character/726",
+      "archive": "[DBL94-04L] Super Saiyan Rosé Ultra Supervillain Goku Black",
+      "image_assets_in_archive": 481,
+      "reference_files": [
+        "0726_GokuBlackXV2_726_Chara.png",
+        "0726_GokuBlackXV2_726_01_Chara.png",
+        "0726_GokuBlackXV2_726_02_Chara.png",
+        "0726_GokuBlackXV2_726_HopeCard.png",
+        "0726_GokuBlackXV2_726_BG_00.png",
+        "0726_GokuBlackXV2_726_Effect_00"
+      ],
+      "available_categories": [
+        "character_sprite_variants",
+        "three_background_layers",
+        "effect_textures",
+        "hope_card",
+        "page_dependencies"
+      ],
+      "pose_plan": "elegant angled three-quarter pose; keep hand/weapon silhouette clear if present",
+      "aura_plan": "rose-magenta energy, dark violet wisps, crimson lightning",
+      "gif_target": "assets/legends/726-goku-black-rose.gif",
+      "public_asset_status": "blocked_pending_rights_review"
+    },
+    {
+      "id": 717,
+      "code": "DBL92-01L",
+      "name": "Super Vegito",
+      "display": "SUPER VEGITO",
+      "rarity": "LEGEND",
+      "role": "support",
+      "page": "https://dblegends.net/character/717",
+      "archive": "[DBL92-01L] Super Vegito",
+      "image_assets_in_archive": 644,
+      "reference_files": [
+        "0717_VegitoSV_717_Chara_00.png",
+        "0717_VegitoSV_717_Chara_01.png",
+        "0717_VegitoSV_717_Chara_02.png",
+        "0717_VegitoSV_717_BG_00.png",
+        "0717_VegitoSV_717_Effect_00.png",
+        "0717_VegitoSV_717_Effect_01.png"
+      ],
+      "available_categories": [
+        "three_character_layers",
+        "three_background_layers",
+        "large_effect_texture_sequence",
+        "hope_cards",
+        "page_dependencies"
+      ],
+      "pose_plan": "choose source pose variant and preserve hand/torso depth ordering",
+      "aura_plan": "gold-white and blue impact energy with radial shockwave",
+      "gif_target": "assets/legends/717-super-vegito.gif",
+      "public_asset_status": "blocked_pending_rights_review"
+    }
+  ]
+}
