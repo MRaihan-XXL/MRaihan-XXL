@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
-from analytics import api, projects, validator  # noqa: E402
+from analytics import api, collector, projects, validator  # noqa: E402
 from analytics.projects import (  # noqa: E402
     build_catalog,
     catalog_fingerprint,
@@ -156,6 +156,84 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn("No public projects discovered yet", svg)
         block = render_readme_block(catalog)
         self.assertIn(projects.README_START, block)
+
+    def _light_with_repository_payload(self, payload):
+        calendar = {
+            "user": {
+                "contributionsCollection": {
+                    "contributionCalendar": {
+                        "weeks": [
+                            {
+                                "contributionDays": [
+                                    {"date": "2026-12-20", "contributionCount": 1}
+                                ]
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+        with mock.patch.object(api, "graphql", return_value=calendar), \
+             mock.patch.object(api, "api_get_paginated", return_value=payload), \
+             mock.patch.object(api, "api_get", return_value={"public_repos": 0}):
+            return collector._collect_light()
+
+    def test_validator_distinguishes_empty_list_from_failure(self):
+        self.assertEqual(validator.valid_repos([]), [])
+        self.assertIsNone(validator.valid_repos(None))
+        self.assertIsNone(validator.valid_repos({"message": "error"}))
+
+    def test_empty_api_repository_list_remains_empty(self):
+        light, ok = self._light_with_repository_payload([])
+        self.assertTrue(ok)
+        self.assertEqual(light["repos"], [])
+        self.assertEqual(light["repos_owned"], 0)
+
+    def test_profile_repository_only_remains_empty_list(self):
+        light, ok = self._light_with_repository_payload([raw_repo("MRaihan-XXL")])
+        self.assertTrue(ok)
+        self.assertEqual(light["repos"], [])
+        self.assertEqual(light["repos_owned"], 0)
+
+    def test_api_repository_failure_returns_none(self):
+        light, ok = self._light_with_repository_payload(None)
+        self.assertTrue(ok)
+        self.assertIsNone(light["repos"])
+        self.assertIsNone(light["repos_owned"])
+
+    def test_all_repositories_deleted_renders_empty_catalog(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "README.md").write_text(
+                f"# Profile\n\n{projects.README_START}\n{projects.README_END}\n",
+                encoding="utf-8",
+            )
+            first = render_projects.run(
+                root=root,
+                snapshot_data={"light": {"repos": [raw_repo("alpha", topics=["web"], description="website")]}},
+                fetcher=lambda _name: "",
+                now="2026-12-20T00:00:00Z",
+            )
+            self.assertEqual(first["catalog"]["counts"]["projects"], 1)
+
+            result = render_projects.run(
+                root=root,
+                snapshot_data={"light": {"repos": []}},
+                fetcher=lambda _name: "",
+                now="2026-12-21T00:00:00Z",
+            )
+            self.assertEqual(result["status"], "ok")
+            self.assertEqual(result["changes"]["removed"], ["alpha"])
+            catalog = json.loads((root / "generated" / "projects.json").read_text(encoding="utf-8"))
+            self.assertEqual(catalog["projects"], [])
+            self.assertEqual(catalog["counts"], {"projects": 0, "categories": 0, "featured": 0})
+            self.assertEqual(catalog["categories"], [])
+            svg = (root / "assets" / "project-catalog.svg").read_text(encoding="utf-8")
+            self.assertIn("No public projects discovered yet", svg)
+            ET.fromstring(svg)
+            readme = (root / "README.md").read_text(encoding="utf-8")
+            self.assertIn(projects.README_START, readme)
+            self.assertNotIn("alpha", readme)
 
     def test_duplicate_repositories_deduplicated(self):
         first = raw_repo("dupe", pushed_at="2026-01-01T00:00:00Z", description="old")

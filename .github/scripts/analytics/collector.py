@@ -62,8 +62,8 @@ def _collect_light() -> tuple[dict, bool]:
     repos = validator.valid_repos(repos_raw)
     # The profile repo is refreshed by this very workflow; its bot commits are not
     # evidence of what the developer is currently building.
-    if repos:
-        repos = [r for r in repos if r["name"].lower() != api.USER.lower()] or None
+    if repos is not None:
+        repos = [r for r in repos if r["name"].lower() != api.USER.lower()]
     profile = api.api_get(f"/users/{api.USER}")
     public_repos = None
     if isinstance(profile, dict):
@@ -85,7 +85,7 @@ def _collect_light() -> tuple[dict, bool]:
         "last_push": metrics.last_push(repos),
         "timeline": metrics.timeline(repos),
         "repos_public": public_repos,
-        "repos_owned": len(repos) if repos else None,
+        "repos_owned": len(repos) if repos is not None else None,
         "repos": repos,
         "days": days,
     }
@@ -142,9 +142,15 @@ def main(force_heavy: bool = False) -> None:
         return
 
     # Fall back to cached data for fields that failed this run.
+    repos_empty = light.get("repos") == []
     for key in ("repos", "days", "daily_90d", "last_push", "busiest_weekday", "timeline"):
         if light.get(key) is None:
             light[key] = _cache(previous, key, None)
+    if repos_empty:
+        # A valid empty repository list is not an API failure; derived fields
+        # must reflect the empty list instead of stale cached values.
+        for key in ("last_push", "busiest_weekday", "timeline"):
+            light[key] = None
 
     heavy = previous.get("heavy") if previous else None
     age = snapshot.age_seconds({"generated_at": (heavy or {}).get("fetched_at")}) if heavy else None

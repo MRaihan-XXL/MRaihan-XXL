@@ -103,7 +103,7 @@ def valid_repos(raw) -> list[dict] | None:
             }
         )
     repos.sort(key=lambda r: r["pushed_at"], reverse=True)
-    return repos or None
+    return repos
 
 
 def valid_languages(raw) -> list[dict] | None:
