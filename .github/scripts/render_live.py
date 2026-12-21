@@ -20,10 +20,11 @@ import html
 import json
 import math
 import os
+import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 USER = "MRaihan-XXL"
@@ -47,6 +48,64 @@ LANG_COLORS = {
 }
 FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+_MAX_ATTEMPTS = 3
+_MAX_RETRY_WAIT = 5.0
+
+
+def _headers(exc: HTTPError) -> dict:
+    return {str(key).lower(): value for key, value in (exc.headers or {}).items()}
+
+
+def _is_retryable(exc: HTTPError) -> bool:
+    if exc.code == 429 or 500 <= exc.code <= 599:
+        return True
+    if exc.code == 403:
+        headers = _headers(exc)
+        return headers.get("x-ratelimit-remaining") == "0" or bool(headers.get("retry-after"))
+    return False
+
+
+def _wait_for(exc: HTTPError, attempt: int) -> None:
+    """Bounded backoff honoring Retry-After and GitHub rate-limit reset."""
+    wait = min(2.0 ** attempt, _MAX_RETRY_WAIT)
+    headers = _headers(exc)
+    retry_after = headers.get("retry-after")
+    if retry_after is not None:
+        try:
+            wait = min(max(0.0, float(retry_after)), _MAX_RETRY_WAIT)
+        except (TypeError, ValueError):
+            pass
+    elif exc.code == 403 and headers.get("x-ratelimit-remaining") == "0":
+        try:
+            reset = float(headers.get("x-ratelimit-reset", 0))
+            wait = min(max(0.0, reset - time.time()), _MAX_RETRY_WAIT)
+        except (TypeError, ValueError):
+            pass
+    print(f"warning: GitHub API HTTP {exc.code}; retrying in {wait:.1f}s (attempt {attempt + 1}/{_MAX_ATTEMPTS})")
+    if wait > 0:
+        time.sleep(wait)
+
+
+def _request_json(req: Request, timeout: int = 30):
+    for attempt in range(_MAX_ATTEMPTS):
+        try:
+            with urlopen(req, timeout=timeout) as resp:
+                return json.load(resp)
+        except HTTPError as exc:
+            if _is_retryable(exc) and attempt < _MAX_ATTEMPTS - 1:
+                _wait_for(exc, attempt)
+                continue
+            print(f"warning: GitHub API request failed with HTTP {exc.code}")
+            raise
+        except (URLError, TimeoutError, OSError, ValueError) as exc:
+            if attempt < _MAX_ATTEMPTS - 1:
+                wait = min(2.0 ** attempt, _MAX_RETRY_WAIT)
+                print(f"warning: GitHub API request failed ({type(exc).__name__}); retrying in {wait:.1f}s")
+                if wait > 0:
+                    time.sleep(wait)
+                continue
+            print(f"warning: GitHub API request failed ({type(exc).__name__})")
+            raise
 
 
 def api_get(path: str, params: str = "") -> object:
@@ -58,8 +117,7 @@ def api_get(path: str, params: str = "") -> object:
     token = os.environ.get("GITHUB_TOKEN")
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    with urlopen(Request(url, headers=headers), timeout=30) as resp:
-        return json.load(resp)
+    return _request_json(Request(url, headers=headers), timeout=30)
 
 
 def graphql(query: str, variables: dict) -> dict:
@@ -78,8 +136,7 @@ def graphql(query: str, variables: dict) -> dict:
         },
         method="POST",
     )
-    with urlopen(req, timeout=30) as resp:
-        result = json.load(resp)
+    result = _request_json(req, timeout=30)
     if result.get("errors"):
         raise RuntimeError(f"GraphQL errors: {result['errors']}")
     return result.get("data") or {}
@@ -93,6 +150,9 @@ def fetch_recent_messages(history: list[tuple[str, int]], limit: int = 3) -> lis
             commits = api_get(f"/repos/{USER}/{name}/commits", f"author={USER}&per_page=5")
         except HTTPError as exc:
             print(f"warning: commits unavailable for {name}: {exc.code}")
+            continue
+        except (URLError, TimeoutError, OSError, ValueError) as exc:
+            print(f"warning: commits unavailable for {name}: {type(exc).__name__}")
             continue
         for commit in commits:
             line = " ".join(commit["commit"]["message"].splitlines()[0].split())[:62]

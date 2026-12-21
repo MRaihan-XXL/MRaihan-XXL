@@ -5,21 +5,24 @@ Uses mocked API payloads only; no live GitHub requests are made.
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import sys
 import tempfile
 import time
 import unittest
 import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
-from analytics import api, collector, projects, validator  # noqa: E402
+from analytics import api, collector, projects, snapshot, validator  # noqa: E402
 from analytics.projects import (  # noqa: E402
     build_catalog,
     catalog_fingerprint,
@@ -32,6 +35,7 @@ from analytics.projects import (  # noqa: E402
     render_readme_block,
     update_readme_block,
 )
+import render_live  # noqa: E402
 import render_projects  # noqa: E402
 
 
@@ -337,6 +341,290 @@ class DiscoveryTests(unittest.TestCase):
             result = api._request("https://api.github.com/x")
         self.assertIsNone(result)
         self.assertTrue(all(value <= api._MAX_WAIT for value in sleeps))
+
+
+def iso_ago(**kwargs) -> str:
+    value = datetime.now(timezone.utc) - timedelta(**kwargs)
+    return value.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def previous_snapshot(repos=None, *, heavy_ago_seconds: int = 0, heavy_attempt=None) -> dict:
+    repos = [raw_repo("alpha")] if repos is None else repos
+    heavy_fetched = iso_ago(seconds=heavy_ago_seconds)
+    return {
+        "generated_at": iso_ago(seconds=10),
+        "last_success_at": iso_ago(seconds=10),
+        "status": "ok",
+        "light": {
+            "repos": repos,
+            "repos_owned": len(repos),
+            "days": [{"date": "2026-12-20", "count": 1}],
+        },
+        "heavy": {
+            "fetched_at": heavy_fetched,
+            "languages": [{"name": "Python", "bytes": 100, "share": 1.0}],
+            "language_repo_count": 1,
+            "prs_opened_30d": 1,
+            "prs_merged_30d": 0,
+            "issues_opened_30d": 0,
+            "issues_closed_30d": 0,
+        },
+        "freshness": {
+            "repositories": {"status": "ok", "updated_at": iso_ago(seconds=10), "error": None},
+            "heavy": {"last_attempt_at": heavy_attempt or heavy_fetched, "last_success_at": heavy_fetched},
+        },
+        "cache": {
+            "days": [{"date": "2026-12-20", "count": 1}],
+            "repos": repos,
+            "repos_owned": len(repos),
+            "heavy_attempt_at": heavy_attempt or heavy_fetched,
+        },
+    }
+
+
+class CollectorReliabilityTests(unittest.TestCase):
+    def _light_for_payload(self, payload):
+        calendar = {
+            "user": {
+                "contributionsCollection": {
+                    "contributionCalendar": {
+                        "weeks": [
+                            {
+                                "contributionDays": [
+                                    {"date": "2026-12-20", "contributionCount": 1}
+                                ]
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+        with mock.patch.object(api, "graphql", return_value=calendar), \
+             mock.patch.object(api, "api_get_paginated", return_value=payload), \
+             mock.patch.object(api, "api_get", return_value={"public_repos": 1}):
+            return collector._collect_light()
+
+    def _run_main(self, previous, light, heavy_result=None, force_heavy=False):
+        saved = []
+        with mock.patch.object(collector.snapshot, "load", return_value=previous), \
+             mock.patch.object(collector.snapshot, "save", side_effect=saved.append), \
+             mock.patch.object(collector, "_collect_light", return_value=(light, True)), \
+             mock.patch.object(collector, "_collect_heavy", return_value=heavy_result) as heavy_mock:
+            collector.main(force_heavy=force_heavy)
+        return saved, heavy_mock
+
+    def test_repository_failure_marks_snapshot_stale_and_preserves_count(self):
+        previous = previous_snapshot()
+        light, ok = self._light_for_payload(None)
+        self.assertTrue(ok)
+        self.assertEqual(light["repos_status"], "error")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            saved, heavy_mock = self._run_main(previous, light)
+        self.assertEqual(len(saved), 1)
+        self.assertFalse(heavy_mock.called)
+        data = saved[0]
+        self.assertEqual([r["name"] for r in data["light"]["repos"]], ["alpha"])
+        self.assertEqual(data["light"]["repos_owned"], 1)
+        self.assertEqual(data["freshness"]["repositories"]["status"], "stale")
+        self.assertTrue(data["freshness"]["repositories"]["error"])
+        self.assertEqual(
+            data["freshness"]["repositories"]["updated_at"],
+            previous["freshness"]["repositories"]["updated_at"],
+        )
+        self.assertEqual(data["status"], "partial")
+        self.assertIn("stale", output.getvalue().lower())
+
+    def test_repository_failure_preserves_previous_catalog_and_logs_stale(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "README.md").write_text(
+                f"# Profile\n\n{projects.README_START}\n{projects.README_END}\n",
+                encoding="utf-8",
+            )
+            previous = previous_snapshot()
+            initial = render_projects.run(
+                root=root,
+                snapshot_data={"light": {"repos": previous["light"]["repos"]}},
+                fetcher=lambda _name: "",
+                now="2026-12-20T00:00:00Z",
+            )
+            before_catalog = (root / "generated" / "projects.json").read_text(encoding="utf-8")
+            before_readme = (root / "README.md").read_text(encoding="utf-8")
+
+            light, _ = self._light_for_payload(None)
+            saved, _ = self._run_main(previous, light)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                result = render_projects.run(
+                    root=root,
+                    snapshot_data=saved[0],
+                    fetcher=lambda _name: "",
+                    now="2026-12-21T00:00:00Z",
+                )
+            self.assertTrue(result["unchanged"])
+            self.assertEqual(result["changed_files"], [])
+            self.assertEqual(
+                (root / "generated" / "projects.json").read_text(encoding="utf-8"),
+                before_catalog,
+            )
+            self.assertEqual((root / "README.md").read_text(encoding="utf-8"), before_readme)
+            self.assertIn("stale", output.getvalue().lower())
+            self.assertEqual(initial["catalog"]["counts"]["projects"], 1)
+
+    def test_successful_empty_repositories_clear_catalog_after_stale_state(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "README.md").write_text(
+                f"# Profile\n\n{projects.README_START}\n{projects.README_END}\n",
+                encoding="utf-8",
+            )
+            render_projects.run(
+                root=root,
+                snapshot_data={"light": {"repos": [raw_repo("alpha", topics=["web"])]}},
+                fetcher=lambda _name: "",
+                now="2026-12-20T00:00:00Z",
+            )
+            previous = previous_snapshot()
+            light, _ = self._light_for_payload([])
+            saved, _ = self._run_main(previous, light)
+            data = saved[0]
+            self.assertEqual(data["light"]["repos"], [])
+            self.assertEqual(data["light"]["repos_owned"], 0)
+            self.assertEqual(data["freshness"]["repositories"]["status"], "ok")
+            self.assertIsNone(data["freshness"]["repositories"]["error"])
+            result = render_projects.run(
+                root=root,
+                snapshot_data=data,
+                fetcher=lambda _name: "",
+                now="2026-12-21T00:00:00Z",
+            )
+            self.assertEqual(result["catalog"]["projects"], [])
+            self.assertEqual(result["changes"]["removed"], ["alpha"])
+
+    def test_heavy_failure_records_attempt_and_skips_next_run_until_backoff(self):
+        previous = previous_snapshot(heavy_ago_seconds=21 * 3600, heavy_attempt=iso_ago(hours=21))
+        light, _ = self._light_for_payload([raw_repo("alpha")])
+        failed_heavy = {
+            "fetched_at": iso_ago(),
+            "prs_opened_30d": None,
+            "prs_merged_30d": None,
+            "issues_opened_30d": None,
+            "issues_closed_30d": None,
+            "languages": None,
+            "language_repo_count": None,
+        }
+        saved, first_heavy = self._run_main(previous, light, failed_heavy)
+        self.assertEqual(first_heavy.call_count, 1)
+        self.assertEqual(len(saved), 1)
+        data = saved[0]
+        self.assertEqual(data["heavy"]["fetched_at"], previous["heavy"]["fetched_at"])
+        self.assertEqual(data["freshness"]["heavy"]["last_success_at"], previous["heavy"]["fetched_at"])
+        self.assertEqual(data["freshness"]["heavy"]["last_attempt_at"], data["cache"]["heavy_attempt_at"])
+        self.assertNotEqual(data["cache"]["heavy_attempt_at"], previous["cache"]["heavy_attempt_at"])
+
+        saved_again, second_heavy = self._run_main(data, light, failed_heavy)
+        self.assertEqual(second_heavy.call_count, 0)
+        self.assertEqual(saved_again, [])
+
+    def test_forced_heavy_refresh_bypasses_failure_backoff(self):
+        previous = previous_snapshot(heavy_ago_seconds=21 * 3600)
+        failed_heavy = {
+            "fetched_at": iso_ago(),
+            "prs_opened_30d": None,
+            "prs_merged_30d": None,
+            "issues_opened_30d": None,
+            "issues_closed_30d": None,
+            "languages": None,
+            "language_repo_count": None,
+        }
+        light, _ = self._light_for_payload([raw_repo("alpha")])
+        saved, _ = self._run_main(previous, light, failed_heavy)
+        backoff_previous = saved[0]
+        fresh_heavy = {
+            "fetched_at": iso_ago(seconds=1),
+            "prs_opened_30d": 2,
+            "prs_merged_30d": 1,
+            "issues_opened_30d": 0,
+            "issues_closed_30d": 0,
+            "languages": [{"name": "Python", "bytes": 200, "share": 1.0}],
+            "language_repo_count": 1,
+        }
+        saved_forced, forced_heavy = self._run_main(
+            backoff_previous, light, fresh_heavy, force_heavy=True
+        )
+        self.assertEqual(forced_heavy.call_count, 1)
+        self.assertEqual(len(saved_forced), 1)
+        data = saved_forced[0]
+        self.assertEqual(data["heavy"]["prs_opened_30d"], 2)
+        self.assertNotEqual(data["freshness"]["heavy"]["last_attempt_at"], backoff_previous["cache"]["heavy_attempt_at"])
+        self.assertEqual(data["freshness"]["heavy"]["last_success_at"], data["heavy"]["fetched_at"])
+
+
+class RenderLiveRetryTests(unittest.TestCase):
+    def _http_error(self, code, headers=None):
+        return HTTPError(
+            "https://api.github.com/test",
+            code,
+            "error",
+            hdrs=headers or {},
+            fp=None,
+        )
+
+    def test_429_respects_bounded_retry_and_retry_after(self):
+        error = self._http_error(429, {"Retry-After": "2"})
+        sleeps = []
+        with mock.patch.object(render_live, "urlopen", side_effect=error) as mocked, \
+             mock.patch.object(render_live.time, "sleep", side_effect=sleeps.append):
+            with self.assertRaises(HTTPError):
+                render_live.api_get("/users/test")
+        self.assertEqual(mocked.call_count, render_live._MAX_ATTEMPTS)
+        self.assertEqual(len(sleeps), render_live._MAX_ATTEMPTS - 1)
+        self.assertTrue(all(value == 2.0 for value in sleeps))
+
+    def test_rate_limit_wait_is_capped(self):
+        error = self._http_error(403, {"x-ratelimit-remaining": "0", "x-ratelimit-reset": str(int(time.time()) + 3600)})
+        sleeps = []
+        with mock.patch.object(render_live, "urlopen", side_effect=error) as mocked, \
+             mock.patch.object(render_live.time, "sleep", side_effect=sleeps.append):
+            with self.assertRaises(HTTPError):
+                render_live.api_get("/users/test")
+        self.assertEqual(mocked.call_count, render_live._MAX_ATTEMPTS)
+        self.assertTrue(all(0 <= value <= render_live._MAX_RETRY_WAIT for value in sleeps))
+
+    def test_5xx_does_not_retry_infinitely(self):
+        error = self._http_error(503)
+        with mock.patch.object(render_live, "urlopen", side_effect=error) as mocked, \
+             mock.patch.object(render_live.time, "sleep"):
+            with self.assertRaises(HTTPError):
+                render_live.api_get("/users/test")
+        self.assertEqual(mocked.call_count, render_live._MAX_ATTEMPTS)
+
+    def test_ordinary_403_permission_error_is_not_retried(self):
+        error = self._http_error(403, {"x-ratelimit-remaining": "50"})
+        with mock.patch.object(render_live, "urlopen", side_effect=error) as mocked, \
+             mock.patch.object(render_live.time, "sleep"):
+            with self.assertRaises(HTTPError):
+                render_live.api_get("/users/test")
+        self.assertEqual(mocked.call_count, 1)
+
+    def test_network_timeout_retries_safely(self):
+        response = mock.MagicMock()
+        response.__enter__.return_value = io.StringIO(json.dumps({"ok": True}))
+        sleeps = []
+        with mock.patch.object(render_live, "urlopen", side_effect=[TimeoutError("timed out"), response]) as mocked, \
+             mock.patch.object(render_live.time, "sleep", side_effect=sleeps.append):
+            result = render_live.api_get("/users/test")
+        self.assertEqual(result, {"ok": True})
+        self.assertEqual(mocked.call_count, 2)
+        self.assertEqual(len(sleeps), 1)
+        self.assertLessEqual(sleeps[0], render_live._MAX_RETRY_WAIT)
+
+    def test_commit_message_network_errors_are_handled(self):
+        with mock.patch.object(render_live, "api_get", side_effect=URLError("offline")):
+            self.assertEqual(render_live.fetch_recent_messages([("alpha", 1)], limit=3), [])
+        with mock.patch.object(render_live, "api_get", side_effect=TimeoutError("timed out")):
+            self.assertEqual(render_live.fetch_recent_messages([("alpha", 1)], limit=3), [])
 
 
 class ClassificationTests(unittest.TestCase):

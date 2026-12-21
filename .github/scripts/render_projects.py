@@ -58,6 +58,14 @@ def run(
         print("projects: repository data unavailable; preserving last valid catalog")
         return {"status": "preserved", "reason": "repository data unavailable"}
 
+    repositories_freshness = ((snap.get("freshness") or {}).get("repositories") or {})
+    if isinstance(repositories_freshness, dict) and repositories_freshness.get("status") == "stale":
+        print(
+            "projects: warning: repository data is stale "
+            f"({repositories_freshness.get('error') or 'upstream fetch failed'}); "
+            "using last valid repository list"
+        )
+
     previous = projects.load_json(catalog_path)
     if not isinstance(previous, dict):
         previous = None
