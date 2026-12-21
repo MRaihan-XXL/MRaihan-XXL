@@ -377,9 +377,9 @@
       }
     ],
     "last_push": {
-      "repo": "profile-auto-discovery-canary",
-      "language": null,
-      "pushed_at": "2026-12-21T05:55:29Z",
+      "repo": "all-in-one",
+      "language": "JavaScript",
+      "pushed_at": "2026-12-21T10:23:47Z",
       "age_days": 0,
       "status": "ACTIVE"
     },
@@ -425,25 +425,6 @@
     "repos_owned": 17,
     "repos": [
       {
-        "id": 1505201421,
-        "name": "profile-auto-discovery-canary",
-        "full_name": "MRaihan-XXL/profile-auto-discovery-canary",
-        "url": "https://github.com/MRaihan-XXL/profile-auto-discovery-canary",
-        "description": "Temporary automation test repository for profile auto-discovery verification",
-        "language": null,
-        "topics": [],
-        "fork": false,
-        "archived": false,
-        "stars": 0,
-        "forks": 0,
-        "open_issues": 0,
-        "homepage": "",
-        "default_branch": "main",
-        "pushed_at": "2026-12-21T05:55:29Z",
-        "updated_at": "2026-12-21T05:53:50Z",
-        "created_at": "2026-12-21T05:53:47Z"
-      },
-      {
         "id": 1392527224,
         "name": "all-in-one",
         "full_name": "MRaihan-XXL/all-in-one",
@@ -479,9 +460,28 @@
         "open_issues": 1,
         "homepage": "https://mraihan-xxl.github.io/all-in-one/",
         "default_branch": "main",
-        "pushed_at": "2026-12-20T09:16:21Z",
+        "pushed_at": "2026-12-21T10:23:47Z",
         "updated_at": "2026-11-12T11:54:47Z",
         "created_at": "2026-09-28T11:27:54Z"
+      },
+      {
+        "id": 1505201421,
+        "name": "profile-auto-discovery-canary",
+        "full_name": "MRaihan-XXL/profile-auto-discovery-canary",
+        "url": "https://github.com/MRaihan-XXL/profile-auto-discovery-canary",
+        "description": "Temporary automation test repository for profile auto-discovery verification",
+        "language": null,
+        "topics": [],
+        "fork": false,
+        "archived": false,
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "homepage": "",
+        "default_branch": "main",
+        "pushed_at": "2026-12-21T05:55:29Z",
+        "updated_at": "2026-12-21T05:53:50Z",
+        "created_at": "2026-12-21T05:53:47Z"
       },
       {
         "id": 1447187269,
@@ -2239,7 +2239,7 @@
     ]
   },
   "heavy": {
-    "fetched_at": "2026-12-20T13:33:04Z",
+    "fetched_at": "2026-12-21T15:01:48Z",
     "prs_opened_30d": 39,
     "prs_merged_30d": 35,
     "issues_opened_30d": 2,
@@ -2248,7 +2248,7 @@
       {
         "name": "JavaScript",
         "bytes": 784708,
-        "share": 0.6435
+        "share": 0.6441
       },
       {
         "name": "PHP",
@@ -2263,17 +2263,17 @@
       {
         "name": "HTML",
         "bytes": 76604,
-        "share": 0.0628
+        "share": 0.0629
       },
       {
         "name": "Go",
         "bytes": 52240,
-        "share": 0.0428
+        "share": 0.0429
       },
       {
         "name": "C++",
-        "bytes": 38623,
-        "share": 0.0317
+        "bytes": 37323,
+        "share": 0.0306
       },
       {
         "name": "TypeScript",
@@ -2286,17 +2286,17 @@
         "share": 0.0228
       }
     ],
-    "language_repo_count": 9
+    "language_repo_count": 8
   },
   "freshness": {
     "repositories": {
       "status": "ok",
-      "updated_at": "2026-12-21T05:56:37Z",
+      "updated_at": "2026-12-21T15:01:50Z",
       "error": null
     },
     "heavy": {
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-20T13:33:04Z"
+      "last_attempt_at": "2026-12-21T15:01:48Z",
+      "last_success_at": "2026-12-21T15:01:48Z"
     }
   },
   "cache": {
@@ -3768,25 +3768,6 @@
     ],
     "repos": [
       {
-        "id": 1505201421,
-        "name": "profile-auto-discovery-canary",
-        "full_name": "MRaihan-XXL/profile-auto-discovery-canary",
-        "url": "https://github.com/MRaihan-XXL/profile-auto-discovery-canary",
-        "description": "Temporary automation test repository for profile auto-discovery verification",
-        "language": null,
-        "topics": [],
-        "fork": false,
-        "archived": false,
-        "stars": 0,
-        "forks": 0,
-        "open_issues": 0,
-        "homepage": "",
-        "default_branch": "main",
-        "pushed_at": "2026-12-21T05:55:29Z",
-        "updated_at": "2026-12-21T05:53:50Z",
-        "created_at": "2026-12-21T05:53:47Z"
-      },
-      {
         "id": 1392527224,
         "name": "all-in-one",
         "full_name": "MRaihan-XXL/all-in-one",
@@ -3822,9 +3803,28 @@
         "open_issues": 1,
         "homepage": "https://mraihan-xxl.github.io/all-in-one/",
         "default_branch": "main",
-        "pushed_at": "2026-12-20T09:16:21Z",
+        "pushed_at": "2026-12-21T10:23:47Z",
         "updated_at": "2026-11-12T11:54:47Z",
         "created_at": "2026-09-28T11:27:54Z"
+      },
+      {
+        "id": 1505201421,
+        "name": "profile-auto-discovery-canary",
+        "full_name": "MRaihan-XXL/profile-auto-discovery-canary",
+        "url": "https://github.com/MRaihan-XXL/profile-auto-discovery-canary",
+        "description": "Temporary automation test repository for profile auto-discovery verification",
+        "language": null,
+        "topics": [],
+        "fork": false,
+        "archived": false,
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "homepage": "",
+        "default_branch": "main",
+        "pushed_at": "2026-12-21T05:55:29Z",
+        "updated_at": "2026-12-21T05:53:50Z",
+        "created_at": "2026-12-21T05:53:47Z"
       },
       {
         "id": 1447187269,
@@ -4113,7 +4113,7 @@
       }
     ],
     "repos_owned": 17,
-    "heavy_attempt_at": null
+    "heavy_attempt_at": "2026-12-21T15:01:48Z"
   },
   "insights": [
     {
@@ -4121,7 +4121,7 @@
       "period": "30 days vs previous 30 days",
       "method": "GraphQL contribution calendar, UTC, 30-day windows",
       "metric": "contributions_30d=454; prev_30d=10",
-      "timestamp": "2026-12-21T05:56:37Z",
+      "timestamp": "2026-12-21T15:01:50Z",
       "status": "available"
     },
     {
@@ -4129,23 +4129,23 @@
       "period": "365 days",
       "method": "Sum of contribution counts grouped by UTC weekday",
       "metric": "busiest_weekday=Thu; count=329",
-      "timestamp": "2026-12-21T05:56:37Z",
+      "timestamp": "2026-12-21T15:01:50Z",
       "status": "available"
     },
     {
-      "text": "JavaScript accounts for 64% of measured code bytes across 9 public repositories. Code volume is not expertise.",
+      "text": "JavaScript accounts for 64% of measured code bytes across 8 public repositories. Code volume is not expertise.",
       "period": "last daily language refresh",
       "method": "GitHub languages API, byte totals on owned non-fork repositories",
-      "metric": "language=JavaScript; share=64%; repos=9",
-      "timestamp": "2026-12-21T05:56:37Z",
+      "metric": "language=JavaScript; share=64%; repos=8",
+      "timestamp": "2026-12-21T15:01:50Z",
       "status": "available"
     },
     {
-      "text": "Most recently pushed repository: profile-auto-discovery-canary (language not reported), 0 days ago at the snapshot time.",
+      "text": "Most recently pushed repository: all-in-one (JavaScript), 0 days ago at the snapshot time.",
       "period": "latest public push",
       "method": "REST repositories list sorted by pushed_at; age in UTC",
-      "metric": "repo=profile-auto-discovery-canary; pushed_at=2026-12-21T05:55:29Z",
-      "timestamp": "2026-12-21T05:56:37Z",
+      "metric": "repo=all-in-one; pushed_at=2026-12-21T10:23:47Z",
+      "timestamp": "2026-12-21T15:01:50Z",
       "status": "available"
     },
     {
@@ -4153,11 +4153,11 @@
       "period": "365 days",
       "method": "GraphQL contribution calendar, UTC",
       "metric": "active_days_365=73",
-      "timestamp": "2026-12-21T05:56:37Z",
+      "timestamp": "2026-12-21T15:01:50Z",
       "status": "available"
     }
   ],
-  "generated_at": "2026-12-21T05:56:37Z",
-  "last_success_at": "2026-12-21T05:56:37Z",
+  "generated_at": "2026-12-21T15:01:50Z",
+  "last_success_at": "2026-12-21T15:01:50Z",
   "status": "ok"
 }

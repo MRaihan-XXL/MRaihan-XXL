@@ -31,34 +31,34 @@
 <text x="477" y="192" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
 <text x="48" y="214" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
 </a>
-<a href="https://github.com/MRaihan-XXL/profile-auto-discovery-canary" target="_blank" rel="noopener">
-<title>MRaihan-XXL/profile-auto-discovery-canary — Developer Tools &amp; Automation</title>
-<rect class="pd-card" x="509" y="128" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
-<rect x="509" y="128" width="5" height="132" rx="2.5" fill="#39c5ff"/>
-<text x="529" y="155" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">profile-auto-discovery-canary</text>
-<text x="958" y="154" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Dec 21, 2026</text>
-<text x="529" y="174" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#39c5ff">Developer Tools &amp; Automation</text>
-<circle cx="530" cy="188" r="4" fill="#8b949e"/>
-<text x="540" y="192" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">—</text>
-<text x="659" y="192" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
-<text x="958" y="192" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
-<text x="529" y="214" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">Temporary automation test repository for profile</text>
-<text x="529" y="231" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">auto-discovery verification</text>
-</a>
 <a href="https://github.com/MRaihan-XXL/all-in-one" target="_blank" rel="noopener">
 <title>MRaihan-XXL/all-in-one — Developer Tools &amp; Automation</title>
+<rect class="pd-card" x="509" y="128" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="509" y="128" width="5" height="132" rx="2.5" fill="#39c5ff"/>
+<text x="529" y="155" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">all-in-one</text>
+<text x="958" y="154" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Nov 12, 2026</text>
+<text x="529" y="174" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#39c5ff">Developer Tools &amp; Automation</text>
+<circle cx="530" cy="188" r="4" fill="#f1e05a"/>
+<text x="540" y="192" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">JavaScript</text>
+<text x="659" y="192" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="958" y="192" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="529" y="214" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">aio — one command wires 8 AI coding agents to one shared</text>
+<text x="529" y="231" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">context; live GitHub/npm/crates search on every prompt;…</text>
+<text x="529" y="250" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">#agent-orchestration · #ai · #ai-agents +17</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/profile-auto-discovery-canary" target="_blank" rel="noopener">
+<title>MRaihan-XXL/profile-auto-discovery-canary — Developer Tools &amp; Automation</title>
 <rect class="pd-card" x="28" y="274" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
 <rect x="28" y="274" width="5" height="132" rx="2.5" fill="#39c5ff"/>
-<text x="48" y="301" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">all-in-one</text>
-<text x="477" y="300" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Nov 12, 2026</text>
+<text x="48" y="301" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">profile-auto-discovery-canary</text>
+<text x="477" y="300" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Dec 21, 2026</text>
 <text x="48" y="320" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#39c5ff">Developer Tools &amp; Automation</text>
-<circle cx="49" cy="334" r="4" fill="#f1e05a"/>
-<text x="59" y="338" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">JavaScript</text>
+<circle cx="49" cy="334" r="4" fill="#8b949e"/>
+<text x="59" y="338" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">—</text>
 <text x="178" y="338" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
 <text x="477" y="338" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
-<text x="48" y="360" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">aio — one command wires 8 AI coding agents to one shared</text>
-<text x="48" y="377" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">context; live GitHub/npm/crates search on every prompt;…</text>
-<text x="48" y="396" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">#agent-orchestration · #ai · #ai-agents +17</text>
+<text x="48" y="360" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">Temporary automation test repository for profile</text>
+<text x="48" y="377" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">auto-discovery verification</text>
 </a>
 <a href="https://github.com/MRaihan-XXL/H1H024056-Raihan-Pemweb2" target="_blank" rel="noopener">
 <title>MRaihan-XXL/H1H024056-Raihan-Pemweb2 — Web Development</title>

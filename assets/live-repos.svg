@@ -6,15 +6,15 @@
 <line x1="30" y1="90" x2="890" y2="90" stroke="#21262d" stroke-width="1.5"/>
 <rect x="20" y="96" width="880" height="32" rx="8" fill="#161b22" fill-opacity="0.55"/>
 <text x="36" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">01</text>
-<text x="70" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">profile-auto-discovery-canary</text>
-<circle cx="560" cy="115" r="6" fill="#8b949e"/><text x="574" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">&#8212;</text>
+<text x="70" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">all-in-one</text>
+<circle cx="560" cy="115" r="6" fill="#f1e05a"/><text x="574" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">JavaScript</text>
 <text x="710" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#39c5ff">&#9733; 0</text>
 <text x="884" y="120" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Dec 21, 2026</text>
 <text x="36" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">02</text>
-<text x="70" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">all-in-one</text>
-<circle cx="560" cy="151" r="6" fill="#f1e05a"/><text x="574" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">JavaScript</text>
+<text x="70" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">profile-auto-discovery-canary</text>
+<circle cx="560" cy="151" r="6" fill="#8b949e"/><text x="574" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">&#8212;</text>
 <text x="710" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#39c5ff">&#9733; 0</text>
-<text x="884" y="156" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Dec 20, 2026</text>
+<text x="884" y="156" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Dec 21, 2026</text>
 <rect x="20" y="168" width="880" height="32" rx="8" fill="#161b22" fill-opacity="0.55"/>
 <text x="36" y="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">03</text>
 <text x="70" y="192" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">automated-sorting-conveyor</text>

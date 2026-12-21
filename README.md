@@ -109,8 +109,8 @@ Every public repository owned by this profile is discovered from the GitHub REST
 | Project | Category | Language | Updated |
 | --- | --- | --- | --- |
 | [prompt-mint](https://github.com/MRaihan-XXL/prompt-mint) | AI & Machine Learning | JavaScript | Oct 20, 2026 |
-| [profile-auto-discovery-canary](https://github.com/MRaihan-XXL/profile-auto-discovery-canary) | Developer Tools & Automation | — | Dec 21, 2026 |
 | [all-in-one](https://github.com/MRaihan-XXL/all-in-one) | Developer Tools & Automation | JavaScript | Nov 12, 2026 |
+| [profile-auto-discovery-canary](https://github.com/MRaihan-XXL/profile-auto-discovery-canary) | Developer Tools & Automation | — | Dec 21, 2026 |
 | [H1H024056-Raihan-Pemweb2](https://github.com/MRaihan-XXL/H1H024056-Raihan-Pemweb2) | Web Development | PHP | Nov 12, 2026 |
 | [MRaihan-XXL.github.io](https://github.com/MRaihan-XXL/MRaihan-XXL.github.io) | Web Development | HTML | Oct 13, 2026 |
 | [simple-webapp-docker](https://github.com/MRaihan-XXL/simple-webapp-docker) | Web Development | — | Apr 28, 2026 |

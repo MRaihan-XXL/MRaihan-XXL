@@ -182,9 +182,9 @@
 <rect x="620" y="252" width="30" height="20" rx="4" fill="#161b22"/>
 <rect x="652" y="252" width="30" height="20" rx="4" fill="#161b22"/>
 <rect x="684" y="252" width="30" height="20" rx="4" fill="#161b22"/>
-<rect x="716" y="252" width="30" height="20" rx="4" fill="#161b22"/>
+<rect x="716" y="252" width="30" height="20" rx="4" fill="#12305f"/>
 <rect x="748" y="252" width="30" height="20" rx="4" fill="#161b22"/>
-<rect x="780" y="252" width="30" height="20" rx="4" fill="#161b22"/>
+<rect x="780" y="252" width="30" height="20" rx="4" fill="#12305f"/>
 <rect x="812" y="252" width="30" height="20" rx="4" fill="#161b22"/>
 <text x="76" y="305" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" fill="#484f58">less</text>
 <rect x="110" y="294" width="12" height="12" rx="3" fill="#161b22"/>
