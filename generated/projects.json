@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "owner": "MRaihan-XXL",
-  "generated_at": "2026-12-20T15:17:34Z",
+  "generated_at": "2026-12-21T05:56:38Z",
   "source": "GitHub REST API — public repositories only",
   "policy": "Auto-generated. Excludes private, internal, fork, archived and profile repositories. Do not edit generated/projects.json by hand.",
   "counts": {
-    "projects": 13,
+    "projects": 14,
     "categories": 8,
     "featured": 0
   },
@@ -16,7 +16,7 @@
     },
     {
       "name": "Developer Tools & Automation",
-      "count": 1
+      "count": 2
     },
     {
       "name": "Web Development",
@@ -59,6 +59,27 @@
       "created_at": "2026-10-16T06:13:20Z",
       "pushed_at": "2026-10-20T16:56:05Z",
       "updated_at": "2026-10-20T16:56:10Z",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "homepage": "",
+      "default_branch": "main"
+    },
+    {
+      "id": 1505201421,
+      "name": "profile-auto-discovery-canary",
+      "full_name": "MRaihan-XXL/profile-auto-discovery-canary",
+      "url": "https://github.com/MRaihan-XXL/profile-auto-discovery-canary",
+      "description": "Temporary automation test repository for profile auto-discovery verification",
+      "language": null,
+      "topics": [],
+      "category": "Developer Tools & Automation",
+      "confidence": 0.33,
+      "classification_method": "metadata",
+      "featured": false,
+      "created_at": "2026-12-21T05:53:47Z",
+      "pushed_at": "2026-12-21T05:55:29Z",
+      "updated_at": "2026-12-21T05:53:50Z",
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
