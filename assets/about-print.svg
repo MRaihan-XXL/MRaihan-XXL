@@ -14,8 +14,8 @@
 <text x="64" y="256" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="52" fill="#e6f1ff">ACTIVE</text>
 <text x="470" y="140" font-family="'Courier New', Courier, monospace" font-size="12" fill="#8b949e">LAST PUSH &#183; Dec 22, 2026</text>
 <text x="64" y="310" font-family="'Courier New', Courier, monospace" font-size="13" fill="#39c5ff">BUILDING NOW</text>
-<text x="64" y="342" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="26" fill="#e6f1ff">H1H024056_Praktikum_IoT</text>
-<text x="64" y="368" font-family="'Courier New', Courier, monospace" font-size="12" fill="#8b949e">C++</text>
+<text x="64" y="342" font-family="Impact, 'Bahnschrift Condensed', 'Haettenschweiler', sans-serif" font-size="26" fill="#e6f1ff">all-in-one</text>
+<text x="64" y="368" font-family="'Courier New', Courier, monospace" font-size="12" fill="#8b949e">JavaScript</text>
 <text x="64" y="392" font-family="'Courier New', Courier, monospace" font-size="13" fill="#39c5ff">FROM COMMIT HISTORY</text>
 <text x="64" y="422" font-family="'Courier New', Courier, monospace" font-size="12" fill="#b9d4f2">&#8226; feat(legends): ingest official character input</text>
 <text x="64" y="450" font-family="'Courier New', Courier, monospace" font-size="12" fill="#b9d4f2">&#8226; fix(projects): ignore name-only README titles </text>
