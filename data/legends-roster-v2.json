@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_on": "2026-12-20",
+  "updated_on": "2026-12-22",
   "status": "staging_roster_not_yet_activated",
   "source_site": "https://dblegends.net",
   "policy": "The uploaded ZIPs are private working references. Do not commit raw game artwork, effect textures, animation files, page bundles, or extracted proprietary assets to the public repository without documented redistribution permission. Publish only original project code, metadata, and artwork with cleared rights.",
@@ -34,7 +34,27 @@
       "pose_plan": "hero-specific three-quarter crop; preserve forward attack silhouette",
       "aura_plan": "cyan-blue electric aura with white-hot arcs",
       "gif_target": "assets/legends/554-ssgss-vegito.gif",
-      "public_asset_status": "blocked_pending_rights_review"
+      "public_asset_status": "blocked_pending_rights_review",
+      "local_inputs": [
+        {
+          "file": "0554_VegitoSSGSS_554_Character.png",
+          "sha256": "d711c938e4fab1b30697d96937b277502afd5f11493849ef199040c0c13f2c43",
+          "bytes": 18085905,
+          "width": 3880,
+          "height": 8192
+        }
+      ],
+      "public_asset": {
+        "path": "assets/legends/characters/554.webp",
+        "type": "cutout",
+        "width": 204,
+        "height": 440,
+        "bytes": 25990,
+        "sha256": "742dfe3c8f90513adc1ce72943a4e1bc2ed66942e83e2a60265d5135a2421fe9",
+        "derived_from": [
+          "0554_VegitoSSGSS_554_Character.png"
+        ]
+      }
     },
     {
       "id": 508,
@@ -58,7 +78,27 @@
       "pose_plan": "use the uploaded DBL508 attack pose; preserve forward fist and bent leg",
       "aura_plan": "electric cyan-blue ribbons, sharp lightning, impact sparks",
       "gif_target": "assets/legends/508-gogeta.gif",
-      "public_asset_status": "blocked_pending_rights_review"
+      "public_asset_status": "blocked_pending_rights_review",
+      "local_inputs": [
+        {
+          "file": "0508_GogetaSSGSS_508_Character.png",
+          "sha256": "fec645f1395999366793a53168de00e552f2d42263be896aa03f78d4468622fb",
+          "bytes": 1055428,
+          "width": 1280,
+          "height": 1280
+        }
+      ],
+      "public_asset": {
+        "path": "assets/legends/characters/508.webp",
+        "type": "cutout",
+        "width": 208,
+        "height": 440,
+        "bytes": 32840,
+        "sha256": "7a5c07e89e7064eca5859513b53cf70d00bc8fffc9153c8dca7ff17388c6658d",
+        "derived_from": [
+          "0508_GogetaSSGSS_508_Character.png"
+        ]
+      }
     },
     {
       "id": 495,
@@ -82,7 +122,27 @@
       "pose_plan": "wide muscular silhouette; keep shoulders and fists clear of the frame",
       "aura_plan": "lime-green eruption, purple energy accents, heavy debris",
       "gif_target": "assets/legends/495-lss-broly.gif",
-      "public_asset_status": "blocked_pending_rights_review"
+      "public_asset_status": "blocked_pending_rights_review",
+      "local_inputs": [
+        {
+          "file": "0495_BrolySS1_495_Character.png",
+          "sha256": "4de002f3be56ab152cad1910a63a2e1a121b486b13676a1cd977db418d35f5f2",
+          "bytes": 2578257,
+          "width": 4096,
+          "height": 4096
+        }
+      ],
+      "public_asset": {
+        "path": "assets/legends/characters/495.webp",
+        "type": "cutout",
+        "width": 274,
+        "height": 440,
+        "bytes": 38332,
+        "sha256": "2203add61f2cf768f7b30c2d6eb36da56df6c6a3717a676969b0d26c1ee32ca7",
+        "derived_from": [
+          "0495_BrolySS1_495_Character.png"
+        ]
+      }
     },
     {
       "id": 735,
@@ -110,7 +170,35 @@
       "pose_plan": "two-character composition; preserve each fighter's independent silhouette and overlap",
       "aura_plan": "golden SSJ3 energy with blue-white SSJ2 contrast",
       "gif_target": "assets/legends/735-ssj3-goku-ssj2-vegeta.gif",
-      "public_asset_status": "blocked_pending_rights_review"
+      "public_asset_status": "blocked_pending_rights_review",
+      "local_inputs": [
+        {
+          "file": "0735_GokuSS3_735_Chara1_KuwaDesigns.png",
+          "sha256": "f4548eb9924986e60b4323a2fdef0f81e70090be2c696b892390a42fd741200d",
+          "bytes": 1056893,
+          "width": 4096,
+          "height": 4096
+        },
+        {
+          "file": "0735_GokuSS3_735_Chara2_KuwaDesigns.png",
+          "sha256": "a008c1cd5f400c4a3f922b1e3c706ace9aef484861561f45fe2b30df02a4f6aa",
+          "bytes": 506297,
+          "width": 4096,
+          "height": 4096
+        }
+      ],
+      "public_asset": {
+        "path": "assets/legends/characters/735.webp",
+        "type": "cutout-duo",
+        "width": 420,
+        "height": 404,
+        "bytes": 62342,
+        "sha256": "d86ab95dc9970aa2fad69f61a8b2bc1b537bc92b221d475bd00fc20bf3ce720b",
+        "derived_from": [
+          "0735_GokuSS3_735_Chara1_KuwaDesigns.png",
+          "0735_GokuSS3_735_Chara2_KuwaDesigns.png"
+        ]
+      }
     },
     {
       "id": 680,
@@ -138,7 +226,27 @@
       "pose_plan": "character-specific upper-body/three-quarter composition based on selected DBL pose",
       "aura_plan": "golden flame aura, amber sparks, restrained yellow lightning",
       "gif_target": "assets/legends/680-ssj-goku.gif",
-      "public_asset_status": "blocked_pending_rights_review"
+      "public_asset_status": "blocked_pending_rights_review",
+      "local_inputs": [
+        {
+          "file": "0680_GokuSS1_680__by_KuwaDesigns.png",
+          "sha256": "1ddbe9bd136d32ec0673bc90ae55be3fbc64876db5392a732ed9b532f1796fba",
+          "bytes": 1421385,
+          "width": 4096,
+          "height": 4096
+        }
+      ],
+      "public_asset": {
+        "path": "assets/legends/characters/680.webp",
+        "type": "cutout",
+        "width": 204,
+        "height": 440,
+        "bytes": 36238,
+        "sha256": "402b33877eaea91ff13df9f7b17dfa33a26d1484d4bfa1ca4b8f077c1dedec74",
+        "derived_from": [
+          "0680_GokuSS1_680__by_KuwaDesigns.png"
+        ]
+      }
     },
     {
       "id": 730,
@@ -168,7 +276,27 @@
       "pose_plan": "select pose variant after visual review; avoid reusing LSS Broly silhouette",
       "aura_plan": "green-white fury aura with sharp energy spikes and dark debris",
       "gif_target": "assets/legends/730-broly-fury.gif",
-      "public_asset_status": "blocked_pending_rights_review"
+      "public_asset_status": "blocked_pending_rights_review",
+      "local_inputs": [
+        {
+          "file": "0730_BrolyB_730_HopeCard.png",
+          "sha256": "e5e9b0330f65b147281f53ea93174c5fad8d94dadefae85dec43dc7c8167d694",
+          "bytes": 938703,
+          "width": 512,
+          "height": 1024
+        }
+      ],
+      "public_asset": {
+        "path": "assets/legends/characters/730.webp",
+        "type": "card",
+        "width": 220,
+        "height": 440,
+        "bytes": 36862,
+        "sha256": "fa70021b22c60ac850ad6f5728a3318c5eadccf40ac41cde11f6563c4c3a97e2",
+        "derived_from": [
+          "0730_BrolyB_730_HopeCard.png"
+        ]
+      }
     },
     {
       "id": 751,
@@ -197,7 +325,27 @@
       "pose_plan": "two-character paired composition; preserve red-fur silhouette and character spacing",
       "aura_plan": "crimson-red and gold primal energy with sharp impact arcs",
       "gif_target": "assets/legends/751-ssj4-goku-vegeta.gif",
-      "public_asset_status": "blocked_pending_rights_review"
+      "public_asset_status": "blocked_pending_rights_review",
+      "local_inputs": [
+        {
+          "file": "0751_GokuSS4_751_HopeCard.webp",
+          "sha256": "39b1e1aaa37a1b891bda470b7ad22a73df1463470d9785510c6928b5ba42b845",
+          "bytes": 135726,
+          "width": 512,
+          "height": 1024
+        }
+      ],
+      "public_asset": {
+        "path": "assets/legends/characters/751.webp",
+        "type": "card",
+        "width": 220,
+        "height": 440,
+        "bytes": 37278,
+        "sha256": "708f37532b6e21cd710d16b58c5c14a8961ab35c7484b26cbeb1c46d9fd19626",
+        "derived_from": [
+          "0751_GokuSS4_751_HopeCard.webp"
+        ]
+      }
     },
     {
       "id": 726,
@@ -227,7 +375,27 @@
       "pose_plan": "elegant angled three-quarter pose; keep hand/weapon silhouette clear if present",
       "aura_plan": "rose-magenta energy, dark violet wisps, crimson lightning",
       "gif_target": "assets/legends/726-goku-black-rose.gif",
-      "public_asset_status": "blocked_pending_rights_review"
+      "public_asset_status": "blocked_pending_rights_review",
+      "local_inputs": [
+        {
+          "file": "0726_GokuBlackXV2_726_HopeCard.png",
+          "sha256": "936f81b043d232b60b90292a5f17de7111c4a3a88a708e13d7336a950e99de74",
+          "bytes": 914334,
+          "width": 512,
+          "height": 1024
+        }
+      ],
+      "public_asset": {
+        "path": "assets/legends/characters/726.webp",
+        "type": "card",
+        "width": 220,
+        "height": 440,
+        "bytes": 32220,
+        "sha256": "7057793ee187416e1b2521adbc4307a3e46e8547ca4da394aadf758819ace968",
+        "derived_from": [
+          "0726_GokuBlackXV2_726_HopeCard.png"
+        ]
+      }
     },
     {
       "id": 717,
@@ -257,7 +425,31 @@
       "pose_plan": "choose source pose variant and preserve hand/torso depth ordering",
       "aura_plan": "gold-white and blue impact energy with radial shockwave",
       "gif_target": "assets/legends/717-super-vegito.gif",
-      "public_asset_status": "blocked_pending_rights_review"
+      "public_asset_status": "blocked_pending_rights_review",
+      "local_inputs": [
+        {
+          "file": "0717_VegitoSV_717_Chara_00.png",
+          "sha256": "0b83201759221ef0d30fb5f062d844da5fcb9cf2a4076183bc1b6ffd4bdc4a36",
+          "bytes": 996445,
+          "width": 738,
+          "height": 1724
+        }
+      ],
+      "public_asset": {
+        "path": "assets/legends/characters/717.webp",
+        "type": "cutout",
+        "width": 189,
+        "height": 440,
+        "bytes": 23474,
+        "sha256": "950b91e2f519fa69a49638d9d9052cabdb3a0e6fdf47163b5eb68d5a867bdd46",
+        "derived_from": [
+          "0717_VegitoSV_717_Chara_00.png"
+        ]
+      }
     }
-  ]
+  ],
+  "input_ingestion": {
+    "tool": ".github/scripts/import_legends_inputs.py",
+    "note": "Derived from the owner-supplied dblegends.net page bundles. Raw bundles are not committed. Rights review remains required."
+  }
 }

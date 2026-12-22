@@ -2,6 +2,8 @@
 """Validate the staged nine-character Legends roster without importing game assets."""
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 from pathlib import Path
 
@@ -20,6 +22,33 @@ EXPECTED = {
     717: ("DBL92-01L", "support", "LEGEND"),
 }
 
+def validate_asset_and_card(cid: int, item: dict) -> None:
+    asset = item.get("public_asset")
+    assert isinstance(asset, dict), f"{cid}: missing public_asset record"
+    rel = asset.get("path", "")
+    assert rel == f"assets/legends/characters/{cid}.webp", f"{cid}: unexpected asset path {rel!r}"
+    asset_path = ROOT / rel
+    assert asset_path.is_file(), f"{cid}: asset file missing: {rel}"
+    raw = asset_path.read_bytes()
+    assert raw[:4] == b"RIFF" and raw[8:12] == b"WEBP", f"{cid}: asset is not a WebP file"
+    assert hashlib.sha256(raw).hexdigest() == asset.get("sha256"), f"{cid}: asset sha256 mismatch"
+    assert asset.get("bytes") == len(raw), f"{cid}: asset byte count mismatch"
+    inputs = item.get("local_inputs")
+    assert isinstance(inputs, list) and inputs, f"{cid}: local source inputs not recorded"
+    for entry in inputs:
+        assert entry.get("file") and len(entry.get("sha256", "")) == 64, f"{cid}: incomplete source hash record"
+    if cid == 735:
+        assert len(inputs) == 2, "735: dual unit must record both source characters"
+    svg_path = ROOT / "assets" / "legends" / (item["gif_target"].rsplit("/", 1)[-1][:-4] + ".svg")
+    assert svg_path.is_file(), f"{cid}: roster SVG missing: {svg_path.name}"
+    svg = svg_path.read_text(encoding="utf-8")
+    assert f'data-roster-id="{cid}"' in svg, f"{cid}: SVG metadata id missing"
+    assert f'data-asset="{rel}"' in svg, f"{cid}: SVG asset metadata mismatch"
+    encoded = base64.b64encode(raw).decode("ascii")
+    assert f"data:image/webp;base64,{encoded}" in svg, f"{cid}: SVG does not embed the current asset"
+    assert item["page"] in svg, f"{cid}: SVG source attribution missing"
+
+
 def main() -> None:
     data = json.loads(PATH.read_text(encoding="utf-8"))
     assert data.get("schema_version") == 2
@@ -36,6 +65,7 @@ def main() -> None:
         assert item["page"] == f"https://dblegends.net/character/{cid}"
         assert item["public_asset_status"] == "blocked_pending_rights_review"
         assert item["gif_target"].startswith("assets/legends/") and item["gif_target"].endswith(".gif")
+        validate_asset_and_card(cid, item)
     support = [entry for entry in chars if entry["role"] == "support"]
     assert len(support) == 8
     assert sum(entry["rarity"] == "ULTRA" for entry in support) == 4

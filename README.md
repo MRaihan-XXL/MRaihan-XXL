@@ -14,25 +14,25 @@
 
 The SSGSS Vegito remains the main hero. The table below presents the full nine-unit lineup.
 
-<p align="center"><sub>Legacy generic frame retired. The new showcase uses character-specific open-corner framing, restrained aura motion and original vector fan-art concepts.</sub></p>
+<p align="center"><sub>Roster cards use official character artwork from the owner-supplied dblegends.net page bundles, with original open-corner framing, restricted aura motion and attribution. No AI-generated character art is used; rights review is still pending.</sub></p>
 
 <p align="center"><a href="player/legends.html"><strong>▶ Open interactive Legends Breakframe Player</strong></a></p>
 
 <table>
 <tr>
-<td align="center"><a href="assets/legends/554-ssgss-vegito.svg"><img src="assets/legends/554-ssgss-vegito.svg" width="180" alt="SSGSS Vegito animated concept"></a><br><strong>SSGSS Vegito</strong><br><sub>ULTRA · Main hero</sub></td>
-<td align="center"><a href="assets/legends/508-gogeta.svg"><img src="assets/legends/508-gogeta.svg" width="180" alt="Gogeta animated concept"></a><br><strong>SSGSS Gogeta</strong><br><sub>ULTRA</sub></td>
-<td align="center"><a href="assets/legends/495-lss-broly.svg"><img src="assets/legends/495-lss-broly.svg" width="180" alt="LSS Broly animated concept"></a><br><strong>LSS Broly</strong><br><sub>ULTRA</sub></td>
+<td align="center"><a href="assets/legends/554-ssgss-vegito.svg"><img src="assets/legends/554-ssgss-vegito.svg" width="180" alt="SSGSS Vegito official character artwork"></a><br><strong>SSGSS Vegito</strong><br><sub>ULTRA · Main hero</sub></td>
+<td align="center"><a href="assets/legends/508-gogeta.svg"><img src="assets/legends/508-gogeta.svg" width="180" alt="SSGSS Gogeta official character artwork"></a><br><strong>SSGSS Gogeta</strong><br><sub>ULTRA</sub></td>
+<td align="center"><a href="assets/legends/495-lss-broly.svg"><img src="assets/legends/495-lss-broly.svg" width="180" alt="LSS Broly official character artwork"></a><br><strong>LSS Broly</strong><br><sub>ULTRA</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="assets/legends/735-ssj3-goku-ssj2-vegeta.svg"><img src="assets/legends/735-ssj3-goku-ssj2-vegeta.svg" width="180" alt="SSJ3 Goku and SSJ2 Vegeta animated concept"></a><br><strong>SSJ3 Goku &amp; SSJ2 Vegeta</strong><br><sub>ULTRA · Duo</sub></td>
-<td align="center"><a href="assets/legends/680-ssj-goku.svg"><img src="assets/legends/680-ssj-goku.svg" width="180" alt="SSJ Goku animated concept"></a><br><strong>SSJ Goku</strong><br><sub>ULTRA</sub></td>
-<td align="center"><a href="assets/legends/730-broly-fury.svg"><img src="assets/legends/730-broly-fury.svg" width="180" alt="Broly Fury animated concept"></a><br><strong>Broly: Fury</strong><br><sub>LEGEND</sub></td>
+<td align="center"><a href="assets/legends/735-ssj3-goku-ssj2-vegeta.svg"><img src="assets/legends/735-ssj3-goku-ssj2-vegeta.svg" width="180" alt="SSJ3 Goku and SSJ2 Vegeta official dual artwork"></a><br><strong>SSJ3 Goku &amp; SSJ2 Vegeta</strong><br><sub>ULTRA · Duo</sub></td>
+<td align="center"><a href="assets/legends/680-ssj-goku.svg"><img src="assets/legends/680-ssj-goku.svg" width="180" alt="SSJ Goku official character artwork"></a><br><strong>SSJ Goku</strong><br><sub>ULTRA</sub></td>
+<td align="center"><a href="assets/legends/730-broly-fury.svg"><img src="assets/legends/730-broly-fury.svg" width="180" alt="Broly Fury official character artwork"></a><br><strong>Broly: Fury</strong><br><sub>LEGEND</sub></td>
 </tr>
 <tr>
-<td align="center"><a href="assets/legends/751-ssj4-goku-vegeta.svg"><img src="assets/legends/751-ssj4-goku-vegeta.svg" width="180" alt="SSJ4 Goku and Vegeta animated concept"></a><br><strong>SSJ4 Goku &amp; Vegeta</strong><br><sub>LEGEND · Duo</sub></td>
-<td align="center"><a href="assets/legends/726-goku-black-rose.svg"><img src="assets/legends/726-goku-black-rose.svg" width="180" alt="Goku Black Rose animated concept"></a><br><strong>SSJ Rosé Goku Black</strong><br><sub>LEGEND</sub></td>
-<td align="center"><a href="assets/legends/717-super-vegito.svg"><img src="assets/legends/717-super-vegito.svg" width="180" alt="Super Vegito animated concept"></a><br><strong>Super Vegito</strong><br><sub>LEGEND</sub></td>
+<td align="center"><a href="assets/legends/751-ssj4-goku-vegeta.svg"><img src="assets/legends/751-ssj4-goku-vegeta.svg" width="180" alt="SSJ4 Goku and Vegeta official dual artwork"></a><br><strong>SSJ4 Goku &amp; Vegeta</strong><br><sub>LEGEND · Duo</sub></td>
+<td align="center"><a href="assets/legends/726-goku-black-rose.svg"><img src="assets/legends/726-goku-black-rose.svg" width="180" alt="Goku Black Rose official character artwork"></a><br><strong>SSJ Rosé Goku Black</strong><br><sub>LEGEND</sub></td>
+<td align="center"><a href="assets/legends/717-super-vegito.svg"><img src="assets/legends/717-super-vegito.svg" width="180" alt="Super Vegito official character artwork"></a><br><strong>Super Vegito</strong><br><sub>LEGEND</sub></td>
 </tr>
 </table>
 

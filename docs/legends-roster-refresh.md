@@ -2,7 +2,7 @@
 
 Updated: 2026-12-20  
 Branch: `feat/legends-roster-refresh`  
-Status: staging metadata only; production media is not yet activated.
+Status: official source inputs ingested into `assets/legends/` (nine units, provenance recorded). Rights review is still a public-release blocker; `public_asset_status` remains `blocked_pending_rights_review`.
 
 ## Scope
 
@@ -48,6 +48,32 @@ Safe repository work can include:
 - original project-owned rendering code;
 - original fan-art outputs only after reviewing applicable rights and repository policy;
 - rig manifests for artwork that the project is authorized to use.
+
+## Input ingestion (2026-12-22)
+
+`.github/scripts/import_legends_inputs.py --source-dir <folder> --write` reads the
+owner-supplied dblegends.net `*_files` bundles and derives one compact WebP per unit
+in `assets/legends/characters/<id>.webp`. Each entry in `data/legends-roster-v2.json`
+now records the exact source file names, SHA-256 hashes, original dimensions,
+output dimensions and output SHA-256. The roster SVGs in `assets/legends/*.svg`
+embed that WebP, so no external image URL is needed.
+
+| Unit | Source file(s) | Asset type |
+|---|---|---|
+| 554 SSGSS Vegito | `0554_VegitoSSGSS_554_Character.png` | transparent cutout |
+| 508 SSGSS Gogeta | `0508_GogetaSSGSS_508_Character.png` | transparent cutout |
+| 495 LSS Broly | `0495_BrolySS1_495_Character.png` | transparent cutout |
+| 735 SSJ3 Goku & SSJ2 Vegeta | `0735_GokuSS3_735_Chara1_KuwaDesigns.png`, `0735_GokuSS3_735_Chara2_KuwaDesigns.png` | dual cutout, both characters |
+| 680 SSJ Goku | `0680_GokuSS1_680__by_KuwaDesigns.png` | transparent cutout |
+| 730 Broly: Fury | `0730_BrolyB_730_HopeCard.png` | official card composition |
+| 751 SSJ4 Goku & Vegeta | `0751_GokuSS4_751_HopeCard.webp` | official card composition, both characters |
+| 726 SSJ Rosé Goku Black | `0726_GokuBlackXV2_726_HopeCard.png` | official card composition |
+| 717 Super Vegito | `0717_VegitoSV_717_Chara_00.png` | transparent cutout |
+
+Raw bundles, effect atlases and page dependencies are not committed. For 730, 751
+and 726 the supplied bundles contain no high-resolution transparent master, so the
+official HopeCard art is used inside a rounded card frame. `validate_legends_roster_v2.py`
+checks that every asset exists, matches its recorded hash and is embedded in its SVG.
 
 ## Next engineering steps
 
