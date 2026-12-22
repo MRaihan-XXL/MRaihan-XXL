@@ -108,9 +108,12 @@ Every public repository owned by this profile is discovered from the GitHub REST
 
 | Project | Category | Language | Updated |
 | --- | --- | --- | --- |
+| [prompt-mint](https://github.com/MRaihan-XXL/prompt-mint) | AI & Machine Learning | JavaScript | Oct 20, 2026 |
 | [all-in-one](https://github.com/MRaihan-XXL/all-in-one) | Developer Tools & Automation | JavaScript | Nov 12, 2026 |
+| [profile-auto-discovery-canary](https://github.com/MRaihan-XXL/profile-auto-discovery-canary) | Developer Tools & Automation | — | Dec 21, 2026 |
 | [H1H024056-Raihan-Pemweb2](https://github.com/MRaihan-XXL/H1H024056-Raihan-Pemweb2) | Web Development | PHP | Nov 12, 2026 |
 | [MRaihan-XXL.github.io](https://github.com/MRaihan-XXL/MRaihan-XXL.github.io) | Web Development | HTML | Oct 13, 2026 |
+| [simple-webapp-docker](https://github.com/MRaihan-XXL/simple-webapp-docker) | Web Development | — | Apr 28, 2026 |
 | [PHP-Collection-Framework](https://github.com/MRaihan-XXL/PHP-Collection-Framework) | Backend Engineering | PHP | Nov 08, 2025 |
 | [H1H024056_Praktikum_IoT](https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT) | IoT & Embedded Systems | C++ | Sep 22, 2026 |
 | [H1H024056_Praktikum-Sistem-Mikrokontroler](https://github.com/MRaihan-XXL/H1H024056_Praktikum-Sistem-Mikrokontroler) | IoT & Embedded Systems | C++ | May 21, 2026 |
@@ -119,9 +122,6 @@ Every public repository owned by this profile is discovered from the GitHub REST
 | [automated-sorting-conveyor](https://github.com/MRaihan-XXL/automated-sorting-conveyor) | Hardware & Robotics | HTML | Nov 27, 2026 |
 | [invest-nyawit](https://github.com/MRaihan-XXL/invest-nyawit) | Data & Analytics | Python | Oct 14, 2026 |
 | [Muhammad-Raihan-Izzuddin-Ismadi_H1H024056_ResponsiPBO25](https://github.com/MRaihan-XXL/Muhammad-Raihan-Izzuddin-Ismadi_H1H024056_ResponsiPBO25) | Experiments & Learning | PHP | Nov 29, 2025 |
-| [profile-auto-discovery-canary](https://github.com/MRaihan-XXL/profile-auto-discovery-canary) | Other Projects | — | Dec 21, 2026 |
-| [prompt-mint](https://github.com/MRaihan-XXL/prompt-mint) | Other Projects | JavaScript | Oct 20, 2026 |
-| [simple-webapp-docker](https://github.com/MRaihan-XXL/simple-webapp-docker) | Other Projects | — | Apr 28, 2026 |
 
 <sub>Generated Dec 22, 2026 from public GitHub data. Edit `data/project-overrides.json`, not this block. Full data: [`generated/projects.json`](generated/projects.json).</sub>
 </details>

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "owner": "MRaihan-XXL",
-  "generated_at": "2026-12-22T07:45:57Z",
+  "generated_at": "2026-12-22T07:47:12Z",
   "source": "GitHub REST API — public repositories only",
   "policy": "Auto-generated. Excludes private, internal, fork, archived and profile repositories. Do not edit generated/projects.json by hand.",
   "counts": {
@@ -11,12 +11,16 @@
   },
   "categories": [
     {
-      "name": "Developer Tools & Automation",
+      "name": "AI & Machine Learning",
       "count": 1
     },
     {
-      "name": "Web Development",
+      "name": "Developer Tools & Automation",
       "count": 2
+    },
+    {
+      "name": "Web Development",
+      "count": 3
     },
     {
       "name": "Backend Engineering",
@@ -37,13 +41,30 @@
     {
       "name": "Experiments & Learning",
       "count": 1
-    },
-    {
-      "name": "Other Projects",
-      "count": 3
     }
   ],
   "projects": [
+    {
+      "id": 1421731956,
+      "name": "prompt-mint",
+      "full_name": "MRaihan-XXL/prompt-mint",
+      "url": "https://github.com/MRaihan-XXL/prompt-mint",
+      "description": "",
+      "language": "JavaScript",
+      "topics": [],
+      "category": "AI & Machine Learning",
+      "confidence": 0.5,
+      "classification_method": "metadata+readme",
+      "featured": false,
+      "created_at": "2026-10-16T06:13:20Z",
+      "pushed_at": "2026-10-20T16:56:05Z",
+      "updated_at": "2026-10-20T16:56:10Z",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "homepage": "",
+      "default_branch": "main"
+    },
     {
       "id": 1392527224,
       "name": "all-in-one",
@@ -87,6 +108,27 @@
       "default_branch": "main"
     },
     {
+      "id": 1505201421,
+      "name": "profile-auto-discovery-canary",
+      "full_name": "MRaihan-XXL/profile-auto-discovery-canary",
+      "url": "https://github.com/MRaihan-XXL/profile-auto-discovery-canary",
+      "description": "Temporary automation test repository for profile auto-discovery verification",
+      "language": null,
+      "topics": [],
+      "category": "Developer Tools & Automation",
+      "confidence": 0.5,
+      "classification_method": "metadata+readme",
+      "featured": false,
+      "created_at": "2026-12-21T05:53:47Z",
+      "pushed_at": "2026-12-21T05:55:29Z",
+      "updated_at": "2026-12-21T05:53:50Z",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "homepage": "",
+      "default_branch": "main"
+    },
+    {
       "id": 1354551006,
       "name": "H1H024056-Raihan-Pemweb2",
       "full_name": "MRaihan-XXL/H1H024056-Raihan-Pemweb2",
@@ -122,6 +164,27 @@
       "created_at": "2026-10-13T18:07:45Z",
       "pushed_at": "2026-10-13T18:09:54Z",
       "updated_at": "2026-10-13T18:09:59Z",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "homepage": "",
+      "default_branch": "main"
+    },
+    {
+      "id": 1223352207,
+      "name": "simple-webapp-docker",
+      "full_name": "MRaihan-XXL/simple-webapp-docker",
+      "url": "https://github.com/MRaihan-XXL/simple-webapp-docker",
+      "description": "",
+      "language": null,
+      "topics": [],
+      "category": "Web Development",
+      "confidence": 0.5,
+      "classification_method": "metadata+readme",
+      "featured": false,
+      "created_at": "2026-04-28T08:38:04Z",
+      "pushed_at": "2026-04-28T08:40:40Z",
+      "updated_at": "2026-04-28T08:40:44Z",
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
@@ -295,70 +358,20 @@
       "open_issues": 0,
       "homepage": "",
       "default_branch": "main"
-    },
-    {
-      "id": 1505201421,
-      "name": "profile-auto-discovery-canary",
-      "full_name": "MRaihan-XXL/profile-auto-discovery-canary",
-      "url": "https://github.com/MRaihan-XXL/profile-auto-discovery-canary",
-      "description": "Temporary automation test repository for profile auto-discovery verification",
-      "language": null,
-      "topics": [],
-      "category": "Other Projects",
-      "confidence": 0.33,
-      "classification_method": "metadata",
-      "featured": false,
-      "created_at": "2026-12-21T05:53:47Z",
-      "pushed_at": "2026-12-21T05:55:29Z",
-      "updated_at": "2026-12-21T05:53:50Z",
-      "stars": 0,
-      "forks": 0,
-      "open_issues": 0,
-      "homepage": "",
-      "default_branch": "main"
-    },
-    {
-      "id": 1421731956,
-      "name": "prompt-mint",
-      "full_name": "MRaihan-XXL/prompt-mint",
-      "url": "https://github.com/MRaihan-XXL/prompt-mint",
-      "description": "",
-      "language": "JavaScript",
-      "topics": [],
-      "category": "Other Projects",
-      "confidence": 0.33,
-      "classification_method": "metadata",
-      "featured": false,
-      "created_at": "2026-10-16T06:13:20Z",
-      "pushed_at": "2026-10-20T16:56:05Z",
-      "updated_at": "2026-10-20T16:56:10Z",
-      "stars": 0,
-      "forks": 0,
-      "open_issues": 0,
-      "homepage": "",
-      "default_branch": "main"
-    },
-    {
-      "id": 1223352207,
-      "name": "simple-webapp-docker",
-      "full_name": "MRaihan-XXL/simple-webapp-docker",
-      "url": "https://github.com/MRaihan-XXL/simple-webapp-docker",
-      "description": "",
-      "language": null,
-      "topics": [],
-      "category": "Other Projects",
-      "confidence": 0.33,
-      "classification_method": "metadata",
-      "featured": false,
-      "created_at": "2026-04-28T08:38:04Z",
-      "pushed_at": "2026-04-28T08:40:40Z",
-      "updated_at": "2026-04-28T08:40:44Z",
-      "stars": 0,
-      "forks": 0,
-      "open_issues": 0,
-      "homepage": "",
-      "default_branch": "main"
     }
   ],
-  "readme_cache": {}
+  "readme_cache": {
+    "profile-auto-discovery-canary": {
+      "pushed_at": "2026-12-21T05:55:29Z",
+      "excerpt": "# profile-auto-discovery-canary This is a temporary public automation test repository used to verify automatic profile repository discovery, catalog classification, and README integration. It will be deleted immediately after the verification run."
+    },
+    "prompt-mint": {
+      "pushed_at": "2026-10-20T16:56:05Z",
+      "excerpt": "# DepthGlow — AI website design prompts Static gallery of original AI website design prompts with live previews. Free tier copies instantly; Pro and Max unlock the premium vault. ## Stack - Pure static HTML/CSS/vanilla JS + three.js (vendored locally). - No build step, no framework, no backend. ## Structure - `index.html` — gallery, pricing (PayPal), legal links. - `data/templates.json` — template catalog. **Premium tiers carry no prompt text** (paywall). - `demos/<id>/index.html` — live previews (2D CSS + real-time three.js 3D). - `js/vendor/three.min.js` — vendored three.js r160 (WebGL, not WebGPU). - `_headers` — CSP + security headers (honoured by Cloudflare Pages). ## Paywall Free prompts live inline in `templates.json`. Pro/Max prompts are stored in the private `prompt-vault` repo and granted to subscribers after payment. The public file must never contain premium prompt text. ## Local preview ``` python -m http.server 8099 ``` Then open http://127.0.0.1:8099 ## Deploy (GitHub Pages) 1. Push this repo to GitHub. 2. Repo → Settings → Pages → Source: Deploy from a branch → `main` / root. 3. Site appears at `https://<user>.github.io/<repo>/`. ## Adding a template 1. Drop a demo under `demos/<id>/index.html`. 2. Add an entry to `data/templates.json` (omit `prompt` for non-free tiers). 3. For premium, store the full prompt in `prompt-vault/prompts/<tier>/<id>.md`."
+    },
+    "simple-webapp-docker": {
+      "pushed_at": "2026-04-28T08:40:40Z",
+      "excerpt": "# simple-webapp-docker"
+    }
+  }
 }
