@@ -46,6 +46,10 @@ FALLBACK_CATEGORY = "Other Projects"
 CATEGORY_ORDER = CATEGORIES + [FALLBACK_CATEGORY]
 
 MIN_CLASSIFICATION_SCORE = 1.5
+# Technical categories need stronger evidence than a single name keyword.
+# A repository whose only signal is its name (for example "prompt-mint")
+# falls back to "Other Projects" instead of a fabricated technical category.
+MIN_TECHNICAL_CONFIDENCE = 0.4
 
 # Deterministic keyword rules. Topics are high-signal, description/name are
 # medium-signal, README text is supporting evidence, language is a mild hint.
@@ -426,6 +430,8 @@ def classify_repository(repo: dict, readme_text: str = "") -> dict:
     if best_score < MIN_CLASSIFICATION_SCORE:
         return {"category": FALLBACK_CATEGORY, "confidence": 0.0, "score": round(best_score, 2)}
     confidence = round(min(1.0, best_score / 6.0), 2)
+    if best_category != "Experiments & Learning" and confidence < MIN_TECHNICAL_CONFIDENCE:
+        return {"category": FALLBACK_CATEGORY, "confidence": confidence, "score": round(best_score, 2)}
     return {"category": best_category, "confidence": confidence, "score": round(best_score, 2)}
 
 

@@ -664,6 +664,16 @@ class ClassificationTests(unittest.TestCase):
         result = classify_repository(repo, "Arduino ESP32 sensor firmware with MQTT telemetry")
         self.assertEqual(result["category"], "IoT & Embedded Systems")
 
+    def test_low_confidence_name_only_stays_other(self):
+        # Only the repository name carries a keyword (score 2.0, confidence 0.33).
+        repo = normalize_repo(raw_repo("prompt-mint", description="", language="JavaScript", topics=[]))
+        result = classify_repository(repo)
+        self.assertEqual(result["category"], "Other Projects")
+        self.assertLess(result["confidence"], projects.MIN_TECHNICAL_CONFIDENCE)
+        # A second signal (topics) makes the category confident again.
+        strong = normalize_repo(raw_repo("prompt-mint", description="", language="JavaScript", topics=["ai", "llm"]))
+        self.assertEqual(classify_repository(strong)["category"], "AI & Machine Learning")
+
     def test_classification_is_deterministic(self):
         repo = normalize_repo(raw_repo("mixed", topics=["web", "php"], description="Web API framework", language="PHP"))
         first = classify_repository(repo)

@@ -12,7 +12,7 @@
 
 ## Legends Roster
 
-The SSGSS Vegito remains the main hero. The supporting roster is being refreshed to the nine-unit lineup in the staged manifest.
+The SSGSS Vegito remains the main hero. The table below presents the full nine-unit lineup.
 
 <p align="center"><sub>Legacy generic frame retired. The new showcase uses character-specific open-corner framing, restrained aura motion and original vector fan-art concepts.</sub></p>
 
@@ -54,7 +54,7 @@ See the [nine-character roster and source audit](docs/legends-roster-refresh.md)
 
 Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
 
-Roster migration is staged; the old supporting lineup is not used as the source of truth.
+Roster source of truth: [data/legends-roster-v2.json](data/legends-roster-v2.json).
 
 </details>
 
@@ -108,12 +108,9 @@ Every public repository owned by this profile is discovered from the GitHub REST
 
 | Project | Category | Language | Updated |
 | --- | --- | --- | --- |
-| [prompt-mint](https://github.com/MRaihan-XXL/prompt-mint) | AI & Machine Learning | JavaScript | Oct 20, 2026 |
 | [all-in-one](https://github.com/MRaihan-XXL/all-in-one) | Developer Tools & Automation | JavaScript | Nov 12, 2026 |
-| [profile-auto-discovery-canary](https://github.com/MRaihan-XXL/profile-auto-discovery-canary) | Developer Tools & Automation | — | Dec 21, 2026 |
 | [H1H024056-Raihan-Pemweb2](https://github.com/MRaihan-XXL/H1H024056-Raihan-Pemweb2) | Web Development | PHP | Nov 12, 2026 |
 | [MRaihan-XXL.github.io](https://github.com/MRaihan-XXL/MRaihan-XXL.github.io) | Web Development | HTML | Oct 13, 2026 |
-| [simple-webapp-docker](https://github.com/MRaihan-XXL/simple-webapp-docker) | Web Development | — | Apr 28, 2026 |
 | [PHP-Collection-Framework](https://github.com/MRaihan-XXL/PHP-Collection-Framework) | Backend Engineering | PHP | Nov 08, 2025 |
 | [H1H024056_Praktikum_IoT](https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT) | IoT & Embedded Systems | C++ | Sep 22, 2026 |
 | [H1H024056_Praktikum-Sistem-Mikrokontroler](https://github.com/MRaihan-XXL/H1H024056_Praktikum-Sistem-Mikrokontroler) | IoT & Embedded Systems | C++ | May 21, 2026 |
@@ -122,8 +119,11 @@ Every public repository owned by this profile is discovered from the GitHub REST
 | [automated-sorting-conveyor](https://github.com/MRaihan-XXL/automated-sorting-conveyor) | Hardware & Robotics | HTML | Nov 27, 2026 |
 | [invest-nyawit](https://github.com/MRaihan-XXL/invest-nyawit) | Data & Analytics | Python | Oct 14, 2026 |
 | [Muhammad-Raihan-Izzuddin-Ismadi_H1H024056_ResponsiPBO25](https://github.com/MRaihan-XXL/Muhammad-Raihan-Izzuddin-Ismadi_H1H024056_ResponsiPBO25) | Experiments & Learning | PHP | Nov 29, 2025 |
+| [profile-auto-discovery-canary](https://github.com/MRaihan-XXL/profile-auto-discovery-canary) | Other Projects | — | Dec 21, 2026 |
+| [prompt-mint](https://github.com/MRaihan-XXL/prompt-mint) | Other Projects | JavaScript | Oct 20, 2026 |
+| [simple-webapp-docker](https://github.com/MRaihan-XXL/simple-webapp-docker) | Other Projects | — | Apr 28, 2026 |
 
-<sub>Generated Dec 21, 2026 from public GitHub data. Edit `data/project-overrides.json`, not this block. Full data: [`generated/projects.json`](generated/projects.json).</sub>
+<sub>Generated Dec 22, 2026 from public GitHub data. Edit `data/project-overrides.json`, not this block. Full data: [`generated/projects.json`](generated/projects.json).</sub>
 </details>
 <!-- PROJECT_DISCOVERY:END -->
 
@@ -190,7 +190,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 <details>
 <summary>How the live layer works</summary>
 
-1. **Every 5 minutes** — GitHub Actions reads public REST + GraphQL data, recomputes the snapshot, and rewrites status, trend, language, heatmap, repository-ranking, insight and timeline cards only when rendered content changes.
+1. **Scheduled every 5 minutes** — GitHub Actions reads public REST + GraphQL data, recomputes the snapshot, and rewrites status, trend, language, heatmap, repository-ranking, insight and timeline cards only when rendered content changes. GitHub may delay or skip scheduled runs, so these cards are near-real-time polling, not instant updates.
 2. **Project discovery** — every public owned repository is fetched with pagination, classified from topics, description, language and (for low-confidence repos) README metadata, then written to `generated/projects.json`, `assets/project-catalog.svg` and the auto-maintained catalog block above.
 3. **Once daily** — heavier queries (per-repository languages, PR/issue search) refresh; the 3D contribution calendar is rebuilt with its redundant baked-in radar stripped.
 4. **Hero** — the cinematic cover is deterministic; a live strip is injected from the same snapshot, so the hero reads real data without a second API call.

@@ -52,7 +52,9 @@ Categories: **AI & Machine Learning**, **Developer Tools & Automation**,
 **Web Development**, **Backend Engineering**, **Frontend Engineering**,
 **IoT & Embedded Systems**, **Hardware & Robotics**, **Data & Analytics**,
 **Infrastructure & DevOps**, **Experiments & Learning**, plus the fallback
-**Other Projects** when the best score is below `1.5` (low confidence).
+**Other Projects** when the best score is below `1.5` (low confidence), or
+when a technical category has confidence below `0.4` (score below `2.4`). That
+second rule keeps name-only matches from inventing a technical category.
 
 README metadata is fetched only for low-confidence repositories, at most five
 requests per run, cached by `pushed_at` in `generated/projects.json` so a
@@ -67,8 +69,9 @@ the snapshot, catalog, SVG or README.
 
 ## Refresh frequency
 
-- **Every 5 minutes** (GitHub Actions minimum reliable schedule): public REST +
-  GraphQL telemetry, repository discovery and catalog regeneration.
+- **Scheduled every 5 minutes** (GitHub Actions minimum reliable schedule): public REST +
+  GraphQL telemetry, repository discovery and catalog regeneration. GitHub can
+  delay or skip scheduled runs; manual `workflow_dispatch` is always available.
 - **About once per day**: heavier language-byte and PR/issue search metrics.
 - This is **polling-based near-real-time**, not an instant webhook. A new public
   repository normally appears in the catalog after the next successful scheduled
