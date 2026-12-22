@@ -429,9 +429,13 @@
         "name": "H1H024056_Praktikum_IoT",
         "full_name": "MRaihan-XXL/H1H024056_Praktikum_IoT",
         "url": "https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT",
-        "description": "",
+        "description": "IoT lab workbook: ESP32 sensor, WiFi, HTTP/MQTT and data visualization exercises (H1H024056).",
         "language": "C++",
-        "topics": [],
+        "topics": [
+          "arduino",
+          "esp32",
+          "iot"
+        ],
         "fork": false,
         "archived": false,
         "stars": 0,
@@ -440,7 +444,7 @@
         "homepage": "",
         "default_branch": "main",
         "pushed_at": "2026-12-22T08:06:32Z",
-        "updated_at": "2026-09-22T08:40:17Z",
+        "updated_at": "2026-12-22T08:10:44Z",
         "created_at": "2026-09-03T15:14:48Z"
       },
       {
@@ -448,9 +452,14 @@
         "name": "automated-sorting-conveyor",
         "full_name": "MRaihan-XXL/automated-sorting-conveyor",
         "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
-        "description": "",
+        "description": "ESP32 automated sorting conveyor with Go Fiber dashboard: MQTT, SSE, IR/HC-SR04/LDR quality checks.",
         "language": "HTML",
-        "topics": [],
+        "topics": [
+          "esp32",
+          "golang",
+          "iot",
+          "mqtt"
+        ],
         "fork": false,
         "archived": false,
         "stars": 0,
@@ -459,7 +468,7 @@
         "homepage": "",
         "default_branch": "main",
         "pushed_at": "2026-12-22T08:06:25Z",
-        "updated_at": "2026-11-27T04:49:27Z",
+        "updated_at": "2026-12-22T08:10:47Z",
         "created_at": "2026-11-05T15:40:47Z"
       },
       {
@@ -2295,7 +2304,7 @@
   "freshness": {
     "repositories": {
       "status": "ok",
-      "updated_at": "2026-12-22T08:08:11Z",
+      "updated_at": "2026-12-22T08:12:50Z",
       "error": null
     },
     "heavy": {
@@ -3780,9 +3789,13 @@
         "name": "H1H024056_Praktikum_IoT",
         "full_name": "MRaihan-XXL/H1H024056_Praktikum_IoT",
         "url": "https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT",
-        "description": "",
+        "description": "IoT lab workbook: ESP32 sensor, WiFi, HTTP/MQTT and data visualization exercises (H1H024056).",
         "language": "C++",
-        "topics": [],
+        "topics": [
+          "arduino",
+          "esp32",
+          "iot"
+        ],
         "fork": false,
         "archived": false,
         "stars": 0,
@@ -3791,7 +3804,7 @@
         "homepage": "",
         "default_branch": "main",
         "pushed_at": "2026-12-22T08:06:32Z",
-        "updated_at": "2026-09-22T08:40:17Z",
+        "updated_at": "2026-12-22T08:10:44Z",
         "created_at": "2026-09-03T15:14:48Z"
       },
       {
@@ -3799,9 +3812,14 @@
         "name": "automated-sorting-conveyor",
         "full_name": "MRaihan-XXL/automated-sorting-conveyor",
         "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
-        "description": "",
+        "description": "ESP32 automated sorting conveyor with Go Fiber dashboard: MQTT, SSE, IR/HC-SR04/LDR quality checks.",
         "language": "HTML",
-        "topics": [],
+        "topics": [
+          "esp32",
+          "golang",
+          "iot",
+          "mqtt"
+        ],
         "fork": false,
         "archived": false,
         "stars": 0,
@@ -3810,7 +3828,7 @@
         "homepage": "",
         "default_branch": "main",
         "pushed_at": "2026-12-22T08:06:25Z",
-        "updated_at": "2026-11-27T04:49:27Z",
+        "updated_at": "2026-12-22T08:10:47Z",
         "created_at": "2026-11-05T15:40:47Z"
       },
       {
@@ -4129,7 +4147,7 @@
       "period": "30 days vs previous 30 days",
       "method": "GraphQL contribution calendar, UTC, 30-day windows",
       "metric": "contributions_30d=458; prev_30d=10",
-      "timestamp": "2026-12-22T08:08:11Z",
+      "timestamp": "2026-12-22T08:12:50Z",
       "status": "available"
     },
     {
@@ -4137,7 +4155,7 @@
       "period": "365 days",
       "method": "Sum of contribution counts grouped by UTC weekday",
       "metric": "busiest_weekday=Thu; count=329",
-      "timestamp": "2026-12-22T08:08:11Z",
+      "timestamp": "2026-12-22T08:12:50Z",
       "status": "available"
     },
     {
@@ -4145,7 +4163,7 @@
       "period": "last daily language refresh",
       "method": "GitHub languages API, byte totals on owned non-fork repositories",
       "metric": "language=JavaScript; share=64%; repos=8",
-      "timestamp": "2026-12-22T08:08:11Z",
+      "timestamp": "2026-12-22T08:12:50Z",
       "status": "available"
     },
     {
@@ -4153,7 +4171,7 @@
       "period": "latest public push",
       "method": "REST repositories list sorted by pushed_at; age in UTC",
       "metric": "repo=H1H024056_Praktikum_IoT; pushed_at=2026-12-22T08:06:32Z",
-      "timestamp": "2026-12-22T08:08:11Z",
+      "timestamp": "2026-12-22T08:12:50Z",
       "status": "available"
     },
     {
@@ -4161,11 +4179,11 @@
       "period": "365 days",
       "method": "GraphQL contribution calendar, UTC",
       "metric": "active_days_365=74",
-      "timestamp": "2026-12-22T08:08:11Z",
+      "timestamp": "2026-12-22T08:12:50Z",
       "status": "available"
     }
   ],
-  "generated_at": "2026-12-22T08:08:11Z",
-  "last_success_at": "2026-12-22T08:08:11Z",
+  "generated_at": "2026-12-22T08:12:50Z",
+  "last_success_at": "2026-12-22T08:12:50Z",
   "status": "ok"
 }

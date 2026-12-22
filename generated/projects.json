@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "owner": "MRaihan-XXL",
-  "generated_at": "2026-12-22T08:08:12Z",
+  "generated_at": "2026-12-22T08:12:51Z",
   "source": "GitHub REST API — public repositories only",
   "policy": "Auto-generated. Excludes private, internal, fork, archived and profile repositories. Do not edit generated/projects.json by hand.",
   "counts": {
     "projects": 14,
-    "categories": 9,
+    "categories": 8,
     "featured": 0
   },
   "categories": [
@@ -28,11 +28,7 @@
     },
     {
       "name": "IoT & Embedded Systems",
-      "count": 4
-    },
-    {
-      "name": "Hardware & Robotics",
-      "count": 1
+      "count": 5
     },
     {
       "name": "Data & Analytics",
@@ -179,16 +175,46 @@
       "name": "H1H024056_Praktikum_IoT",
       "full_name": "MRaihan-XXL/H1H024056_Praktikum_IoT",
       "url": "https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT",
-      "description": "",
+      "description": "IoT lab workbook: ESP32 sensor, WiFi, HTTP/MQTT and data visualization exercises (H1H024056).",
       "language": "C++",
-      "topics": [],
+      "topics": [
+        "arduino",
+        "esp32",
+        "iot"
+      ],
       "category": "IoT & Embedded Systems",
-      "confidence": 0.5,
+      "confidence": 1.0,
       "classification_method": "metadata",
       "featured": false,
       "created_at": "2026-09-03T15:14:48Z",
       "pushed_at": "2026-12-22T08:06:32Z",
-      "updated_at": "2026-09-22T08:40:17Z",
+      "updated_at": "2026-12-22T08:10:44Z",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "homepage": "",
+      "default_branch": "main"
+    },
+    {
+      "id": 1447187269,
+      "name": "automated-sorting-conveyor",
+      "full_name": "MRaihan-XXL/automated-sorting-conveyor",
+      "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
+      "description": "ESP32 automated sorting conveyor with Go Fiber dashboard: MQTT, SSE, IR/HC-SR04/LDR quality checks.",
+      "language": "HTML",
+      "topics": [
+        "esp32",
+        "golang",
+        "iot",
+        "mqtt"
+      ],
+      "category": "IoT & Embedded Systems",
+      "confidence": 1.0,
+      "classification_method": "metadata",
+      "featured": false,
+      "created_at": "2026-11-05T15:40:47Z",
+      "pushed_at": "2026-12-22T08:06:25Z",
+      "updated_at": "2026-12-22T08:10:47Z",
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
@@ -252,27 +278,6 @@
       "created_at": "2026-04-01T16:09:04Z",
       "pushed_at": "2026-04-15T14:04:21Z",
       "updated_at": "2026-04-15T14:04:25Z",
-      "stars": 0,
-      "forks": 0,
-      "open_issues": 0,
-      "homepage": "",
-      "default_branch": "main"
-    },
-    {
-      "id": 1447187269,
-      "name": "automated-sorting-conveyor",
-      "full_name": "MRaihan-XXL/automated-sorting-conveyor",
-      "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
-      "description": "",
-      "language": "HTML",
-      "topics": [],
-      "category": "Hardware & Robotics",
-      "confidence": 1.0,
-      "classification_method": "metadata",
-      "featured": false,
-      "created_at": "2026-11-05T15:40:47Z",
-      "pushed_at": "2026-12-22T08:06:25Z",
-      "updated_at": "2026-11-27T04:49:27Z",
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
