@@ -378,6 +378,25 @@ def _has_keyword(haystack: str, keyword: str) -> bool:
     return re.search(r"(?<![a-z0-9])" + re.escape(needle) + r"(?![a-z0-9])", haystack) is not None
 
 
+def _strip_repo_heading(readme_text: str, repo_name) -> str:
+    """Drop a leading Markdown heading that only repeats the repository name.
+
+    A README such as ``# simple-webapp-docker`` carries no evidence beyond the
+    name, so it must not raise classification confidence.
+    """
+    lines = str(readme_text or "").splitlines()
+    for idx, line in enumerate(lines[:5]):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if stripped.startswith("#"):
+            title = _norm_text(stripped.lstrip("#").strip())
+            if title and title in (_norm_text(repo_name), _readable_name(repo_name)):
+                return "\n".join(lines[:idx] + lines[idx + 1:])
+        break
+    return str(readme_text or "")
+
+
 def _readable_name(name) -> str:
     """Split camelCase and digit boundaries so Pemweb2 / ResponsiPBO25 match."""
     text = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", str(name or ""))
@@ -397,7 +416,7 @@ def classify_repository(repo: dict, readme_text: str = "") -> dict:
     readable_name = _readable_name(repo.get("name"))
     name_text = raw_name if readable_name == raw_name else f"{raw_name} {readable_name}"
     description_text = _norm_text(repo.get("description"))
-    readme_normalized = _norm_text(readme_text)[:4000]
+    readme_normalized = _norm_text(_strip_repo_heading(readme_text, repo.get("name")))[:4000]
     language = repo.get("language") or ""
 
     scores: dict[str, float] = {category: 0.0 for category in CATEGORIES}
@@ -455,7 +474,7 @@ def normalize_overrides(raw) -> dict:
                 continue
             cleaned: dict[str, str] = {}
             category = rule.get("category")
-            if isinstance(category, str) and category in CATEGORIES:
+            if isinstance(category, str) and category in CATEGORY_ORDER:
                 cleaned["category"] = category
             description = rule.get("description")
             if isinstance(description, str) and description.strip():
@@ -841,7 +860,7 @@ def render_catalog_svg(catalog: dict, *, max_projects: int = 40) -> str:
         x = margin_x + col * (card_w + gap_x)
         y = header_h + row * (card_h + gap_y)
         color = CATEGORY_COLORS.get(project.get("category"), BLUE)
-        lang = project.get("language") or "—"
+        lang = project.get("language") or "Not specified"
         lang_color = LANG_COLORS.get(project.get("language") or "", SLATE)
         name = _truncate(project.get("name") or "", 30)
         description = project.get("description") or ""
@@ -946,7 +965,7 @@ def render_readme_block(catalog: dict, svg_path: str = "assets/project-catalog.s
         name = _md_escape(project.get("name") or "")
         url = project.get("url") or ""
         category = _md_escape(project.get("category") or "")
-        language = _md_escape(project.get("language") or "—")
+        language = _md_escape(project.get("language") or "Not specified")
         updated = _short_date(project.get("updated_at"))
         lines.append(f"| [{name}]({url}) | {category} | {language} | {updated} |")
     if not projects:

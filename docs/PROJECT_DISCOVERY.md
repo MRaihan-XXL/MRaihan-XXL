@@ -54,7 +54,11 @@ Categories: **AI & Machine Learning**, **Developer Tools & Automation**,
 **Infrastructure & DevOps**, **Experiments & Learning**, plus the fallback
 **Other Projects** when the best score is below `1.5` (low confidence), or
 when a technical category has confidence below `0.4` (score below `2.4`). That
-second rule keeps name-only matches from inventing a technical category.
+second rule keeps name-only matches from inventing a technical category. A
+README heading that only repeats the repository name is ignored as evidence.
+Manual overrides in `data/project-overrides.json` may also set the category to
+`Other Projects`. Repositories without a detected language render as
+`Not specified`.
 
 README metadata is fetched only for low-confidence repositories, at most five
 requests per run, cached by `pushed_at` in `generated/projects.json` so a

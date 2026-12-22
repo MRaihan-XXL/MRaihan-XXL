@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "owner": "MRaihan-XXL",
-  "generated_at": "2026-12-22T07:47:12Z",
+  "generated_at": "2026-12-22T08:02:14Z",
   "source": "GitHub REST API — public repositories only",
   "policy": "Auto-generated. Excludes private, internal, fork, archived and profile repositories. Do not edit generated/projects.json by hand.",
   "counts": {
     "projects": 14,
-    "categories": 8,
+    "categories": 9,
     "featured": 0
   },
   "categories": [
@@ -16,11 +16,11 @@
     },
     {
       "name": "Developer Tools & Automation",
-      "count": 2
+      "count": 1
     },
     {
       "name": "Web Development",
-      "count": 3
+      "count": 2
     },
     {
       "name": "Backend Engineering",
@@ -41,6 +41,10 @@
     {
       "name": "Experiments & Learning",
       "count": 1
+    },
+    {
+      "name": "Other Projects",
+      "count": 2
     }
   ],
   "projects": [
@@ -108,27 +112,6 @@
       "default_branch": "main"
     },
     {
-      "id": 1505201421,
-      "name": "profile-auto-discovery-canary",
-      "full_name": "MRaihan-XXL/profile-auto-discovery-canary",
-      "url": "https://github.com/MRaihan-XXL/profile-auto-discovery-canary",
-      "description": "Temporary automation test repository for profile auto-discovery verification",
-      "language": null,
-      "topics": [],
-      "category": "Developer Tools & Automation",
-      "confidence": 0.5,
-      "classification_method": "metadata+readme",
-      "featured": false,
-      "created_at": "2026-12-21T05:53:47Z",
-      "pushed_at": "2026-12-21T05:55:29Z",
-      "updated_at": "2026-12-21T05:53:50Z",
-      "stars": 0,
-      "forks": 0,
-      "open_issues": 0,
-      "homepage": "",
-      "default_branch": "main"
-    },
-    {
       "id": 1354551006,
       "name": "H1H024056-Raihan-Pemweb2",
       "full_name": "MRaihan-XXL/H1H024056-Raihan-Pemweb2",
@@ -164,27 +147,6 @@
       "created_at": "2026-10-13T18:07:45Z",
       "pushed_at": "2026-10-13T18:09:54Z",
       "updated_at": "2026-10-13T18:09:59Z",
-      "stars": 0,
-      "forks": 0,
-      "open_issues": 0,
-      "homepage": "",
-      "default_branch": "main"
-    },
-    {
-      "id": 1223352207,
-      "name": "simple-webapp-docker",
-      "full_name": "MRaihan-XXL/simple-webapp-docker",
-      "url": "https://github.com/MRaihan-XXL/simple-webapp-docker",
-      "description": "",
-      "language": null,
-      "topics": [],
-      "category": "Web Development",
-      "confidence": 0.5,
-      "classification_method": "metadata+readme",
-      "featured": false,
-      "created_at": "2026-04-28T08:38:04Z",
-      "pushed_at": "2026-04-28T08:40:40Z",
-      "updated_at": "2026-04-28T08:40:44Z",
       "stars": 0,
       "forks": 0,
       "open_issues": 0,
@@ -353,6 +315,48 @@
       "created_at": "2025-11-28T17:21:49Z",
       "pushed_at": "2025-11-29T12:40:32Z",
       "updated_at": "2025-11-29T12:40:37Z",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "homepage": "",
+      "default_branch": "main"
+    },
+    {
+      "id": 1505201421,
+      "name": "profile-auto-discovery-canary",
+      "full_name": "MRaihan-XXL/profile-auto-discovery-canary",
+      "url": "https://github.com/MRaihan-XXL/profile-auto-discovery-canary",
+      "description": "Temporary automation test repository for auto-discovery verification. Not a portfolio project; pending manual deletion by the owner.",
+      "language": null,
+      "topics": [],
+      "category": "Other Projects",
+      "confidence": 1.0,
+      "classification_method": "manual",
+      "featured": false,
+      "created_at": "2026-12-21T05:53:47Z",
+      "pushed_at": "2026-12-21T05:55:29Z",
+      "updated_at": "2026-12-21T05:53:50Z",
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "homepage": "",
+      "default_branch": "main"
+    },
+    {
+      "id": 1223352207,
+      "name": "simple-webapp-docker",
+      "full_name": "MRaihan-XXL/simple-webapp-docker",
+      "url": "https://github.com/MRaihan-XXL/simple-webapp-docker",
+      "description": "",
+      "language": null,
+      "topics": [],
+      "category": "Other Projects",
+      "confidence": 0.33,
+      "classification_method": "metadata+readme",
+      "featured": false,
+      "created_at": "2026-04-28T08:38:04Z",
+      "pushed_at": "2026-04-28T08:40:40Z",
+      "updated_at": "2026-04-28T08:40:44Z",
       "stars": 0,
       "forks": 0,
       "open_issues": 0,

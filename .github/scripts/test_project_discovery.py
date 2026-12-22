@@ -147,7 +147,8 @@ class DiscoveryTests(unittest.TestCase):
         catalog = build_catalog([repo])
         self.assertIsNone(catalog["projects"][0]["language"])
         svg = render_catalog_svg(catalog)
-        self.assertIn("—", svg)
+        self.assertIn("Not specified", svg)
+        self.assertNotIn(">—<", svg)
         ET.fromstring(svg)
 
     def test_empty_repository_list(self):
@@ -673,6 +674,25 @@ class ClassificationTests(unittest.TestCase):
         # A second signal (topics) makes the category confident again.
         strong = normalize_repo(raw_repo("prompt-mint", description="", language="JavaScript", topics=["ai", "llm"]))
         self.assertEqual(classify_repository(strong)["category"], "AI & Machine Learning")
+
+    def test_name_only_readme_title_does_not_classify(self):
+        # A README that only repeats the repository title adds no evidence.
+        repo = normalize_repo(raw_repo("simple-webapp-docker", description="", language=None, topics=[]))
+        result = classify_repository(repo, "# simple-webapp-docker\n")
+        self.assertEqual(result["category"], "Other Projects")
+        # Real README content is still valid evidence.
+        real = classify_repository(repo, "REST API, database and backend authentication server")
+        self.assertEqual(real["category"], "Backend Engineering")
+
+    def test_manual_override_can_use_other_projects(self):
+        catalog = build_catalog(
+            [raw_repo("prompt-mint", topics=["ai"], description="Prompt tool")],
+            overrides={"featured": [], "overrides": {"prompt-mint": {"category": "Other Projects"}}},
+        )
+        project = catalog["projects"][0]
+        self.assertEqual(project["category"], "Other Projects")
+        self.assertEqual(project["classification_method"], "manual")
+        self.assertFalse(project["featured"])
 
     def test_classification_is_deterministic(self):
         repo = normalize_repo(raw_repo("mixed", topics=["web", "php"], description="Web API framework", language="PHP"))
