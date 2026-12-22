@@ -1,11 +1,11 @@
 {
   "light": {
-    "contributions": 803,
-    "contributions_30d": 455,
-    "contributions_90d": 648,
-    "contributions_365d": 803,
+    "contributions": 806,
+    "contributions_30d": 458,
+    "contributions_90d": 651,
+    "contributions_365d": 806,
     "prev_30d": 10,
-    "delta_30d": 4450.0,
+    "delta_30d": 4480.0,
     "commits_365d": null,
     "active_days_365": 74,
     "current_streak": 11,
@@ -373,13 +373,13 @@
       },
       {
         "date": "2026-12-22",
-        "count": 1
+        "count": 4
       }
     ],
     "last_push": {
-      "repo": "all-in-one",
-      "language": "JavaScript",
-      "pushed_at": "2026-12-21T10:23:47Z",
+      "repo": "H1H024056_Praktikum_IoT",
+      "language": "C++",
+      "pushed_at": "2026-12-22T08:06:32Z",
       "age_days": 0,
       "status": "ACTIVE"
     },
@@ -424,6 +424,44 @@
     "repos_public": 18,
     "repos_owned": 17,
     "repos": [
+      {
+        "id": 1356119909,
+        "name": "H1H024056_Praktikum_IoT",
+        "full_name": "MRaihan-XXL/H1H024056_Praktikum_IoT",
+        "url": "https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT",
+        "description": "",
+        "language": "C++",
+        "topics": [],
+        "fork": false,
+        "archived": false,
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "homepage": "",
+        "default_branch": "main",
+        "pushed_at": "2026-12-22T08:06:32Z",
+        "updated_at": "2026-09-22T08:40:17Z",
+        "created_at": "2026-09-03T15:14:48Z"
+      },
+      {
+        "id": 1447187269,
+        "name": "automated-sorting-conveyor",
+        "full_name": "MRaihan-XXL/automated-sorting-conveyor",
+        "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
+        "description": "",
+        "language": "HTML",
+        "topics": [],
+        "fork": false,
+        "archived": false,
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "homepage": "",
+        "default_branch": "main",
+        "pushed_at": "2026-12-22T08:06:25Z",
+        "updated_at": "2026-11-27T04:49:27Z",
+        "created_at": "2026-11-05T15:40:47Z"
+      },
       {
         "id": 1392527224,
         "name": "all-in-one",
@@ -484,25 +522,6 @@
         "created_at": "2026-12-21T05:53:47Z"
       },
       {
-        "id": 1447187269,
-        "name": "automated-sorting-conveyor",
-        "full_name": "MRaihan-XXL/automated-sorting-conveyor",
-        "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
-        "description": "",
-        "language": "HTML",
-        "topics": [],
-        "fork": false,
-        "archived": false,
-        "stars": 0,
-        "forks": 0,
-        "open_issues": 0,
-        "homepage": "",
-        "default_branch": "main",
-        "pushed_at": "2026-12-07T11:00:59Z",
-        "updated_at": "2026-11-27T04:49:27Z",
-        "created_at": "2026-11-05T15:40:47Z"
-      },
-      {
         "id": 1354551006,
         "name": "H1H024056-Raihan-Pemweb2",
         "full_name": "MRaihan-XXL/H1H024056-Raihan-Pemweb2",
@@ -520,25 +539,6 @@
         "pushed_at": "2026-11-28T21:47:29Z",
         "updated_at": "2026-11-12T05:24:43Z",
         "created_at": "2026-09-02T09:02:37Z"
-      },
-      {
-        "id": 1356119909,
-        "name": "H1H024056_Praktikum_IoT",
-        "full_name": "MRaihan-XXL/H1H024056_Praktikum_IoT",
-        "url": "https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT",
-        "description": "",
-        "language": "C++",
-        "topics": [],
-        "fork": false,
-        "archived": false,
-        "stars": 0,
-        "forks": 0,
-        "open_issues": 0,
-        "homepage": "",
-        "default_branch": "main",
-        "pushed_at": "2026-11-24T05:12:05Z",
-        "updated_at": "2026-09-22T08:40:17Z",
-        "created_at": "2026-09-03T15:14:48Z"
       },
       {
         "id": 1421731956,
@@ -2238,7 +2238,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 1
+        "count": 4
       }
     ]
   },
@@ -2295,7 +2295,7 @@
   "freshness": {
     "repositories": {
       "status": "ok",
-      "updated_at": "2026-12-22T07:47:10Z",
+      "updated_at": "2026-12-22T08:08:11Z",
       "error": null
     },
     "heavy": {
@@ -3771,10 +3771,48 @@
       },
       {
         "date": "2026-12-22",
-        "count": 1
+        "count": 4
       }
     ],
     "repos": [
+      {
+        "id": 1356119909,
+        "name": "H1H024056_Praktikum_IoT",
+        "full_name": "MRaihan-XXL/H1H024056_Praktikum_IoT",
+        "url": "https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT",
+        "description": "",
+        "language": "C++",
+        "topics": [],
+        "fork": false,
+        "archived": false,
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "homepage": "",
+        "default_branch": "main",
+        "pushed_at": "2026-12-22T08:06:32Z",
+        "updated_at": "2026-09-22T08:40:17Z",
+        "created_at": "2026-09-03T15:14:48Z"
+      },
+      {
+        "id": 1447187269,
+        "name": "automated-sorting-conveyor",
+        "full_name": "MRaihan-XXL/automated-sorting-conveyor",
+        "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
+        "description": "",
+        "language": "HTML",
+        "topics": [],
+        "fork": false,
+        "archived": false,
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "homepage": "",
+        "default_branch": "main",
+        "pushed_at": "2026-12-22T08:06:25Z",
+        "updated_at": "2026-11-27T04:49:27Z",
+        "created_at": "2026-11-05T15:40:47Z"
+      },
       {
         "id": 1392527224,
         "name": "all-in-one",
@@ -3835,25 +3873,6 @@
         "created_at": "2026-12-21T05:53:47Z"
       },
       {
-        "id": 1447187269,
-        "name": "automated-sorting-conveyor",
-        "full_name": "MRaihan-XXL/automated-sorting-conveyor",
-        "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
-        "description": "",
-        "language": "HTML",
-        "topics": [],
-        "fork": false,
-        "archived": false,
-        "stars": 0,
-        "forks": 0,
-        "open_issues": 0,
-        "homepage": "",
-        "default_branch": "main",
-        "pushed_at": "2026-12-07T11:00:59Z",
-        "updated_at": "2026-11-27T04:49:27Z",
-        "created_at": "2026-11-05T15:40:47Z"
-      },
-      {
         "id": 1354551006,
         "name": "H1H024056-Raihan-Pemweb2",
         "full_name": "MRaihan-XXL/H1H024056-Raihan-Pemweb2",
@@ -3871,25 +3890,6 @@
         "pushed_at": "2026-11-28T21:47:29Z",
         "updated_at": "2026-11-12T05:24:43Z",
         "created_at": "2026-09-02T09:02:37Z"
-      },
-      {
-        "id": 1356119909,
-        "name": "H1H024056_Praktikum_IoT",
-        "full_name": "MRaihan-XXL/H1H024056_Praktikum_IoT",
-        "url": "https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT",
-        "description": "",
-        "language": "C++",
-        "topics": [],
-        "fork": false,
-        "archived": false,
-        "stars": 0,
-        "forks": 0,
-        "open_issues": 0,
-        "homepage": "",
-        "default_branch": "main",
-        "pushed_at": "2026-11-24T05:12:05Z",
-        "updated_at": "2026-09-22T08:40:17Z",
-        "created_at": "2026-09-03T15:14:48Z"
       },
       {
         "id": 1421731956,
@@ -4125,11 +4125,11 @@
   },
   "insights": [
     {
-      "text": "The last 30 days recorded 455 contributions, up by 445 from the previous 30 days (10).",
+      "text": "The last 30 days recorded 458 contributions, up by 448 from the previous 30 days (10).",
       "period": "30 days vs previous 30 days",
       "method": "GraphQL contribution calendar, UTC, 30-day windows",
-      "metric": "contributions_30d=455; prev_30d=10",
-      "timestamp": "2026-12-22T07:47:10Z",
+      "metric": "contributions_30d=458; prev_30d=10",
+      "timestamp": "2026-12-22T08:08:11Z",
       "status": "available"
     },
     {
@@ -4137,7 +4137,7 @@
       "period": "365 days",
       "method": "Sum of contribution counts grouped by UTC weekday",
       "metric": "busiest_weekday=Thu; count=329",
-      "timestamp": "2026-12-22T07:47:10Z",
+      "timestamp": "2026-12-22T08:08:11Z",
       "status": "available"
     },
     {
@@ -4145,15 +4145,15 @@
       "period": "last daily language refresh",
       "method": "GitHub languages API, byte totals on owned non-fork repositories",
       "metric": "language=JavaScript; share=64%; repos=8",
-      "timestamp": "2026-12-22T07:47:10Z",
+      "timestamp": "2026-12-22T08:08:11Z",
       "status": "available"
     },
     {
-      "text": "Most recently pushed repository: all-in-one (JavaScript), 0 days ago at the snapshot time.",
+      "text": "Most recently pushed repository: H1H024056_Praktikum_IoT (C++), 0 days ago at the snapshot time.",
       "period": "latest public push",
       "method": "REST repositories list sorted by pushed_at; age in UTC",
-      "metric": "repo=all-in-one; pushed_at=2026-12-21T10:23:47Z",
-      "timestamp": "2026-12-22T07:47:10Z",
+      "metric": "repo=H1H024056_Praktikum_IoT; pushed_at=2026-12-22T08:06:32Z",
+      "timestamp": "2026-12-22T08:08:11Z",
       "status": "available"
     },
     {
@@ -4161,11 +4161,11 @@
       "period": "365 days",
       "method": "GraphQL contribution calendar, UTC",
       "metric": "active_days_365=74",
-      "timestamp": "2026-12-22T07:47:10Z",
+      "timestamp": "2026-12-22T08:08:11Z",
       "status": "available"
     }
   ],
-  "generated_at": "2026-12-22T07:47:10Z",
-  "last_success_at": "2026-12-22T07:47:10Z",
+  "generated_at": "2026-12-22T08:08:11Z",
+  "last_success_at": "2026-12-22T08:08:11Z",
   "status": "ok"
 }
