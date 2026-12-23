@@ -112,12 +112,21 @@ Run after the redesign:
 - `test_project_discovery.py`, `test_character_scene_pipeline.py`, `test_broly_source_gate.py`,
   `test_import_approved_scene.py`, `test_dashboard_only_render.py` — PASS.
 - `node --check player/player.js`, `player/data/dashboard.js` — PASS.
-- `validate_showcase.py` — **FAIL**, pre-existing: it validates the retired legacy
+- `validate_showcase.py` — fails locally against the committed (stale) legacy
   `generated/character-showcase.svg` (old 586/748/754 roster, missing `rig-status`
-  metadata). That file and its generator were not changed in this redesign.
+  metadata). Not caused by this change: in CI the workflow step "Generate artwork"
+  regenerates that file with `make_showcase.py` before validation, and the workflow passed.
 
-## 7. Remaining blockers
+## 7. Remote verification
+
+- Commit: `bb66b87` on `main` (https://github.com/MRaihan-XXL/MRaihan-XXL).
+- `Live profile cards` (push): success — run 51276783360.
+- `Validate profile artwork` (push): success — run 51276783573.
+- Real GitHub README rendering was not viewed from this machine; screenshots are a local
+  browser preview that mimics GitHub README styling. Treat visual acceptance on GitHub as pending.
+
+## 8. Remaining blockers
 
 - Artwork rights review is still pending for all nine units (`blocked_pending_rights_review`).
-- Real GitHub README rendering and GitHub Actions results were not verified from this machine.
-- `validate_showcase.py` failure on the legacy showcase is unrelated to this change and still open.
+- Real GitHub README rendering was not visually verified from this machine.
+- `validate_showcase.py` still needs the generator run first (stale committed legacy SVG locally).
