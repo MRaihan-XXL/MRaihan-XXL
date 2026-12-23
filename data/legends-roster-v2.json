@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_on": "2026-12-22",
+  "updated_on": "2026-12-23",
   "status": "staging_roster_not_yet_activated",
   "source_site": "https://dblegends.net",
   "policy": "The uploaded ZIPs are private working references. Do not commit raw game artwork, effect textures, animation files, page bundles, or extracted proprietary assets to the public repository without documented redistribution permission. Publish only original project code, metadata, and artwork with cleared rights.",
@@ -47,10 +47,10 @@
       "public_asset": {
         "path": "assets/legends/characters/554.webp",
         "type": "cutout",
-        "width": 204,
-        "height": 440,
-        "bytes": 25990,
-        "sha256": "742dfe3c8f90513adc1ce72943a4e1bc2ed66942e83e2a60265d5135a2421fe9",
+        "width": 557,
+        "height": 1200,
+        "bytes": 110496,
+        "sha256": "e41a95695466e02852870cbfbfadf1546796015406d5ee42b0e6c35a16e40a5c",
         "derived_from": [
           "0554_VegitoSSGSS_554_Character.png"
         ]
@@ -91,10 +91,10 @@
       "public_asset": {
         "path": "assets/legends/characters/508.webp",
         "type": "cutout",
-        "width": 208,
-        "height": 440,
-        "bytes": 32840,
-        "sha256": "7a5c07e89e7064eca5859513b53cf70d00bc8fffc9153c8dca7ff17388c6658d",
+        "width": 340,
+        "height": 720,
+        "bytes": 77188,
+        "sha256": "d83b77426458513b73dc12632f3e028b335e9e496d21f454f82eef16777c9ddf",
         "derived_from": [
           "0508_GogetaSSGSS_508_Character.png"
         ]
@@ -135,10 +135,10 @@
       "public_asset": {
         "path": "assets/legends/characters/495.webp",
         "type": "cutout",
-        "width": 274,
-        "height": 440,
-        "bytes": 38332,
-        "sha256": "2203add61f2cf768f7b30c2d6eb36da56df6c6a3717a676969b0d26c1ee32ca7",
+        "width": 448,
+        "height": 720,
+        "bytes": 86184,
+        "sha256": "3a70e3bc88bc110aa90922b16964c073f2f3a475fe54e9a1391940afae9128f4",
         "derived_from": [
           "0495_BrolySS1_495_Character.png"
         ]
@@ -190,10 +190,10 @@
       "public_asset": {
         "path": "assets/legends/characters/735.webp",
         "type": "cutout-duo",
-        "width": 420,
-        "height": 404,
-        "bytes": 62342,
-        "sha256": "d86ab95dc9970aa2fad69f61a8b2bc1b537bc92b221d475bd00fc20bf3ce720b",
+        "width": 720,
+        "height": 664,
+        "bytes": 143330,
+        "sha256": "e43a582ff9dcd3e55a26e0382cffc58ee010c74d258b5473507e9838a7dfd54d",
         "derived_from": [
           "0735_GokuSS3_735_Chara1_KuwaDesigns.png",
           "0735_GokuSS3_735_Chara2_KuwaDesigns.png"
@@ -239,10 +239,10 @@
       "public_asset": {
         "path": "assets/legends/characters/680.webp",
         "type": "cutout",
-        "width": 204,
-        "height": 440,
-        "bytes": 36238,
-        "sha256": "402b33877eaea91ff13df9f7b17dfa33a26d1484d4bfa1ca4b8f077c1dedec74",
+        "width": 334,
+        "height": 720,
+        "bytes": 78476,
+        "sha256": "c7c4066bd3bea2ff4b90c9af17a42def60057751fbcb51c6e9e0519bf79b1376",
         "derived_from": [
           "0680_GokuSS1_680__by_KuwaDesigns.png"
         ]
@@ -289,10 +289,10 @@
       "public_asset": {
         "path": "assets/legends/characters/730.webp",
         "type": "card",
-        "width": 220,
-        "height": 440,
-        "bytes": 36862,
-        "sha256": "fa70021b22c60ac850ad6f5728a3318c5eadccf40ac41cde11f6563c4c3a97e2",
+        "width": 360,
+        "height": 720,
+        "bytes": 89194,
+        "sha256": "d23dafc00b5078cacbacec6b737438bafc3b8628fc653f2c5c02bbf4448a9d7d",
         "derived_from": [
           "0730_BrolyB_730_HopeCard.png"
         ]
@@ -338,10 +338,10 @@
       "public_asset": {
         "path": "assets/legends/characters/751.webp",
         "type": "card",
-        "width": 220,
-        "height": 440,
-        "bytes": 37278,
-        "sha256": "708f37532b6e21cd710d16b58c5c14a8961ab35c7484b26cbeb1c46d9fd19626",
+        "width": 360,
+        "height": 720,
+        "bytes": 89198,
+        "sha256": "cb961cc7a748240e9a187fa182e7faf28cb5cd62768a893ecdd7f1d717063587",
         "derived_from": [
           "0751_GokuSS4_751_HopeCard.webp"
         ]
@@ -388,10 +388,10 @@
       "public_asset": {
         "path": "assets/legends/characters/726.webp",
         "type": "card",
-        "width": 220,
-        "height": 440,
-        "bytes": 32220,
-        "sha256": "7057793ee187416e1b2521adbc4307a3e46e8547ca4da394aadf758819ace968",
+        "width": 360,
+        "height": 720,
+        "bytes": 76524,
+        "sha256": "b0d102df71bbd08b5d9d79773599c079367dfde60829c4f1e5989f0d234b48a2",
         "derived_from": [
           "0726_GokuBlackXV2_726_HopeCard.png"
         ]
@@ -438,10 +438,10 @@
       "public_asset": {
         "path": "assets/legends/characters/717.webp",
         "type": "cutout",
-        "width": 189,
-        "height": 440,
-        "bytes": 23474,
-        "sha256": "950b91e2f519fa69a49638d9d9052cabdb3a0e6fdf47163b5eb68d5a867bdd46",
+        "width": 309,
+        "height": 720,
+        "bytes": 51100,
+        "sha256": "ed71ca4d8cece1520168fb5e4c7f04e8ecacbc7040573d1fa306bff2e3f0f01d",
         "derived_from": [
           "0717_VegitoSV_717_Chara_00.png"
         ]

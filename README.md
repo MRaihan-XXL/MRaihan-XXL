@@ -3,6 +3,17 @@
 </p>
 
 <p align="center"><sub>ULTRA SUPER SAIYAN GOD SS VEGITO · DBL61-01U · MAIN IDENTITY</sub></p>
+
+<p align="center"><strong>Muhammad Raihan Izzuddin Ismadi</strong> — computer engineering student building where hardware meets the web: Arduino and C++, PHP and Laravel apps, Python tooling and small JavaScript utilities.</p>
+
+<p align="center">
+  <a href="#legends-roster">Legends Roster</a> ·
+  <a href="#developer-status">Status</a> ·
+  <a href="#project-spotlight">Project Spotlight</a> ·
+  <a href="#developer-intelligence">Developer Intelligence</a> ·
+  <a href="#tech-arsenal">Tech Arsenal</a> ·
+  <a href="#connect">Connect</a>
+</p>
 <p align="center">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FMRaihan-XXL&query=%24.public_repos&label=repos&color=1f6feb&style=flat-square&cacheSeconds=60" alt="Repositories" />
   <img src="https://img.shields.io/github/followers/MRaihan-XXL?style=flat-square&label=followers&color=1f6feb&labelColor=161b22" alt="Followers" />
@@ -12,49 +23,53 @@
 
 ## Legends Roster
 
-The SSGSS Vegito remains the main hero. The table below presents the full nine-unit lineup.
+<p align="center">
+  <a href="assets/legends/554-ssgss-vegito.svg"><img src="assets/legends/554-ssgss-vegito.svg" width="100%" alt="ULTRA main hero banner: SSGSS Vegito, DBL61-01U, official Dragon Ball Legends character artwork on a cyan energy background" /></a>
+</p>
 
-<p align="center"><sub>Roster cards use official character artwork from the owner-supplied dblegends.net page bundles, with original open-corner framing, restricted aura motion and attribution. No AI-generated character art is used; rights review is still pending.</sub></p>
+<p align="center"><strong>MAIN HERO · ULTRA · DBL61-01U</strong> — Super Saiyan God SS Vegito, character ID 554.</p>
 
-<p align="center"><a href="player/legends.html"><strong>▶ Open interactive Legends Breakframe Player</strong></a></p>
+<p align="center">
+  <a href="player/legends.html"><strong>▶ Open the interactive Legends Breakframe Player</strong></a>
+</p>
 
-<table>
-<tr>
-<td align="center"><a href="assets/legends/554-ssgss-vegito.svg"><img src="assets/legends/554-ssgss-vegito.svg" width="180" alt="SSGSS Vegito official character artwork"></a><br><strong>SSGSS Vegito</strong><br><sub>ULTRA · Main hero</sub></td>
-<td align="center"><a href="assets/legends/508-gogeta.svg"><img src="assets/legends/508-gogeta.svg" width="180" alt="SSGSS Gogeta official character artwork"></a><br><strong>SSGSS Gogeta</strong><br><sub>ULTRA</sub></td>
-<td align="center"><a href="assets/legends/495-lss-broly.svg"><img src="assets/legends/495-lss-broly.svg" width="180" alt="LSS Broly official character artwork"></a><br><strong>LSS Broly</strong><br><sub>ULTRA</sub></td>
-</tr>
-<tr>
-<td align="center"><a href="assets/legends/735-ssj3-goku-ssj2-vegeta.svg"><img src="assets/legends/735-ssj3-goku-ssj2-vegeta.svg" width="180" alt="SSJ3 Goku and SSJ2 Vegeta official dual artwork"></a><br><strong>SSJ3 Goku &amp; SSJ2 Vegeta</strong><br><sub>ULTRA · Duo</sub></td>
-<td align="center"><a href="assets/legends/680-ssj-goku.svg"><img src="assets/legends/680-ssj-goku.svg" width="180" alt="SSJ Goku official character artwork"></a><br><strong>SSJ Goku</strong><br><sub>ULTRA</sub></td>
-<td align="center"><a href="assets/legends/730-broly-fury.svg"><img src="assets/legends/730-broly-fury.svg" width="180" alt="Broly Fury official character artwork"></a><br><strong>Broly: Fury</strong><br><sub>LEGEND</sub></td>
-</tr>
-<tr>
-<td align="center"><a href="assets/legends/751-ssj4-goku-vegeta.svg"><img src="assets/legends/751-ssj4-goku-vegeta.svg" width="180" alt="SSJ4 Goku and Vegeta official dual artwork"></a><br><strong>SSJ4 Goku &amp; Vegeta</strong><br><sub>LEGEND · Duo</sub></td>
-<td align="center"><a href="assets/legends/726-goku-black-rose.svg"><img src="assets/legends/726-goku-black-rose.svg" width="180" alt="Goku Black Rose official character artwork"></a><br><strong>SSJ Rosé Goku Black</strong><br><sub>LEGEND</sub></td>
-<td align="center"><a href="assets/legends/717-super-vegito.svg"><img src="assets/legends/717-super-vegito.svg" width="180" alt="Super Vegito official character artwork"></a><br><strong>Super Vegito</strong><br><sub>LEGEND</sub></td>
-</tr>
-</table>
+Eight supporting units complete the nine-character roster. Cards use official character artwork from the owner-supplied dblegends.net page bundles; frame, layout, typography and accent colors are original. No AI-generated character art is used. Rights review is still pending.
 
-See the [nine-character roster and source audit](docs/legends-roster-refresh.md). The staging manifest is [data/legends-roster-v2.json](data/legends-roster-v2.json).
+<p align="center">
+  <a href="assets/legends/508-gogeta.svg"><img src="assets/legends/508-gogeta.svg" width="48%" alt="ULTRA roster card: SSGSS Gogeta, DBL54-05U, character ID 508" /></a>
+  <a href="assets/legends/495-lss-broly.svg"><img src="assets/legends/495-lss-broly.svg" width="48%" alt="ULTRA roster card: Legendary Super Saiyan Broly, DBL51-03U, character ID 495" /></a>
+</p>
+<p align="center">
+  <a href="assets/legends/735-ssj3-goku-ssj2-vegeta.svg"><img src="assets/legends/735-ssj3-goku-ssj2-vegeta.svg" width="48%" alt="ULTRA duo roster card: SSJ3 Goku and SSJ2 Vegeta, DBL97-01U, character ID 735" /></a>
+  <a href="assets/legends/680-ssj-goku.svg"><img src="assets/legends/680-ssj-goku.svg" width="48%" alt="ULTRA roster card: Super Saiyan Goku, DBL85-01U, character ID 680" /></a>
+</p>
+<p align="center">
+  <a href="assets/legends/730-broly-fury.svg"><img src="assets/legends/730-broly-fury.svg" width="48%" alt="LEGEND roster card: Broly Fury, DBL95-02L, character ID 730" /></a>
+  <a href="assets/legends/751-ssj4-goku-vegeta.svg"><img src="assets/legends/751-ssj4-goku-vegeta.svg" width="48%" alt="LEGEND duo roster card: SSJ4 Goku and Vegeta, DBL101-01L, character ID 751" /></a>
+</p>
+<p align="center">
+  <a href="assets/legends/726-goku-black-rose.svg"><img src="assets/legends/726-goku-black-rose.svg" width="48%" alt="LEGEND roster card: SSJ Rose Goku Black, DBL94-04L, character ID 726" /></a>
+  <a href="assets/legends/717-super-vegito.svg"><img src="assets/legends/717-super-vegito.svg" width="48%" alt="LEGEND roster card: Super Vegito, DBL92-01L, character ID 717" /></a>
+</p>
+
+Click a card to open its full-size SVG. The staging manifest is [data/legends-roster-v2.json](data/legends-roster-v2.json); the source audit is in [docs/legends-roster-refresh.md](docs/legends-roster-refresh.md).
 
 <details>
-<summary>Roster metadata — names, rarity and verified DBL IDs</summary>
+<summary>Roster metadata — names, rarity, verified DBL IDs and character pages</summary>
 
-| Supporting unit | Rarity | DBL ID |
-| --- | --- | --- |
-| SSGSS Gogeta (508) | ULTRA | DBL54-05U |
-| Legendary Super Saiyan Broly (495) | ULTRA | DBL51-03U |
-| SSJ3 Goku & SSJ2 Vegeta (735) | ULTRA | DBL97-01U |
-| Super Saiyan Goku (680) | ULTRA | DBL85-01U |
-| Broly: Fury (730) | LEGEND | DBL95-02L |
-| SSJ4 Goku & Vegeta (751) | LEGEND | DBL101-01L |
-| SSJ Rosé Goku Black (726) | LEGEND | DBL94-04L |
-| Super Vegito (717) | LEGEND | DBL92-01L |
+| Unit | Rarity | DBL ID | Character ID | Source page |
+| --- | --- | --- | --- | --- |
+| SSGSS Vegito (main hero) | ULTRA | DBL61-01U | 554 | [dblegends.net/character/554](https://dblegends.net/character/554) |
+| SSGSS Gogeta | ULTRA | DBL54-05U | 508 | [dblegends.net/character/508](https://dblegends.net/character/508) |
+| Legendary Super Saiyan Broly | ULTRA | DBL51-03U | 495 | [dblegends.net/character/495](https://dblegends.net/character/495) |
+| SSJ3 Goku & SSJ2 Vegeta (duo) | ULTRA | DBL97-01U | 735 | [dblegends.net/character/735](https://dblegends.net/character/735) |
+| Super Saiyan Goku | ULTRA | DBL85-01U | 680 | [dblegends.net/character/680](https://dblegends.net/character/680) |
+| Broly: Fury | LEGEND | DBL95-02L | 730 | [dblegends.net/character/730](https://dblegends.net/character/730) |
+| SSJ4 Goku & Vegeta (duo) | LEGEND | DBL101-01L | 751 | [dblegends.net/character/751](https://dblegends.net/character/751) |
+| SSJ Rosé Goku Black | LEGEND | DBL94-04L | 726 | [dblegends.net/character/726](https://dblegends.net/character/726) |
+| Super Vegito | LEGEND | DBL92-01L | 717 | [dblegends.net/character/717](https://dblegends.net/character/717) |
 
-Main identity: Super Saiyan God SS Vegito — ULTRA — DBL61-01U.
-
-Roster source of truth: [data/legends-roster-v2.json](data/legends-roster-v2.json).
+Roster source of truth: [data/legends-roster-v2.json](data/legends-roster-v2.json). All nine units stay `blocked_pending_rights_review` until permission evidence is recorded.
 
 </details>
 

@@ -1,34 +1,249 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Legends Breakframe Player</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legends Breakframe Player — MRaihan-XXL</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--line:#253650;--text:#eaf3ff;--muted:#91a6c4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#172d50,var(--bg) 60%);color:var(--text);font:15px/1.5 system-ui,sans-serif}
-main{max-width:1050px;margin:0 auto;padding:28px 18px 60px}.eyebrow{color:#72caff;letter-spacing:.16em;font-size:11px;font-weight:800}
-h1{margin:6px 0;font-size:clamp(26px,5vw,42px)}p{color:var(--muted)}
-.stage{background:linear-gradient(145deg,#0e1930,#080e19);border:1px solid var(--line);border-radius:22px;min-height:500px;display:grid;place-items:center;overflow:hidden}
-object{width:min(100%,560px);height:540px;display:block}
-.controls,.roster{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-button,select{background:#17253b;color:var(--text);border:1px solid #385071;border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer}
-button:hover,select:hover{border-color:#69c9ff}.meta{color:var(--muted);font-size:13px}
+:root{
+  color-scheme:dark;
+  --bg:#04070f; --panel:#0b1324; --panel-2:#070c17; --line:#1d2c49;
+  --ink:#f4f8ff; --muted:#93a8c8; --accent:#35d6ff; --accent-2:#6f7bff;
+  --motion:6s;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(1100px 620px at 78% -8%,rgba(53,214,255,.16),transparent 62%),
+             radial-gradient(900px 520px at 8% 108%,rgba(111,123,255,.12),transparent 60%),var(--bg)}
+main{max-width:1180px;margin:0 auto;padding:30px 18px 64px}
+.eyebrow{color:#78dcff;font-size:12px;font-weight:800;letter-spacing:.18em}
+h1{margin:6px 0 8px;font-size:clamp(28px,4.6vw,46px);letter-spacing:.01em;line-height:1.05}
+.lede{margin:0 0 22px;max-width:760px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start}
+.stage{position:relative;display:grid;place-items:center;min-height:470px;padding:26px;border:1px solid var(--line);
+  border-radius:26px;background:linear-gradient(150deg,#0b1528,#050a14 70%);overflow:hidden;isolation:isolate}
+.aura{position:absolute;inset:-14%;z-index:-1;pointer-events:none;opacity:.9;transition:opacity .3s}
+.aura i{position:absolute;border-radius:50%;filter:blur(46px);mix-blend-mode:screen}
+.aura .a1{inset:16% 22% 14% 20%;background:radial-gradient(circle,var(--accent) 0%,transparent 66%);
+  animation:drift 7s ease-in-out infinite alternate}
+.aura .a2{inset:24% 16% 22% 30%;background:radial-gradient(circle,var(--accent-2) 0%,transparent 64%);
+  animation:drift 9s ease-in-out infinite alternate-reverse}
+.aura .ring{position:absolute;inset:12%;border-radius:50%;border:2px dashed var(--accent);opacity:.28;
+  animation:spin 22s linear infinite}
+.stage.paused .aura i,.stage.paused .aura .ring{animation-play-state:paused}
+@keyframes drift{0%{transform:translate3d(-4%,3%,0) scale(.94);opacity:.75}100%{transform:translate3d(4%,-3%,0) scale(1.06);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage img.card{display:block;width:min(100%,500px);height:auto;border-radius:20px;box-shadow:0 28px 70px rgba(0,0,0,.55)}
+.panel{padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(16,26,46,.92),rgba(7,12,23,.96))}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#160f05;background:linear-gradient(135deg,#ffe082,#ff9d2f)}
+.chip.legend{background:linear-gradient(135deg,#ff8a8a,#ff5d4d);color:#1a0806}
+.panel h2{margin:12px 0 2px;font-size:clamp(24px,3.2vw,34px);letter-spacing:.01em;line-height:1.08}
+.sub{margin:0;color:var(--muted)}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+.counts div{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(4,8,16,.5)}
+.counts span{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.counts strong{display:block;margin-top:2px;font-size:14px;font-weight:700}
+.facts{display:grid;gap:8px;margin:16px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.facts b{color:var(--ink);font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+button,select{background:#17253b;color:var(--ink);border:1px solid #385071;border-radius:11px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer}
+button:hover,select:hover{border-color:#69c9ff}
+button:focus-visible,select:focus-visible,.roster-btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.status{margin-top:12px;color:var(--muted);font-size:12px}
 a{color:#76ceff}
-</style></head>
-<body><main><div class="eyebrow">MRaihan-XXL · OFFICIAL ART ROSTER CARDS (FAN PROFILE)</div>
-<h1>Legends Breakframe</h1><p>Nine animated roster cards built from official Dragon Ball Legends character artwork (dblegends.net source bundles supplied by the owner). Select a fighter, pause the motion, or open the SVG source. Aura, frame and motion are original; artwork rights review is still pending.</p>
-<div class="stage"><object id="scene" type="image/svg+xml" data="../assets/legends/554-ssgss-vegito.svg" aria-label="SSGSS Vegito official character artwork card"></object></div>
-<div class="controls"><button id="play">Pause</button><button id="restart">Restart</button><select id="speed"><option value="1">1× speed</option><option value=".75">0.75× speed</option><option value="1.25">1.25× speed</option><option value="1.5">1.5× speed</option></select></div>
-<div class="roster"><select id="character" aria-label="Choose character">
-<option value="554-ssgss-vegito.svg">SSGSS Vegito · DBL61-01U</option><option value="508-gogeta.svg">SSGSS Gogeta · DBL54-05U</option><option value="495-lss-broly.svg">LSS Broly · DBL51-03U</option><option value="735-ssj3-goku-ssj2-vegeta.svg">SSJ3 Goku & SSJ2 Vegeta · DBL97-01U</option><option value="680-ssj-goku.svg">Super Saiyan Goku · DBL85-01U</option><option value="730-broly-fury.svg">Broly: Fury · DBL95-02L</option><option value="751-ssj4-goku-vegeta.svg">SSJ4 Goku & Vegeta · DBL101-01L</option><option value="726-goku-black-rose.svg">SSJ Rosé Goku Black · DBL94-04L</option><option value="717-super-vegito.svg">Super Vegito · DBL92-01L</option>
-</select><a id="source" href="../assets/legends/554-ssgss-vegito.svg" target="_blank" rel="noopener">Open SVG source</a></div>
-<div class="meta" id="status">Playing · SSGSS Vegito</div><p><a href="../README.md">Back to GitHub profile</a></p>
+.roster{margin-top:26px}
+.roster-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.roster-head h2{margin:0;font-size:18px}
+.roster-head span{color:var(--muted);font-size:12px}
+.roster-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.roster-btn{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,rgba(16,26,46,.8),rgba(7,12,23,.9));text-align:left;font-weight:600}
+.roster-btn img{display:block;width:100%;height:96px;object-fit:contain;border-radius:9px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.07),rgba(0,0,0,.25))}
+.roster-btn small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.1em}
+.roster-btn strong{display:block;font-size:12px;line-height:1.25}
+.roster-btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 14px 34px rgba(53,214,255,.16)}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.stage{min-height:0;padding:14px}}
+@media(max-width:620px){.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.roster-btn img{height:110px}}
+@media(prefers-reduced-motion:reduce){
+  .aura i,.aura .ring{animation:none}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">MRaihan-XXL · DRAGON BALL LEGENDS · FAN PROFILE</div>
+  <h1>Legends Breakframe Player</h1>
+  <p class="lede">Nine roster cards built from official Dragon Ball Legends character artwork (owner-supplied dblegends.net page bundles). This companion view adds a colored aura layer behind the static card. Only the aura moves — the character artwork itself is a still image, and no anatomical rig is claimed. Aura, layout and typography are original. Rights review is still pending.</p>
+
+  <div class="layout">
+    <section class="stage" id="stage" aria-label="Selected character preview">
+      <div class="aura" aria-hidden="true"><span class="ring"></span><i class="a1"></i><i class="a2"></i></div>
+      <img class="card" id="card" src="../assets/legends/554-ssgss-vegito.svg" alt="SSGSS Vegito roster card">
+    </section>
+
+    <section class="panel">
+      <span class="chip" id="chip">ULTRA</span>
+      <h2 id="name">SSGSS VEGITO</h2>
+      <p class="sub" id="fullname">Super Saiyan God SS Vegito</p>
+      <div class="counts">
+        <div><span>DBL CODE</span><strong id="code">DBL61-01U</strong></div>
+        <div><span>CHARACTER ID</span><strong id="cid">554</strong></div>
+        <div><span>ROLE</span><strong id="role">Main hero</strong></div>
+      </div>
+      <div class="facts">
+        <div><b>Artwork:</b> <span id="arttype">Transparent character cutout, shown contain</span></div>
+        <div><b>Motion:</b> aura layer only — the card does not move</div>
+        <div><b>Source:</b> <a id="source" href="https://dblegends.net/character/554" target="_blank" rel="noopener">dblegends.net/character/554</a></div>
+      </div>
+      <div class="controls">
+        <button id="toggle" type="button" aria-pressed="false">Pause aura motion</button>
+        <select id="speed" aria-label="Aura motion speed">
+          <option value="0.75">0.75× speed</option>
+          <option value="1" selected>1× speed</option>
+          <option value="1.25">1.25× speed</option>
+          <option value="1.5">1.5× speed</option>
+        </select>
+        <a id="svg" href="../assets/legends/554-ssgss-vegito.svg" target="_blank" rel="noopener">Open full-size SVG</a>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite">Motion running · SSGSS Vegito</div>
+    </section>
+  </div>
+
+  <section class="roster" aria-label="Character roster">
+    <div class="roster-head">
+      <h2>Roster</h2>
+      <span>Use arrow keys to move between fighters, then Enter or Space to choose. Press P to pause or resume the aura.</span>
+    </div>
+    <div class="roster-grid" id="roster" role="group" aria-label="Choose a character"></div>
+  </section>
+
+  <p class="foot">Official character artwork: Dragon Ball Legends / Bandai Namco, from dblegends.net page bundles supplied by the owner. Fan profile with attribution; no ownership claim. All nine units remain <code>blocked_pending_rights_review</code>. <a href="../README.md">Back to GitHub profile</a></p>
 </main>
+
 <script>
-const obj=document.getElementById('scene'),sel=document.getElementById('character'),play=document.getElementById('play'),restart=document.getElementById('restart'),speed=document.getElementById('speed'),status=document.getElementById('status'),source=document.getElementById('source');
-let paused=false,rate=1;
-function doc(){try{return obj.contentDocument}catch(e){return null}}
-function sync(){const d=doc();if(!d)return;const s=d.documentElement;if(paused)s.pauseAnimations();else s.unpauseAnimations();s.setCurrentTime(0);s.setAnimationsPaused?.(paused)}
-obj.addEventListener('load',()=>{const d=doc();if(!d)return;d.documentElement.setCurrentTime(0);if(paused)d.documentElement.pauseAnimations();else d.documentElement.unpauseAnimations();status.textContent=(paused?'Paused · ':'Playing · ')+sel.options[sel.selectedIndex].text});
-sel.addEventListener('change',()=>{const url='../assets/legends/'+sel.value;obj.data=url;source.href=url});
-play.addEventListener('click',()=>{paused=!paused;const d=doc();if(d){paused?d.documentElement.pauseAnimations():d.documentElement.unpauseAnimations()}play.textContent=paused?'Play':'Pause';status.textContent=(paused?'Paused · ':'Playing · ')+sel.options[sel.selectedIndex].text});
-restart.addEventListener('click',()=>{const d=doc();if(d){d.documentElement.setCurrentTime(0);if(!paused)d.documentElement.unpauseAnimations()}});
-speed.addEventListener('change',()=>{rate=Number(speed.value);const d=doc();if(d){d.querySelectorAll('animate,animateTransform').forEach(a=>{const dur=a.getAttribute('dur');if(!a.dataset.baseDur)a.dataset.baseDur=dur;const m=a.dataset.baseDur.match(/^([0-9.]+)s$/);if(m)a.setAttribute('dur',(Number(m[1])/rate)+'s')})}});
-</script></body></html>
+(function () {
+  "use strict";
+  var ROSTER = [
+    {id:554, display:"SSGSS VEGITO", name:"Super Saiyan God SS Vegito", rarity:"ULTRA", code:"DBL61-01U", role:"Main hero", type:"Hero banner · transparent character cutout", svg:"554-ssgss-vegito.svg", accent:"#35d6ff", accent2:"#6f7bff"},
+    {id:508, display:"SSGSS GOGETA", name:"Super Saiyan God SS Gogeta", rarity:"ULTRA", code:"DBL54-05U", role:"Support", type:"Transparent character cutout, shown contain", svg:"508-gogeta.svg", accent:"#4fb4ff", accent2:"#b9e8ff"},
+    {id:495, display:"LSS BROLY", name:"Legendary Super Saiyan Broly", rarity:"ULTRA", code:"DBL51-03U", role:"Support", type:"Transparent character cutout, shown contain", svg:"495-lss-broly.svg", accent:"#b8ff45", accent2:"#8a6bff"},
+    {id:735, display:"SSJ3 GOKU & SSJ2 VEGETA", name:"Super Saiyan 3 Goku & Super Saiyan 2 Vegeta", rarity:"ULTRA", code:"DBL97-01U", role:"Support · Duo", type:"Dual transparent cutout, both fighters composed wide", svg:"735-ssj3-goku-ssj2-vegeta.svg", accent:"#ffd24a", accent2:"#58c8ff"},
+    {id:680, display:"SSJ GOKU", name:"Super Saiyan Goku", rarity:"ULTRA", code:"DBL85-01U", role:"Support", type:"Transparent character cutout, shown contain", svg:"680-ssj-goku.svg", accent:"#ffc247", accent2:"#ff7a3c"},
+    {id:730, display:"BROLY: FURY", name:"Broly: Fury", rarity:"LEGEND", code:"DBL95-02L", role:"Support", type:"Official HopeCard artwork in a 1:2 framed panel", svg:"730-broly-fury.svg", accent:"#86ff6e", accent2:"#e6d9ff"},
+    {id:751, display:"SSJ4 GOKU & VEGETA", name:"Super Saiyan 4 Goku & Vegeta", rarity:"LEGEND", code:"DBL101-01L", role:"Support · Duo", type:"Official dual HopeCard artwork in a 1:2 framed panel", svg:"751-ssj4-goku-vegeta.svg", accent:"#ff5d5d", accent2:"#ffd24a"},
+    {id:726, display:"SSJ ROSÉ GOKU BLACK", name:"Super Saiyan Rosé Ultra Supervillain Goku Black", rarity:"LEGEND", code:"DBL94-04L", role:"Support", type:"Official HopeCard artwork in a 1:2 framed panel", svg:"726-goku-black-rose.svg", accent:"#ff5fc8", accent2:"#9b5cff"},
+    {id:717, display:"SUPER VEGITO", name:"Super Vegito", rarity:"LEGEND", code:"DBL92-01L", role:"Support", type:"Transparent character cutout, shown contain", svg:"717-super-vegito.svg", accent:"#ffd24a", accent2:"#3fc6ff"}
+  ];
+  var BASE = 6; // seconds for one base aura cycle at 1x speed
+  var root = document.documentElement;
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $("stage"), card = $("card"), chip = $("chip"), name = $("name"), fullname = $("fullname");
+  var code = $("code"), cid = $("cid"), role = $("role"), arttype = $("arttype"), source = $("source"), svg = $("svg");
+  var toggle = $("toggle"), speed = $("speed"), status = $("status"), roster = $("roster");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var current = 0, paused = reduced.matches;
+
+  function applySpeed() {
+    var rate = Number(speed.value) || 1;
+    root.style.setProperty("--motion", (BASE / rate) + "s");
+    // Keep the slower secondary layer visibly slower than the primary layer.
+    var ring = stage.querySelector(".ring");
+    if (ring) ring.style.animationDuration = (22 / rate) + "s";
+    var second = stage.querySelector(".a2");
+    if (second) second.style.animationDuration = (9 / rate) + "s";
+  }
+
+  function applyPaused() {
+    stage.classList.toggle("paused", paused);
+    toggle.textContent = paused ? "Resume aura motion" : "Pause aura motion";
+    toggle.setAttribute("aria-pressed", String(paused));
+    status.textContent = (paused ? "Paused" : "Motion running") + " · " + ROSTER[current].display;
+  }
+
+  function select(index, focus) {
+    current = Math.max(0, Math.min(ROSTER.length - 1, index));
+    var c = ROSTER[current];
+    card.src = "../assets/legends/" + c.svg;
+    card.alt = c.name + " roster card";
+    chip.textContent = c.rarity;
+    chip.classList.toggle("legend", c.rarity === "LEGEND");
+    name.textContent = c.display;
+    fullname.textContent = c.name;
+    code.textContent = c.code;
+    cid.textContent = String(c.id);
+    role.textContent = c.role;
+    arttype.textContent = c.type;
+    source.href = "https://dblegends.net/character/" + c.id;
+    source.textContent = "dblegends.net/character/" + c.id;
+    svg.href = "../assets/legends/" + c.svg;
+    root.style.setProperty("--accent", c.accent);
+    root.style.setProperty("--accent-2", c.accent2);
+    Array.prototype.forEach.call(roster.children, function (btn, i) {
+      btn.setAttribute("aria-pressed", String(i === current));
+      btn.tabIndex = i === current ? 0 : -1;
+      if (i === current && focus) btn.focus();
+    });
+    applyPaused();
+  }
+
+  ROSTER.forEach(function (c, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "roster-btn";
+    btn.setAttribute("aria-pressed", String(i === current));
+    btn.setAttribute("aria-label", c.name + ", " + c.rarity + ", " + c.code);
+    var img = document.createElement("img");
+    img.src = "../assets/legends/characters/" + c.id + ".webp";
+    img.alt = "";
+    img.loading = "lazy";
+    var strong = document.createElement("strong");
+    strong.textContent = c.display;
+    var small = document.createElement("small");
+    small.textContent = c.rarity + " · " + c.code;
+    btn.appendChild(img); btn.appendChild(strong); btn.appendChild(small);
+    btn.addEventListener("click", function () { select(i, false); });
+    roster.appendChild(btn);
+  });
+
+  roster.addEventListener("keydown", function (event) {
+    var keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+    if (keys.indexOf(event.key) === -1) return;
+    var next = current;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = current + 1;
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = current - 1;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = ROSTER.length - 1;
+    next = (next + ROSTER.length) % ROSTER.length;
+    event.preventDefault();
+    select(next, true);
+  });
+
+  toggle.addEventListener("click", function () {
+    paused = !paused;
+    applyPaused();
+  });
+  speed.addEventListener("change", function () {
+    applySpeed();
+    status.textContent = (paused ? "Paused" : "Motion running") + " · " + ROSTER[current].display + " · " + speed.value + "×";
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (["INPUT", "SELECT", "TEXTAREA"].indexOf(tag) !== -1) return;
+    if (event.key === "p" || event.key === "P") { paused = !paused; applyPaused(); }
+  });
+  reduced.addEventListener?.("change", function (event) {
+    if (event.matches) { paused = true; applyPaused(); }
+  });
+
+  applySpeed();
+  select(0, false);
+  if (reduced.matches) {
+    status.textContent = "Reduced motion enabled · aura motion paused · " + ROSTER[0].display;
+  }
+})();
+</script>
+</body>
+</html>
