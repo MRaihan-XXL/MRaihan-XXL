@@ -24,7 +24,7 @@
 ## Legends Roster
 
 <p align="center">
-  <a href="assets/legends/554-ssgss-vegito.svg"><img src="assets/legends/554-ssgss-vegito.svg" width="100%" alt="ULTRA main hero banner: SSGSS Vegito, DBL61-01U, official Dragon Ball Legends character artwork on a cyan energy background" /></a>
+  <a href="assets/legends/554-ssgss-vegito.svg"><img src="assets/legends/554-ssgss-vegito.svg" width="100%" alt="ULTRA main hero banner: SSGSS Vegito, DBL61-01U, official Dragon Ball Legends character cutout breaking out of a portal frame inside a layered cyan electric aura; 2.5D pop-out look, not a skeletal rig" /></a>
 </p>
 
 <p align="center"><strong>MAIN HERO · ULTRA · DBL61-01U</strong> — Super Saiyan God SS Vegito, character ID 554.</p>
@@ -33,7 +33,7 @@
   <a href="player/legends.html"><strong>▶ Open the interactive Legends Breakframe Player</strong></a>
 </p>
 
-Eight supporting units complete the nine-character roster. Cards use official character artwork from the owner-supplied dblegends.net page bundles; frame, layout, typography and accent colors are original. No AI-generated character art is used. Rights review is still pending.
+Eight supporting units complete the nine-character roster. Every card shares one frame language, one typography scale and one label layout, with its own accent color and aura motif (electric, ribbon, eruption, flame, dual or dark). Cutouts keep the source alpha and break out of an inner portal frame; units 730, 751 and 726 have no transparent master and keep their official card artwork in a framed portal. Animated aura layers play where SVG animation is supported — the static frame is complete on its own. Frame, layout, typography and aura art are original. No AI-generated character art is used, and no skeletal animation is claimed. Rights review is still pending.
 
 <p align="center">
   <a href="assets/legends/508-gogeta.svg"><img src="assets/legends/508-gogeta.svg" width="48%" alt="ULTRA roster card: SSGSS Gogeta, DBL54-05U, character ID 508" /></a>
@@ -52,7 +52,7 @@ Eight supporting units complete the nine-character roster. Cards use official ch
   <a href="assets/legends/717-super-vegito.svg"><img src="assets/legends/717-super-vegito.svg" width="48%" alt="LEGEND roster card: Super Vegito, DBL92-01L, character ID 717" /></a>
 </p>
 
-Click a card to open its full-size SVG. The staging manifest is [data/legends-roster-v2.json](data/legends-roster-v2.json); the source audit is in [docs/legends-roster-refresh.md](docs/legends-roster-refresh.md).
+Click a card to open its full-size SVG. The staging manifest is [data/legends-roster-v2.json](data/legends-roster-v2.json); the source audit is in [docs/legends-roster-refresh.md](docs/legends-roster-refresh.md); the v4 redesign audit, asset tiers and screenshots are in [docs/visual/roster-redesign-2026-12-24.md](docs/visual/roster-redesign-2026-12-24.md).
 
 <details>
 <summary>Roster metadata — names, rarity, verified DBL IDs and character pages</summary>

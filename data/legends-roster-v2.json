@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_on": "2026-12-23",
+  "updated_on": "2026-12-24",
   "status": "staging_roster_not_yet_activated",
   "source_site": "https://dblegends.net",
   "policy": "The uploaded ZIPs are private working references. Do not commit raw game artwork, effect textures, animation files, page bundles, or extracted proprietary assets to the public repository without documented redistribution permission. Publish only original project code, metadata, and artwork with cleared rights.",
@@ -41,7 +41,8 @@
           "sha256": "d711c938e4fab1b30697d96937b277502afd5f11493849ef199040c0c13f2c43",
           "bytes": 18085905,
           "width": 3880,
-          "height": 8192
+          "height": 8192,
+          "alpha_channel": true
         }
       ],
       "public_asset": {
@@ -54,6 +55,19 @@
         "derived_from": [
           "0554_VegitoSSGSS_554_Character.png"
         ]
+      },
+      "asset_audit": {
+        "source_kind": "transparent_cutout",
+        "alpha_channel_available": true,
+        "segmentation_method": "none — genuine alpha preserved from source master",
+        "mask_quality_status": "verified_alpha",
+        "derived_dimensions": [
+          557,
+          1200
+        ],
+        "visual_review": "pass — artwork intact, no background removed or faked",
+        "aura_motif": "electric",
+        "animation_tier": "B · 2.5D layered depth (float + parallax, no fake anatomy)"
       }
     },
     {
@@ -85,7 +99,8 @@
           "sha256": "fec645f1395999366793a53168de00e552f2d42263be896aa03f78d4468622fb",
           "bytes": 1055428,
           "width": 1280,
-          "height": 1280
+          "height": 1280,
+          "alpha_channel": true
         }
       ],
       "public_asset": {
@@ -98,6 +113,19 @@
         "derived_from": [
           "0508_GogetaSSGSS_508_Character.png"
         ]
+      },
+      "asset_audit": {
+        "source_kind": "transparent_cutout",
+        "alpha_channel_available": true,
+        "segmentation_method": "none — genuine alpha preserved from source master",
+        "mask_quality_status": "verified_alpha",
+        "derived_dimensions": [
+          340,
+          720
+        ],
+        "visual_review": "pass — artwork intact, no background removed or faked",
+        "aura_motif": "ribbon",
+        "animation_tier": "B · 2.5D layered depth (float + parallax, no fake anatomy)"
       }
     },
     {
@@ -129,7 +157,8 @@
           "sha256": "4de002f3be56ab152cad1910a63a2e1a121b486b13676a1cd977db418d35f5f2",
           "bytes": 2578257,
           "width": 4096,
-          "height": 4096
+          "height": 4096,
+          "alpha_channel": true
         }
       ],
       "public_asset": {
@@ -142,6 +171,19 @@
         "derived_from": [
           "0495_BrolySS1_495_Character.png"
         ]
+      },
+      "asset_audit": {
+        "source_kind": "transparent_cutout",
+        "alpha_channel_available": true,
+        "segmentation_method": "none — genuine alpha preserved from source master",
+        "mask_quality_status": "verified_alpha",
+        "derived_dimensions": [
+          448,
+          720
+        ],
+        "visual_review": "pass — artwork intact, no background removed or faked",
+        "aura_motif": "eruption",
+        "animation_tier": "B · 2.5D layered depth (float + parallax, no fake anatomy)"
       }
     },
     {
@@ -177,14 +219,16 @@
           "sha256": "f4548eb9924986e60b4323a2fdef0f81e70090be2c696b892390a42fd741200d",
           "bytes": 1056893,
           "width": 4096,
-          "height": 4096
+          "height": 4096,
+          "alpha_channel": true
         },
         {
           "file": "0735_GokuSS3_735_Chara2_KuwaDesigns.png",
           "sha256": "a008c1cd5f400c4a3f922b1e3c706ace9aef484861561f45fe2b30df02a4f6aa",
           "bytes": 506297,
           "width": 4096,
-          "height": 4096
+          "height": 4096,
+          "alpha_channel": true
         }
       ],
       "public_asset": {
@@ -198,6 +242,19 @@
           "0735_GokuSS3_735_Chara1_KuwaDesigns.png",
           "0735_GokuSS3_735_Chara2_KuwaDesigns.png"
         ]
+      },
+      "asset_audit": {
+        "source_kind": "dual_transparent_cutout",
+        "alpha_channel_available": true,
+        "segmentation_method": "none — genuine alpha preserved from source master",
+        "mask_quality_status": "verified_alpha",
+        "derived_dimensions": [
+          720,
+          664
+        ],
+        "visual_review": "pass — artwork intact, no background removed or faked",
+        "aura_motif": "dual",
+        "animation_tier": "B · 2.5D layered depth (dual aura, float + parallax, no fake anatomy)"
       }
     },
     {
@@ -233,7 +290,8 @@
           "sha256": "1ddbe9bd136d32ec0673bc90ae55be3fbc64876db5392a732ed9b532f1796fba",
           "bytes": 1421385,
           "width": 4096,
-          "height": 4096
+          "height": 4096,
+          "alpha_channel": true
         }
       ],
       "public_asset": {
@@ -246,6 +304,19 @@
         "derived_from": [
           "0680_GokuSS1_680__by_KuwaDesigns.png"
         ]
+      },
+      "asset_audit": {
+        "source_kind": "transparent_cutout",
+        "alpha_channel_available": true,
+        "segmentation_method": "none — genuine alpha preserved from source master",
+        "mask_quality_status": "verified_alpha",
+        "derived_dimensions": [
+          334,
+          720
+        ],
+        "visual_review": "pass — artwork intact, no background removed or faked",
+        "aura_motif": "flame",
+        "animation_tier": "B · 2.5D layered depth (float + parallax, no fake anatomy)"
       }
     },
     {
@@ -283,7 +354,8 @@
           "sha256": "e5e9b0330f65b147281f53ea93174c5fad8d94dadefae85dec43dc7c8167d694",
           "bytes": 938703,
           "width": 512,
-          "height": 1024
+          "height": 1024,
+          "alpha_channel": true
         }
       ],
       "public_asset": {
@@ -296,6 +368,19 @@
         "derived_from": [
           "0730_BrolyB_730_HopeCard.png"
         ]
+      },
+      "asset_audit": {
+        "source_kind": "full_card_artwork",
+        "alpha_channel_available": true,
+        "segmentation_method": "not_applied — bundle has no transparent master; official card artwork retained",
+        "mask_quality_status": "not_segmented",
+        "derived_dimensions": [
+          360,
+          720
+        ],
+        "visual_review": "pass — artwork intact, no background removed or faked",
+        "aura_motif": "eruption",
+        "animation_tier": "C · cinematic still (layered aura + light sweep, no rig)"
       }
     },
     {
@@ -332,7 +417,8 @@
           "sha256": "39b1e1aaa37a1b891bda470b7ad22a73df1463470d9785510c6928b5ba42b845",
           "bytes": 135726,
           "width": 512,
-          "height": 1024
+          "height": 1024,
+          "alpha_channel": false
         }
       ],
       "public_asset": {
@@ -345,6 +431,19 @@
         "derived_from": [
           "0751_GokuSS4_751_HopeCard.webp"
         ]
+      },
+      "asset_audit": {
+        "source_kind": "full_card_artwork",
+        "alpha_channel_available": false,
+        "segmentation_method": "not_applied — bundle has no transparent master; official card artwork retained",
+        "mask_quality_status": "not_segmented",
+        "derived_dimensions": [
+          360,
+          720
+        ],
+        "visual_review": "pass — artwork intact, no background removed or faked",
+        "aura_motif": "dual",
+        "animation_tier": "C · cinematic still (dual aura + light sweep, no rig)"
       }
     },
     {
@@ -382,7 +481,8 @@
           "sha256": "936f81b043d232b60b90292a5f17de7111c4a3a88a708e13d7336a950e99de74",
           "bytes": 914334,
           "width": 512,
-          "height": 1024
+          "height": 1024,
+          "alpha_channel": true
         }
       ],
       "public_asset": {
@@ -395,6 +495,19 @@
         "derived_from": [
           "0726_GokuBlackXV2_726_HopeCard.png"
         ]
+      },
+      "asset_audit": {
+        "source_kind": "full_card_artwork",
+        "alpha_channel_available": true,
+        "segmentation_method": "not_applied — bundle has no transparent master; official card artwork retained",
+        "mask_quality_status": "not_segmented",
+        "derived_dimensions": [
+          360,
+          720
+        ],
+        "visual_review": "pass — artwork intact, no background removed or faked",
+        "aura_motif": "dark",
+        "animation_tier": "C · cinematic still (layered aura + light sweep, no rig)"
       }
     },
     {
@@ -432,7 +545,8 @@
           "sha256": "0b83201759221ef0d30fb5f062d844da5fcb9cf2a4076183bc1b6ffd4bdc4a36",
           "bytes": 996445,
           "width": 738,
-          "height": 1724
+          "height": 1724,
+          "alpha_channel": true
         }
       ],
       "public_asset": {
@@ -445,6 +559,19 @@
         "derived_from": [
           "0717_VegitoSV_717_Chara_00.png"
         ]
+      },
+      "asset_audit": {
+        "source_kind": "transparent_cutout",
+        "alpha_channel_available": true,
+        "segmentation_method": "none — genuine alpha preserved from source master",
+        "mask_quality_status": "verified_alpha",
+        "derived_dimensions": [
+          309,
+          720
+        ],
+        "visual_review": "pass — artwork intact, no background removed or faked",
+        "aura_motif": "flame",
+        "animation_tier": "B · 2.5D layered depth (float + parallax, no fake anatomy)"
       }
     }
   ],

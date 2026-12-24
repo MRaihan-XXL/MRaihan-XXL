@@ -1,0 +1,73 @@
+{
+  "reducedDefault": false,
+  "initialStatus": "Motion running · SSGSS VEGITO",
+  "charBox": {
+    "stage": [
+      628,
+      780
+    ],
+    "char": [
+      336,
+      722
+    ]
+  },
+  "anim": {
+    "count": 1,
+    "state": "running"
+  },
+  "afterPause": {
+    "status": "Motion paused · SSGSS VEGITO",
+    "cls": "stage paused",
+    "anim": "paused",
+    "pressed": "true"
+  },
+  "afterAuraOff": {
+    "status": "Motion running · aura off · SSGSS VEGITO",
+    "cls": "stage no-aura",
+    "vis": "hidden",
+    "op": "0"
+  },
+  "afterSpeed": {
+    "out": "2×",
+    "tPulse": "3.50s"
+  },
+  "afterIntensity": {
+    "out": "1.5",
+    "pts": 20,
+    "val": "1.50"
+  },
+  "card726": {
+    "name": "SSJ ROSÉ GOKU BLACK",
+    "card": true,
+    "img": "../assets/legends/characters/726.webp"
+  },
+  "duo735": {
+    "name": "SSJ3 GOKU & SSJ2 VEGETA",
+    "card": false
+  },
+  "tilt": {
+    "px": "-0.165",
+    "py": "-0.236",
+    "cls": "stage tilting"
+  },
+  "tiltReset": "0",
+  "mobileMetrics": {
+    "sw": 390,
+    "iw": 390,
+    "stage": [
+      362,
+      453
+    ],
+    "char": [
+      98,
+      396,
+      195,
+      418
+    ]
+  },
+  "reduced": {
+    "status": "Motion paused · SSGSS VEGITO · reduced-motion preference active",
+    "cls": "stage paused",
+    "state": "paused"
+  }
+}
