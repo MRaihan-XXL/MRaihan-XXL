@@ -1,11 +1,11 @@
 {
   "light": {
     "contributions": 809,
-    "contributions_30d": 461,
+    "contributions_30d": 459,
     "contributions_90d": 654,
     "contributions_365d": 809,
-    "prev_30d": 10,
-    "delta_30d": 4510.0,
+    "prev_30d": 12,
+    "delta_30d": 3725.0,
     "commits_365d": null,
     "active_days_365": 75,
     "current_streak": 12,
@@ -15,10 +15,6 @@
       "contributions": 329
     },
     "daily_90d": [
-      {
-        "date": "2026-09-25",
-        "count": 0
-      },
       {
         "date": "2026-09-26",
         "count": 0
@@ -374,6 +370,10 @@
       {
         "date": "2026-12-23",
         "count": 2
+      },
+      {
+        "date": "2026-12-24",
+        "count": 0
       }
     ],
     "last_push": {
@@ -2252,6 +2252,10 @@
       {
         "date": "2026-12-23",
         "count": 2
+      },
+      {
+        "date": "2026-12-24",
+        "count": 0
       }
     ]
   },
@@ -2308,7 +2312,7 @@
   "freshness": {
     "repositories": {
       "status": "ok",
-      "updated_at": "2026-12-23T16:37:03Z",
+      "updated_at": "2026-12-24T01:48:33Z",
       "error": null
     },
     "heavy": {
@@ -3789,6 +3793,10 @@
       {
         "date": "2026-12-23",
         "count": 2
+      },
+      {
+        "date": "2026-12-24",
+        "count": 0
       }
     ],
     "repos": [
@@ -4151,11 +4159,11 @@
   },
   "insights": [
     {
-      "text": "The last 30 days recorded 461 contributions, up by 451 from the previous 30 days (10).",
+      "text": "The last 30 days recorded 459 contributions, up by 447 from the previous 30 days (12).",
       "period": "30 days vs previous 30 days",
       "method": "GraphQL contribution calendar, UTC, 30-day windows",
-      "metric": "contributions_30d=461; prev_30d=10",
-      "timestamp": "2026-12-23T16:37:03Z",
+      "metric": "contributions_30d=459; prev_30d=12",
+      "timestamp": "2026-12-24T01:48:33Z",
       "status": "available"
     },
     {
@@ -4163,7 +4171,7 @@
       "period": "365 days",
       "method": "Sum of contribution counts grouped by UTC weekday",
       "metric": "busiest_weekday=Thu; count=329",
-      "timestamp": "2026-12-23T16:37:03Z",
+      "timestamp": "2026-12-24T01:48:33Z",
       "status": "available"
     },
     {
@@ -4171,7 +4179,7 @@
       "period": "last daily language refresh",
       "method": "GitHub languages API, byte totals on owned non-fork repositories",
       "metric": "language=JavaScript; share=64%; repos=8",
-      "timestamp": "2026-12-23T16:37:03Z",
+      "timestamp": "2026-12-24T01:48:33Z",
       "status": "available"
     },
     {
@@ -4179,7 +4187,7 @@
       "period": "latest public push",
       "method": "REST repositories list sorted by pushed_at; age in UTC",
       "metric": "repo=all-in-one; pushed_at=2026-12-23T09:49:41Z",
-      "timestamp": "2026-12-23T16:37:03Z",
+      "timestamp": "2026-12-24T01:48:33Z",
       "status": "available"
     },
     {
@@ -4187,11 +4195,11 @@
       "period": "365 days",
       "method": "GraphQL contribution calendar, UTC",
       "metric": "active_days_365=75",
-      "timestamp": "2026-12-23T16:37:03Z",
+      "timestamp": "2026-12-24T01:48:33Z",
       "status": "available"
     }
   ],
-  "generated_at": "2026-12-23T16:37:03Z",
-  "last_success_at": "2026-12-23T16:37:03Z",
+  "generated_at": "2026-12-24T01:48:33Z",
+  "last_success_at": "2026-12-24T01:48:33Z",
   "status": "ok"
 }
