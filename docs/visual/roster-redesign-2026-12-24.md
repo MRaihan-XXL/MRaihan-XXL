@@ -194,9 +194,19 @@ Review cycle performed during this pass:
 
 ## M. GitHub Actions
 
-Not run from this pass yet. Local validators above reproduce the workflows' checks.
-Real GitHub README rendering (camo/SVG animation behavior) was **not** inspected —
-status **PENDING**. Local harness screenshots approximate GitHub README styling only.
+Pushed to `main` as commit `98ee101` (rebased on the four automation telemetry
+commits that landed in the meantime). Push-triggered workflows for that commit:
+
+| Workflow | Run | Result |
+| --- | ---: | --- |
+| Live profile cards | 51537251011 | success |
+| Validate profile artwork | 51537251090 | success |
+
+Real GitHub README rendering (camo proxy, SVG CSS animation behavior) was **not**
+visually inspected from this machine — status **PENDING**. Local harness screenshots
+approximate GitHub README styling only. The live workflow did rewrite the
+automatically generated telemetry cards after the push; the Legends roster SVGs and
+player are not touched by that automation.
 
 ## N. Changed files
 
