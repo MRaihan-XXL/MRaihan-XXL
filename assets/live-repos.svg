@@ -9,7 +9,7 @@
 <text x="70" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">all-in-one</text>
 <circle cx="560" cy="115" r="6" fill="#f1e05a"/><text x="574" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">JavaScript</text>
 <text x="710" y="120" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#39c5ff">&#9733; 0</text>
-<text x="884" y="120" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Dec 23, 2026</text>
+<text x="884" y="120" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#58a6ff">Dec 24, 2026</text>
 <text x="36" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12" fill="#484f58">02</text>
 <text x="70" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="600" fill="#c9d1d9">H1H024056_Praktikum_IoT</text>
 <circle cx="560" cy="151" r="6" fill="#f34b7d"/><text x="574" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#79c0ff">C++</text>
