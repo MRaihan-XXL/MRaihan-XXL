@@ -8,16 +8,16 @@
 <rect x="28" y="78" width="520" height="148" fill="#0d1424" stroke="#39c5ff" stroke-width="2"/>
 <rect x="28" y="78" width="4" height="148" fill="#39c5ff"/>
 <text x="46" y="105" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="1" fill="#39c5ff">30 days vs previous 30 d &#183; GraphQL contribution calendar,</text>
-<text x="46" y="136" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">The last 30 days recorded 459</text><text x="46" y="160" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">contributions, up by 447 from the previous</text><text x="46" y="184" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">30 days (12).</text>
+<text x="46" y="136" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">The last 30 days recorded 460</text><text x="46" y="160" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">contributions, up by 448 from the previous</text><text x="46" y="184" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">30 days (12).</text>
 <line x1="46" y1="199" x2="530" y2="199" stroke="#1f6feb" stroke-opacity="0.35"/>
-<text x="46" y="216" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">contributions_30d=459; prev_30d=12 &#183; Dec 24, 2026</text>
+<text x="46" y="216" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">contributions_30d=460; prev_30d=12 &#183; Dec 24, 2026</text>
 
 <rect x="560" y="78" width="520" height="148" fill="#0d1424" stroke="#39c5ff" stroke-width="2"/>
 <rect x="560" y="78" width="4" height="148" fill="#39c5ff"/>
 <text x="578" y="105" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="1" fill="#39c5ff">365 days &#183; Sum of contribution counts gro</text>
-<text x="578" y="136" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">Thu is the most active weekday across the</text><text x="578" y="160" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">available contribution calendar (329</text><text x="578" y="184" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">contributions).</text>
+<text x="578" y="136" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">Thu is the most active weekday across the</text><text x="578" y="160" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">available contribution calendar (330</text><text x="578" y="184" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">contributions).</text>
 <line x1="578" y1="199" x2="1062" y2="199" stroke="#1f6feb" stroke-opacity="0.35"/>
-<text x="578" y="216" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">busiest_weekday=Thu; count=329 &#183; Dec 24, 2026</text>
+<text x="578" y="216" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">busiest_weekday=Thu; count=330 &#183; Dec 24, 2026</text>
 
 <rect x="28" y="238" width="520" height="148" fill="#0d1424" stroke="#39c5ff" stroke-width="2"/>
 <rect x="28" y="238" width="4" height="148" fill="#39c5ff"/>
@@ -36,8 +36,8 @@
 <rect x="28" y="398" width="1044" height="148" fill="#0d1424" stroke="#39c5ff" stroke-width="2"/>
 <rect x="28" y="398" width="4" height="148" fill="#39c5ff"/>
 <text x="46" y="425" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="1" fill="#39c5ff">365 days &#183; GraphQL contribution calendar,</text>
-<text x="46" y="456" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">Active days in the available calendar: 75.</text><text x="46" y="480" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">Consistency is counted as days with at</text><text x="46" y="504" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">least one contribution.</text>
+<text x="46" y="456" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">Active days in the available calendar: 76.</text><text x="46" y="480" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">Consistency is counted as days with at</text><text x="46" y="504" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="18" fill="#e6f1ff">least one contribution.</text>
 <line x1="46" y1="519" x2="1054" y2="519" stroke="#1f6feb" stroke-opacity="0.35"/>
-<text x="46" y="536" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">active_days_365=75 &#183; Dec 24, 2026</text>
+<text x="46" y="536" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">active_days_365=76 &#183; Dec 24, 2026</text>
 
 <rect class="telemetry-scan" x="0" y="0" width="3" height="570" fill="#39c5ff" opacity="0.12"/></svg>
