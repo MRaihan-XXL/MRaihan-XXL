@@ -16,7 +16,7 @@
 <circle class="pd-dot" cx="38" cy="32" r="5" fill="#39c5ff"/>
 <text x="52" y="37" font-family="'Courier New', Courier, monospace" font-size="11" letter-spacing="2" fill="#39c5ff">LIVE · AUTO-DISCOVERED</text>
 <text x="28" y="76" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="34" fill="#e6f1ff">PROJECT DISCOVERY</text>
-<text x="28" y="101" font-family="'Courier New', Courier, monospace" font-size="11" fill="#8b949e">14 PUBLIC REPOSITORIES · 8 CATEGORIES · UPDATED Dec 24, 2026 · PRIVATE / FORK / ARCHIVED EXCLUDED</text>
+<text x="28" y="101" font-family="'Courier New', Courier, monospace" font-size="11" fill="#8b949e">14 PUBLIC REPOSITORIES · 8 CATEGORIES · UPDATED Dec 25, 2026 · PRIVATE / FORK / ARCHIVED EXCLUDED</text>
 <line x1="28" y1="116" x2="972" y2="116" stroke="#1f6feb" stroke-width="2"/>
 <a href="https://github.com/MRaihan-XXL/prompt-mint" target="_blank" rel="noopener">
 <title>MRaihan-XXL/prompt-mint — AI &amp; Machine Learning</title>
@@ -85,35 +85,35 @@
 <text x="477" y="484" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
 <text x="48" y="506" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#8b949e">No description provided.</text>
 </a>
-<a href="https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT" target="_blank" rel="noopener">
-<title>MRaihan-XXL/H1H024056_Praktikum_IoT — IoT &amp; Embedded Systems</title>
-<rect class="pd-card" x="509" y="420" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
-<rect x="509" y="420" width="5" height="132" rx="2.5" fill="#34d399"/>
-<text x="529" y="447" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">H1H024056_Praktikum_IoT</text>
-<text x="958" y="446" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Dec 22, 2026</text>
-<text x="529" y="466" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#34d399">IoT &amp; Embedded Systems</text>
-<circle cx="530" cy="480" r="4" fill="#f34b7d"/>
-<text x="540" y="484" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">C++</text>
-<text x="659" y="484" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
-<text x="958" y="484" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
-<text x="529" y="506" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">IoT lab workbook: ESP32 sensor, WiFi, HTTP/MQTT and data</text>
-<text x="529" y="523" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">visualization exercises (H1H024056).</text>
-<text x="529" y="542" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">#arduino · #esp32 · #iot</text>
-</a>
 <a href="https://github.com/MRaihan-XXL/automated-sorting-conveyor" target="_blank" rel="noopener">
 <title>MRaihan-XXL/automated-sorting-conveyor — IoT &amp; Embedded Systems</title>
+<rect class="pd-card" x="509" y="420" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="509" y="420" width="5" height="132" rx="2.5" fill="#34d399"/>
+<text x="529" y="447" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">automated-sorting-conveyor</text>
+<text x="958" y="446" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Dec 25, 2026</text>
+<text x="529" y="466" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#34d399">IoT &amp; Embedded Systems</text>
+<circle cx="530" cy="480" r="4" fill="#00add8"/>
+<text x="540" y="484" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">Go</text>
+<text x="659" y="484" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
+<text x="958" y="484" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
+<text x="529" y="506" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">ESP32 automated sorting conveyor with Go Fiber dashboard:</text>
+<text x="529" y="523" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">MQTT, SSE, IR/HC-SR04/LDR quality checks.</text>
+<text x="529" y="542" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">#esp32 · #golang · #iot +1</text>
+</a>
+<a href="https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT" target="_blank" rel="noopener">
+<title>MRaihan-XXL/H1H024056_Praktikum_IoT — IoT &amp; Embedded Systems</title>
 <rect class="pd-card" x="28" y="566" width="463" height="132" rx="10" fill="#0d1424" stroke="#1f6feb" stroke-opacity="0.55" stroke-width="1.5"/>
 <rect x="28" y="566" width="5" height="132" rx="2.5" fill="#34d399"/>
-<text x="48" y="593" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">automated-sorting-conveyor</text>
+<text x="48" y="593" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="17" font-weight="700" fill="#e6f1ff">H1H024056_Praktikum_IoT</text>
 <text x="477" y="592" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="10" fill="#8b949e">Dec 22, 2026</text>
 <text x="48" y="612" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#34d399">IoT &amp; Embedded Systems</text>
-<circle cx="49" cy="626" r="4" fill="#e34c26"/>
-<text x="59" y="630" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">HTML</text>
+<circle cx="49" cy="626" r="4" fill="#f34b7d"/>
+<text x="59" y="630" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#79c0ff">C++</text>
 <text x="178" y="630" font-family="'Courier New', Courier, monospace" font-size="10.5" fill="#8b949e">★ 0</text>
 <text x="477" y="630" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#1f6feb">github ↗</text>
-<text x="48" y="652" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">ESP32 automated sorting conveyor with Go Fiber dashboard:</text>
-<text x="48" y="669" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">MQTT, SSE, IR/HC-SR04/LDR quality checks.</text>
-<text x="48" y="688" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">#esp32 · #golang · #iot +1</text>
+<text x="48" y="652" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">IoT lab workbook: ESP32 sensor, WiFi, HTTP/MQTT and data</text>
+<text x="48" y="669" font-family="'Segoe UI', Roboto, system-ui, sans-serif" font-size="12" fill="#e6f1ff">visualization exercises (H1H024056).</text>
+<text x="48" y="688" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">#arduino · #esp32 · #iot</text>
 </a>
 <a href="https://github.com/MRaihan-XXL/H1H024056_Praktikum-Sistem-Mikrokontroler" target="_blank" rel="noopener">
 <title>MRaihan-XXL/H1H024056_Praktikum-Sistem-Mikrokontroler — IoT &amp; Embedded Systems</title>

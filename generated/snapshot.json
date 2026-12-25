@@ -377,9 +377,9 @@
       }
     ],
     "last_push": {
-      "repo": "all-in-one",
-      "language": "JavaScript",
-      "pushed_at": "2026-12-24T10:05:00Z",
+      "repo": "automated-sorting-conveyor",
+      "language": "Go",
+      "pushed_at": "2026-12-25T12:57:49Z",
       "age_days": 0,
       "status": "ACTIVE"
     },
@@ -425,6 +425,30 @@
     "repos_owned": 17,
     "repos": [
       {
+        "id": 1447187269,
+        "name": "automated-sorting-conveyor",
+        "full_name": "MRaihan-XXL/automated-sorting-conveyor",
+        "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
+        "description": "ESP32 automated sorting conveyor with Go Fiber dashboard: MQTT, SSE, IR/HC-SR04/LDR quality checks.",
+        "language": "Go",
+        "topics": [
+          "esp32",
+          "golang",
+          "iot",
+          "mqtt"
+        ],
+        "fork": false,
+        "archived": false,
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "homepage": "",
+        "default_branch": "main",
+        "pushed_at": "2026-12-25T12:57:49Z",
+        "updated_at": "2026-12-25T13:57:53Z",
+        "created_at": "2026-11-05T15:40:47Z"
+      },
+      {
         "id": 1392527224,
         "name": "all-in-one",
         "full_name": "MRaihan-XXL/all-in-one",
@@ -460,7 +484,7 @@
         "open_issues": 1,
         "homepage": "https://mraihan-xxl.github.io/all-in-one/",
         "default_branch": "main",
-        "pushed_at": "2026-12-24T10:05:00Z",
+        "pushed_at": "2026-12-25T10:11:02Z",
         "updated_at": "2026-11-12T11:54:47Z",
         "created_at": "2026-09-28T11:27:54Z"
       },
@@ -486,30 +510,6 @@
         "pushed_at": "2026-12-22T08:06:32Z",
         "updated_at": "2026-12-22T08:10:44Z",
         "created_at": "2026-09-03T15:14:48Z"
-      },
-      {
-        "id": 1447187269,
-        "name": "automated-sorting-conveyor",
-        "full_name": "MRaihan-XXL/automated-sorting-conveyor",
-        "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
-        "description": "ESP32 automated sorting conveyor with Go Fiber dashboard: MQTT, SSE, IR/HC-SR04/LDR quality checks.",
-        "language": "HTML",
-        "topics": [
-          "esp32",
-          "golang",
-          "iot",
-          "mqtt"
-        ],
-        "fork": false,
-        "archived": false,
-        "stars": 0,
-        "forks": 0,
-        "open_issues": 0,
-        "homepage": "",
-        "default_branch": "main",
-        "pushed_at": "2026-12-22T08:06:25Z",
-        "updated_at": "2026-12-22T08:10:47Z",
-        "created_at": "2026-11-05T15:40:47Z"
       },
       {
         "id": 1505201421,
@@ -2264,7 +2264,7 @@
     ]
   },
   "heavy": {
-    "fetched_at": "2026-12-24T15:25:36Z",
+    "fetched_at": "2026-12-25T14:47:01Z",
     "prs_opened_30d": 39,
     "prs_merged_30d": 35,
     "issues_opened_30d": 2,
@@ -2272,43 +2272,43 @@
     "languages": [
       {
         "name": "JavaScript",
-        "bytes": 784708,
-        "share": 0.6441
+        "bytes": 785128,
+        "share": 0.6356
       },
       {
         "name": "PHP",
         "bytes": 92510,
-        "share": 0.0759
+        "share": 0.0749
+      },
+      {
+        "name": "HTML",
+        "bytes": 79598,
+        "share": 0.0644
       },
       {
         "name": "Python",
         "bytes": 78506,
-        "share": 0.0644
-      },
-      {
-        "name": "HTML",
-        "bytes": 76604,
-        "share": 0.0629
+        "share": 0.0636
       },
       {
         "name": "Go",
-        "bytes": 52240,
-        "share": 0.0429
+        "bytes": 65849,
+        "share": 0.0533
       },
       {
         "name": "C++",
         "bytes": 37323,
-        "share": 0.0306
+        "share": 0.0302
       },
       {
         "name": "TypeScript",
         "bytes": 28117,
-        "share": 0.0231
+        "share": 0.0228
       },
       {
         "name": "CSS",
         "bytes": 27824,
-        "share": 0.0228
+        "share": 0.0225
       }
     ],
     "language_repo_count": 8
@@ -2316,12 +2316,12 @@
   "freshness": {
     "repositories": {
       "status": "ok",
-      "updated_at": "2026-12-25T00:53:10Z",
+      "updated_at": "2026-12-25T14:47:02Z",
       "error": null
     },
     "heavy": {
-      "last_attempt_at": "2026-12-24T15:25:36Z",
-      "last_success_at": "2026-12-24T15:25:36Z"
+      "last_attempt_at": "2026-12-25T14:47:01Z",
+      "last_success_at": "2026-12-25T14:47:01Z"
     }
   },
   "cache": {
@@ -3809,6 +3809,30 @@
     ],
     "repos": [
       {
+        "id": 1447187269,
+        "name": "automated-sorting-conveyor",
+        "full_name": "MRaihan-XXL/automated-sorting-conveyor",
+        "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
+        "description": "ESP32 automated sorting conveyor with Go Fiber dashboard: MQTT, SSE, IR/HC-SR04/LDR quality checks.",
+        "language": "Go",
+        "topics": [
+          "esp32",
+          "golang",
+          "iot",
+          "mqtt"
+        ],
+        "fork": false,
+        "archived": false,
+        "stars": 0,
+        "forks": 0,
+        "open_issues": 0,
+        "homepage": "",
+        "default_branch": "main",
+        "pushed_at": "2026-12-25T12:57:49Z",
+        "updated_at": "2026-12-25T13:57:53Z",
+        "created_at": "2026-11-05T15:40:47Z"
+      },
+      {
         "id": 1392527224,
         "name": "all-in-one",
         "full_name": "MRaihan-XXL/all-in-one",
@@ -3844,7 +3868,7 @@
         "open_issues": 1,
         "homepage": "https://mraihan-xxl.github.io/all-in-one/",
         "default_branch": "main",
-        "pushed_at": "2026-12-24T10:05:00Z",
+        "pushed_at": "2026-12-25T10:11:02Z",
         "updated_at": "2026-11-12T11:54:47Z",
         "created_at": "2026-09-28T11:27:54Z"
       },
@@ -3870,30 +3894,6 @@
         "pushed_at": "2026-12-22T08:06:32Z",
         "updated_at": "2026-12-22T08:10:44Z",
         "created_at": "2026-09-03T15:14:48Z"
-      },
-      {
-        "id": 1447187269,
-        "name": "automated-sorting-conveyor",
-        "full_name": "MRaihan-XXL/automated-sorting-conveyor",
-        "url": "https://github.com/MRaihan-XXL/automated-sorting-conveyor",
-        "description": "ESP32 automated sorting conveyor with Go Fiber dashboard: MQTT, SSE, IR/HC-SR04/LDR quality checks.",
-        "language": "HTML",
-        "topics": [
-          "esp32",
-          "golang",
-          "iot",
-          "mqtt"
-        ],
-        "fork": false,
-        "archived": false,
-        "stars": 0,
-        "forks": 0,
-        "open_issues": 0,
-        "homepage": "",
-        "default_branch": "main",
-        "pushed_at": "2026-12-22T08:06:25Z",
-        "updated_at": "2026-12-22T08:10:47Z",
-        "created_at": "2026-11-05T15:40:47Z"
       },
       {
         "id": 1505201421,
@@ -4163,7 +4163,7 @@
       }
     ],
     "repos_owned": 17,
-    "heavy_attempt_at": "2026-12-24T15:25:36Z"
+    "heavy_attempt_at": "2026-12-25T14:47:01Z"
   },
   "insights": [
     {
@@ -4171,7 +4171,7 @@
       "period": "30 days vs previous 30 days",
       "method": "GraphQL contribution calendar, UTC, 30-day windows",
       "metric": "contributions_30d=461; prev_30d=12",
-      "timestamp": "2026-12-25T00:53:10Z",
+      "timestamp": "2026-12-25T14:47:02Z",
       "status": "available"
     },
     {
@@ -4179,7 +4179,7 @@
       "period": "365 days",
       "method": "Sum of contribution counts grouped by UTC weekday",
       "metric": "busiest_weekday=Thu; count=331",
-      "timestamp": "2026-12-25T00:53:10Z",
+      "timestamp": "2026-12-25T14:47:02Z",
       "status": "available"
     },
     {
@@ -4187,15 +4187,15 @@
       "period": "last daily language refresh",
       "method": "GitHub languages API, byte totals on owned non-fork repositories",
       "metric": "language=JavaScript; share=64%; repos=8",
-      "timestamp": "2026-12-25T00:53:10Z",
+      "timestamp": "2026-12-25T14:47:02Z",
       "status": "available"
     },
     {
-      "text": "Most recently pushed repository: all-in-one (JavaScript), 0 days ago at the snapshot time.",
+      "text": "Most recently pushed repository: automated-sorting-conveyor (Go), 0 days ago at the snapshot time.",
       "period": "latest public push",
       "method": "REST repositories list sorted by pushed_at; age in UTC",
-      "metric": "repo=all-in-one; pushed_at=2026-12-24T10:05:00Z",
-      "timestamp": "2026-12-25T00:53:10Z",
+      "metric": "repo=automated-sorting-conveyor; pushed_at=2026-12-25T12:57:49Z",
+      "timestamp": "2026-12-25T14:47:02Z",
       "status": "available"
     },
     {
@@ -4203,11 +4203,11 @@
       "period": "365 days",
       "method": "GraphQL contribution calendar, UTC",
       "metric": "active_days_365=76",
-      "timestamp": "2026-12-25T00:53:10Z",
+      "timestamp": "2026-12-25T14:47:02Z",
       "status": "available"
     }
   ],
-  "generated_at": "2026-12-25T00:53:10Z",
-  "last_success_at": "2026-12-25T00:53:10Z",
+  "generated_at": "2026-12-25T14:47:02Z",
+  "last_success_at": "2026-12-25T14:47:02Z",
   "status": "ok"
 }

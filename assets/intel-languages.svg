@@ -13,27 +13,27 @@
 
 <text x="40" y="158" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">PHP</text>
 <rect x="190" y="147" width="240" height="15" fill="#0d1424"/>
-<rect x="190" y="147" width="36" height="15" fill="#4f5d95" class="telemetry-value"/>
-<text x="446" y="159" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">8%</text>
+<rect x="190" y="147" width="32" height="15" fill="#4f5d95" class="telemetry-value"/>
+<text x="446" y="159" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">7%</text>
 <text x="500" y="159" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">90KB</text>
 
-<text x="40" y="196" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">Python</text>
+<text x="40" y="196" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">HTML</text>
 <rect x="190" y="185" width="240" height="15" fill="#0d1424"/>
-<rect x="190" y="185" width="27" height="15" fill="#3572a5" class="telemetry-value"/>
+<rect x="190" y="185" width="27" height="15" fill="#e34c26" class="telemetry-value"/>
 <text x="446" y="197" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">6%</text>
-<text x="500" y="197" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">76KB</text>
+<text x="500" y="197" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">77KB</text>
 
-<text x="40" y="234" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">HTML</text>
+<text x="40" y="234" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">Python</text>
 <rect x="190" y="223" width="240" height="15" fill="#0d1424"/>
-<rect x="190" y="223" width="27" height="15" fill="#e34c26" class="telemetry-value"/>
+<rect x="190" y="223" width="27" height="15" fill="#3572a5" class="telemetry-value"/>
 <text x="446" y="235" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">6%</text>
-<text x="500" y="235" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">74KB</text>
+<text x="500" y="235" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">76KB</text>
 
 <text x="40" y="272" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">Go</text>
 <rect x="190" y="261" width="240" height="15" fill="#0d1424"/>
-<rect x="190" y="261" width="18" height="15" fill="#00add8" class="telemetry-value"/>
-<text x="446" y="273" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">4%</text>
-<text x="500" y="273" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">51KB</text>
+<rect x="190" y="261" width="23" height="15" fill="#00add8" class="telemetry-value"/>
+<text x="446" y="273" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">5%</text>
+<text x="500" y="273" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">64KB</text>
 
 <text x="40" y="310" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">C++</text>
 <rect x="190" y="299" width="240" height="15" fill="#0d1424"/>
@@ -41,5 +41,5 @@
 <text x="446" y="311" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">3%</text>
 <text x="500" y="311" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">36KB</text>
 
-<text x="40" y="348" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">REFRESHED Dec 24, 2026 &#183; SOURCE: GITHUB LANGUAGES API</text>
+<text x="40" y="348" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">REFRESHED Dec 25, 2026 &#183; SOURCE: GITHUB LANGUAGES API</text>
 <rect class="telemetry-scan" x="0" y="0" width="3" height="360" fill="#39c5ff" opacity="0.12"/></svg>

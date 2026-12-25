@@ -128,8 +128,8 @@ Every public repository owned by this profile is discovered from the GitHub REST
 | [H1H024056-Raihan-Pemweb2](https://github.com/MRaihan-XXL/H1H024056-Raihan-Pemweb2) | Web Development | PHP | Nov 12, 2026 |
 | [MRaihan-XXL.github.io](https://github.com/MRaihan-XXL/MRaihan-XXL.github.io) | Web Development | HTML | Oct 13, 2026 |
 | [PHP-Collection-Framework](https://github.com/MRaihan-XXL/PHP-Collection-Framework) | Backend Engineering | PHP | Nov 08, 2025 |
+| [automated-sorting-conveyor](https://github.com/MRaihan-XXL/automated-sorting-conveyor) | IoT & Embedded Systems | Go | Dec 25, 2026 |
 | [H1H024056_Praktikum_IoT](https://github.com/MRaihan-XXL/H1H024056_Praktikum_IoT) | IoT & Embedded Systems | C++ | Dec 22, 2026 |
-| [automated-sorting-conveyor](https://github.com/MRaihan-XXL/automated-sorting-conveyor) | IoT & Embedded Systems | HTML | Dec 22, 2026 |
 | [H1H024056_Praktikum-Sistem-Mikrokontroler](https://github.com/MRaihan-XXL/H1H024056_Praktikum-Sistem-Mikrokontroler) | IoT & Embedded Systems | C++ | May 21, 2026 |
 | [Sistem-Parkir-Otomatis-Tugas-Laporan-Sistem-Mikrokontroller-](https://github.com/MRaihan-XXL/Sistem-Parkir-Otomatis-Tugas-Laporan-Sistem-Mikrokontroller-) | IoT & Embedded Systems | C++ | Apr 25, 2026 |
 | [Tugas-Sistem-Mikrokontroler](https://github.com/MRaihan-XXL/Tugas-Sistem-Mikrokontroler) | IoT & Embedded Systems | C++ | Apr 15, 2026 |
@@ -138,7 +138,7 @@ Every public repository owned by this profile is discovered from the GitHub REST
 | [profile-auto-discovery-canary](https://github.com/MRaihan-XXL/profile-auto-discovery-canary) | Other Projects | Not specified | Dec 21, 2026 |
 | [simple-webapp-docker](https://github.com/MRaihan-XXL/simple-webapp-docker) | Other Projects | Not specified | Apr 28, 2026 |
 
-<sub>Generated Dec 24, 2026 from public GitHub data. Edit `data/project-overrides.json`, not this block. Full data: [`generated/projects.json`](generated/projects.json).</sub>
+<sub>Generated Dec 25, 2026 from public GitHub data. Edit `data/project-overrides.json`, not this block. Full data: [`generated/projects.json`](generated/projects.json).</sub>
 </details>
 <!-- PROJECT_DISCOVERY:END -->
 
