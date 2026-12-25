@@ -16,10 +16,6 @@
     },
     "daily_90d": [
       {
-        "date": "2026-09-26",
-        "count": 0
-      },
-      {
         "date": "2026-09-27",
         "count": 0
       },
@@ -374,6 +370,10 @@
       {
         "date": "2026-12-24",
         "count": 2
+      },
+      {
+        "date": "2026-12-25",
+        "count": 0
       }
     ],
     "last_push": {
@@ -2256,6 +2256,10 @@
       {
         "date": "2026-12-24",
         "count": 2
+      },
+      {
+        "date": "2026-12-25",
+        "count": 0
       }
     ]
   },
@@ -2312,7 +2316,7 @@
   "freshness": {
     "repositories": {
       "status": "ok",
-      "updated_at": "2026-12-24T15:25:38Z",
+      "updated_at": "2026-12-25T00:53:10Z",
       "error": null
     },
     "heavy": {
@@ -3797,6 +3801,10 @@
       {
         "date": "2026-12-24",
         "count": 2
+      },
+      {
+        "date": "2026-12-25",
+        "count": 0
       }
     ],
     "repos": [
@@ -4163,7 +4171,7 @@
       "period": "30 days vs previous 30 days",
       "method": "GraphQL contribution calendar, UTC, 30-day windows",
       "metric": "contributions_30d=461; prev_30d=12",
-      "timestamp": "2026-12-24T15:25:38Z",
+      "timestamp": "2026-12-25T00:53:10Z",
       "status": "available"
     },
     {
@@ -4171,7 +4179,7 @@
       "period": "365 days",
       "method": "Sum of contribution counts grouped by UTC weekday",
       "metric": "busiest_weekday=Thu; count=331",
-      "timestamp": "2026-12-24T15:25:38Z",
+      "timestamp": "2026-12-25T00:53:10Z",
       "status": "available"
     },
     {
@@ -4179,7 +4187,7 @@
       "period": "last daily language refresh",
       "method": "GitHub languages API, byte totals on owned non-fork repositories",
       "metric": "language=JavaScript; share=64%; repos=8",
-      "timestamp": "2026-12-24T15:25:38Z",
+      "timestamp": "2026-12-25T00:53:10Z",
       "status": "available"
     },
     {
@@ -4187,7 +4195,7 @@
       "period": "latest public push",
       "method": "REST repositories list sorted by pushed_at; age in UTC",
       "metric": "repo=all-in-one; pushed_at=2026-12-24T10:05:00Z",
-      "timestamp": "2026-12-24T15:25:38Z",
+      "timestamp": "2026-12-25T00:53:10Z",
       "status": "available"
     },
     {
@@ -4195,11 +4203,11 @@
       "period": "365 days",
       "method": "GraphQL contribution calendar, UTC",
       "metric": "active_days_365=76",
-      "timestamp": "2026-12-24T15:25:38Z",
+      "timestamp": "2026-12-25T00:53:10Z",
       "status": "available"
     }
   ],
-  "generated_at": "2026-12-24T15:25:38Z",
-  "last_success_at": "2026-12-24T15:25:38Z",
+  "generated_at": "2026-12-25T00:53:10Z",
+  "last_success_at": "2026-12-25T00:53:10Z",
   "status": "ok"
 }
