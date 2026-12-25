@@ -24,16 +24,16 @@
 ## Legends Roster
 
 <p align="center">
-  <a href="assets/legends/554-ssgss-vegito.svg"><img src="assets/legends/554-ssgss-vegito.gif" width="100%" alt="ULTRA main hero banner: SSGSS Vegito, DBL61-01U, official Dragon Ball Legends character cutout breaking out of a portal frame inside a layered cyan electric aura; 2.5D pop-out look, not a skeletal rig" /></a>
+  <a href="assets/legends/554-ssgss-vegito.svg"><img src="assets/legends/554-ssgss-vegito.gif" width="100%" alt="ULTRA main hero banner: SSGSS Vegito, DBL61-01U, official Dragon Ball Legends character cutout on an editorial ink backdrop with a layered cyan electric aura and 2.5D depth stack; parallax illusion, not a skeletal rig" /></a>
 </p>
 
 <p align="center"><strong>MAIN HERO · ULTRA · DBL61-01U</strong> — Super Saiyan God SS Vegito, character ID 554.</p>
 
 <p align="center">
-  <a href="player/legends.html"><strong>▶ Open the interactive Legends Breakframe Player</strong></a>
+  <a href="player/legends.html">Open the interactive Legends Character Player</a>
 </p>
 
-Eight supporting units complete the nine-character roster. Every card shares one frame language, one typography scale and one label layout, with its own accent color and aura motif (electric, ribbon, eruption, flame, dual or dark). All nine units are transparent cutouts that break out of an inner portal frame: six keep the source alpha, and units 730, 751 and 726 were segmented from their official card artwork and verified on dark, light and colored backgrounds (`docs/visual/_audit/final-preview.jpg`). The README shows real-browser rendered animated GIFs (moving character, aura, arcs and particles) because README image embedding does not reliably run SVG animation; clicking any card opens its full-size animated SVG. Every frame also has complete static art. Frame, layout, typography and aura art are original. No AI-generated character art is used, and no skeletal animation is claimed. Rights review is still pending.
+Eight supporting units complete the nine-character roster. Every card shares one editorial design system: deep ink backdrop, one typography scale, one label layout, no neon frames, and its own accent color, aura motif and motion profile (electric, ribbon, eruption, flame, dual, dark or shock). All nine units are transparent cutouts: six keep the source alpha, and units 730, 751 and 726 were segmented from their official card artwork and verified on dark, light and colored backgrounds (`docs/visual/_audit/final-preview.jpg`). The README shows real-browser rendered animated GIFs that start automatically and loop, because README image embedding does not reliably run SVG animation; clicking any card opens its full-size animated SVG. Every frame also has complete static art. The depth effect is an honest 2.5D stack (aura behind, dark depth ghost, accent rim glow, character cutout, foreground haze) that moves on layered timing, not a true 3D mesh and not a skeletal rig. Unit 735 is the only unit with two separate source layers: SSJ3 Goku and SSJ2 Vegeta float on independent phases and both stay visible. Layout, typography and aura art are original recreations; no official game effect layer is used and no AI-generated character art is used. Rights review is still pending.
 
 <p align="center">
   <a href="assets/legends/508-gogeta.svg"><img src="assets/legends/508-gogeta.gif" width="48%" alt="ULTRA roster card: SSGSS Gogeta, DBL54-05U, character ID 508" /></a>
@@ -52,7 +52,7 @@ Eight supporting units complete the nine-character roster. Every card shares one
   <a href="assets/legends/717-super-vegito.svg"><img src="assets/legends/717-super-vegito.gif" width="48%" alt="LEGEND roster card: Super Vegito, DBL92-01L, character ID 717" /></a>
 </p>
 
-Click a card to open its full-size animated SVG. The staging manifest is [data/legends-roster-v2.json](data/legends-roster-v2.json); the source audit is in [docs/legends-roster-refresh.md](docs/legends-roster-refresh.md); the v4 redesign audit, asset tiers and screenshots are in [docs/visual/roster-redesign-2026-12-24.md](docs/visual/roster-redesign-2026-12-24.md); the cutout repair and browser QA pass is in [docs/visual/roster-cutout-qa-2026-12-25.md](docs/visual/roster-cutout-qa-2026-12-25.md).
+Click a card to open its full-size animated SVG. The staging manifest is [data/legends-roster-v2.json](data/legends-roster-v2.json); the source audit is in [docs/legends-roster-refresh.md](docs/legends-roster-refresh.md); the v4 redesign audit, asset tiers and screenshots are in [docs/visual/roster-redesign-2026-12-24.md](docs/visual/roster-redesign-2026-12-24.md); the cutout repair and browser QA pass is in [docs/visual/roster-cutout-qa-2026-12-25.md](docs/visual/roster-cutout-qa-2026-12-25.md); the editorial v5 redesign, layered depth stack and browser QA evidence are in [docs/visual/roster-editorial-2026-12-26.md](docs/visual/roster-editorial-2026-12-26.md).
 
 <details>
 <summary>Roster metadata — names, rarity, verified DBL IDs and character pages</summary>

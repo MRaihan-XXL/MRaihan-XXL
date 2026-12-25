@@ -49,24 +49,31 @@ def sample_frames(page, svg: Path, width: int, height: int, loop_ms: int, count:
         t = round(loop_ms * i / count)
         page.evaluate("t => document.getAnimations().forEach(a => { a.currentTime = t; })", t)
         page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
-        raw = page.screenshot(type="png")
+        raw = page.screenshot(type="png", omit_background=True)
         from io import BytesIO
 
-        frames.append(Image.open(BytesIO(raw)).convert("RGB"))
+        frames.append(Image.open(BytesIO(raw)).convert("RGBA"))
     return frames
 
 
 def make_gif(frames: list[Image.Image], out: Path, loop_ms: int) -> None:
-    """Build a shared-palette looping GIF so frames do not flicker."""
+    """Build a shared-palette looping GIF; outer corners use the ink backdrop."""
     width, height = frames[0].size
     # One palette from a montage of evenly spaced frames keeps colors stable.
     picks = frames[:: max(1, len(frames) // 8)]
-    montage = Image.new("RGB", (width, height * len(picks)))
+    montage = Image.new("RGB", (width, height * len(picks)), (8, 10, 15))
     for i, frame in enumerate(picks):
-        montage.paste(frame, (0, i * height))
+        rgb = Image.new("RGB", frame.size, (8, 10, 15))
+        rgb.paste(frame.convert("RGB"), mask=frame.getchannel("A"))
+        montage.paste(rgb, (0, i * height))
     palette = montage.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-    qframes = [f.quantize(palette=palette, dither=Image.Dither.NONE) for f in frames]
     delay = round(loop_ms / len(frames))
+    qframes = []
+    for frame in frames:
+        alpha = frame.getchannel("A")
+        rgb = Image.new("RGB", frame.size, (8, 10, 15))
+        rgb.paste(frame.convert("RGB"), mask=alpha)
+        qframes.append(rgb.quantize(palette=palette, dither=Image.Dither.NONE))
     qframes[0].save(
         out,
         save_all=True,
@@ -83,6 +90,8 @@ def main() -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME, headless=True)
         page = browser.new_page()
+        cdp = page.context.new_cdp_session(page)
+        cdp.send("Emulation.setDefaultBackgroundColorOverride", {"color": {"r": 0, "g": 0, "b": 0, "a": 0}})
         errors: list[str] = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         for cid, (slug, gif, w, h, loop_ms, count) in UNITS.items():

@@ -1,0 +1,202 @@
+{
+  "roster-desktop-1280": {
+    "imgs": 8,
+    "heroImgs": 1,
+    "gifAnimated": true
+  },
+  "roster-tablet-768": {
+    "imgs": 8,
+    "heroImgs": 1,
+    "gifAnimated": true
+  },
+  "roster-mobile-390": {
+    "imgs": 8,
+    "heroImgs": 1,
+    "gifAnimated": true
+  },
+  "player": {
+    "rosterChildren": 8,
+    "rosterLabels": [
+      "Super Saiyan God SS Gogeta, ULTRA, DBL54-05U",
+      "Legendary Super Saiyan Broly, ULTRA, DBL51-03U",
+      "Super Saiyan 3 Goku & Super Saiyan 2 Vegeta, ULTRA, DBL97-01U",
+      "Super Saiyan Goku, ULTRA, DBL85-01U",
+      "Broly: Fury, LEGEND, DBL95-02L",
+      "Super Saiyan 4 Goku & Vegeta, LEGEND, DBL101-01L",
+      "Super Saiyan Ros\u00e9 Ultra Supervillain Goku Black, LEGEND, DBL94-04L",
+      "Super Vegito, LEGEND, DBL92-01L"
+    ],
+    "heroBtn": "Main hero \u00b7 SSGSS VEGITO",
+    "characterSrc": "../assets/legends/characters/554.webp",
+    "ghostSrc": "file:///C:/Users/WORKPLUS/Downloads/MRaihan-XXL/assets/legends/characters/554.webp",
+    "animCount": 1,
+    "animState": "running",
+    "animTime": 1619,
+    "hasPortal": false,
+    "status": "Motion running \u00b7 SSGSS VEGITO",
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "timeAdvancedAfterWait": 2437,
+    "afterPause": {
+      "state": "paused",
+      "label": "Resume motion"
+    },
+    "afterResume": "running",
+    "afterAuraOff": "hidden",
+    "duo735": {
+      "name": "SSJ3 GOKU & SSJ2 VEGETA",
+      "img": "../assets/legends/characters/735.webp",
+      "ghost": "file:///C:/Users/WORKPLUS/Downloads/MRaihan-XXL/assets/legends/characters/735.webp"
+    },
+    "heroReturn": "554"
+  },
+  "playerMobile": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "stageW": 362
+  },
+  "playerReduced": {
+    "status": "Motion paused \u00b7 SSGSS VEGITO \u00b7 reduced-motion preference active",
+    "paused": true,
+    "running": 0
+  },
+  "svg": {
+    "554-ssgss-vegito": {
+      "animations": 28,
+      "changed_pixel_fraction_t0_t1700": 0.1636
+    },
+    "508-gogeta": {
+      "animations": 24,
+      "changed_pixel_fraction_t0_t1700": 0.2675
+    },
+    "495-lss-broly": {
+      "animations": 23,
+      "changed_pixel_fraction_t0_t1700": 0.2138
+    },
+    "735-ssj3-goku-ssj2-vegeta": {
+      "animations": 26,
+      "changed_pixel_fraction_t0_t1700": 0.4291
+    },
+    "680-ssj-goku": {
+      "animations": 27,
+      "changed_pixel_fraction_t0_t1700": 0.2267
+    },
+    "730-broly-fury": {
+      "animations": 28,
+      "changed_pixel_fraction_t0_t1700": 0.2985
+    },
+    "751-ssj4-goku-vegeta": {
+      "animations": 25,
+      "changed_pixel_fraction_t0_t1700": 0.2134
+    },
+    "726-goku-black-rose": {
+      "animations": 23,
+      "changed_pixel_fraction_t0_t1700": 0.2212
+    },
+    "717-super-vegito": {
+      "animations": 28,
+      "changed_pixel_fraction_t0_t1700": 0.1736
+    }
+  },
+  "reducedMotion": {
+    "554-ssgss-vegito": {
+      "running_animations": 0
+    },
+    "730-broly-fury": {
+      "running_animations": 0
+    }
+  },
+  "gifs": {
+    "554-ssgss-vegito": {
+      "frames": 34,
+      "size": [
+        720,
+        405
+      ],
+      "loop": 0,
+      "bytes": 1067811,
+      "distinct_sampled_frames": 9
+    },
+    "508-gogeta": {
+      "frames": 34,
+      "size": [
+        380,
+        450
+      ],
+      "loop": 0,
+      "bytes": 969694,
+      "distinct_sampled_frames": 9
+    },
+    "495-lss-broly": {
+      "frames": 34,
+      "size": [
+        380,
+        450
+      ],
+      "loop": 0,
+      "bytes": 837991,
+      "distinct_sampled_frames": 9
+    },
+    "735-ssj3-goku-ssj2-vegeta": {
+      "frames": 34,
+      "size": [
+        380,
+        450
+      ],
+      "loop": 0,
+      "bytes": 1442430,
+      "distinct_sampled_frames": 9
+    },
+    "680-ssj-goku": {
+      "frames": 34,
+      "size": [
+        380,
+        450
+      ],
+      "loop": 0,
+      "bytes": 757840,
+      "distinct_sampled_frames": 9
+    },
+    "730-broly-fury": {
+      "frames": 34,
+      "size": [
+        380,
+        450
+      ],
+      "loop": 0,
+      "bytes": 1138408,
+      "distinct_sampled_frames": 9
+    },
+    "751-ssj4-goku-vegeta": {
+      "frames": 34,
+      "size": [
+        380,
+        450
+      ],
+      "loop": 0,
+      "bytes": 771204,
+      "distinct_sampled_frames": 9
+    },
+    "726-goku-black-rose": {
+      "frames": 34,
+      "size": [
+        380,
+        450
+      ],
+      "loop": 0,
+      "bytes": 953168,
+      "distinct_sampled_frames": 9
+    },
+    "717-super-vegito": {
+      "frames": 34,
+      "size": [
+        380,
+        450
+      ],
+      "loop": 0,
+      "bytes": 569626,
+      "distinct_sampled_frames": 9
+    }
+  },
+  "consoleErrors": []
+}

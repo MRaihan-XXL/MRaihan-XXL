@@ -11,7 +11,7 @@
     },
     {
       "path": "assets/legends/554-ssgss-vegito.gif",
-      "size_bytes": 530255,
+      "size_bytes": 1068067,
       "status": "PASS",
       "dimensions": [
         720,
@@ -22,7 +22,7 @@
     },
     {
       "path": "assets/legends/508-gogeta.gif",
-      "size_bytes": 650315,
+      "size_bytes": 969472,
       "status": "PASS",
       "dimensions": [
         380,
@@ -33,7 +33,7 @@
     },
     {
       "path": "assets/legends/495-lss-broly.gif",
-      "size_bytes": 761258,
+      "size_bytes": 837574,
       "status": "PASS",
       "dimensions": [
         380,
@@ -44,7 +44,7 @@
     },
     {
       "path": "assets/legends/735-ssj3-goku-ssj2-vegeta.gif",
-      "size_bytes": 860414,
+      "size_bytes": 1446025,
       "status": "PASS",
       "dimensions": [
         380,
@@ -55,7 +55,7 @@
     },
     {
       "path": "assets/legends/680-ssj-goku.gif",
-      "size_bytes": 560337,
+      "size_bytes": 757525,
       "status": "PASS",
       "dimensions": [
         380,
@@ -66,7 +66,7 @@
     },
     {
       "path": "assets/legends/730-broly-fury.gif",
-      "size_bytes": 1096273,
+      "size_bytes": 1135955,
       "status": "PASS",
       "dimensions": [
         380,
@@ -77,7 +77,7 @@
     },
     {
       "path": "assets/legends/751-ssj4-goku-vegeta.gif",
-      "size_bytes": 723011,
+      "size_bytes": 770953,
       "status": "PASS",
       "dimensions": [
         380,
@@ -88,7 +88,7 @@
     },
     {
       "path": "assets/legends/726-goku-black-rose.gif",
-      "size_bytes": 706797,
+      "size_bytes": 946121,
       "status": "PASS",
       "dimensions": [
         380,
@@ -99,7 +99,7 @@
     },
     {
       "path": "assets/legends/717-super-vegito.gif",
-      "size_bytes": 453752,
+      "size_bytes": 566902,
       "status": "PASS",
       "dimensions": [
         380,
@@ -121,25 +121,25 @@
     },
     {
       "path": "assets/dev-status.svg",
-      "size_bytes": 4068,
+      "size_bytes": 4076,
       "status": "PASS",
       "format": "SVG"
     },
     {
       "path": "assets/live-repos.svg",
-      "size_bytes": 8082,
+      "size_bytes": 8080,
       "status": "PASS",
       "format": "SVG"
     },
     {
       "path": "assets/project-catalog.svg",
-      "size_bytes": 22793,
+      "size_bytes": 22791,
       "status": "PASS",
       "format": "SVG"
     },
     {
       "path": "assets/intel-insights.svg",
-      "size_bytes": 7253,
+      "size_bytes": 7274,
       "status": "PASS",
       "format": "SVG"
     },
@@ -151,7 +151,7 @@
     },
     {
       "path": "assets/intel-dashboard-animated.gif",
-      "size_bytes": 515600,
+      "size_bytes": 518174,
       "status": "PASS",
       "dimensions": [
         1200,

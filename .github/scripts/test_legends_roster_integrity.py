@@ -89,13 +89,22 @@ def check_svgs() -> None:
         raw = (ROOT / f"assets/legends/characters/{cid}.webp").read_bytes()
         assert f"data:image/webp;base64,{base64.b64encode(raw).decode('ascii')}" in text, f"{cid}: stale embedded artwork"
         assert f"https://dblegends.net/character/{cid}" in text, f"{cid}: source URL missing"
-        # animation configuration: layered aura, character float, reduced motion
-        for token in ("@keyframes", "lgsPulse", "lgsSpin", "lgsFlicker", "lgsFloatChar",
-                      "lgsSweep", "prefers-reduced-motion", 'class="char"'):
+        # editorial v5 animation system: layered depth stack, aura motion, float, reduced motion
+        for token in ("@keyframes", "lgsPulse", "lgsRim", "lgsGhost", "lgsFloatChar",
+                      "lgsPlume", "lgsArc", "lgsMote", "prefers-reduced-motion",
+                      'class="lgs-char"'):
             assert token in text, f"{cid}: animation token missing: {token}"
-        assert ("fx-pulse" in text or "fx pulse-slow" in text), f"{cid}: no aura pulse layer"
-        assert text.count("rise-pt") + text.count("pt-rise") >= 4, f"{cid}: no moving particles"
-        assert "sweep" in text, f"{cid}: no foreground energy sweep"
+        for cls in ('class="lgs-rim"', 'class="lgs-ghost"', 'class="lgs-plume"', 'class="lgs-mote"'):
+            assert cls in text, f"{cid}: layered depth element missing: {cls}"
+        assert "data-depth-stack=" in text and "data-motion-profile=" in text, f"{cid}: depth/motion metadata missing"
+        assert "no skeletal rig" in text, f"{cid}: SVG must honestly state it is not a skeletal rig"
+        assert "parallax illusion" in text, f"{cid}: SVG must describe the 2.5D effect as a parallax illusion"
+        if cid == 735:
+            assert 'data-layered-parts="735a-goku+735b-vegeta"' in text, "735: missing two-layer declaration"
+            assert text.count("lgs-duo-") >= 2, "735: both fighters need independent motion layers"
+        else:
+            assert "data-layered-parts" not in text, f"{cid}: only 735 has split source layers"
+    assert "@keyframes lgsSpin" not in (ROOT / "assets/legends/554-ssgss-vegito.svg").read_text(encoding="utf-8")
     assert len(seen[HERO_ID]) == 1, "hero SVG duplicated across files"
     for rid in ALL_IDS:
         assert len(seen.get(rid, [])) == 1, f"{rid}: expected exactly one card SVG"
@@ -153,12 +162,14 @@ def check_player() -> None:
     assert ids == ALL_IDS and len(set(ids)) == 9, f"player roster IDs mismatch: {ids}"
     assert "if (i === 0) return;" in html, "support grid must skip the hero (no duplicate hero card)"
     assert "heroBtn" in html and 'id="heroBtn"' in html, "missing main hero button"
+    assert 'id="ghost"' in html and 'class="ghost"' in html, "missing depth ghost layer in player"
+    assert "Open the interactive Legends Breakframe Player" not in html, "stale portal-era player copy"
     assert 'src="../assets/legends/characters/554.webp"' in html, "hero default image mismatch"
     assert '"../assets/legends/characters/" + c.id + ".webp"' in html
     for cid in ALL_IDS:
         assert (ROOT / f"assets/legends/characters/{cid}.webp").is_file()
     for stale in ("no transparent master", "Official card artwork (no transparent master)",
-                  "Tier C", "in a framed portal"):
+                  "Tier C", "in a framed portal", "portal-corner", "portal-inner"):
         assert stale not in html, f"player still contains stale copy: {stale}"
     for control in ('id="motionBtn"', 'id="auraBtn"', 'id="intensity"', 'id="speed"',
                     'aria-live="polite"', 'prefers-reduced-motion', 'class="layer hero-wrap"'):

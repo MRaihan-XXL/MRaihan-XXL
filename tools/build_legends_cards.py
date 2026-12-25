@@ -1,9 +1,26 @@
 #!/usr/bin/env python3
-"""Build the nine Legends roster cards from one design system.
+"""Build the nine Legends visuals from one editorial design system (v5).
 
-One template, one typography scale, one frame language. Each unit gets its own
-accent palette, aura motif and motion profile. Character artwork from the
-owner-supplied dblegends.net page bundles keeps its source alpha.
+Design direction (editorial-v5-2026-12-26):
+- Character artwork first. Deep ink backdrops, restrained character-coloured
+  light, clean type hierarchy. No neon borders, corner brackets, portal frames,
+  rotating rings, scan lines or repeated decorative particles.
+- Honest 2.5D. Each unit is a depth stack: aura-behind, dark depth ghost,
+  accent rim glow, the character cutout and a foreground haze with a few
+  near motes. Layers move on different timing so the figure separates from
+  the backdrop. This is a parallax/depth illusion, not a skeletal rig and not
+  a true 3D mesh. Unit 735 is the only unit with two separate source layers
+  (SSJ3 Goku and SSJ2 Vegeta), so each fighter moves on its own phase.
+- Aura is an original art-directed recreation from the unit palette. It is
+  not an official game effect layer. Every unit has its own motif, direction
+  and timing.
+- All motion is CSS; ``prefers-reduced-motion`` stops it and the static art
+  stays complete.
+
+Outputs:
+  assets/legends/554-ssgss-vegito.svg   (1600x900 hero banner)
+  assets/legends/<slug>.svg             (eight 760x900 support cards)
+  generated/legends-cards.json          (manifest + design tokens)
 
 Run: python tools/build_legends_cards.py
 """
@@ -22,50 +39,108 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets/legends"
 CHAR_DIR = ASSETS / "characters"
+PARTS_DIR = CHAR_DIR / "parts"
 OUT_JSON = ROOT / "generated/legends-cards.json"
 
 DISPLAY = "'Arial Narrow','Roboto Condensed','Helvetica Neue',Impact,sans-serif"
-MONO = "ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,'Courier New',monospace"
+BODY = "'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif"
+META = "ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace"
+
+MOTION_TIER = "2.5D layered depth stack (parallax layers over one cutout; no skeletal rig)"
+DEPTH_LAYERS = [
+    "aura-back",
+    "depth-ghost",
+    "accent-rim",
+    "character",
+    "foreground-haze",
+]
+
+DESIGN_TOKENS = {
+    "version": "editorial-v5-2026-12-26",
+    "font_display": DISPLAY,
+    "font_body": BODY,
+    "font_meta": META,
+    "color_ink": "#0a0c11",
+    "color_ink_raised": "#11151d",
+    "color_text": "#f2f4f8",
+    "color_text_secondary": "#9aa3b2",
+    "color_text_muted": "#6f7889",
+    "color_hairline": "rgba(255,255,255,0.08)",
+    "radius_card": 20,
+    "radius_hero": 24,
+    "card_viewbox": "760x900",
+    "hero_viewbox": "1600x900",
+    "spacing_scale": [4, 8, 12, 16, 24, 32, 48, 56],
+    "motion_easing": "cubic-bezier(.45,0,.55,1)",
+    "motion_reduce": "prefers-reduced-motion stops every animation; static art stays complete",
+    "depth_stack": DEPTH_LAYERS,
+    "motion_tier": MOTION_TIER,
+}
+
+HERO = dict(
+    id=554, slug="554-ssgss-vegito", display="SSGSS VEGITO",
+    name="Super Saiyan God SS Vegito", code="DBL61-01U", rarity="ULTRA",
+    role="MAIN HERO", aura="electric", accent="#84c8ff", accent2="#e4f2ff",
+    edge="#ffd166", profile="electric-arc-rise",
+    float_dur=6.8, amp=7, rot=0.24, rim_dur=5.8, glow_dur=7.2, glow_delay=0.7,
+    plume_dur=5.4, plume_n=5, arc_n=3, mote_n=8, wisp_n=0, streak_n=0,
+    mote_mode="rise", art_h=850, art_max_w=430, art_bottom=886, cx=1210,
+    span=268, seed=554,
+)
 
 UNITS = [
     dict(id=508, slug="508-gogeta", display="SSGSS GOGETA", name="Super Saiyan God SS Gogeta",
          code="DBL54-05U", rarity="ULTRA", role="SUPPORT", aura="ribbon",
-         accent="#4fb4ff", accent2="#b9e8ff", tier="B-2.5D-layered",
-         art="Transparent character cutout (source alpha preserved)", treatment="alpha cutout", h=672),
+         accent="#6fb6ff", accent2="#d6ecff", edge="#9aa3b2", profile="ribbon-glide",
+         float_dur=7.6, amp=7, rot=0.26, rim_dur=7.0, glow_dur=8.2, glow_delay=1.1,
+         plume_dur=6.6, plume_n=3, arc_n=1, mote_n=5, wisp_n=3, streak_n=0,
+         mote_mode="drift", art_h=664, art_max_w=360, art_bottom=702, cx=380, span=205, seed=508),
     dict(id=495, slug="495-lss-broly", display="LSS BROLY", name="Legendary Super Saiyan Broly",
          code="DBL51-03U", rarity="ULTRA", role="SUPPORT", aura="eruption",
-         accent="#b8ff45", accent2="#8a6bff", tier="B-2.5D-layered",
-         art="Transparent character cutout (source alpha preserved)", treatment="alpha cutout", h=672),
+         accent="#9fe24f", accent2="#a98cff", edge="#9aa3b2", profile="eruption-heavy",
+         float_dur=8.4, amp=5, rot=0.2, rim_dur=6.8, glow_dur=6.4, glow_delay=0.4,
+         plume_dur=5.8, plume_n=6, arc_n=0, mote_n=6, wisp_n=0, streak_n=0,
+         mote_mode="rise", art_h=660, art_max_w=520, art_bottom=702, cx=380, span=252, seed=495),
     dict(id=735, slug="735-ssj3-goku-ssj2-vegeta", display="SSJ3 GOKU & SSJ2 VEGETA",
          name="Super Saiyan 3 Goku & Super Saiyan 2 Vegeta",
-         code="DBL97-01U", rarity="ULTRA", role="SUPPORT · DUO", aura="dual",
-         accent="#ffd24a", accent2="#58c8ff", tier="B-2.5D-layered",
-         art="Dual transparent cutout, both fighters composed wide", treatment="alpha cutout", h=570),
+         code="DBL97-01U", rarity="ULTRA", role="DUO", aura="dual",
+         accent="#ffd166", accent2="#6fc7ff", edge="#9aa3b2", profile="dual-counter-float",
+         float_dur=6.4, amp=7, rot=0.22, rim_dur=6.0, glow_dur=7.4, glow_delay=0.9,
+         plume_dur=6.0, plume_n=6, arc_n=2, mote_n=6, wisp_n=0, streak_n=0,
+         mote_mode="rise", art_h=640, art_max_w=690, art_bottom=702, cx=380, span=290,
+         seed=735, parts=["735a-goku", "735b-vegeta"]),
     dict(id=680, slug="680-ssj-goku", display="SSJ GOKU", name="Super Saiyan Goku",
          code="DBL85-01U", rarity="ULTRA", role="SUPPORT", aura="flame",
-         accent="#ffc247", accent2="#ff7a3c", tier="B-2.5D-layered",
-         art="Transparent character cutout (source alpha preserved)", treatment="alpha cutout", h=672),
+         accent="#ffc857", accent2="#ff9152", edge="#9aa3b2", profile="flame-lift",
+         float_dur=6.1, amp=7, rot=0.28, rim_dur=5.6, glow_dur=6.8, glow_delay=0.3,
+         plume_dur=5.0, plume_n=6, arc_n=0, mote_n=9, wisp_n=0, streak_n=0,
+         mote_mode="rise", art_h=666, art_max_w=360, art_bottom=702, cx=380, span=200, seed=680),
     dict(id=730, slug="730-broly-fury", display="BROLY: FURY", name="Broly: Fury",
          code="DBL95-02L", rarity="LEGEND", role="SUPPORT", aura="impact",
-         accent="#86ff6e", accent2="#e6d9ff", tier="B-2.5D-layered",
-         art="Transparent character cutout (segmented from the official master)",
-         treatment="alpha cutout", h=672),
+         accent="#8fe36b", accent2="#d9b7ff", edge="#9aa3b2", profile="impact-burst-heavy",
+         float_dur=8.8, amp=5, rot=0.18, rim_dur=6.2, glow_dur=6.0, glow_delay=0.6,
+         plume_dur=5.6, plume_n=5, arc_n=0, mote_n=5, wisp_n=0, streak_n=7,
+         mote_mode="rise", art_h=650, art_max_w=580, art_bottom=702, cx=380, span=270, seed=730),
     dict(id=751, slug="751-ssj4-goku-vegeta", display="SSJ4 GOKU & VEGETA",
          name="Super Saiyan 4 Goku & Vegeta",
-         code="DBL101-01L", rarity="LEGEND", role="SUPPORT · DUO", aura="primal",
-         accent="#ff5d5d", accent2="#ffd24a", tier="B-2.5D-layered",
-         art="Dual transparent cutout (segmented from the official master)",
-         treatment="alpha cutout", h=672),
+         code="DBL101-01L", rarity="LEGEND", role="DUO", aura="primal",
+         accent="#ff7466", accent2="#ffd166", edge="#9aa3b2", profile="primal-surge-swirl",
+         float_dur=7.8, amp=6, rot=0.22, rim_dur=6.4, glow_dur=6.6, glow_delay=1.4,
+         plume_dur=5.2, plume_n=5, arc_n=1, mote_n=7, wisp_n=0, streak_n=0,
+         mote_mode="swirl", art_h=660, art_max_w=330, art_bottom=702, cx=380, span=215, seed=751),
     dict(id=726, slug="726-goku-black-rose", display="SSJ ROSÉ GOKU BLACK",
          name="Super Saiyan Rosé Ultra Supervillain Goku Black",
          code="DBL94-04L", rarity="LEGEND", role="SUPPORT", aura="dark",
-         accent="#ff4fd8", accent2="#8b5bff", tier="B-2.5D-layered",
-         art="Transparent character cutout (segmented from the official master)",
-         treatment="alpha cutout", h=672),
+         accent="#ff6ed2", accent2="#a879ff", edge="#9aa3b2", profile="dark-drift-smoke",
+         float_dur=8.0, amp=6, rot=0.26, rim_dur=7.6, glow_dur=9.0, glow_delay=1.9,
+         plume_dur=7.2, plume_n=3, arc_n=1, mote_n=5, wisp_n=3, streak_n=0,
+         mote_mode="swirl", art_h=640, art_max_w=580, art_bottom=702, cx=380, span=265, seed=726),
     dict(id=717, slug="717-super-vegito", display="SUPER VEGITO", name="Super Vegito",
          code="DBL92-01L", rarity="LEGEND", role="SUPPORT", aura="shockwave",
-         accent="#ffd24a", accent2="#3fc6ff", tier="B-2.5D-layered",
-         art="Transparent character cutout (source alpha preserved)", treatment="alpha cutout", h=672),
+         accent="#ffd166", accent2="#7fd0ff", edge="#9aa3b2", profile="shockwave-rise",
+         float_dur=6.6, amp=6, rot=0.22, rim_dur=5.8, glow_dur=7.0, glow_delay=0.9,
+         plume_dur=5.6, plume_n=4, arc_n=2, mote_n=5, wisp_n=0, streak_n=5,
+         mote_mode="rise", art_h=666, art_max_w=330, art_bottom=702, cx=380, span=210, seed=717),
 ]
 
 
@@ -73,289 +148,519 @@ def fid(value: float) -> str:
     return ("%.1f" % value).rstrip("0").rstrip(".")
 
 
-def embed(path: Path) -> tuple[str, int, int, float]:
+def embed(path: Path) -> tuple[str, int, int]:
     raw = path.read_bytes()
     im = Image.open(io.BytesIO(raw)).convert("RGBA")
-    data = base64.b64encode(raw).decode("ascii")
-    alpha = im.getchannel("A").histogram()[0] / (im.width * im.height)
-    return data, im.width, im.height, alpha
+    return base64.b64encode(raw).decode("ascii"), im.width, im.height
 
 
-def place(unit, width, height):
-    """Fit artwork to a fixed baseline so every card shares one optical scale."""
-    target_h = unit["h"]
-    scale = target_h / height
-    w = width * scale
-    if w > 720:
-        w, scale = 720, 720 / width
-        target_h = height * scale
-    x = 380 - w / 2
-    bottom = 636
-    return x, bottom - target_h, w, target_h
+def place(u: dict, iw: int, ih: int) -> tuple[float, float, float, float]:
+    """Fit the artwork to one optical baseline: tall art fills the art zone."""
+    scale = min(u["art_h"] / ih, u["art_max_w"] / iw)
+    w, h = iw * scale, ih * scale
+    return u["cx"] - w / 2, u["art_bottom"] - h, w, h
 
 
-def aura_layers(u, rnd):
-    """Multi-layer energy: independent timing per layer, per-unit geometry."""
+def flame_path(cx: float, base: float, top: float, w: float, lean: float) -> str:
+    """One organic aura tongue, tapered at the tip, anchored at the base."""
+    hgt = base - top
+    tipx = cx + lean
+    midy = top + hgt * 0.44
+    return (
+        f"M{fid(cx - w * 0.5)} {fid(base)} "
+        f"C{fid(cx - w * 0.66)} {fid(base - hgt * 0.34)}, {fid(cx - w * 0.44)} {fid(midy + hgt * 0.22)}, {fid(cx - w * 0.12 + lean * 0.35)} {fid(midy)} "
+        f"C{fid(cx + w * 0.02 + lean * 0.7)} {fid(top + hgt * 0.2)}, {fid(tipx - w * 0.06)} {fid(top + hgt * 0.07)}, {fid(tipx)} {fid(top)} "
+        f"C{fid(tipx + w * 0.14)} {fid(top + hgt * 0.2)}, {fid(cx + w * 0.34)} {fid(midy - hgt * 0.06)}, {fid(cx + w * 0.31)} {fid(base - hgt * 0.32)} "
+        f"C{fid(cx + w * 0.44)} {fid(base - hgt * 0.14)}, {fid(cx + w * 0.5)} {fid(base - hgt * 0.04)}, {fid(cx + w * 0.5)} {fid(base)} Z"
+    )
+
+
+def jagged(rng: random.Random, x0: float, y0: float, x1: float, y1: float, seg: int, spread: float) -> str:
+    dx, dy = x1 - x0, y1 - y0
+    ln = math.hypot(dx, dy) or 1
+    nx, ny = -dy / ln, dx / ln
+    pts = [(x0, y0)]
+    for k in range(1, seg):
+        t = k / seg
+        off = (rng.random() * 2 - 1) * spread * (0.35 + 0.65 * math.sin(math.pi * t))
+        pts.append((x0 + dx * t + nx * off, y0 + dy * t + ny * off))
+    pts.append((x1, y1))
+    return "M" + " L".join(f"{fid(x)} {fid(y)}" for x, y in pts)
+
+
+def curve_path(x0: float, y0: float, x1: float, y1: float, bend: float, vertical: bool = False) -> str:
+    """Smooth single ribbon curve used by the ribbon and dark motifs."""
+    if vertical:
+        mx = (x0 + x1) / 2 + bend
+        return (f"M{fid(x0)} {fid(y0)} C{fid(mx)} {fid(y0 - (y0 - y1) * 0.35)}, "
+                f"{fid(mx + bend * 0.5)} {fid(y1 + (y0 - y1) * 0.3)}, {fid(x1)} {fid(y1)}")
+    my = (y0 + y1) / 2 + bend
+    return (f"M{fid(x0)} {fid(y0)} C{fid(x0 + (x1 - x0) * 0.34)} {fid(my)}, "
+            f"{fid(x0 + (x1 - x0) * 0.68)} {fid(y0 - bend * 0.4)}, {fid(x1)} {fid(y1)}")
+
+
+def aura_back(u: dict, rng: random.Random, base_y: float, span: float, hero: bool = False) -> str:
+    """Character-specific aura behind the figure: body, plumes, wisps, arcs, streaks, motes."""
     a, a2 = u["accent"], u["accent2"]
-    out = []
-    # ambient glow
-    out.append(f'<ellipse class="fx pulse-slow" cx="380" cy="380" rx="250" ry="255" fill="url(#gA)" opacity=".62"/>')
-    out.append(f'<ellipse class="fx pulse-mid" cx="{360 + u["id"] % 40}" cy="372" rx="180" ry="196" fill="url(#gB)" opacity=".72"/>')
-    out.append(f'<ellipse class="fx pulse-fast" cx="380" cy="392" rx="104" ry="120" fill="url(#gW)" opacity=".8"/>')
-    # sweeping energy arcs behind the character (independent timing)
-    blades = 6 if u["aura"] in ("ribbon", "shockwave") else 7
-    for i in range(blades):
-        ang = (360 / blades) * i + (u["id"] % 7)
-        rad = math.radians(ang)
-        x1, y1 = 380 + math.cos(rad) * 82, 356 + math.sin(rad) * 82
-        x2, y2 = 380 + math.cos(rad + 0.42) * 330, 356 + math.sin(rad + 0.42) * 330
-        col = a if i % 2 == 0 else a2
-        out.append(
-            f'<path class="fx blade" d="M{fid(x1)} {fid(y1)} Q{fid((x1 + x2) / 2 + 30)} {fid((y1 + y2) / 2 - 30)} {fid(x2)} {fid(y2)}" '
-            f'fill="none" stroke="{col}" stroke-width="{fid(2 + i % 3)}" stroke-linecap="round" '
-            f'opacity="{fid(0.3 + 0.08 * (i % 3))}" '
-            f'style="animation-delay:-{fid(i * 1.7)}s;animation-duration:{fid(22 + i % 5 * 3)}s"/>'
-        )
-    # rotating energy rings
-    out.append(f'<ellipse class="fx spin" cx="380" cy="356" rx="252" ry="252" fill="none" stroke="{a}" '
-               f'stroke-width="2" stroke-dasharray="30 30" opacity=".7" style="animation-duration:38s"/>')
-    out.append(f'<ellipse class="fx spin-rev" cx="380" cy="360" rx="190" ry="202" fill="none" stroke="{a2}" '
-               f'stroke-width="1.6" stroke-dasharray="14 24" opacity=".62" style="animation-duration:27s"/>')
-    out.append(f'<ellipse class="fx spin" cx="380" cy="352" rx="140" ry="146" fill="none" stroke="{a}" '
-               f'stroke-width="3" stroke-dasharray="4 30" opacity=".5" style="animation-delay:-9s;animation-duration:19s"/>')
+    mode = u["aura"]
+    cx = u["cx"]
+    out: list[str] = []
 
-    motif = u["aura"]
-    if motif in ("electric", "dark", "shockwave", "ribbon", "impact", "primal"):
-        n = 3 if motif != "shockwave" else 2
-        for i in range(n):
-            x0 = rnd.randint(120, 300)
-            y0 = rnd.randint(80, 260)
-            x1 = x0 + rnd.randint(180, 300)
-            y1 = y0 + rnd.randint(90, 240)
-            pts = [(x0, y0)]
-            seg = 7
-            dx, dy = x1 - x0, y1 - y0
-            ln = math.hypot(dx, dy) or 1
-            nx, ny = -dy / ln, dx / ln
-            for k in range(1, seg):
-                t = k / seg
-                off = (rnd.random() * 2 - 1) * 30 * math.sin(math.pi * t)
-                pts.append((x0 + dx * t + nx * off, y0 + dy * t + ny * off))
-            pts.append((x1, y1))
-            d = "M" + " L".join(f"{fid(x)} {fid(y)}" for x, y in pts)
-            out.append(
-                f'<g class="bolt" style="animation-delay:-{fid(i * 2.1 + 0.4)}s;animation-duration:{fid(3.6 + i * 0.7)}s">'
-                f'<path d="{d}" fill="none" stroke="{a}" stroke-width="7" stroke-linecap="round" opacity=".22"/>'
-                f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".9"/></g>'
-            )
-    if motif in ("ribbon", "dual", "primal", "dark"):
-        for i in range(3):
-            y = 190 + i * 130 + rnd.randint(-20, 20)
+    # Aura body: an organic silhouette shape, never a hard ring or outline.
+    if mode == "dual":
+        left = flame_path(cx - span * 0.46, base_y + 8, base_y * 0.14, span * 1.20, -span * 0.05)
+        right = flame_path(cx + span * 0.46, base_y + 8, base_y * 0.18, span * 1.16, span * 0.05)
+        out.append(
+            f'<g class="lgs-pulse" style="--d:{fid(u["glow_dur"])}s;animation-delay:-{fid(u["glow_delay"])}s">'
+            f'<path d="{left}" fill="url(#bodyA)" filter="url(#blurL)"/>'
+            f'<path d="{right}" fill="url(#bodyB)" filter="url(#blurL)"/></g>'
+        )
+    else:
+        body = flame_path(cx, base_y + 10, base_y * 0.12, span * 1.85, span * 0.06)
+        out.append(
+            f'<g class="lgs-pulse" style="--d:{fid(u["glow_dur"])}s;animation-delay:-{fid(u["glow_delay"])}s">'
+            f'<path d="{body}" fill="url(#bodyA)" filter="url(#blurL)"/></g>'
+        )
+        body2 = flame_path(cx + span * 0.16, base_y + 14, base_y * 0.3, span * 1.35, -span * 0.05)
+        out.append(
+            f'<g class="lgs-pulse" style="--d:{fid(u["glow_dur"] * 1.22)}s;animation-delay:-{fid(u["glow_delay"] + 1.3)}s">'
+            f'<path d="{body2}" fill="url(#bodyB)" filter="url(#blurL)" opacity=".8"/></g>'
+        )
+
+    # Soft floor light grounds the figure in the scene.
+    out.append(
+        f'<ellipse cx="{fid(cx)}" cy="{fid(base_y - 4)}" rx="{fid(span * 1.05)}" ry="{fid(18 if not hero else 24)}" '
+        f'fill="url(#floorLight)" opacity=".7"/>'
+    )
+
+    # Ribbon / dark smoke wisps behind the fighter.
+    for i in range(u["wisp_n"]):
+        if mode == "ribbon":
+            y0 = base_y * (0.3 + i * 0.15)
+            d = curve_path(cx - span * 1.38, y0 + rng.uniform(-10, 10), cx + span * 1.38,
+                           y0 + rng.uniform(-30, 12), rng.uniform(44, 76) * (1 if i % 2 else -1))
             col = a if i % 2 == 0 else a2
             out.append(
-                f'<path class="fx drift" d="M40 {y} C 190 {y - 90}, 320 {y + 80}, 460 {y - 10} '
-                f'S 690 {y + 60}, 730 {y - 30}" fill="none" stroke="{col}" stroke-width="{fid(2 + i * 0.8)}" '
-                f'stroke-linecap="round" opacity=".45" style="animation-delay:-{fid(i * 2.3)}s;'
-                f'animation-duration:{fid(9 + i * 2)}s"/>'
+                f'<path class="lgs-wisp" d="{d}" fill="none" stroke="{col}" stroke-width="{fid(13 + i * 3)}" '
+                f'stroke-linecap="round" filter="url(#blurM)" opacity="{fid(0.34 - i * 0.06)}" '
+                f'style="--wd:{fid(8.2 + i * 1.4)}s;animation-delay:-{fid(i * 1.8)}s"/>'
             )
-    if motif in ("eruption", "flame", "impact", "primal"):
-        spikes = 7 if motif == "eruption" else 5
-        for i in range(spikes):
-            x = 120 + i * (520 / max(1, spikes - 1)) + rnd.randint(-18, 18)
-            hgt = rnd.randint(150, 300)
+        else:  # dark smoke, rising and curling
+            x0 = cx + (i - 1) * span * 0.52 + rng.uniform(-14, 14)
+            top = base_y * (0.14 + i * 0.05)
+            d = curve_path(x0, base_y * 0.94, x0 + rng.uniform(-56, 56), top,
+                           rng.uniform(42, 92) * (1 if i % 2 else -1), vertical=True)
             col = a if i % 2 == 0 else a2
             out.append(
-                f'<path class="fx rise" d="M{fid(x)} 620 L{fid(x + 26)} {fid(620 - hgt)} L{fid(x + 54)} 620 Z" '
-                f'fill="{col}" opacity=".18" style="animation-delay:-{fid(i * 1.35)}s;'
-                f'animation-duration:{fid(4.4 + i % 3 * 0.9)}s"/>'
+                f'<path class="lgs-wisp" d="{d}" fill="none" stroke="{col}" stroke-width="{fid(18 - i * 3)}" '
+                f'stroke-linecap="round" filter="url(#blurM)" opacity="{fid(0.32 - i * 0.05)}" '
+                f'style="--wd:{fid(9.0 + i * 1.6)}s;animation-delay:-{fid(i * 2.2)}s"/>'
             )
-    if motif == "dual":
-        out.append(f'<path class="fx drift" d="M96 120 C 40 300, 60 460, 130 620" fill="none" stroke="{a}" '
-                   f'stroke-width="3" opacity=".5" style="animation-duration:10s"/>')
-        out.append(f'<path class="fx drift" d="M664 120 C 720 300, 700 460, 630 620" fill="none" stroke="{a2}" '
-                   f'stroke-width="3" opacity=".5" style="animation-delay:-3.4s;animation-duration:11s"/>')
-    if motif == "shockwave":
-        out.append(f'<ellipse class="fx shock" cx="380" cy="356" rx="120" ry="120" fill="none" stroke="{a}" '
-                   f'stroke-width="3" opacity=".5"/>')
-        out.append(f'<ellipse class="fx shock-alt" cx="380" cy="356" rx="120" ry="120" fill="none" stroke="{a2}" '
-                   f'stroke-width="2" opacity=".4"/>')
 
-    # motion particles
-    for i in range(11):
-        x = rnd.randint(96, 664)
-        y = rnd.randint(240, 600)
-        r = rnd.choice([1.6, 2.2, 2.8, 3.4])
-        col = a if i % 3 else a2
-        out.append(
-            f'<circle class="fx rise-pt" cx="{x}" cy="{y}" r="{r}" fill="{col}" opacity="{fid(rnd.uniform(0.5, 0.9))}" '
-            f'style="animation-delay:-{fid(rnd.uniform(0, 6))}s;animation-duration:{fid(rnd.uniform(4.6, 8.4))}s;'
-            f'--dy:-{rnd.randint(26, 70)}px"/>'
+    # Organic aura plumes behind the figure.
+    plumes: list[str] = []
+    for i in range(u["plume_n"]):
+        t = (i + 0.5) / u["plume_n"]
+        if mode == "dual":
+            side = -1 if i < u["plume_n"] // 2 else 1
+            k = i % max(1, u["plume_n"] // 2)
+            denom = max(1, u["plume_n"] // 2 - 1)
+            px = cx + side * span * (0.26 + 0.52 * (k / denom))
+            col = "plumeA" if side < 0 else "plumeB"
+        else:
+            px = cx + (t - 0.5) * span * 1.62 + rng.uniform(-9, 9)
+            col = "plumeB" if i % 3 == 2 else "plumeA"
+        top = base_y * (0.16 + rng.uniform(0.0, 0.2))
+        w = span * rng.uniform(0.3, 0.5)
+        lean = rng.uniform(-0.2, 0.2) * w
+        d = flame_path(px, base_y + 8, top, w, lean)
+        dur = u["plume_dur"] * rng.uniform(0.86, 1.16)
+        delay = i * 0.83 + rng.uniform(0, 0.8)
+        plumes.append(
+            f'<path class="lgs-plume" d="{d}" fill="url(#{col})" '
+            f'style="--pd:{fid(dur)}s;animation-delay:-{fid(delay)}s"/>'
         )
-    # foreground sweep
-    out.append(f'<rect class="fx sweep" x="-160" y="74" width="200" height="548" fill="url(#sweep)" opacity=".25"/>')
-    return "\n".join(out)
+    out.append('<g filter="url(#blurL)">' + "".join(plumes) + "</g>")
 
-
-def foreground_energy(u, rnd):
-    """Energy that crosses in front of the artwork, so the aura reads as 3D."""
-    a, a2 = u["accent"], u["accent2"]
-    out = []
+    # Two slender hot cores add texture without hard neon edges.
+    cores: list[str] = []
     for i in range(2):
-        x0 = rnd.choice([70, 690])
-        y0 = rnd.randint(120, 300)
-        x1 = x0 + (-1 if x0 > 380 else 1) * rnd.randint(140, 260)
-        y1 = y0 + rnd.randint(120, 260)
-        seg = 6
-        dx, dy = x1 - x0, y1 - y0
-        ln = math.hypot(dx, dy) or 1
-        nx, ny = -dy / ln, dx / ln
-        pts = [(x0, y0)]
-        for k in range(1, seg):
-            t = k / seg
-            off = (rnd.random() * 2 - 1) * 22 * math.sin(math.pi * t)
-            pts.append((x0 + dx * t + nx * off, y0 + dy * t + ny * off))
-        pts.append((x1, y1))
-        d = "M" + " L".join(f"{fid(px)} {fid(py)}" for px, py in pts)
-        out.append(
-            f'<g class="bolt" style="animation-delay:-{fid(i * 1.5 + 0.7)}s;animation-duration:{fid(4.1 + i)}s">'
-            f'<path d="{d}" fill="none" stroke="{a2}" stroke-width="5" stroke-linecap="round" opacity=".2"/>'
-            f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></g>'
+        px = cx + (rng.random() * 2 - 1) * span * 0.5
+        top = base_y * (0.26 + rng.uniform(0.0, 0.14))
+        w = span * rng.uniform(0.1, 0.16)
+        d = flame_path(px, base_y, top, w, rng.uniform(-0.2, 0.2) * w)
+        col = "coreB" if i == 1 else "coreA"
+        cores.append(
+            f'<path class="lgs-plume" d="{d}" fill="url(#{col})" '
+            f'style="--pd:{fid(u["plume_dur"] * rng.uniform(0.78, 1.0))}s;animation-delay:-{fid(0.5 + i * 1.4)}s"/>'
         )
-    for i in range(4):
+    out.append('<g filter="url(#blurM)">' + "".join(cores) + "</g>")
+
+    # Energy arcs: thin, flickering, only where the identity calls for them.
+    for i in range(u["arc_n"]):
+        if mode == "dual":
+            side = -1 if i % 2 == 0 else 1
+            col = a if side < 0 else a2
+            x0, x1 = cx + side * span * 1.08, cx + side * span * 0.44
+        elif mode == "ribbon":
+            col = a2
+            x0, x1 = cx + span * 0.86, cx + span * 0.2
+        else:
+            side = -1 if i % 2 == 0 else 1
+            col = a2 if i % 3 else a
+            x0, x1 = cx + side * span * 1.06, cx + side * span * 0.42
+        y0 = base_y * (0.18 + 0.11 * (i % 3))
+        y1 = base_y * (0.4 + 0.1 * (i % 2))
+        d = jagged(rng, x0, y0, x1, y1, 6, span * 0.15)
         out.append(
-            f'<circle class="fx rise-pt" cx="{rnd.randint(80, 680)}" cy="{rnd.randint(430, 600)}" r="{fid(rnd.uniform(1.8, 3.2))}" '
-            f'fill="{a2}" opacity=".8" style="animation-delay:-{fid(rnd.uniform(0, 5))}s;'
-            f'animation-duration:{fid(rnd.uniform(4, 7))}s;--dy:-{rnd.randint(40, 90)}px"/>'
+            f'<g class="lgs-arc" style="animation-duration:{fid(4.2 + i * 0.7)}s;animation-delay:-{fid(0.6 + i * 1.1)}s">'
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>'
+            f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></g>'
+        )
+
+    # Impact streaks radiate from the base instead of drawing circular rings.
+    for i in range(u["streak_n"]):
+        t = (i + 0.5) / u["streak_n"]
+        ang = math.radians(200 + t * 140)  # sweep left -> up -> right
+        r0 = span * 0.58
+        r1 = span * (0.98 + rng.uniform(0.0, 0.22))
+        bx, by = cx, base_y * 0.88
+        ox, oy = cx + math.cos(ang) * r0, by + math.sin(ang) * r0 * 1.15
+        ex, ey = cx + math.cos(ang) * r1, by + math.sin(ang) * r1 * 1.15
+        nx, ny = -math.sin(ang), math.cos(ang) * 1.15
+        hw = rng.uniform(3.0, 5.5)
+        d = (f"M{fid(ox + nx * hw)} {fid(oy + ny * hw)} L{fid(ex)} {fid(ey)} "
+             f"L{fid(ox - nx * hw)} {fid(oy - ny * hw)} Z")
+        col = "url(#streakA)" if i % 2 == 0 else "url(#streakB)"
+        out.append(
+            f'<path class="lgs-streak" d="{d}" fill="{col}" '
+            f'style="--sd:{fid(4.6 + (i % 3) * 0.7)}s;--d:{fid(4.6 + (i % 3) * 0.7)}s;'
+            f'animation-delay:-{fid(i * 0.62 + rng.uniform(0, 0.5))}s"/>'
+        )
+
+    # Motes: few, purposeful, character-specific direction.
+    for i in range(u["mote_n"]):
+        x = cx + (rng.random() * 2 - 1) * span * 0.98
+        y = base_y * rng.uniform(0.38, 0.92)
+        r = rng.choice([1.3, 1.7, 2.1, 2.6])
+        col = a if i % 3 else a2
+        if u["mote_mode"] == "swirl":
+            dx, dy = rng.uniform(-70, 70), -rng.uniform(10, 46)
+        elif u["mote_mode"] == "drift":
+            dx, dy = rng.uniform(24, 78), -rng.uniform(8, 30)
+        else:
+            dx, dy = rng.uniform(-18, 18), -rng.uniform(52, 108)
+        out.append(
+            f'<circle class="lgs-mote" cx="{fid(x)}" cy="{fid(y)}" r="{fid(r)}" fill="{col}" '
+            f'style="--dx:{fid(dx)}px;--dy:{fid(dy)}px;--o:{fid(rng.uniform(0.5, 0.85))};'
+            f'animation-duration:{fid(rng.uniform(5.4, 8.8))}s;animation-delay:-{fid(rng.uniform(0, 7))}s"/>'
         )
     return "\n".join(out)
 
 
-def card_svg(u):
-    image_path = CHAR_DIR / f"{u['id']}.webp"
-    data, iw, ih, transparent = embed(image_path)
-    rnd = random.Random(u["id"] * 7919 + 13)
-    x, y, w, h = place(u, iw, ih)
+def aura_front(u: dict, rng: random.Random, base_y: float, span: float, hero: bool = False) -> str:
+    """Foreground layer: one soft current and close motes for a depth cue."""
     a, a2 = u["accent"], u["accent2"]
-    rarity_edge = "#ffe9a8" if u["rarity"] == "ULTRA" else "#a9d4ff"
+    cx = u["cx"]
+    out: list[str] = []
+    if u["aura"] in ("electric", "ribbon", "flame", "shockwave", "primal"):
+        d = curve_path(cx - span * 1.0, base_y * 0.84, cx + span * 1.0, base_y * 0.72,
+                       rng.uniform(30, 58), vertical=False)
+        out.append(
+            f'<path class="lgs-wisp" d="{d}" fill="none" stroke="{a2}" stroke-width="{fid(14 if not hero else 18)}" '
+            f'stroke-linecap="round" filter="url(#blurM)" opacity=".18" '
+            f'style="--wd:{fid(7.4 + rng.uniform(0, 1.6))}s;animation-delay:-{fid(rng.uniform(0.4, 2.2))}s"/>'
+        )
+    for i in range(3):
+        x = cx + (rng.random() * 2 - 1) * span * 0.9
+        y = base_y * rng.uniform(0.64, 0.94)
+        out.append(
+            f'<circle class="lgs-mote" cx="{fid(x)}" cy="{fid(y)}" r="{fid(rng.uniform(1.5, 2.4))}" fill="{a if i % 2 else a2}" '
+            f'style="--dx:{fid(rng.uniform(-14, 14))}px;--dy:-{fid(rng.uniform(40, 76))}px;--o:.75;'
+            f'animation-duration:{fid(rng.uniform(5.8, 8.2))}s;animation-delay:-{fid(rng.uniform(0, 6))}s"/>'
+        )
+    return "\n".join(out)
 
-    style = f"""<style>
-.pulse-slow{{transform-box:fill-box;transform-origin:center;animation:lgsPulse 7.4s ease-in-out infinite}}
-.pulse-mid{{transform-box:fill-box;transform-origin:center;animation:lgsPulse 5.6s ease-in-out infinite;animation-delay:-2.2s}}
-.pulse-fast{{transform-box:fill-box;transform-origin:center;animation:lgsPulse 4.2s ease-in-out infinite;animation-delay:-1.1s}}
-.blade{{transform-box:fill-box;transform-origin:center;animation:lgsSpin 40s linear infinite}}
-.spin{{transform-box:fill-box;transform-origin:center;animation:lgsSpin 38s linear infinite}}
-.spin-rev{{transform-box:fill-box;transform-origin:center;animation:lgsSpinRev 27s linear infinite}}
-.bolt{{animation:lgsFlicker 3.4s steps(1,end) infinite}}
-.drift{{transform-box:fill-box;animation:lgsDrift 9s ease-in-out infinite alternate}}
-.rise{{transform-box:fill-box;transform-origin:bottom center;animation:lgsRise 5.2s ease-in-out infinite}}
-.rise-pt{{transform-box:fill-box;animation:lgsFloatUp 6.4s ease-out infinite}}
-.sweep{{animation:lgsSweep 8.5s ease-in-out infinite}}
-.shock{{transform-box:fill-box;transform-origin:center;animation:lgsShock 6.4s ease-out infinite}}
-.shock-alt{{transform-box:fill-box;transform-origin:center;animation:lgsShock 6.4s ease-out infinite;animation-delay:-3.2s}}
-.char{{transform-box:fill-box;transform-origin:center bottom;animation:lgsFloatChar 6.8s ease-in-out infinite}}
-@keyframes lgsPulse{{0%,100%{{opacity:.68;transform:scale(.97)}}50%{{opacity:1;transform:scale(1.05)}}}}
-@keyframes lgsSpin{{to{{transform:rotate(360deg)}}}}
-@keyframes lgsSpinRev{{to{{transform:rotate(-360deg)}}}}
-@keyframes lgsFlicker{{0%,100%{{opacity:.28}}6%{{opacity:1}}11%{{opacity:.34}}17%{{opacity:.95}}24%{{opacity:.3}}52%{{opacity:.62}}70%{{opacity:.36}}84%{{opacity:.88}}}}
-@keyframes lgsDrift{{0%{{opacity:.35;transform:translate(-12px,8px)}}100%{{opacity:.85;transform:translate(12px,-10px)}}}}
-@keyframes lgsRise{{0%,100%{{opacity:.12;transform:scaleY(.72)}}50%{{opacity:.5;transform:scaleY(1.04)}}}}
-@keyframes lgsFloatUp{{0%{{opacity:0;transform:translateY(0)}}16%{{opacity:.9}}100%{{opacity:0;transform:translateY(var(--dy,-40px))}}}}
-@keyframes lgsSweep{{0%,100%{{opacity:0;transform:translateX(0)}}45%{{opacity:.35;transform:translateX(560px)}}70%{{opacity:0;transform:translateX(680px)}}}}
-@keyframes lgsShock{{0%{{opacity:.55;transform:scale(.55)}}70%{{opacity:0;transform:scale(1.35)}}100%{{opacity:0;transform:scale(1.35)}}}}
-@keyframes lgsFloatChar{{0%,100%{{transform:translateY(0) rotate(-.4deg)}}50%{{transform:translateY(-10px) rotate(.4deg)}}}}
-@media (prefers-reduced-motion:reduce){{.fx,.char{{animation:none!important}}}}
+
+def shared_style() -> str:
+    return """<style>
+.lgs-pulse,.lgs-rim,.lgs-ghost,.lgs-char,.lgs-plume,.lgs-arc,.lgs-wisp,.lgs-mote,.lgs-streak{will-change:transform,opacity}
+.lgs-pulse{transform-box:fill-box;transform-origin:center;animation:lgsPulse var(--d,7s) cubic-bezier(.45,0,.55,1) infinite}
+@keyframes lgsPulse{0%,100%{opacity:.52;transform:scale(.97)}50%{opacity:.9;transform:scale(1.035)}}
+.lgs-rim{animation:lgsRim var(--rd,6.4s) cubic-bezier(.45,0,.55,1) infinite}
+@keyframes lgsRim{0%,100%{opacity:.5;transform:translateY(0) scale(1.01)}50%{opacity:.86;transform:translateY(-3px) scale(1.032)}}
+.lgs-ghost{animation:lgsGhost 9s ease-in-out infinite}
+@keyframes lgsGhost{0%,100%{opacity:.5;transform:translate(10px,16px)}50%{opacity:.66;transform:translate(13px,19px)}}
+.lgs-char{transform-box:fill-box;transform-origin:50% 100%;animation:lgsFloatChar var(--float,6.8s) cubic-bezier(.45,0,.55,1) infinite}
+@keyframes lgsFloatChar{0%,100%{transform:translateY(0) rotate(calc(var(--rot,.3deg) * -1))}50%{transform:translateY(calc(var(--amp,7px) * -1)) rotate(var(--rot,.3deg))}}
+.lgs-duo-a{transform-box:fill-box;transform-origin:50% 100%;animation:lgsFloatChar var(--fa,6.4s) cubic-bezier(.45,0,.55,1) infinite}
+.lgs-duo-b{transform-box:fill-box;transform-origin:50% 100%;animation:lgsFloatChar var(--fb,7.4s) cubic-bezier(.45,0,.55,1) infinite;animation-delay:-1.7s}
+.lgs-plume{transform-box:fill-box;transform-origin:50% 100%;animation:lgsPlume var(--pd,6s) cubic-bezier(.45,0,.55,1) infinite}
+@keyframes lgsPlume{0%,100%{opacity:.5;transform:scale(.94,1.04) skewX(-.8deg)}45%{opacity:1;transform:scale(1.04,.9) skewX(.8deg)}72%{opacity:.82;transform:scale(.99,.97) skewX(.2deg)}}
+.lgs-arc{transform-box:fill-box;animation:lgsArc 4.6s steps(1,end) infinite}
+@keyframes lgsArc{0%,100%{opacity:.12}8%{opacity:.85}14%{opacity:.2}22%{opacity:.92}34%{opacity:.25}52%{opacity:.72}64%{opacity:.18}80%{opacity:.8}90%{opacity:.3}}
+.lgs-wisp{transform-box:fill-box;transform-origin:center;animation:lgsWisp var(--wd,8.4s) ease-in-out infinite alternate}
+@keyframes lgsWisp{0%{opacity:.2;transform:translate(-11px,6px) scale(.97)}100%{opacity:.56;transform:translate(11px,-6px) scale(1.03)}}
+.lgs-mote{animation:lgsMote 6.8s linear infinite}
+@keyframes lgsMote{0%{opacity:0;transform:translate(0,0) scale(.65)}15%{opacity:var(--o,.85)}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,-70px)) scale(1.05)}}
+.lgs-streak{transform-box:fill-box;transform-origin:center;animation:lgsStreak var(--d,4.8s) cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes lgsStreak{0%{opacity:0;transform:scale(.55)}16%{opacity:.85}100%{opacity:0;transform:scale(1.24)}}
+@media(prefers-reduced-motion:reduce){.lgs-pulse,.lgs-rim,.lgs-ghost,.lgs-char,.lgs-duo-a,.lgs-duo-b,.lgs-plume,.lgs-arc,.lgs-wisp,.lgs-mote,.lgs-streak{animation:none!important}}
 </style>"""
 
-    defs = f"""<defs>
-<radialGradient id="gA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{a}" stop-opacity=".9"/><stop offset=".45" stop-color="{a}" stop-opacity=".3"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></radialGradient>
-<radialGradient id="gB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{a2}" stop-opacity=".8"/><stop offset=".5" stop-color="{a2}" stop-opacity=".22"/><stop offset="1" stop-color="{a2}" stop-opacity="0"/></radialGradient>
-<radialGradient id="gW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".6" stop-color="#ffffff" stop-opacity=".1"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
-<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}" stop-opacity=".26"/><stop offset=".44" stop-color="#0b1324"/><stop offset="1" stop-color="#070c17"/></linearGradient>
-<linearGradient id="portal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1a30"/><stop offset=".55" stop-color="#07101f"/><stop offset="1" stop-color="#040811"/></linearGradient>
-<linearGradient id="rule" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{a}"/><stop offset=".7" stop-color="{a2}" stop-opacity=".4"/><stop offset="1" stop-color="{a2}" stop-opacity="0"/></linearGradient>
-<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{a2}" stop-opacity="0"/><stop offset=".5" stop-color="{a2}" stop-opacity=".55"/><stop offset="1" stop-color="{a2}" stop-opacity="0"/></linearGradient>
-<linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="{a2}"/></linearGradient>
-<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070c17" stop-opacity="0"/><stop offset=".55" stop-color="#070c17" stop-opacity=".55"/><stop offset=".92" stop-color="#070c17" stop-opacity=".96"/><stop offset="1" stop-color="#070c17" stop-opacity="1"/></linearGradient>
-<radialGradient id="vignette" cx=".5" cy=".42" r=".72"><stop offset=".55" stop-color="#02040a" stop-opacity="0"/><stop offset="1" stop-color="#02040a" stop-opacity=".72"/></radialGradient>
-<radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000000" stop-opacity=".62"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
-<linearGradient id="charFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".82" stop-color="#ffffff"/><stop offset=".95" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-<mask id="charFadeMask" maskContentUnits="objectBoundingBox"><rect x="0" y="0" width="1" height="1" fill="url(#charFade)"/></mask>
-<clipPath id="frame"><rect x="0" y="0" width="760" height="900" rx="26"/></clipPath>
-<clipPath id="portalClip"><rect x="64" y="74" width="632" height="548" rx="18"/></clipPath>
+
+def shared_defs(u: dict, width: int, height: int) -> str:
+    a, a2 = u["accent"], u["accent2"]
+    return f"""<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151923"/><stop offset=".58" stop-color="#0d1017"/><stop offset="1" stop-color="#080a0f"/></linearGradient>
+<radialGradient id="backLight" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{a}" stop-opacity=".2"/><stop offset=".55" stop-color="{a}" stop-opacity=".06"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></radialGradient>
+<linearGradient id="bodyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}" stop-opacity="0"/><stop offset=".5" stop-color="{a}" stop-opacity=".24"/><stop offset="1" stop-color="{a}" stop-opacity=".56"/></linearGradient>
+<linearGradient id="bodyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a2}" stop-opacity="0"/><stop offset=".55" stop-color="{a2}" stop-opacity=".18"/><stop offset="1" stop-color="{a2}" stop-opacity=".44"/></linearGradient>
+<linearGradient id="plumeA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}" stop-opacity="0"/><stop offset=".55" stop-color="{a}" stop-opacity=".42"/><stop offset="1" stop-color="{a}" stop-opacity=".82"/></linearGradient>
+<linearGradient id="plumeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a2}" stop-opacity="0"/><stop offset=".55" stop-color="{a2}" stop-opacity=".36"/><stop offset="1" stop-color="{a2}" stop-opacity=".74"/></linearGradient>
+<linearGradient id="coreA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".65" stop-color="{a2}" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".42"/></linearGradient>
+<linearGradient id="coreB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".65" stop-color="{a}" stop-opacity=".2"/><stop offset="1" stop-color="#ffffff" stop-opacity=".36"/></linearGradient>
+<linearGradient id="streakA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}" stop-opacity="0"/><stop offset="1" stop-color="{a}" stop-opacity=".7"/></linearGradient>
+<linearGradient id="streakB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a2}" stop-opacity="0"/><stop offset="1" stop-color="{a2}" stop-opacity=".6"/></linearGradient>
+<radialGradient id="floorLight" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{a}" stop-opacity=".3"/><stop offset=".6" stop-color="{a}" stop-opacity=".08"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></radialGradient>
+<radialGradient id="groundShadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000000" stop-opacity=".6"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+<filter id="blurL" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="17"/></filter>
+<filter id="blurM" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="rimA" x="-30%" y="-25%" width="160%" height="150%"><feFlood flood-color="{a}" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="t"/><feGaussianBlur in="t" stdDeviation="12"/></filter>
+<filter id="rimB" x="-40%" y="-35%" width="180%" height="170%"><feFlood flood-color="{a2}" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="t"/><feGaussianBlur in="t" stdDeviation="24"/></filter>
+<filter id="ghost" x="-20%" y="-15%" width="140%" height="135%"><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .85 0"/><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="charShadow" x="-25%" y="-20%" width="150%" height="145%"><feDropShadow dx="0" dy="14" stdDeviation="11" flood-color="#000000" flood-opacity=".5"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<linearGradient id="frontFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080a0f" stop-opacity="0"/><stop offset="1" stop-color="#080a0f" stop-opacity=".66"/></linearGradient>
+<clipPath id="canvas"><rect x="0" y="0" width="{width}" height="{height}" rx="{24 if width > 1000 else 20}"/></clipPath>
 </defs>"""
 
-    aria = (f"<title id=\"title\">{html.escape(u['name'])} — {u['rarity']} roster card</title>"
-            f"<desc id=\"desc\">{html.escape(u['name'])} ({u['rarity']}, {u['code']}), character ID {u['id']}. "
-            f"Original layered {u['aura']} aura, {u['treatment']}, 2.5D pop-out card. "
-            f"Source: https://dblegends.net/character/{u['id']}. "
-            f"Fan profile with attribution; no anatomical rig is claimed.</desc>"
-            f"<metadata id=\"legends-unit\" data-roster-id=\"{u['id']}\" data-dbl-code=\"{u['code']}\" "
-            f"data-rarity=\"{u['rarity']}\" data-aura=\"{u['aura']}\" data-motion-tier=\"{u['tier']}\" "
-            f"data-background-treatment=\"{u['treatment']}\" "
-            f"data-asset=\"assets/legends/characters/{u['id']}.webp\" "
-            f"data-page=\"https://dblegends.net/character/{u['id']}\"/>")
 
-    body = f"""<g clip-path="url(#frame)">
-<rect width="760" height="900" fill="#04070f"/>
-<rect width="760" height="900" fill="url(#bg)"/>
-{aura_layers(u, rnd)}
-<g clip-path="url(#portalClip)">
-<rect x="64" y="74" width="632" height="548" fill="url(#portal)"/>
-<rect x="64" y="74" width="632" height="548" fill="{a}" opacity=".13"/>
-<path d="M64 200 H696 M64 340 H696 M64 480 H696" stroke="{a2}" stroke-width="1" opacity=".07"/>
+def art_defs(u: dict) -> tuple[str, dict]:
+    """Embed the character artwork once and return placement info for the layers."""
+    info = {}
+    blocks = []
+    data, iw, ih = embed(CHAR_DIR / f"{u['id']}.webp")
+    x, y, w, h = place(u, iw, ih)
+    info["main"] = (x, y, w, h)
+    blocks.append(
+        f'<image id="art-{u["id"]}" href="data:image/webp;base64,{data}" x="{fid(x)}" y="{fid(y)}" '
+        f'width="{fid(w)}" height="{fid(h)}" preserveAspectRatio="xMidYMax meet"/>'
+    )
+    if u.get("parts"):
+        # Parts share the combined canvas geometry, so the same placement applies.
+        for part in u["parts"]:
+            pdata, piw, pih = embed(PARTS_DIR / f"{part}.webp")
+            if (piw, pih) != (iw, ih):
+                raise SystemExit(f"{part}: part must match canonical canvas {iw}x{ih}")
+            blocks.append(
+                f'<image id="part-{part}" href="data:image/webp;base64,{pdata}" x="{fid(x)}" y="{fid(y)}" '
+                f'width="{fid(w)}" height="{fid(h)}" preserveAspectRatio="xMidYMax meet"/>'
+            )
+        info["parts"] = u["parts"]
+    return "\n".join(blocks), info
+
+
+def char_depth_stack(u: dict, info: dict) -> str:
+    """Depth ghost, accent rim glow and character layer with layered timing."""
+    main = info["main"]
+    cx, bottom = u["cx"], u["art_bottom"]
+    shadow = (
+        f'<ellipse cx="{fid(cx)}" cy="{fid(bottom - 2)}" rx="{fid(min(main[2] * 0.5, 220))}" '
+        f'ry="{fid(15 if main[2] < 600 else 21)}" fill="url(#groundShadow)"/>'
+    )
+    ghost = (
+        f'<g class="lgs-ghost"><use href="#art-{u["id"]}" filter="url(#ghost)"/></g>'
+    )
+    rim = (
+        f'<g class="lgs-rim" style="--rd:{fid(u["rim_dur"])}s" opacity=".52"><use href="#art-{u["id"]}" filter="url(#rimA)"/></g>\n'
+        f'<g class="lgs-rim" style="--rd:{fid(u["rim_dur"] * 1.28)}s;animation-delay:-1.4s" opacity=".38">'
+        f'<use href="#art-{u["id"]}" filter="url(#rimB)"/></g>'
+    )
+    if info.get("parts"):
+        a, b = info["parts"]
+        char = (
+            f'<g class="lgs-char" style="--float:{fid(u["float_dur"])}s;--amp:{fid(u["amp"])}px;--rot:0deg">'
+            f'<g class="lgs-duo-a" style="--fa:{fid(u["float_dur"])}s;--amp:{fid(u["amp"])}px;--rot:{fid(u["rot"])}deg">'
+            f'<use href="#part-{a}" filter="url(#charShadow)"/></g>'
+            f'<g class="lgs-duo-b" style="--fb:{fid(u["float_dur"] * 1.16)}s;--amp:{fid(u["amp"] * 0.82)}px;--rot:{fid(u["rot"] * 0.8)}deg">'
+            f'<use href="#part-{b}" filter="url(#charShadow)"/></g></g>'
+        )
+    else:
+        char = (
+            f'<g class="lgs-char" style="--float:{fid(u["float_dur"])}s;--amp:{fid(u["amp"])}px;--rot:{fid(u["rot"])}deg">'
+            f'<use href="#art-{u["id"]}" filter="url(#charShadow)"/></g>'
+        )
+    return f"{shadow}\n{ghost}\n{rim}\n{char}"
+
+
+def meta_element(u: dict, kind: str) -> str:
+    layered = f' data-layered-parts="{"+".join(u["parts"])}"' if u.get("parts") else ""
+    return (
+        f'<metadata id="legends-source" data-roster-id="{u["id"]}" data-dbl-code="{u["code"]}" '
+        f'data-source="https://dblegends.net/character/{u["id"]}" data-asset="assets/legends/characters/{u["id"]}.webp" '
+        f'data-asset-type="cutout" data-rarity="{u["rarity"]}" data-role="{u["role"].lower()}" '
+        f'data-aura="{u["aura"]}" data-motion-profile="{u["profile"]}" data-motion-tier="{MOTION_TIER}" '
+        f'data-depth-stack="{",".join(DEPTH_LAYERS)}" data-presentation="{kind}"{layered} '
+        f'data-design-system="{DESIGN_TOKENS["version"]}"/>'
+    )
+
+
+def card_svg(u: dict) -> tuple[str, dict]:
+    rng = random.Random(u["seed"] * 7919 + 13)
+    art_blocks, info = art_defs(u)
+    iw, ih = Image.open(CHAR_DIR / f"{u['id']}.webp").size
+    a, a2 = u["accent"], u["accent2"]
+    W, H = 760, 900
+    PANEL = 704
+    name_len = len(u["display"])
+    name_size = 76 if name_len <= 11 else 68 if name_len <= 15 else 58 if name_len <= 19 else 50
+
+    style = shared_style()
+    defs_base = shared_defs(u, W, H)
+    rarity_w = len(u["rarity"]) * 11.5 + 18
+    role_txt = "DUO UNIT" if u["role"] == "DUO" else "SUPPORT"
+    title = f"{u['name']} — {u['rarity']} roster card"
+    layered_note = (
+        " SSJ3 Goku and SSJ2 Vegeta are separate source layers and float on independent phases."
+        if u.get("parts") else ""
+    )
+    desc = (
+        f"{u['name']} ({u['rarity']}, {u['code']}), character ID {u['id']}. "
+        f"Editorial cutout card with an original {u['aura']} aura recreated from the unit palette and a "
+        f"{u['profile']} motion profile. Layered 2.5D depth: aura behind, dark depth ghost, accent rim glow, "
+        f"the character cutout and a foreground haze; it is a parallax illusion, not a skeletal rig.{layered_note} "
+        f"Source: https://dblegends.net/character/{u['id']}. Fan profile with attribution."
+    )
+    aria = (
+        f"<title id=\"title\">{html.escape(title)}</title>\n"
+        f"<desc id=\"desc\">{html.escape(desc)}</desc>\n"
+        + meta_element(u, "support-card")
+    )
+
+    body = f"""<g clip-path="url(#canvas)">
+<rect width="{W}" height="{H}" fill="url(#bg)"/>
+<ellipse cx="{fid(u['cx'])}" cy="330" rx="350" ry="380" fill="url(#backLight)"/>
+<text x="704" y="146" text-anchor="end" font-family="{DISPLAY}" font-size="168" font-weight="700" letter-spacing="2" fill="#ffffff" opacity=".04">{u['id']}</text>
+{aura_back(u, rng, PANEL, u['span'])}
+{char_depth_stack(u, info)}
+<rect x="0" y="548" width="{W}" height="156" fill="url(#frontFade)"/>
+{aura_front(u, rng, PANEL, u['span'])}
+<rect x="0" y="0" width="{W}" height="{PANEL}" filter="url(#grain)" opacity=".04" style="mix-blend-mode:overlay"/>
+<rect x="0" y="{PANEL}" width="{W}" height="{H - PANEL}" fill="#0a0c11"/>
+<rect x="0" y="{PANEL}" width="{W}" height="1" fill="#ffffff" opacity=".08"/>
+<rect x="56" y="730" width="40" height="3" rx="1.5" fill="{a}"/>
+<text x="56" y="772" font-family="{META}" font-size="15" font-weight="700" letter-spacing="2.2" fill="{a}">{u['rarity']}</text>
+<text x="{fid(56 + rarity_w + 22)}" y="772" font-family="{META}" font-size="13" letter-spacing="1.8" fill="#9aa3b2">{role_txt}</text>
+<text x="704" y="772" text-anchor="end" font-family="{META}" font-size="15" font-weight="700" letter-spacing="1.2" fill="#c3cad6">{u['code']}</text>
+<text x="56" y="836" font-family="{DISPLAY}" font-size="{name_size}" font-weight="700" letter-spacing=".6" fill="#f2f4f8">{html.escape(u['display'])}</text>
+<text x="56" y="870" font-family="{BODY}" font-size="19" fill="#9aa3b2">{html.escape(u['name'])}</text>
 </g>
-<ellipse cx="380" cy="640" rx="{fid(min(w * 0.58, 236))}" ry="20" fill="url(#shadow)"/>
-<g class="char">
-<image href="data:image/webp;base64,{data}" x="{fid(x)}" y="{fid(y)}" width="{fid(w)}" height="{fid(h)}" preserveAspectRatio="xMidYMax meet"/>
-<rect x="0" y="470" width="760" height="178" fill="url(#fade)"/>
+<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="19.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>"""
+
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">\n'
+        f"{aria}\n{style}\n{defs_base}\n<defs>\n{art_blocks}\n</defs>\n{body}\n</svg>\n"
+    )
+    meta = dict(
+        id=u["id"], file=f"assets/legends/{u['slug']}.svg", gif=f"assets/legends/{u['slug']}.gif",
+        display=u["display"], name=u["name"], code=u["code"], rarity=u["rarity"], role=u["role"],
+        aura=u["aura"], motion_profile=u["profile"], accent=u["accent"], accent2=u["accent2"],
+        motion_tier=MOTION_TIER, depth_layers=DEPTH_LAYERS,
+        layered_source_parts=u.get("parts", []),
+        float_duration_s=u["float_dur"], lift_px=u["amp"], tilt_deg=u["rot"],
+        rim_duration_s=u["rim_dur"], plume_duration_s=u["plume_dur"], aura_duration_s=u["glow_dur"],
+        source_pixels=f"{iw}x{ih}",
+    )
+    return svg, meta
+
+
+def hero_svg() -> tuple[str, dict]:
+    u = HERO
+    rng = random.Random(u["seed"] * 7919 + 13)
+    art_blocks, info = art_defs(u)
+    iw, ih = Image.open(CHAR_DIR / f"{u['id']}.webp").size
+    a, a2, edge = u["accent"], u["accent2"], u["edge"]
+    W, H = 1600, 900
+    style = shared_style()
+    defs_base = shared_defs(u, W, H)
+    desc = (
+        "Super Saiyan God SS Vegito (ULTRA, DBL61-01U) — main hero banner, character ID 554. "
+        "Official Dragon Ball Legends character cutout on an editorial ink backdrop with a blue-white electric aura "
+        "recreated from the unit palette and a layered 2.5D depth stack: aura behind, dark depth ghost, accent rim glow, "
+        "the character cutout and a foreground haze. This is a parallax illusion, not a skeletal rig. "
+        "Frame, typography and aura are original; no official effect layer. Fan profile with attribution; rights review pending."
+    )
+    aria = (
+        "<title id=\"title\">Super Saiyan God SS Vegito — ULTRA main hero banner</title>\n"
+        f"<desc id=\"desc\">{html.escape(desc)}</desc>\n"
+        + meta_element(u, "hero-banner")
+    )
+    body = f"""<g clip-path="url(#canvas)">
+<rect width="{W}" height="{H}" fill="url(#bg)"/>
+<ellipse cx="{fid(u['cx'])}" cy="392" rx="480" ry="470" fill="url(#backLight)"/>
+<text x="1504" y="760" text-anchor="end" font-family="{DISPLAY}" font-size="470" font-weight="700" letter-spacing="6" fill="#ffffff" opacity=".03">554</text>
+{aura_back(u, rng, 900, u['span'], hero=True)}
+<line x1="940" y1="116" x2="940" y2="784" stroke="#ffffff" stroke-opacity=".07" stroke-width="1"/>
+{char_depth_stack(u, info)}
+<rect x="760" y="650" width="840" height="250" fill="url(#frontFade)"/>
+{aura_front(u, rng, 900, u['span'], hero=True)}
+<rect x="0" y="0" width="{W}" height="{H}" filter="url(#grain)" opacity=".04" style="mix-blend-mode:overlay"/>
+<rect x="96" y="112" width="40" height="3" rx="1.5" fill="{a}"/>
+<text x="96" y="156" font-family="{BODY}" font-size="20" font-weight="600" letter-spacing="5.2" fill="#8b95a7">DRAGON BALL LEGENDS · FAN PROFILE</text>
+<text x="96" y="392" font-family="{DISPLAY}" font-size="168" font-weight="700" letter-spacing="3" fill="#f5f7fb">SSGSS</text>
+<text x="96" y="552" font-family="{DISPLAY}" font-size="168" font-weight="700" letter-spacing="3" fill="#f5f7fb">VEGITO</text>
+<text x="98" y="622" font-family="{BODY}" font-size="36" fill="#b8c1d0">Super Saiyan God SS Vegito</text>
+<line x1="96" y1="666" x2="736" y2="666" stroke="#ffffff" stroke-opacity=".12" stroke-width="1"/>
+<text x="96" y="718" font-family="{META}" font-size="22" font-weight="700" letter-spacing="4.4" fill="{edge}">ULTRA</text>
+<text x="222" y="718" font-family="{META}" font-size="22" letter-spacing="2" fill="#9aa3b2">DBL61-01U</text>
+<text x="450" y="718" font-family="{META}" font-size="22" letter-spacing="2" fill="#9aa3b2">·  CHARACTER ID 554</text>
+<text x="96" y="776" font-family="{BODY}" font-size="16" font-weight="600" letter-spacing="3.2" fill="{edge}">MAIN HERO</text>
+<text x="96" y="836" font-family="{BODY}" font-size="15" letter-spacing="2.6" fill="#6f7889">OFFICIAL CHARACTER ARTWORK · dblegends.net/character/554</text>
 </g>
-{foreground_energy(u, rnd)}
-<rect width="760" height="900" fill="url(#vignette)"/>
-<rect x="0" y="648" width="760" height="252" fill="#070c17"/>
-<rect x="64" y="646" width="632" height="3" fill="url(#rule)"/>
-<rect x="64" y="670" width="126" height="42" rx="3" fill="{a}" opacity=".16"/>
-<rect x="64" y="670" width="126" height="42" rx="3" fill="none" stroke="{rarity_edge}" stroke-width="1.8" opacity=".95"/>
-<text x="127" y="698" text-anchor="middle" font-family="{MONO}" font-size="17" font-weight="700" letter-spacing="1.8" fill="{rarity_edge}">{u['rarity']}</text>
-<text x="208" y="698" font-family="{MONO}" font-size="15" letter-spacing="2" fill="{a2}">{u['role']}</text>
-<text x="696" y="698" text-anchor="end" font-family="{MONO}" font-size="18" font-weight="700" letter-spacing="1.2" fill="#eef5ff">{u['code']}</text>
-<text x="64" y="780" font-family="{DISPLAY}" font-size="{62 if len(u['display']) <= 18 else 50}" font-weight="700" letter-spacing="{0.4 if len(u['display']) <= 18 else 0}" fill="url(#ink)">{html.escape(u['display'])}</text>
-<text x="64" y="814" font-family="{MONO}" font-size="16" letter-spacing=".8" fill="#a9bcd8">{html.escape(u['name'].upper())}</text>
-<text x="64" y="862" font-family="{MONO}" font-size="16" font-weight="700" letter-spacing="1.6" fill="#f4f8ff" opacity=".88">CHARACTER ID {u['id']}</text>
-<text x="696" y="862" text-anchor="end" font-family="{MONO}" font-size="13" letter-spacing="1.6" fill="{a}" opacity=".9">DRAGON BALL LEGENDS</text>
-<path d="M38 104 L38 40 L102 40" fill="none" stroke="{a}" stroke-width="3" opacity=".85"/>
-<path d="M722 40 L658 40 M722 40 L722 104" fill="none" stroke="{a2}" stroke-width="3" opacity=".7"/>
-<path d="M38 640 L38 606 M38 640 L72 640" fill="none" stroke="{a}" stroke-width="2" opacity=".5"/>
-<path d="M722 606 L722 640 L688 640" fill="none" stroke="{a2}" stroke-width="2" opacity=".5"/>
-</g>
-<rect x="1.5" y="1.5" width="757" height="897" rx="25" fill="none" stroke="{a}" stroke-width="1.6" opacity=".4"/>"""
-
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 900" role="img" '
-           f'aria-labelledby="title desc">\n{aria}\n{style}\n{defs}\n{body}\n</svg>\n')
-    return svg, dict(id=u["id"], file=f"assets/legends/{u['slug']}.svg", display=u["display"],
-                     name=u["name"], code=u["code"], rarity=u["rarity"], aura=u["aura"],
-                     accent=u["accent"], accent2=u["accent2"], motion_tier=u["tier"],
-                     background_treatment=u["treatment"], alpha_transparent_fraction=round(transparent, 3),
-                     source_pixels=f"{iw}x{ih}")
+<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>"""
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">\n'
+        f"{aria}\n{style}\n{defs_base}\n<defs>\n{art_blocks}\n</defs>\n{body}\n</svg>\n"
+    )
+    meta = dict(
+        roster_id=u["id"], role="hero", file=f"assets/legends/{u['slug']}.svg", gif=f"assets/legends/{u['slug']}.gif",
+        display=u["display"], name=u["name"], code=u["code"], rarity=u["rarity"], aura=u["aura"],
+        motion_profile=u["profile"], accent=u["accent"], accent2=u["accent2"],
+        motion_tier=MOTION_TIER, depth_layers=DEPTH_LAYERS, layered_source_parts=[],
+        float_duration_s=u["float_dur"], lift_px=u["amp"], tilt_deg=u["rot"],
+        rim_duration_s=u["rim_dur"], plume_duration_s=u["plume_dur"], aura_duration_s=u["glow_dur"],
+        source_pixels=f"{iw}x{ih}",
+    )
+    return svg, meta
 
 
-def main():
+def main() -> None:
     ids = [u["id"] for u in UNITS]
-    assert len(ids) == len(set(ids)), "duplicate character ids"
+    assert len(ids) == len(set(ids)) == 8 and HERO["id"] not in ids, "duplicate character ids"
+    profiles = [HERO["profile"]] + [u["profile"] for u in UNITS]
+    assert len(set(profiles)) == 9, "every unit needs its own motion profile"
+
+    hero_text, hero_meta = hero_svg()
+    (ASSETS / f"{HERO['slug']}.svg").write_text(hero_text, encoding="utf-8", newline="\n")
+    print("wrote", f"assets/legends/{HERO['slug']}.svg", "hero", hero_meta["motion_profile"])
+
     manifest = []
     for u in UNITS:
         svg, meta = card_svg(u)
         (ASSETS / f"{u['slug']}.svg").write_text(svg, encoding="utf-8", newline="\n")
         manifest.append(meta)
-        print("wrote", meta["file"], meta["alpha_transparent_fraction"])
+        print("wrote", meta["file"], meta["motion_profile"])
+
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps({
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_by": "tools/build_legends_cards.py",
-        "design_system": {"display_font": DISPLAY, "label_font": MONO, "card_viewbox": "760x900"},
-        "hero": {"roster_id": 554, "file": "assets/cover-editorial.svg"},
+        "design_system": DESIGN_TOKENS,
+        "hero": hero_meta,
         "cards": manifest,
     }, indent=2) + "\n", encoding="utf-8")
-    print("cards:", len(manifest), "unique ids:", len({m['id'] for m in manifest}))
+    print("cards:", len(manifest), "unique ids:", len({m['id'] for m in manifest}), "hero id:", hero_meta["roster_id"])
 
 
 if __name__ == "__main__":
