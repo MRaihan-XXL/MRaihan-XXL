@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_on": "2026-12-24",
+  "updated_on": "2026-12-25",
   "status": "staging_roster_not_yet_activated",
   "source_site": "https://dblegends.net",
   "policy": "The uploaded ZIPs are private working references. Do not commit raw game artwork, effect textures, animation files, page bundles, or extracted proprietary assets to the public repository without documented redistribution permission. Publish only original project code, metadata, and artwork with cleared rights.",
@@ -360,27 +360,27 @@
       ],
       "public_asset": {
         "path": "assets/legends/characters/730.webp",
-        "type": "card",
-        "width": 360,
-        "height": 720,
-        "bytes": 89194,
-        "sha256": "d23dafc00b5078cacbacec6b737438bafc3b8628fc653f2c5c02bbf4448a9d7d",
+        "type": "cutout",
+        "width": 512,
+        "height": 609,
+        "bytes": 117688,
+        "sha256": "b8e98f6f4f615cd1bb07ea0b07d880a06b933287c996b8aaae49baa0c08de89a",
         "derived_from": [
           "0730_BrolyB_730_HopeCard.png"
         ]
       },
       "asset_audit": {
-        "source_kind": "full_card_artwork",
+        "source_kind": "transparent_cutout",
         "alpha_channel_available": true,
-        "segmentation_method": "not_applied — bundle has no transparent master; official card artwork retained",
-        "mask_quality_status": "not_segmented",
+        "segmentation_method": "rembg isnet-anime on tight character crop, then alpha-matte refinement (threshold + island removal)",
+        "mask_quality_status": "visual_review_passed",
         "derived_dimensions": [
-          360,
-          720
+          512,
+          609
         ],
-        "visual_review": "pass — artwork intact, no background removed or faked",
+        "visual_review": "pass — cutout inspected on dark navy, light gray and magenta backgrounds (docs/visual/_audit/final-preview.jpg)",
         "aura_motif": "eruption",
-        "animation_tier": "C · cinematic still (layered aura + light sweep, no rig)"
+        "animation_tier": "B · 2.5D layered depth (float + parallax, no fake anatomy)"
       }
     },
     {
@@ -423,27 +423,27 @@
       ],
       "public_asset": {
         "path": "assets/legends/characters/751.webp",
-        "type": "card",
-        "width": 360,
-        "height": 720,
-        "bytes": 89198,
-        "sha256": "cb961cc7a748240e9a187fa182e7faf28cb5cd62768a893ecdd7f1d717063587",
+        "type": "cutout",
+        "width": 282,
+        "height": 646,
+        "bytes": 81370,
+        "sha256": "401ae27f08326e99e54ae4313b1c3ffc04581af1c925912b229760101d8adaae",
         "derived_from": [
           "0751_GokuSS4_751_HopeCard.webp"
         ]
       },
       "asset_audit": {
-        "source_kind": "full_card_artwork",
-        "alpha_channel_available": false,
-        "segmentation_method": "not_applied — bundle has no transparent master; official card artwork retained",
-        "mask_quality_status": "not_segmented",
+        "source_kind": "dual_transparent_cutout",
+        "alpha_channel_available": true,
+        "segmentation_method": "rembg isnet-anime on tight character crop, then alpha-matte refinement (threshold, island removal, lighter-color bleed cut)",
+        "mask_quality_status": "visual_review_passed",
         "derived_dimensions": [
-          360,
-          720
+          282,
+          646
         ],
-        "visual_review": "pass — artwork intact, no background removed or faked",
+        "visual_review": "pass — cutout inspected on dark navy, light gray and magenta backgrounds (docs/visual/_audit/final-preview.jpg)",
         "aura_motif": "dual",
-        "animation_tier": "C · cinematic still (dual aura + light sweep, no rig)"
+        "animation_tier": "B · 2.5D layered depth (float + parallax, no fake anatomy)"
       }
     },
     {
@@ -487,27 +487,27 @@
       ],
       "public_asset": {
         "path": "assets/legends/characters/726.webp",
-        "type": "card",
-        "width": 360,
-        "height": 720,
-        "bytes": 76524,
-        "sha256": "b0d102df71bbd08b5d9d79773599c079367dfde60829c4f1e5989f0d234b48a2",
+        "type": "cutout",
+        "width": 454,
+        "height": 565,
+        "bytes": 72650,
+        "sha256": "ff6e5a2a60c492b31127438c1c664be6a3e495cafbd12634e24f63a0e3262104",
         "derived_from": [
           "0726_GokuBlackXV2_726_HopeCard.png"
         ]
       },
       "asset_audit": {
-        "source_kind": "full_card_artwork",
+        "source_kind": "transparent_cutout",
         "alpha_channel_available": true,
-        "segmentation_method": "not_applied — bundle has no transparent master; official card artwork retained",
-        "mask_quality_status": "not_segmented",
+        "segmentation_method": "rembg isnet-anime on tight character crop, then alpha-matte refinement (threshold + island removal)",
+        "mask_quality_status": "visual_review_passed",
         "derived_dimensions": [
-          360,
-          720
+          454,
+          565
         ],
-        "visual_review": "pass — artwork intact, no background removed or faked",
+        "visual_review": "pass — cutout inspected on dark navy, light gray and magenta backgrounds (docs/visual/_audit/final-preview.jpg)",
         "aura_motif": "dark",
-        "animation_tier": "C · cinematic still (layered aura + light sweep, no rig)"
+        "animation_tier": "B · 2.5D layered depth (float + parallax, no fake anatomy)"
       }
     },
     {

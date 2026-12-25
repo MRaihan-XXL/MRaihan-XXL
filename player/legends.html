@@ -176,6 +176,8 @@ input[type="range"]{width:100%;accent-color:var(--accent);height:26px;cursor:poi
 .roster-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
 .roster-head h2{margin:0;font-size:18px}
 .roster-head span{color:var(--muted);font-size:12px}
+.hero-btn{padding:7px 13px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.1em;background:linear-gradient(135deg,rgba(53,214,255,.16),rgba(111,123,255,.14));border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);color:var(--ink)}
+.hero-btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent),0 8px 22px color-mix(in srgb,var(--accent) 16%,transparent)}
 .roster-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .roster-btn{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;
   background:linear-gradient(180deg,rgba(16,26,46,.84),rgba(7,12,23,.92));text-align:left;font:inherit;font-weight:600;cursor:pointer;min-width:0}
@@ -300,13 +302,14 @@ input[type="range"]{width:100%;accent-color:var(--accent);height:26px;cursor:poi
 
   <section class="roster" aria-label="Character roster">
     <div class="roster-head">
-      <h2>Roster</h2>
-      <span>Use arrow keys to move between fighters, then Enter or Space to choose. Press P to pause or resume motion.</span>
+      <h2>Supporting roster</h2>
+      <button id="heroBtn" class="hero-btn" type="button" aria-pressed="true">Main hero · SSGSS VEGITO</button>
+      <span>Eight supporting units · arrow keys move between fighters, Enter or Space chooses. Press P to pause or resume motion.</span>
     </div>
     <div class="roster-grid" id="roster" role="group" aria-label="Choose a character"></div>
   </section>
 
-  <p class="foot">Official character artwork: Dragon Ball Legends / Bandai Namco, from dblegends.net page bundles supplied by the owner. Fan profile with attribution; no ownership claim. All nine units remain <code>blocked_pending_rights_review</code>. Cutout alpha comes from the source masters; units 730, 751 and 726 have no transparent master and keep their official card artwork in a framed portal. <a href="../README.md">Back to GitHub profile</a></p>
+  <p class="foot">Official character artwork: Dragon Ball Legends / Bandai Namco, from dblegends.net page bundles supplied by the owner. Fan profile with attribution; no ownership claim. All nine units remain <code>blocked_pending_rights_review</code>. Cutout alpha comes from the source masters for 554, 508, 495, 735, 680 and 717; units 730, 751 and 726 were segmented from the official HopeCard artwork with a verified alpha matte. <a href="../README.md">Back to GitHub profile</a></p>
 </main>
 
 <script>
@@ -335,16 +338,16 @@ input[type="range"]{width:100%;accent-color:var(--accent);height:26px;cursor:poi
      tier:"Tier B · 2.5D layered depth: float, pointer parallax and aura; no skeletal rig",
      auradesc:"Golden flame aura: rising embers, warm light pulses and amber energy arcs"},
     {id:730, display:"BROLY: FURY", name:"Broly: Fury", rarity:"LEGEND", code:"DBL95-02L", role:"Support", aura:"eruption", accent:"#86ff6e", accent2:"#e6d9ff",
-     art:"Official card artwork (no transparent master) in a framed portal",
-     tier:"Tier C · cinematic still: layered aura, light sweep and float; no rig",
-     auradesc:"Violent green eruption: dense sparks, shock ring and impact burst around a framed poster"},
+     art:"Transparent character cutout (segmented from the official HopeCard master, alpha verified)",
+     tier:"Tier B · 2.5D layered depth: float, pointer parallax and aura; no skeletal rig",
+     auradesc:"Violent green eruption: dense sparks, shock ring and impact burst"},
     {id:751, display:"SSJ4 GOKU & VEGETA", name:"Super Saiyan 4 Goku & Vegeta", rarity:"LEGEND", code:"DBL101-01L", role:"Support · Duo", aura:"dual", accent:"#ff5d5d", accent2:"#ffd24a",
-     art:"Official dual card artwork (no transparent master) in a framed portal",
-     tier:"Tier C · cinematic still: dual aura, light sweep and float; no rig",
-     auradesc:"Crimson and gold primal aura: two coordinated energy fields around the framed duo"},
+     art:"Dual transparent cutout, both fighters segmented from the official HopeCard master (alpha verified)",
+     tier:"Tier B · 2.5D layered depth: dual aura, float and pointer parallax; no skeletal rig",
+     auradesc:"Crimson and gold primal aura: two coordinated energy fields around both fighters"},
     {id:726, display:"SSJ ROSÉ GOKU BLACK", name:"Super Saiyan Rosé Ultra Supervillain Goku Black", rarity:"LEGEND", code:"DBL94-04L", role:"Support", aura:"dark", accent:"#ff5fc8", accent2:"#9b5cff",
-     art:"Official card artwork (no transparent master) in a framed portal",
-     tier:"Tier C · cinematic still: layered aura, light sweep and float; no rig",
+     art:"Transparent character cutout (segmented from the official HopeCard master, alpha verified)",
+     tier:"Tier B · 2.5D layered depth: float, pointer parallax and aura; no skeletal rig",
      auradesc:"Magenta-crimson dark aura: drifting wisps, thin bolts and violet distortion rings"},
     {id:717, display:"SUPER VEGITO", name:"Super Vegito", rarity:"LEGEND", code:"DBL92-01L", role:"Support", aura:"flame", accent:"#ffd24a", accent2:"#3fc6ff",
      art:"Transparent character cutout (alpha preserved)",
@@ -359,7 +362,8 @@ input[type="range"]{width:100%;accent-color:var(--accent);height:26px;cursor:poi
   var arttype = $("arttype"), tier = $("tier"), auradesc = $("auradesc"), source = $("source");
   var stageChip = $("stageChip"), stageCode = $("stageCode"), stageName = $("stageName");
   var motionBtn = $("motionBtn"), auraBtn = $("auraBtn"), intensity = $("intensity"), intensityOut = $("intensityOut");
-  var speed = $("speed"), speedOut = $("speedOut"), status = $("status"), roster = $("roster");
+  var speed = $("speed"), speedOut = $("speedOut"), status = $("status"), roster = $("roster"), heroBtn = $("heroBtn");
+  var rosterBtns = [];
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var current = 0;
@@ -492,7 +496,7 @@ input[type="range"]{width:100%;accent-color:var(--accent);height:26px;cursor:poi
 
   function buildStageFor(c) {
     stage.dataset.aura = c.aura;
-    stage.classList.toggle("is-card", c.id === 730 || c.id === 751 || c.id === 726);
+    stage.classList.remove("is-card");
     stage.style.setProperty("--accent", c.accent);
     stage.style.setProperty("--accent-2", c.accent2);
     document.documentElement.style.setProperty("--accent", c.accent);
@@ -574,18 +578,24 @@ input[type="range"]{width:100%;accent-color:var(--accent);height:26px;cursor:poi
     source.href = "https://dblegends.net/character/" + c.id;
     source.textContent = "dblegends.net/character/" + c.id;
     stage.setAttribute("aria-label", c.name + " — " + c.rarity + " " + c.aura + " aura stage");
-    Array.prototype.forEach.call(roster.children, function (btn, i) {
+    rosterBtns.forEach(function (btn) {
+      var i = Number(btn.dataset.index);
       btn.setAttribute("aria-pressed", String(i === current));
       btn.tabIndex = i === current ? 0 : -1;
       if (i === current && focus) btn.focus();
     });
+    heroBtn.setAttribute("aria-pressed", String(current === 0));
     refreshStatus();
   }
 
+  /* The main hero (554) is the stage default. The supporting grid shows only
+     the other eight units, so the hero is never presented twice. */
   ROSTER.forEach(function (c, i) {
+    if (i === 0) return;
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "roster-btn";
+    btn.dataset.index = String(i);
     btn.style.setProperty("--ra", c.accent);
     btn.setAttribute("aria-pressed", String(i === current));
     btn.setAttribute("aria-label", c.name + ", " + c.rarity + ", " + c.code);
@@ -600,20 +610,26 @@ input[type="range"]{width:100%;accent-color:var(--accent);height:26px;cursor:poi
     btn.appendChild(img); btn.appendChild(strong); btn.appendChild(small);
     btn.addEventListener("click", function () { select(i, false); });
     roster.appendChild(btn);
+    rosterBtns.push(btn);
   });
 
   roster.addEventListener("keydown", function (event) {
     var keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
     if (keys.indexOf(event.key) === -1) return;
-    var next = current;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = current + 1;
-    if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = current - 1;
-    if (event.key === "Home") next = 0;
-    if (event.key === "End") next = ROSTER.length - 1;
-    next = (next + ROSTER.length) % ROSTER.length;
+    var order = rosterBtns.map(function (btn) { return Number(btn.dataset.index); });
+    var pos = order.indexOf(current);
+    if (pos === -1) pos = 0;
+    var nextPos = pos;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") nextPos = pos + 1;
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextPos = pos - 1;
+    if (event.key === "Home") nextPos = 0;
+    if (event.key === "End") nextPos = order.length - 1;
+    nextPos = (nextPos + order.length) % order.length;
     event.preventDefault();
-    select(next, true);
+    select(order[nextPos], true);
   });
+
+  heroBtn.addEventListener("click", function () { select(0, false); });
 
   motionBtn.addEventListener("click", function () { paused = !paused; applyPaused(); });
   auraBtn.addEventListener("click", function () { auraOn = !auraOn; applyAura(); });

@@ -1,0 +1,112 @@
+{
+  "reducedDefault": false,
+  "initialStatus": "Motion running · SSGSS VEGITO",
+  "rosterCount": 8,
+  "rosterIds": [
+    "Super Saiyan God SS Gogeta, ULTRA, DBL54-05U",
+    "Legendary Super Saiyan Broly, ULTRA, DBL51-03U",
+    "Super Saiyan 3 Goku & Super Saiyan 2 Vegeta, ULTRA, DBL97-01U",
+    "Super Saiyan Goku, ULTRA, DBL85-01U",
+    "Broly: Fury, LEGEND, DBL95-02L",
+    "Super Saiyan 4 Goku & Vegeta, LEGEND, DBL101-01L",
+    "Super Saiyan Rosé Ultra Supervillain Goku Black, LEGEND, DBL94-04L",
+    "Super Vegito, LEGEND, DBL92-01L"
+  ],
+  "heroButton": {
+    "pressed": "true",
+    "text": "Main hero · SSGSS VEGITO"
+  },
+  "charBox": {
+    "stage": [
+      628,
+      780
+    ],
+    "char": [
+      336,
+      722
+    ]
+  },
+  "anim": {
+    "count": 1,
+    "state": "running",
+    "t0": 1250
+  },
+  "animAdvanced": 3933,
+  "afterPause": {
+    "status": "Motion paused · SSGSS VEGITO",
+    "cls": "stage paused",
+    "anim": "paused",
+    "pressed": "true"
+  },
+  "afterResume": "running",
+  "afterAuraOff": {
+    "status": "Motion running · aura off · SSGSS VEGITO",
+    "cls": "stage no-aura",
+    "vis": "hidden",
+    "op": "0"
+  },
+  "afterSpeed": {
+    "out": "2×",
+    "tPulse": "3.50s"
+  },
+  "afterIntensity": {
+    "out": "1.5",
+    "pts": 20,
+    "val": "1.50"
+  },
+  "unit726": {
+    "name": "SSJ ROSÉ GOKU BLACK",
+    "card": false,
+    "img": "../assets/legends/characters/726.webp",
+    "tier": "Tier B · 2.5D layered depth: float, pointer parallax and aura; no skeletal rig"
+  },
+  "unit751": {
+    "name": "SSJ4 GOKU & VEGETA",
+    "card": false,
+    "img": "../assets/legends/characters/751.webp"
+  },
+  "unit730": {
+    "name": "BROLY: FURY",
+    "card": false,
+    "img": "../assets/legends/characters/730.webp"
+  },
+  "duo735": {
+    "name": "SSJ3 GOKU & SSJ2 VEGETA",
+    "card": false
+  },
+  "heroReturn": {
+    "name": "SSGSS VEGITO",
+    "cid": "554",
+    "heroPressed": "true"
+  },
+  "keyboardNext": {
+    "cid": "495",
+    "name": "LSS BROLY"
+  },
+  "tilt": {
+    "px": "",
+    "py": "",
+    "cls": "stage"
+  },
+  "tiltReset": "",
+  "mobileMetrics": {
+    "sw": 390,
+    "iw": 390,
+    "stage": [
+      362,
+      453
+    ],
+    "char": [
+      98,
+      396,
+      195,
+      418
+    ]
+  },
+  "reduced": {
+    "status": "Motion paused · SSGSS VEGITO · reduced-motion preference active",
+    "cls": "stage paused",
+    "state": "paused"
+  },
+  "consoleErrors": []
+}

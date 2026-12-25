@@ -1,0 +1,187 @@
+{
+  "schema_version": 2,
+  "status": "PASS",
+  "readme_local_images_checked": 17,
+  "checked_images": [
+    {
+      "path": "assets/cover-editorial.svg",
+      "size_bytes": 1655685,
+      "status": "PASS",
+      "format": "SVG"
+    },
+    {
+      "path": "assets/legends/554-ssgss-vegito.gif",
+      "size_bytes": 530255,
+      "status": "PASS",
+      "dimensions": [
+        720,
+        405
+      ],
+      "format": "GIF",
+      "frames": 34
+    },
+    {
+      "path": "assets/legends/508-gogeta.gif",
+      "size_bytes": 650315,
+      "status": "PASS",
+      "dimensions": [
+        380,
+        450
+      ],
+      "format": "GIF",
+      "frames": 34
+    },
+    {
+      "path": "assets/legends/495-lss-broly.gif",
+      "size_bytes": 761258,
+      "status": "PASS",
+      "dimensions": [
+        380,
+        450
+      ],
+      "format": "GIF",
+      "frames": 34
+    },
+    {
+      "path": "assets/legends/735-ssj3-goku-ssj2-vegeta.gif",
+      "size_bytes": 860414,
+      "status": "PASS",
+      "dimensions": [
+        380,
+        450
+      ],
+      "format": "GIF",
+      "frames": 34
+    },
+    {
+      "path": "assets/legends/680-ssj-goku.gif",
+      "size_bytes": 560337,
+      "status": "PASS",
+      "dimensions": [
+        380,
+        450
+      ],
+      "format": "GIF",
+      "frames": 34
+    },
+    {
+      "path": "assets/legends/730-broly-fury.gif",
+      "size_bytes": 1096273,
+      "status": "PASS",
+      "dimensions": [
+        380,
+        450
+      ],
+      "format": "GIF",
+      "frames": 34
+    },
+    {
+      "path": "assets/legends/751-ssj4-goku-vegeta.gif",
+      "size_bytes": 723011,
+      "status": "PASS",
+      "dimensions": [
+        380,
+        450
+      ],
+      "format": "GIF",
+      "frames": 34
+    },
+    {
+      "path": "assets/legends/726-goku-black-rose.gif",
+      "size_bytes": 706797,
+      "status": "PASS",
+      "dimensions": [
+        380,
+        450
+      ],
+      "format": "GIF",
+      "frames": 34
+    },
+    {
+      "path": "assets/legends/717-super-vegito.gif",
+      "size_bytes": 453752,
+      "status": "PASS",
+      "dimensions": [
+        380,
+        450
+      ],
+      "format": "GIF",
+      "frames": 34
+    },
+    {
+      "path": "assets/prototypes/broly/preview/broly-web-showcase.gif",
+      "size_bytes": 2885886,
+      "status": "PASS",
+      "dimensions": [
+        960,
+        720
+      ],
+      "format": "GIF",
+      "frames": 24
+    },
+    {
+      "path": "assets/dev-status.svg",
+      "size_bytes": 4068,
+      "status": "PASS",
+      "format": "SVG"
+    },
+    {
+      "path": "assets/live-repos.svg",
+      "size_bytes": 8082,
+      "status": "PASS",
+      "format": "SVG"
+    },
+    {
+      "path": "assets/project-catalog.svg",
+      "size_bytes": 22793,
+      "status": "PASS",
+      "format": "SVG"
+    },
+    {
+      "path": "assets/intel-insights.svg",
+      "size_bytes": 7253,
+      "status": "PASS",
+      "format": "SVG"
+    },
+    {
+      "path": "assets/dev-journey.svg",
+      "size_bytes": 5538,
+      "status": "PASS",
+      "format": "SVG"
+    },
+    {
+      "path": "assets/intel-dashboard-animated.gif",
+      "size_bytes": 515600,
+      "status": "PASS",
+      "dimensions": [
+        1200,
+        660
+      ],
+      "format": "GIF",
+      "frames": 12
+    }
+  ],
+  "missing_paths": [],
+  "oversized_paths": [],
+  "escaped_paths": [],
+  "unreadable_paths": [],
+  "roster_counts": {
+    "ULTRA": 4,
+    "LEGEND": 4
+  },
+  "canonical_support_count": 8,
+  "invariants": {
+    "eight_supporting_units": true,
+    "all_rarities_allowed": true,
+    "unique_dbl_ids": true,
+    "main_hero_not_in_supporting_roster": true,
+    "canonical_dataset_has_one_separate_hero": true,
+    "canonical_dataset_has_eight_supporters": true,
+    "canonical_support_rarities_allowed": true,
+    "showcase_report_matches_canonical_dataset": true,
+    "support_art_paths_exist": true,
+    "legacy_showcase_retired": true,
+    "staged_roster_manifest_exists": true,
+    "roster_report_and_canonical_dataset_exist": true
+  }
+}

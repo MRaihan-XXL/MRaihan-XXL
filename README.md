@@ -24,7 +24,7 @@
 ## Legends Roster
 
 <p align="center">
-  <a href="assets/legends/554-ssgss-vegito.svg"><img src="assets/legends/554-ssgss-vegito.svg" width="100%" alt="ULTRA main hero banner: SSGSS Vegito, DBL61-01U, official Dragon Ball Legends character cutout breaking out of a portal frame inside a layered cyan electric aura; 2.5D pop-out look, not a skeletal rig" /></a>
+  <a href="assets/legends/554-ssgss-vegito.svg"><img src="assets/legends/554-ssgss-vegito.gif" width="100%" alt="ULTRA main hero banner: SSGSS Vegito, DBL61-01U, official Dragon Ball Legends character cutout breaking out of a portal frame inside a layered cyan electric aura; 2.5D pop-out look, not a skeletal rig" /></a>
 </p>
 
 <p align="center"><strong>MAIN HERO · ULTRA · DBL61-01U</strong> — Super Saiyan God SS Vegito, character ID 554.</p>
@@ -33,26 +33,26 @@
   <a href="player/legends.html"><strong>▶ Open the interactive Legends Breakframe Player</strong></a>
 </p>
 
-Eight supporting units complete the nine-character roster. Every card shares one frame language, one typography scale and one label layout, with its own accent color and aura motif (electric, ribbon, eruption, flame, dual or dark). Cutouts keep the source alpha and break out of an inner portal frame; units 730, 751 and 726 have no transparent master and keep their official card artwork in a framed portal. Animated aura layers play where SVG animation is supported — the static frame is complete on its own. Frame, layout, typography and aura art are original. No AI-generated character art is used, and no skeletal animation is claimed. Rights review is still pending.
+Eight supporting units complete the nine-character roster. Every card shares one frame language, one typography scale and one label layout, with its own accent color and aura motif (electric, ribbon, eruption, flame, dual or dark). All nine units are transparent cutouts that break out of an inner portal frame: six keep the source alpha, and units 730, 751 and 726 were segmented from their official card artwork and verified on dark, light and colored backgrounds (`docs/visual/_audit/final-preview.jpg`). The README shows real-browser rendered animated GIFs (moving character, aura, arcs and particles) because README image embedding does not reliably run SVG animation; clicking any card opens its full-size animated SVG. Every frame also has complete static art. Frame, layout, typography and aura art are original. No AI-generated character art is used, and no skeletal animation is claimed. Rights review is still pending.
 
 <p align="center">
-  <a href="assets/legends/508-gogeta.svg"><img src="assets/legends/508-gogeta.svg" width="48%" alt="ULTRA roster card: SSGSS Gogeta, DBL54-05U, character ID 508" /></a>
-  <a href="assets/legends/495-lss-broly.svg"><img src="assets/legends/495-lss-broly.svg" width="48%" alt="ULTRA roster card: Legendary Super Saiyan Broly, DBL51-03U, character ID 495" /></a>
+  <a href="assets/legends/508-gogeta.svg"><img src="assets/legends/508-gogeta.gif" width="48%" alt="ULTRA roster card: SSGSS Gogeta, DBL54-05U, character ID 508" /></a>
+  <a href="assets/legends/495-lss-broly.svg"><img src="assets/legends/495-lss-broly.gif" width="48%" alt="ULTRA roster card: Legendary Super Saiyan Broly, DBL51-03U, character ID 495" /></a>
 </p>
 <p align="center">
-  <a href="assets/legends/735-ssj3-goku-ssj2-vegeta.svg"><img src="assets/legends/735-ssj3-goku-ssj2-vegeta.svg" width="48%" alt="ULTRA duo roster card: SSJ3 Goku and SSJ2 Vegeta, DBL97-01U, character ID 735" /></a>
-  <a href="assets/legends/680-ssj-goku.svg"><img src="assets/legends/680-ssj-goku.svg" width="48%" alt="ULTRA roster card: Super Saiyan Goku, DBL85-01U, character ID 680" /></a>
+  <a href="assets/legends/735-ssj3-goku-ssj2-vegeta.svg"><img src="assets/legends/735-ssj3-goku-ssj2-vegeta.gif" width="48%" alt="ULTRA duo roster card: SSJ3 Goku and SSJ2 Vegeta, DBL97-01U, character ID 735" /></a>
+  <a href="assets/legends/680-ssj-goku.svg"><img src="assets/legends/680-ssj-goku.gif" width="48%" alt="ULTRA roster card: Super Saiyan Goku, DBL85-01U, character ID 680" /></a>
 </p>
 <p align="center">
-  <a href="assets/legends/730-broly-fury.svg"><img src="assets/legends/730-broly-fury.svg" width="48%" alt="LEGEND roster card: Broly Fury, DBL95-02L, character ID 730" /></a>
-  <a href="assets/legends/751-ssj4-goku-vegeta.svg"><img src="assets/legends/751-ssj4-goku-vegeta.svg" width="48%" alt="LEGEND duo roster card: SSJ4 Goku and Vegeta, DBL101-01L, character ID 751" /></a>
+  <a href="assets/legends/730-broly-fury.svg"><img src="assets/legends/730-broly-fury.gif" width="48%" alt="LEGEND roster card: Broly Fury, DBL95-02L, character ID 730" /></a>
+  <a href="assets/legends/751-ssj4-goku-vegeta.svg"><img src="assets/legends/751-ssj4-goku-vegeta.gif" width="48%" alt="LEGEND duo roster card: SSJ4 Goku and Vegeta, DBL101-01L, character ID 751" /></a>
 </p>
 <p align="center">
-  <a href="assets/legends/726-goku-black-rose.svg"><img src="assets/legends/726-goku-black-rose.svg" width="48%" alt="LEGEND roster card: SSJ Rose Goku Black, DBL94-04L, character ID 726" /></a>
-  <a href="assets/legends/717-super-vegito.svg"><img src="assets/legends/717-super-vegito.svg" width="48%" alt="LEGEND roster card: Super Vegito, DBL92-01L, character ID 717" /></a>
+  <a href="assets/legends/726-goku-black-rose.svg"><img src="assets/legends/726-goku-black-rose.gif" width="48%" alt="LEGEND roster card: SSJ Rose Goku Black, DBL94-04L, character ID 726" /></a>
+  <a href="assets/legends/717-super-vegito.svg"><img src="assets/legends/717-super-vegito.gif" width="48%" alt="LEGEND roster card: Super Vegito, DBL92-01L, character ID 717" /></a>
 </p>
 
-Click a card to open its full-size SVG. The staging manifest is [data/legends-roster-v2.json](data/legends-roster-v2.json); the source audit is in [docs/legends-roster-refresh.md](docs/legends-roster-refresh.md); the v4 redesign audit, asset tiers and screenshots are in [docs/visual/roster-redesign-2026-12-24.md](docs/visual/roster-redesign-2026-12-24.md).
+Click a card to open its full-size animated SVG. The staging manifest is [data/legends-roster-v2.json](data/legends-roster-v2.json); the source audit is in [docs/legends-roster-refresh.md](docs/legends-roster-refresh.md); the v4 redesign audit, asset tiers and screenshots are in [docs/visual/roster-redesign-2026-12-24.md](docs/visual/roster-redesign-2026-12-24.md); the cutout repair and browser QA pass is in [docs/visual/roster-cutout-qa-2026-12-25.md](docs/visual/roster-cutout-qa-2026-12-25.md).
 
 <details>
 <summary>Roster metadata — names, rarity, verified DBL IDs and character pages</summary>
