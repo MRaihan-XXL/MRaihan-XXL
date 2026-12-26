@@ -129,6 +129,11 @@ def check_readme() -> None:
             fail(f"{cid}: supporting GIF must appear exactly once")
     if f'<img src="assets/legends/{HERO_SLUG}.gif"' not in text:
         fail("hero GIF missing from README")
+    # The legacy profile cover also showed SSB Vegito; that duplicated 554 on
+    # the rendered profile. It must stay out of the README.
+    for legacy in ("assets/cover-editorial.svg", "assets/cover-animated.gif"):
+        if legacy in text:
+            fail(f"README embeds legacy SSB Vegito cover {legacy}; 554 must appear once")
     # No play-button style control in the roster section.
     if "▶" in text:
         fail("README contains a play glyph (▶); README GIFs must autoplay without a button")

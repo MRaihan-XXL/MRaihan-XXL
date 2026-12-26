@@ -4,109 +4,109 @@
   "readme_local_images_checked": 17,
   "checked_images": [
     {
-      "path": "assets/cover-editorial.svg",
-      "size_bytes": 1655685,
+      "path": "assets/profile-cover.svg",
+      "size_bytes": 2783,
       "status": "PASS",
       "format": "SVG"
     },
     {
       "path": "assets/legends/554-ssgss-vegito.gif",
-      "size_bytes": 1068067,
+      "size_bytes": 1664879,
       "status": "PASS",
       "dimensions": [
-        720,
-        405
+        1152,
+        648
       ],
       "format": "GIF",
-      "frames": 34
+      "frames": 20
     },
     {
       "path": "assets/legends/508-gogeta.gif",
-      "size_bytes": 969472,
+      "size_bytes": 1231200,
       "status": "PASS",
       "dimensions": [
-        380,
-        450
+        640,
+        758
       ],
       "format": "GIF",
-      "frames": 34
+      "frames": 18
     },
     {
       "path": "assets/legends/495-lss-broly.gif",
-      "size_bytes": 837574,
+      "size_bytes": 1304223,
       "status": "PASS",
       "dimensions": [
-        380,
-        450
+        640,
+        758
       ],
       "format": "GIF",
-      "frames": 34
+      "frames": 18
     },
     {
       "path": "assets/legends/735-ssj3-goku-ssj2-vegeta.gif",
-      "size_bytes": 1446025,
+      "size_bytes": 2014502,
       "status": "PASS",
       "dimensions": [
-        380,
-        450
+        640,
+        758
       ],
       "format": "GIF",
-      "frames": 34
+      "frames": 18
     },
     {
       "path": "assets/legends/680-ssj-goku.gif",
-      "size_bytes": 757525,
+      "size_bytes": 1033898,
       "status": "PASS",
       "dimensions": [
-        380,
-        450
+        640,
+        758
       ],
       "format": "GIF",
-      "frames": 34
+      "frames": 18
     },
     {
       "path": "assets/legends/730-broly-fury.gif",
-      "size_bytes": 1135955,
+      "size_bytes": 1685951,
       "status": "PASS",
       "dimensions": [
-        380,
-        450
+        640,
+        758
       ],
       "format": "GIF",
-      "frames": 34
+      "frames": 18
     },
     {
       "path": "assets/legends/751-ssj4-goku-vegeta.gif",
-      "size_bytes": 770953,
+      "size_bytes": 1212198,
       "status": "PASS",
       "dimensions": [
-        380,
-        450
+        640,
+        758
       ],
       "format": "GIF",
-      "frames": 34
+      "frames": 18
     },
     {
       "path": "assets/legends/726-goku-black-rose.gif",
-      "size_bytes": 946121,
+      "size_bytes": 1259035,
       "status": "PASS",
       "dimensions": [
-        380,
-        450
+        640,
+        758
       ],
       "format": "GIF",
-      "frames": 34
+      "frames": 18
     },
     {
       "path": "assets/legends/717-super-vegito.gif",
-      "size_bytes": 566902,
+      "size_bytes": 897025,
       "status": "PASS",
       "dimensions": [
-        380,
-        450
+        640,
+        758
       ],
       "format": "GIF",
-      "frames": 34
+      "frames": 18
     },
     {
       "path": "assets/prototypes/broly/preview/broly-web-showcase.gif",

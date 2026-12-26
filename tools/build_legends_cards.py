@@ -56,7 +56,7 @@ DEPTH_LAYERS = [
 ]
 
 DESIGN_TOKENS = {
-    "version": "editorial-v5-2026-12-26",
+    "version": "editorial-v5.1-2026-12-26",
     "font_display": DISPLAY,
     "font_body": BODY,
     "font_meta": META,
@@ -382,6 +382,185 @@ def aura_front(u: dict, rng: random.Random, base_y: float, span: float, hero: bo
     return "\n".join(out)
 
 
+def energy_spike(cx: float, base: float, top: float, w: float, lean: float) -> str:
+    """A sharp, tapered energy spike: broad base, narrow pointed tip with a whip."""
+    hgt = max(1.0, base - top)
+    tipx = cx + lean
+    return (
+        f"M{fid(cx - w * 0.5)} {fid(base)} "
+        f"C{fid(cx - w * 0.56)} {fid(base - hgt * 0.34)}, {fid(cx - w * 0.26 + lean * 0.22)} {fid(base - hgt * 0.68)}, {fid(tipx)} {fid(top)} "
+        f"C{fid(cx + w * 0.18 + lean * 0.62)} {fid(base - hgt * 0.6)}, {fid(cx + w * 0.56)} {fid(base - hgt * 0.30)}, {fid(cx + w * 0.5)} {fid(base)} Z"
+    )
+
+
+def aura_back_v6(u: dict, rng: random.Random, base_y: float, span: float, hero: bool = False) -> str:
+    """Authentic-feeling anime energy aura: sharp layered spikes, white-hot cores,
+    jagged lightning and rising embers. No soft wave blobs, no horizontal ribbons.
+    Recreated from the unit palette; not an official game effect layer."""
+    a, a2 = u["accent"], u["accent2"]
+    mode = u["aura"]
+    cx = u["cx"]
+    out: list[str] = []
+
+    # Soft back glow: a few tall energy silhouettes, blurred, behind the sharp tips.
+    glow: list[str] = []
+    for i in range(4):
+        t = (i + 0.5) / 4
+        px = cx + (t - 0.5) * span * 1.52
+        top = base_y * (0.10 + rng.uniform(0.0, 0.12))
+        w = span * rng.uniform(0.36, 0.54)
+        d = energy_spike(px, base_y + 12, top, w, rng.uniform(-0.1, 0.1) * w)
+        col = "glowA" if i % 2 == 0 else "glowB"
+        glow.append(
+            f'<path class="lgs-pulse" d="{d}" fill="url(#{col})" '
+            f'style="--d:{fid(u["glow_dur"] * rng.uniform(0.9, 1.15))}s;animation-delay:-{fid(rng.uniform(0, 3))}s"/>'
+        )
+    out.append('<g filter="url(#blurL)" opacity=".2">' + "".join(glow) + "</g>")
+
+    # Sharp energy spikes: the core of the aura. Crisp edges, hot base, pointed tips.
+    spikes: list[str] = []
+    n = u["plume_n"] + 3
+    for i in range(n):
+        t = (i + 0.5) / n
+        if mode == "dual":
+            side = -1 if i < n // 2 else 1
+            k = i % max(1, n // 2)
+            denom = max(1, (n // 2) - 1)
+            px = cx + side * span * (0.18 + 0.64 * (k / denom))
+            col = "plumeA" if side < 0 else "plumeB"
+        elif mode == "impact":
+            ang = math.radians(200 + t * 140)
+            px = cx + math.cos(ang) * span * 0.58
+            col = "plumeA" if i % 2 == 0 else "plumeB"
+        else:
+            px = cx + (t - 0.5) * span * 1.56 + rng.uniform(-8, 8)
+            col = "plumeB" if i % 3 == 2 else "plumeA"
+        if mode == "impact":
+            top = base_y * rng.uniform(0.10, 0.26)
+            w = span * rng.uniform(0.16, 0.30)
+            lean = (px - cx) * rng.uniform(0.3, 0.7)
+        else:
+            top = base_y * rng.uniform(0.09, 0.26)
+            w = span * rng.uniform(0.15, 0.29)
+            lean = rng.uniform(-0.3, 0.3) * w
+        d = energy_spike(px, base_y + 8, top, w, lean)
+        dur = u["plume_dur"] * rng.uniform(0.84, 1.18)
+        delay = i * 0.61 + rng.uniform(0, 0.7)
+        spikes.append(
+            f'<path class="lgs-plume" d="{d}" fill="url(#{col})" '
+            f'style="--pd:{fid(dur)}s;animation-delay:-{fid(delay)}s"/>'
+        )
+    out.append('<g class="lgs-spikes">' + "".join(spikes) + "</g>")
+
+    # White-hot inner cores: thin spikes near the silhouette.
+    cores: list[str] = []
+    for i in range(3):
+        px = cx + (rng.random() * 2 - 1) * span * 0.5
+        top = base_y * rng.uniform(0.2, 0.36)
+        w = span * rng.uniform(0.055, 0.09)
+        d = energy_spike(px, base_y, top, w, rng.uniform(-0.25, 0.25) * w)
+        cores.append(
+            f'<path class="lgs-plume" d="{d}" fill="url(#{"coreB" if i == 1 else "coreA"})" '
+            f'style="--pd:{fid(u["plume_dur"] * rng.uniform(0.72, 0.98))}s;animation-delay:-{fid(0.4 + i * 1.1)}s"/>'
+        )
+    out.append('<g class="lgs-cores">' + "".join(cores) + "</g>")
+
+    # Lightning: jagged bolts with a colored glow and a white-hot core, plus a branch.
+    bolt_specs = {"electric": 4, "ribbon": 2, "eruption": 2, "dual": 3, "flame": 2,
+                  "impact": 2, "primal": 2, "dark": 3, "shockwave": 3}
+    nb = bolt_specs.get(mode, 2)
+    for i in range(nb):
+        if mode == "dual":
+            side = -1 if i % 2 == 0 else 1
+            col = a if side < 0 else a2
+            x0 = cx + side * span * rng.uniform(1.05, 1.26)
+            y0 = base_y * rng.uniform(0.16, 0.42)
+            x1 = cx + side * span * rng.uniform(0.46, 0.78)
+            y1 = base_y * rng.uniform(0.34, 0.6)
+        else:
+            side = -1 if i % 2 == 0 else 1
+            col = a2 if i % 3 else a
+            x0 = cx + side * span * rng.uniform(0.92, 1.3)
+            y0 = base_y * rng.uniform(0.12, 0.38)
+            x1 = cx + side * span * rng.uniform(0.4, 0.82)
+            y1 = base_y * rng.uniform(0.34, 0.66)
+        d = jagged(rng, x0, y0, x1, y1, 6, span * 0.10)
+        bx, by = x0 + (x1 - x0) * rng.uniform(0.35, 0.65), y0 + (y1 - y0) * rng.uniform(0.35, 0.65)
+        d2 = jagged(rng, bx, by, bx + side * span * rng.uniform(0.12, 0.3), by - rng.uniform(18, 54), 3, span * 0.07)
+        out.append(
+            f'<g class="lgs-arc" style="animation-duration:{fid(3.6 + i * 0.6)}s;animation-delay:-{fid(0.4 + i * 0.85)}s">'
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".38" filter="url(#blurS)"/>'
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>'
+            f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="{d2}" fill="none" stroke="{col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>'
+            f'<path d="{d2}" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></g>'
+        )
+
+    # Impact streaks: sharp shards radiating up from the base.
+    for i in range(u["streak_n"]):
+        t = (i + 0.5) / u["streak_n"]
+        ang = math.radians(196 + t * 148)
+        r0 = span * 0.5
+        r1 = span * (1.0 + rng.uniform(0.0, 0.24))
+        bx, by = cx, base_y * 0.9
+        ox, oy = cx + math.cos(ang) * r0, by + math.sin(ang) * r0 * 1.15
+        ex, ey = cx + math.cos(ang) * r1, by + math.sin(ang) * r1 * 1.15
+        nx, ny = -math.sin(ang), math.cos(ang) * 1.15
+        hw = rng.uniform(2.6, 4.8)
+        d = (f"M{fid(ox + nx * hw)} {fid(oy + ny * hw)} L{fid(ex)} {fid(ey)} "
+             f"L{fid(ox - nx * hw)} {fid(oy - ny * hw)} Z")
+        col = "url(#streakA)" if i % 2 == 0 else "url(#streakB)"
+        out.append(
+            f'<path class="lgs-streak" d="{d}" fill="{col}" '
+            f'style="--sd:{fid(4.6 + (i % 3) * 0.7)}s;--d:{fid(4.6 + (i % 3) * 0.7)}s;'
+            f'animation-delay:-{fid(i * 0.62 + rng.uniform(0, 0.5))}s"/>'
+        )
+
+    # Rising embers / energy motes.
+    for i in range(u["mote_n"]):
+        x = cx + (rng.random() * 2 - 1) * span * 0.92
+        y = base_y * rng.uniform(0.42, 0.94)
+        r = rng.choice([1.3, 1.7, 2.2])
+        col = a if i % 3 else a2
+        if u["mote_mode"] == "swirl":
+            dx, dy = rng.uniform(-56, 56), -rng.uniform(24, 64)
+        elif u["mote_mode"] == "drift":
+            dx, dy = rng.uniform(18, 56), -rng.uniform(26, 54)
+        else:
+            dx, dy = rng.uniform(-16, 16), -rng.uniform(60, 118)
+        out.append(
+            f'<circle class="lgs-mote" cx="{fid(x)}" cy="{fid(y)}" r="{fid(r)}" fill="{col}" '
+            f'style="--dx:{fid(dx)}px;--dy:{fid(dy)}px;--o:{fid(rng.uniform(0.55, 0.9))};'
+            f'animation-duration:{fid(rng.uniform(4.8, 8.2))}s;animation-delay:-{fid(rng.uniform(0, 7))}s"/>'
+        )
+    return "\n".join(out)
+
+
+def aura_front_v6(u: dict, rng: random.Random, base_y: float, span: float, hero: bool = False) -> str:
+    """Foreground layer: close embers and two low sharp tongues at the frame edges."""
+    a, a2 = u["accent"], u["accent2"]
+    cx = u["cx"]
+    out: list[str] = []
+    for side in (-1, 1):
+        px = cx + side * span * rng.uniform(0.82, 1.02)
+        top = base_y * rng.uniform(0.66, 0.78)
+        d = energy_spike(px, base_y + 6, top, span * rng.uniform(0.14, 0.2),
+                         side * span * rng.uniform(0.02, 0.07))
+        out.append(
+            f'<path class="lgs-plume" d="{d}" fill="url(#{"plumeB" if side > 0 else "plumeA"})" opacity=".55" '
+            f'style="--pd:{fid(u["plume_dur"] * rng.uniform(0.8, 1.0))}s;animation-delay:-{fid(rng.uniform(0.4, 2.4))}s"/>'
+        )
+    for i in range(5):
+        x = cx + (rng.random() * 2 - 1) * span * 0.88
+        y = base_y * rng.uniform(0.66, 0.95)
+        out.append(
+            f'<circle class="lgs-mote" cx="{fid(x)}" cy="{fid(y)}" r="{fid(rng.uniform(1.4, 2.2))}" fill="{a if i % 2 else a2}" '
+            f'style="--dx:{fid(rng.uniform(-12, 12))}px;--dy:-{fid(rng.uniform(48, 86))}px;--o:.8;'
+            f'animation-duration:{fid(rng.uniform(5.2, 8.0))}s;animation-delay:-{fid(rng.uniform(0, 6))}s"/>'
+        )
+    return "\n".join(out)
+
+
 def shared_style() -> str:
     return """<style>
 .lgs-pulse,.lgs-rim,.lgs-ghost,.lgs-char,.lgs-plume,.lgs-arc,.lgs-wisp,.lgs-mote,.lgs-streak{will-change:transform,opacity}
@@ -389,8 +568,8 @@ def shared_style() -> str:
 @keyframes lgsPulse{0%,100%{opacity:.52;transform:scale(.97)}50%{opacity:.9;transform:scale(1.035)}}
 .lgs-rim{animation:lgsRim var(--rd,6.4s) cubic-bezier(.45,0,.55,1) infinite}
 @keyframes lgsRim{0%,100%{opacity:.5;transform:translateY(0) scale(1.01)}50%{opacity:.86;transform:translateY(-3px) scale(1.032)}}
-.lgs-ghost{animation:lgsGhost 9s ease-in-out infinite}
-@keyframes lgsGhost{0%,100%{opacity:.5;transform:translate(10px,16px)}50%{opacity:.66;transform:translate(13px,19px)}}
+.lgs-ghost{animation:lgsGhost 9s ease-in-out infinite;opacity:.32}
+@keyframes lgsGhost{0%,100%{opacity:.28;transform:translate(6px,10px)}50%{opacity:.4;transform:translate(8px,12px)}}
 .lgs-char{transform-box:fill-box;transform-origin:50% 100%;animation:lgsFloatChar var(--float,6.8s) cubic-bezier(.45,0,.55,1) infinite}
 @keyframes lgsFloatChar{0%,100%{transform:translateY(0) rotate(calc(var(--rot,.3deg) * -1))}50%{transform:translateY(calc(var(--amp,7px) * -1)) rotate(var(--rot,.3deg))}}
 .lgs-duo-a{transform-box:fill-box;transform-origin:50% 100%;animation:lgsFloatChar var(--fa,6.4s) cubic-bezier(.45,0,.55,1) infinite}
@@ -413,22 +592,25 @@ def shared_defs(u: dict, width: int, height: int) -> str:
     a, a2 = u["accent"], u["accent2"]
     return f"""<defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151923"/><stop offset=".58" stop-color="#0d1017"/><stop offset="1" stop-color="#080a0f"/></linearGradient>
-<radialGradient id="backLight" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{a}" stop-opacity=".2"/><stop offset=".55" stop-color="{a}" stop-opacity=".06"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></radialGradient>
+<radialGradient id="backLight" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{a}" stop-opacity=".11"/><stop offset=".55" stop-color="{a}" stop-opacity=".04"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></radialGradient>
 <linearGradient id="bodyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}" stop-opacity="0"/><stop offset=".5" stop-color="{a}" stop-opacity=".24"/><stop offset="1" stop-color="{a}" stop-opacity=".56"/></linearGradient>
 <linearGradient id="bodyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a2}" stop-opacity="0"/><stop offset=".55" stop-color="{a2}" stop-opacity=".18"/><stop offset="1" stop-color="{a2}" stop-opacity=".44"/></linearGradient>
-<linearGradient id="plumeA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}" stop-opacity="0"/><stop offset=".55" stop-color="{a}" stop-opacity=".42"/><stop offset="1" stop-color="{a}" stop-opacity=".82"/></linearGradient>
-<linearGradient id="plumeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a2}" stop-opacity="0"/><stop offset=".55" stop-color="{a2}" stop-opacity=".36"/><stop offset="1" stop-color="{a2}" stop-opacity=".74"/></linearGradient>
+<linearGradient id="plumeA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}" stop-opacity="0"/><stop offset=".38" stop-color="{a}" stop-opacity=".58"/><stop offset=".82" stop-color="{a}" stop-opacity=".92"/><stop offset="1" stop-color="{a2}" stop-opacity=".98"/></linearGradient>
+<linearGradient id="plumeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a2}" stop-opacity="0"/><stop offset=".38" stop-color="{a2}" stop-opacity=".5"/><stop offset=".82" stop-color="{a2}" stop-opacity=".86"/><stop offset="1" stop-color="#ffffff" stop-opacity=".92"/></linearGradient>
 <linearGradient id="coreA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".65" stop-color="{a2}" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".42"/></linearGradient>
 <linearGradient id="coreB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".65" stop-color="{a}" stop-opacity=".2"/><stop offset="1" stop-color="#ffffff" stop-opacity=".36"/></linearGradient>
 <linearGradient id="streakA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}" stop-opacity="0"/><stop offset="1" stop-color="{a}" stop-opacity=".7"/></linearGradient>
 <linearGradient id="streakB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a2}" stop-opacity="0"/><stop offset="1" stop-color="{a2}" stop-opacity=".6"/></linearGradient>
 <radialGradient id="floorLight" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{a}" stop-opacity=".3"/><stop offset=".6" stop-color="{a}" stop-opacity=".08"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></radialGradient>
 <radialGradient id="groundShadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000000" stop-opacity=".6"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
-<filter id="blurL" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="17"/></filter>
-<filter id="blurM" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
-<filter id="rimA" x="-30%" y="-25%" width="160%" height="150%"><feFlood flood-color="{a}" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="t"/><feGaussianBlur in="t" stdDeviation="12"/></filter>
-<filter id="rimB" x="-40%" y="-35%" width="180%" height="170%"><feFlood flood-color="{a2}" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="t"/><feGaussianBlur in="t" stdDeviation="24"/></filter>
-<filter id="ghost" x="-20%" y="-15%" width="140%" height="135%"><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .85 0"/><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="blurL" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="11"/></filter>
+<filter id="blurM" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="blurS" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.8"/></filter>
+<linearGradient id="glowA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}" stop-opacity="0"/><stop offset=".6" stop-color="{a}" stop-opacity=".3"/><stop offset="1" stop-color="{a}" stop-opacity=".62"/></linearGradient>
+<linearGradient id="glowB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a2}" stop-opacity="0"/><stop offset=".6" stop-color="{a2}" stop-opacity=".24"/><stop offset="1" stop-color="{a2}" stop-opacity=".52"/></linearGradient>
+<filter id="rimA" x="-30%" y="-25%" width="160%" height="150%"><feFlood flood-color="{a}" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="t"/><feGaussianBlur in="t" stdDeviation="7"/></filter>
+<filter id="rimB" x="-40%" y="-35%" width="180%" height="170%"><feFlood flood-color="{a2}" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="t"/><feGaussianBlur in="t" stdDeviation="14"/></filter>
+<filter id="ghost" x="-25%" y="-20%" width="150%" height="145%"><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0"/><feGaussianBlur stdDeviation="5"/></filter>
 <filter id="charShadow" x="-25%" y="-20%" width="150%" height="145%"><feDropShadow dx="0" dy="14" stdDeviation="11" flood-color="#000000" flood-opacity=".5"/></filter>
 <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
 <linearGradient id="frontFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080a0f" stop-opacity="0"/><stop offset="1" stop-color="#080a0f" stop-opacity=".66"/></linearGradient>
@@ -473,8 +655,8 @@ def char_depth_stack(u: dict, info: dict) -> str:
         f'<g class="lgs-ghost"><use href="#art-{u["id"]}" filter="url(#ghost)"/></g>'
     )
     rim = (
-        f'<g class="lgs-rim" style="--rd:{fid(u["rim_dur"])}s" opacity=".52"><use href="#art-{u["id"]}" filter="url(#rimA)"/></g>\n'
-        f'<g class="lgs-rim" style="--rd:{fid(u["rim_dur"] * 1.28)}s;animation-delay:-1.4s" opacity=".38">'
+        f'<g class="lgs-rim" style="--rd:{fid(u["rim_dur"])}s" opacity=".44"><use href="#art-{u["id"]}" filter="url(#rimA)"/></g>\n'
+        f'<g class="lgs-rim" style="--rd:{fid(u["rim_dur"] * 1.28)}s;animation-delay:-1.4s" opacity=".22">'
         f'<use href="#art-{u["id"]}" filter="url(#rimB)"/></g>'
     )
     if info.get("parts"):
@@ -542,11 +724,10 @@ def card_svg(u: dict) -> tuple[str, dict]:
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
 <ellipse cx="{fid(u['cx'])}" cy="330" rx="350" ry="380" fill="url(#backLight)"/>
 <text x="704" y="146" text-anchor="end" font-family="{DISPLAY}" font-size="168" font-weight="700" letter-spacing="2" fill="#ffffff" opacity=".04">{u['id']}</text>
-{aura_back(u, rng, PANEL, u['span'])}
+{aura_back_v6(u, rng, PANEL, u['span'])}
 {char_depth_stack(u, info)}
 <rect x="0" y="548" width="{W}" height="156" fill="url(#frontFade)"/>
-{aura_front(u, rng, PANEL, u['span'])}
-<rect x="0" y="0" width="{W}" height="{PANEL}" filter="url(#grain)" opacity=".04" style="mix-blend-mode:overlay"/>
+{aura_front_v6(u, rng, PANEL, u['span'])}
 <rect x="0" y="{PANEL}" width="{W}" height="{H - PANEL}" fill="#0a0c11"/>
 <rect x="0" y="{PANEL}" width="{W}" height="1" fill="#ffffff" opacity=".08"/>
 <rect x="56" y="730" width="40" height="3" rx="1.5" fill="{a}"/>
@@ -600,12 +781,11 @@ def hero_svg() -> tuple[str, dict]:
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
 <ellipse cx="{fid(u['cx'])}" cy="392" rx="480" ry="470" fill="url(#backLight)"/>
 <text x="1504" y="760" text-anchor="end" font-family="{DISPLAY}" font-size="470" font-weight="700" letter-spacing="6" fill="#ffffff" opacity=".03">554</text>
-{aura_back(u, rng, 900, u['span'], hero=True)}
+{aura_back_v6(u, rng, 900, u['span'], hero=True)}
 <line x1="940" y1="116" x2="940" y2="784" stroke="#ffffff" stroke-opacity=".07" stroke-width="1"/>
 {char_depth_stack(u, info)}
 <rect x="760" y="650" width="840" height="250" fill="url(#frontFade)"/>
-{aura_front(u, rng, 900, u['span'], hero=True)}
-<rect x="0" y="0" width="{W}" height="{H}" filter="url(#grain)" opacity=".04" style="mix-blend-mode:overlay"/>
+{aura_front_v6(u, rng, 900, u['span'], hero=True)}
 <rect x="96" y="112" width="40" height="3" rx="1.5" fill="{a}"/>
 <text x="96" y="156" font-family="{BODY}" font-size="20" font-weight="600" letter-spacing="5.2" fill="#8b95a7">DRAGON BALL LEGENDS · FAN PROFILE</text>
 <text x="96" y="392" font-family="{DISPLAY}" font-size="168" font-weight="700" letter-spacing="3" fill="#f5f7fb">SSGSS</text>

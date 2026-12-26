@@ -6,11 +6,15 @@ stay the source of truth (and the player keeps using the character cutouts);
 this tool samples the live SVG animation timeline in headless Chrome and
 assembles one looping GIF per unit for README embedding.
 
+Frames are rendered larger than the old 380x450 output so README images stay
+sharp. A shared palette keeps colors stable and the file under 2 MiB.
+
 Usage: python tools/visual-qa/render_legends_gifs.py [unit-id ...]
 """
 from __future__ import annotations
 
 import sys
+from io import BytesIO
 from pathlib import Path
 
 from PIL import Image
@@ -22,15 +26,15 @@ CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe"
 
 # unit id -> (svg slug, output gif, viewport w, h, loop ms, frame count)
 UNITS = {
-    554: ("554-ssgss-vegito", "554-ssgss-vegito.gif", 720, 405, 6800, 34),
-    508: ("508-gogeta", "508-gogeta.gif", 380, 450, 6800, 34),
-    495: ("495-lss-broly", "495-lss-broly.gif", 380, 450, 6800, 34),
-    735: ("735-ssj3-goku-ssj2-vegeta", "735-ssj3-goku-ssj2-vegeta.gif", 380, 450, 6800, 34),
-    680: ("680-ssj-goku", "680-ssj-goku.gif", 380, 450, 6800, 34),
-    730: ("730-broly-fury", "730-broly-fury.gif", 380, 450, 6800, 34),
-    751: ("751-ssj4-goku-vegeta", "751-ssj4-goku-vegeta.gif", 380, 450, 6800, 34),
-    726: ("726-goku-black-rose", "726-goku-black-rose.gif", 380, 450, 6800, 34),
-    717: ("717-super-vegito", "717-super-vegito.gif", 380, 450, 6800, 34),
+    554: ("554-ssgss-vegito", "554-ssgss-vegito.gif", 1152, 648, 6800, 20),
+    508: ("508-gogeta", "508-gogeta.gif", 640, 758, 6800, 18),
+    495: ("495-lss-broly", "495-lss-broly.gif", 640, 758, 6800, 18),
+    735: ("735-ssj3-goku-ssj2-vegeta", "735-ssj3-goku-ssj2-vegeta.gif", 640, 758, 6800, 18),
+    680: ("680-ssj-goku", "680-ssj-goku.gif", 640, 758, 6800, 18),
+    730: ("730-broly-fury", "730-broly-fury.gif", 640, 758, 6800, 18),
+    751: ("751-ssj4-goku-vegeta", "751-ssj4-goku-vegeta.gif", 640, 758, 6800, 18),
+    726: ("726-goku-black-rose", "726-goku-black-rose.gif", 640, 758, 6800, 18),
+    717: ("717-super-vegito", "717-super-vegito.gif", 640, 758, 6800, 18),
 }
 
 
@@ -50,8 +54,6 @@ def sample_frames(page, svg: Path, width: int, height: int, loop_ms: int, count:
         page.evaluate("t => document.getAnimations().forEach(a => { a.currentTime = t; })", t)
         page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
         raw = page.screenshot(type="png", omit_background=True)
-        from io import BytesIO
-
         frames.append(Image.open(BytesIO(raw)).convert("RGBA"))
     return frames
 
@@ -59,14 +61,14 @@ def sample_frames(page, svg: Path, width: int, height: int, loop_ms: int, count:
 def make_gif(frames: list[Image.Image], out: Path, loop_ms: int) -> None:
     """Build a shared-palette looping GIF; outer corners use the ink backdrop."""
     width, height = frames[0].size
-    # One palette from a montage of evenly spaced frames keeps colors stable.
     picks = frames[:: max(1, len(frames) // 8)]
     montage = Image.new("RGB", (width, height * len(picks)), (8, 10, 15))
     for i, frame in enumerate(picks):
         rgb = Image.new("RGB", frame.size, (8, 10, 15))
         rgb.paste(frame.convert("RGB"), mask=frame.getchannel("A"))
         montage.paste(rgb, (0, i * height))
-    palette = montage.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    colors = 128 if width > 1000 else 96
+    palette = montage.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     delay = round(loop_ms / len(frames))
     qframes = []
     for frame in frames:

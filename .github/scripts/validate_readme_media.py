@@ -11,7 +11,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 README = ROOT / "README.md"
-HERO_SVG = "assets/cover-editorial.svg"
+HERO_SVG = "assets/profile-cover.svg"
 HERO_GIF_FALLBACK = "assets/cover-animated.gif"
 REQUIRED_GIFS = {
     "assets/character-showcase-animated.gif": (1000, 700, 8),
@@ -60,29 +60,22 @@ def main() -> None:
         if not target.is_file():
             fail(f"README references a missing local media file: {path}")
 
-    # The hero SVG is the primary layered visual; validate its registered
-    # source parts, embedded artwork, native animation and reduced-motion path.
+    # The profile cover carries developer identity only. It must not embed
+    # character artwork, so SSB Vegito (ID 554) appears only once, in the
+    # Legends Roster main hero.
     hero_path = ROOT / HERO_SVG
     try:
         import xml.etree.ElementTree as ET
         svg_root = ET.parse(hero_path).getroot()
     except (OSError, ET.ParseError) as exc:
         fail(f"{HERO_SVG} is not a valid SVG: {exc}")
-    parts = {
-        node.attrib.get("data-part")
-        for node in svg_root.iter()
-        if node.tag.endswith("image") and node.attrib.get("data-part")
-    }
-    expected_parts = {"hair_head", "arm_left", "torso", "arm_hands", "lower_body", "legs"}
-    if parts != expected_parts:
-        fail(f"{HERO_SVG} registered parts mismatch: {sorted(parts)}")
-    animation_nodes = [
-        node for node in svg_root.iter()
-        if node.tag.endswith("animate") or node.tag.endswith("animateTransform")
-    ]
     svg_text = hero_path.read_text(encoding="utf-8")
-    if len(animation_nodes) < 6 or "prefers-reduced-motion" not in svg_text:
-        fail(f"{HERO_SVG} must retain layer animation and reduced-motion support")
+    if "<image" in svg_text or "554" in svg_text:
+        fail(f"{HERO_SVG} must not embed character artwork (ID 554 is shown once in the roster)")
+    if "MRaihan-XXL" not in svg_text or "COMPUTER ENGINEERING" not in svg_text:
+        fail(f"{HERO_SVG} must carry the developer identity")
+    if "assets/cover-editorial.svg" in markdown or "assets/cover-animated.gif" in markdown:
+        fail("README must not embed the legacy SSB Vegito cover; 554 appears only in the roster hero")
     fallback = ROOT / HERO_GIF_FALLBACK
     if not fallback.is_file():
         fail(f"README hero GIF fallback is missing: {HERO_GIF_FALLBACK}")
@@ -104,7 +97,7 @@ def main() -> None:
 
     print("README MEDIA: PASS")
     print(f"  local README media references: {len(paths)}")
-    print("  layered hero SVG: six registered parts, animation and reduced-motion support")
+    print("  profile cover: developer identity only, no duplicate 554 character artwork")
     print("  aura-only hero GIF fallback: present")
     print("  canonical roster and data GIFs: present, decodable and animated")
     print("  stale prototype roster reference: absent")
