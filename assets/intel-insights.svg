@@ -28,9 +28,9 @@
 <rect x="560" y="238" width="520" height="148" rx="12" fill="#11151d" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
 <rect x="561" y="252" width="3" height="120" rx="1.5" fill="#84c8ff"/>
 <text x="578" y="265" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="10" letter-spacing="1" fill="#84c8ff">latest public push &#183; REST repositories list sorted by…</text>
-<text x="578" y="296" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">Most recently pushed repository:</text><text x="578" y="320" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">automated-sorting-conveyor (Go), 0 days</text><text x="578" y="344" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">ago at the snapshot time.</text>
+<text x="578" y="296" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">Most recently pushed repository:</text><text x="578" y="320" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">all-in-one (JavaScript), 0 days ago at the</text><text x="578" y="344" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">snapshot time.</text>
 <line x1="578" y1="359" x2="1062" y2="359" stroke="#2a3a52" stroke-opacity="0.35"/>
-<text x="578" y="376" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="9" fill="#6f7889">repo=automated-sorting-conveyor; pushed_at=2026-12-25T17:20:0… &#183; Dec 26, 2026</text>
+<text x="578" y="376" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="9" fill="#6f7889">repo=all-in-one; pushed_at=2026-12-26T09:43:17Z &#183; Dec 26, 2026</text>
 
 <rect x="28" y="398" width="1044" height="148" rx="12" fill="#11151d" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
 <rect x="29" y="412" width="3" height="120" rx="1.5" fill="#84c8ff"/>
