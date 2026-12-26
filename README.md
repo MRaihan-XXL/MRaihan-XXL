@@ -10,8 +10,8 @@
   <a href="#legends-roster">Legends Roster</a> ·
   <a href="#developer-status">Status</a> ·
   <a href="#project-spotlight">Project Spotlight</a> ·
+  <a href="#project-catalog">Catalog</a> ·
   <a href="#developer-intelligence">Developer Intelligence</a> ·
-  <a href="#tech-arsenal">Tech Arsenal</a> ·
   <a href="#connect">Connect</a>
 </p>
 <p align="center">
@@ -33,7 +33,7 @@
   <a href="player/legends.html">Open the interactive Legends Character Player</a>
 </p>
 
-Eight supporting units complete the nine-character roster. Every card shares one editorial design system: deep ink backdrop, one typography scale, one label layout, no neon frames, and its own accent color, aura motif and motion profile (electric, ribbon, eruption, flame, dual, dark or shock). All nine units are transparent cutouts: six keep the source alpha, and units 730, 751 and 726 were segmented from their official card artwork and verified on dark, light and colored backgrounds (`docs/visual/_audit/final-preview.jpg`). The README shows real-browser rendered animated GIFs that start automatically and loop, because README image embedding does not reliably run SVG animation; clicking any card opens its full-size animated SVG. Every frame also has complete static art. The depth effect is an honest 2.5D stack (aura behind, dark depth ghost, accent rim glow, character cutout, foreground haze) that moves on layered timing, not a true 3D mesh and not a skeletal rig. Unit 735 is the only unit with two separate source layers: SSJ3 Goku and SSJ2 Vegeta float on independent phases and both stay visible. Layout, typography and aura art are original recreations; no official game effect layer is used and no AI-generated character art is used. Rights review is still pending.
+Nine Dragon Ball Legends units, presented as one editorial card system: deep ink backdrop, one type scale, one footer layout, and an original ki aura shaped by each character's own silhouette. Every card moves on a layered 2.5D parallax stack — aura behind, depth ghost, accent rim, character, foreground embers. That is a parallax illusion, not a skeletal rig. Unit 735 uses two separate source layers, so SSJ3 Goku and SSJ2 Vegeta float on independent phases. Aura, layout, typography and motion are original recreations; no official game effect layer is used and no AI-generated character art is used. Click a card to open its full-size animated SVG.
 
 <p align="center">
   <a href="assets/legends/508-gogeta.svg"><img src="assets/legends/508-gogeta.gif" width="48%" alt="ULTRA roster card: SSGSS Gogeta, DBL54-05U, character ID 508" /></a>
@@ -52,8 +52,6 @@ Eight supporting units complete the nine-character roster. Every card shares one
   <a href="assets/legends/717-super-vegito.svg"><img src="assets/legends/717-super-vegito.gif" width="48%" alt="LEGEND roster card: Super Vegito, DBL92-01L, character ID 717" /></a>
 </p>
 
-Click a card to open its full-size animated SVG. The staging manifest is [data/legends-roster-v2.json](data/legends-roster-v2.json); the source audit is in [docs/legends-roster-refresh.md](docs/legends-roster-refresh.md); the v4 redesign audit, asset tiers and screenshots are in [docs/visual/roster-redesign-2026-12-24.md](docs/visual/roster-redesign-2026-12-24.md); the cutout repair and browser QA pass is in [docs/visual/roster-cutout-qa-2026-12-25.md](docs/visual/roster-cutout-qa-2026-12-25.md); the editorial v5 redesign, layered depth stack and browser QA evidence are in [docs/visual/roster-editorial-2026-12-26.md](docs/visual/roster-editorial-2026-12-26.md).
-
 <details>
 <summary>Roster metadata — names, rarity, verified DBL IDs and character pages</summary>
 
@@ -71,20 +69,13 @@ Click a card to open its full-size animated SVG. The staging manifest is [data/l
 
 Roster source of truth: [data/legends-roster-v2.json](data/legends-roster-v2.json). All nine units stay `blocked_pending_rights_review` until permission evidence is recorded.
 
-</details>
-
-<details>
-<summary>Featured character study — Broly: Fury (silhouette-based 2.5D concept; anatomy rig pending)</summary>
-
-<p align="center">
-  <img src="assets/prototypes/broly/preview/broly-web-showcase.gif?v=20261217-native" width="100%" alt="Broly: Fury pose-proof cutout at native source resolution with green and purple aura, lightning and a silhouette overlay; not a production anatomical rig" />
-</p>
+Design and audit notes: [editorial v5 audit](docs/visual/roster-editorial-2026-12-26.md) · [cutout QA](docs/visual/roster-cutout-qa-2026-12-25.md) · [roster refresh](docs/legends-roster-refresh.md)
 
 </details>
 
 ## Developer Status
 
-I'm Rey — a student working where hardware meets the web: Arduino and C++ lab work, PHP web apps, and small tools that remove repetitive work. I started with Dragon Ball long before Git, so the blue hair on this page is not an accident — it is the same blue GitHub uses.
+I'm Rey — a student working where hardware meets the web: Arduino and C++ lab work, PHP web apps, and small tools that remove repetitive work. I started with Dragon Ball long before Git, so the blue on this page is not an accident — it is the same blue GitHub uses.
 
 <img src="assets/dev-status.svg" width="100%" alt="Currently building: live repository activity and GitHub metrics with timestamp" />
 
@@ -111,15 +102,15 @@ Everything else is in [my repositories](https://github.com/MRaihan-XXL?tab=repos
 
 </details>
 
-## PROJECT DISCOVERY — AUTOMATICALLY UPDATED
+## Project Catalog
 
-Every public repository owned by this profile is discovered from the GitHub REST API, classified deterministically, and rendered here without editing the README by hand. Private, internal, fork, archived and profile repositories are excluded. The manual **Project Spotlight** above stays curated by hand and is never overwritten.
+Every public repository owned by this profile is discovered from the GitHub REST API, classified from topics, description, language and README metadata, then rendered here automatically. Private, internal, fork, archived and profile repositories are excluded. The hand-picked **Project Spotlight** above is never overwritten.
 
 <!-- PROJECT_DISCOVERY:START -->
-<p align="center"><a href="assets/project-catalog.svg"><img src="assets/project-catalog.svg" width="100%" alt="Automatically updated project catalog: 14 public repositories classified by topic, language and README metadata" /></a></p>
+<p align="center"><a href="assets/project-catalog.svg"><img src="assets/project-catalog.svg" width="100%" alt="Automatically updated project catalog: 13 public repositories classified by topic, language and README metadata" /></a></p>
 
 <details>
-<summary>Project index — clickable repository links (14 public projects, auto-updated)</summary>
+<summary>Project index — clickable repository links (13 public projects, auto-updated)</summary>
 
 | Project | Category | Language | Updated |
 | --- | --- | --- | --- |
@@ -135,10 +126,9 @@ Every public repository owned by this profile is discovered from the GitHub REST
 | [Tugas-Sistem-Mikrokontroler](https://github.com/MRaihan-XXL/Tugas-Sistem-Mikrokontroler) | IoT & Embedded Systems | C++ | Apr 15, 2026 |
 | [invest-nyawit](https://github.com/MRaihan-XXL/invest-nyawit) | Data & Analytics | Python | Oct 14, 2026 |
 | [Muhammad-Raihan-Izzuddin-Ismadi_H1H024056_ResponsiPBO25](https://github.com/MRaihan-XXL/Muhammad-Raihan-Izzuddin-Ismadi_H1H024056_ResponsiPBO25) | Experiments & Learning | PHP | Nov 29, 2025 |
-| [profile-auto-discovery-canary](https://github.com/MRaihan-XXL/profile-auto-discovery-canary) | Other Projects | Not specified | Dec 21, 2026 |
 | [simple-webapp-docker](https://github.com/MRaihan-XXL/simple-webapp-docker) | Other Projects | Not specified | Apr 28, 2026 |
 
-<sub>Generated Dec 25, 2026 from public GitHub data. Edit `data/project-overrides.json`, not this block. Full data: [`generated/projects.json`](generated/projects.json).</sub>
+<sub>Generated Dec 26, 2026 from public GitHub data. Edit `data/project-overrides.json`, not this block. Full data: [`generated/projects.json`](generated/projects.json).</sub>
 </details>
 <!-- PROJECT_DISCOVERY:END -->
 
@@ -168,19 +158,10 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 ## Tech Arsenal
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" width="42" height="42" alt="PHP" style="margin:4px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="42" height="42" alt="JavaScript" style="margin:4px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" width="42" height="42" alt="Python" style="margin:4px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" width="42" height="42" alt="C++" style="margin:4px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" width="42" height="42" alt="HTML5" style="margin:4px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" width="42" height="42" alt="CSS3" style="margin:4px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" width="42" height="42" alt="Docker" style="margin:4px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/arduino/arduino-original.svg" width="42" height="42" alt="Arduino" style="margin:4px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" width="42" height="42" alt="Git" style="margin:4px;" />
-  <img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" width="42" height="42" alt="VS Code" style="margin:4px;" />
+  Arduino · C++ · PHP · Laravel · Python · JavaScript · HTML · CSS · Docker · Git · VS Code
 </p>
 
-<p align="center"><sub>Usage mix above is measured from repository language bytes in Developer Intelligence — not a claim of expertise. Lab tools (Arduino, C++) sit alongside web and scripting work.</sub></p>
+<p align="center"><sub>Tools used in coursework and side projects. Language share is measured from repository bytes in Developer Intelligence above — not a claim of expertise.</sub></p>
 
 ## Developer Journey
 
@@ -208,7 +189,7 @@ Four views of the same verified GitHub snapshot: contribution trend, byte-based 
 1. **Scheduled every 5 minutes** — GitHub Actions reads public REST + GraphQL data, recomputes the snapshot, and rewrites status, trend, language, heatmap, repository-ranking, insight and timeline cards only when rendered content changes. GitHub may delay or skip scheduled runs, so these cards are near-real-time polling, not instant updates.
 2. **Project discovery** — every public owned repository is fetched with pagination, classified from topics, description, language and (for low-confidence repos) README metadata, then written to `generated/projects.json`, `assets/project-catalog.svg` and the auto-maintained catalog block above.
 3. **Once daily** — heavier queries (per-repository languages, PR/issue search) refresh; the 3D contribution calendar is rebuilt with its redundant baked-in radar stripped.
-4. **Hero** — the cinematic cover is deterministic; a live strip is injected from the same snapshot, so the hero reads real data without a second API call.
+4. **Hero** — the cover is deterministic; a live strip is injected from the same snapshot, so it reads real data without a second API call.
 5. **Fallback** — failed or rate-limited requests never overwrite the last valid snapshot or catalog; unavailable values render as `—`, never as invented zeros.
 6. **No secrets** — public data plus the built-in workflow token; nothing is stored in this repository.
 

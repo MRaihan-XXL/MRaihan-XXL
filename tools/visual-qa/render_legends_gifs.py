@@ -67,7 +67,7 @@ def make_gif(frames: list[Image.Image], out: Path, loop_ms: int) -> None:
         rgb = Image.new("RGB", frame.size, (8, 10, 15))
         rgb.paste(frame.convert("RGB"), mask=frame.getchannel("A"))
         montage.paste(rgb, (0, i * height))
-    colors = 128 if width > 1000 else 96
+    colors = 128 if width > 1000 else 84
     palette = montage.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     delay = round(loop_ms / len(frames))
     qframes = []

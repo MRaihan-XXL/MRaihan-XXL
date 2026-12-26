@@ -34,7 +34,8 @@ import math
 import random
 from pathlib import Path
 
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets/legends"
@@ -56,7 +57,7 @@ DEPTH_LAYERS = [
 ]
 
 DESIGN_TOKENS = {
-    "version": "editorial-v5.1-2026-12-26",
+    "version": "editorial-v6-silhouette-aura-2026-12-26",
     "font_display": DISPLAY,
     "font_body": BODY,
     "font_meta": META,
@@ -561,6 +562,221 @@ def aura_front_v6(u: dict, rng: random.Random, base_y: float, span: float, hero:
     return "\n".join(out)
 
 
+# ---------------------------------------------------------------------------
+# v6 aura: silhouette-shaped ki aura (original recreation, not game art)
+#
+# Every frame starts from the character's own alpha matte: it is dilated and
+# smeared upward through evolving noise so the energy field hugs the fighter
+# and rises in flame-like licks. Four frames per unit are cross-faded by CSS
+# so the aura changes shape over time. No background spike template, no
+# white-hot core, no invented anatomy. Unit 735 gets one aura per source part.
+# ---------------------------------------------------------------------------
+
+AURA_PROFILES = {
+    554: dict(c1="#4fb6ff", c2="#eaf7ff", spread=9, rise=80, gain=.96, sharp=.86,
+              morph=2.8, pad_top=.24, pad_side=.17, pad_bottom=.02, op=.96,
+              arcs=2, ribbons=0, streaks=0, motes=7, mode="rise"),
+    508: dict(c1="#5aa9ff", c2="#d6ecff", spread=8, rise=58, gain=.9, sharp=.95,
+              morph=5.6, pad_top=.21, pad_side=.15, pad_bottom=.02, op=.9,
+              arcs=0, ribbons=3, streaks=0, motes=6, mode="drift"),
+    495: dict(c1="#7fe24a", c2="#c9a6ff", spread=14, rise=100, gain=.94, sharp=.95,
+              morph=6.0, pad_top=.28, pad_side=.19, pad_bottom=.02, op=.94,
+              arcs=0, ribbons=0, streaks=0, motes=8, mode="rise"),
+    735: dict(c1="#ffd166", c2="#fff3cc", c1b="#6fc7ff", c2b="#e3f2ff",
+              spread=9, rise=78, gain=.93, sharp=.92,
+              morph=5.4, pad_top=.22, pad_side=.16, pad_bottom=.02, op=.94,
+              arcs=2, ribbons=0, streaks=0, motes=6, mode="rise", dual=True),
+    680: dict(c1="#ffc24d", c2="#fff1c2", spread=10, rise=96, gain=.95, sharp=.9,
+              morph=4.6, pad_top=.27, pad_side=.17, pad_bottom=.02, op=.95,
+              arcs=0, ribbons=0, streaks=0, motes=9, mode="rise"),
+    730: dict(c1="#8fe36b", c2="#d9b7ff", spread=15, rise=92, gain=.93, sharp=.93,
+              morph=6.4, pad_top=.27, pad_side=.19, pad_bottom=.02, op=.93,
+              arcs=0, ribbons=0, streaks=6, motes=7, mode="rise"),
+    751: dict(c1="#ff7466", c2="#ffd166", spread=11, rise=84, gain=.94, sharp=.92,
+              morph=5.0, pad_top=.25, pad_side=.17, pad_bottom=.02, op=.94,
+              arcs=1, ribbons=2, streaks=0, motes=8, mode="swirl"),
+    726: dict(c1="#ff5fc8", c2="#b48cff", spread=13, rise=92, gain=.86, sharp=.95,
+              morph=6.6, pad_top=.27, pad_side=.19, pad_bottom=.02, op=.88,
+              arcs=1, ribbons=0, streaks=0, motes=6, mode="swirl"),
+    717: dict(c1="#ffd166", c2="#7fd0ff", spread=11, rise=86, gain=.94, sharp=.9,
+              morph=4.2, pad_top=.25, pad_side=.17, pad_bottom=.02, op=.94,
+              arcs=2, ribbons=0, streaks=4, motes=6, mode="rise"),
+}
+
+
+def _hex_rgb(value: str) -> tuple[int, int, int]:
+    value = value.lstrip("#")
+    return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _smooth_noise(rng, h: int, w: int, cells_x: int, cells_y: int):
+    grid = (rng.random((max(2, cells_y), max(2, cells_x))) * 255).astype(np.uint8)
+    im = Image.fromarray(grid, "L").resize((w, h), Image.BICUBIC)
+    return np.asarray(im, dtype=np.float32) / 255.0
+
+
+def _aura_frame(cut: Image.Image, c1: str, c2: str, cfg: dict, phase: int, seed: int):
+    """One aura frame shaped by the cutout silhouette; returns (RGBA, rect)."""
+    iw, ih = cut.size
+    scale = min(1.0, 720 / ih)
+    w, h = max(1, round(iw * scale)), max(1, round(ih * scale))
+    resized = cut.resize((w, h), Image.LANCZOS)
+    pl = round(w * cfg["pad_side"])
+    pr = pl
+    pt = round(h * cfg["pad_top"])
+    pb = round(h * cfg["pad_bottom"])
+    W, H = w + pl + pr, h + pt + pb
+    alpha = np.zeros((H, W), np.float32)
+    alpha[pt:pt + h, pl:pl + w] = np.asarray(resized.getchannel("A"), dtype=np.float32) / 255.0
+    img = Image.fromarray((alpha * 255).astype(np.uint8), "L")
+    spread = max(1, int(cfg["spread"] * (1.0, .88, 1.08, .95)[phase]))
+    size = spread * 2 + 1
+    base = np.asarray(img.filter(ImageFilter.MaxFilter(size))
+                      .filter(ImageFilter.GaussianBlur(max(1.0, spread * .62))), dtype=np.float32) / 255.0
+    rng = np.random.default_rng(seed)
+    n1 = _smooth_noise(rng, H, W, 7, 3)
+    n2 = _smooth_noise(rng, H, W, 26, 9)
+    n3 = _smooth_noise(rng, H, W, 3, 2)
+    K = min(max(2, int(cfg["rise"] * scale * (0.78, 1.12, .94, 1.24)[phase])), pt + int(h * .10))
+    flame = np.zeros((H, W), np.float32)
+    zeros = np.zeros((K, W), np.float32)
+    for k in range(K):
+        src = base if k == 0 else np.vstack((zeros[:k], base[:-k]))
+        t = k / K
+        reach = .60 * n1 + .40 * n3 + .05
+        lick = np.clip((n2 - .28) * 2.2, .08, 1.0)
+        wgt = np.exp(-(t * t) / (.10 + .62 * reach)) * (.18 + .82 * lick)
+        np.maximum(flame, src * wgt, out=flame)
+    aura = np.clip(np.maximum(base * .90, flame * 2.05), 0, 1)
+    aura = np.clip((aura - .07) * 1.28, 0, 1)
+    aura = np.asarray(Image.fromarray((aura * 255).astype(np.uint8), "L")
+                      .filter(ImageFilter.GaussianBlur(.9)), dtype=np.float32) / 255.0
+    aura = np.clip(aura * cfg["gain"], 0, 1) ** cfg["sharp"]
+    rgb1 = np.array(_hex_rgb(c1), np.float32)
+    rgb2 = np.array(_hex_rgb(c2), np.float32)
+    inner = (np.clip(base * 1.3, 0, 1) ** 1.8)[..., None]
+    rgb = rgb1 * (1 - inner) + rgb2 * inner
+    out = np.zeros((H, W, 4), np.float32)
+    out[..., :3] = np.clip(rgb, 0, 255)
+    out[..., 3] = aura * 255
+    return Image.fromarray(out.astype(np.uint8), "RGBA"), (pl, pt, w, h)
+
+
+def _aura_layers_svg(u: dict, info: dict, cfg: dict) -> str:
+    mx, my, mw, mh = info["main"]
+    if cfg.get("dual"):
+        layers = [(PARTS_DIR / f"{u['parts'][0]}.webp", cfg["c1"], cfg["c2"]),
+                  (PARTS_DIR / f"{u['parts'][1]}.webp", cfg["c1b"], cfg["c2b"])]
+    else:
+        layers = [(CHAR_DIR / f"{u['id']}.webp", cfg["c1"], cfg["c2"])]
+    out: list[str] = []
+    for li, (path, c1, c2) in enumerate(layers):
+        cut = Image.open(path).convert("RGBA")
+        rect = None
+        frames: list[str] = []
+        for i in range(4):
+            fr, rect = _aura_frame(cut, c1, c2, cfg, i, u["id"] * 131 + li * 997 + i * 37 + 1)
+            buf = io.BytesIO()
+            fr.save(buf, "WEBP", quality=70, method=4)
+            frames.append(base64.b64encode(buf.getvalue()).decode("ascii"))
+        pl, pt, cw, ch = rect
+        W, H = fr.size
+        factor = mw / cw
+        ax, ay, aw, ah = mx - pl * factor, my - pt * factor, W * factor, H * factor
+        dur = cfg["morph"]
+        for i, b64 in enumerate(frames):
+            cls = "lgs-plume lgs-aura-base" if i == 0 else "lgs-plume"
+            style = f"--pd:{fid(dur)}s;--pdel:{fid(dur * i / 4)}s;--po:{fid(cfg['op'])}"
+            out.append(
+                f'<image class="{cls}" href="data:image/webp;base64,{b64}" x="{fid(ax)}" y="{fid(ay)}" '
+                f'width="{fid(aw)}" height="{fid(ah)}" preserveAspectRatio="none" style="{style}"/>'
+            )
+    return "\n".join(out)
+
+
+def aura_back_v6(u: dict, rng: random.Random, base_y: float, span: float, info: dict, hero: bool = False) -> str:
+    """Silhouette ki aura plus a few restrained, unit-specific accents."""
+    cfg = AURA_PROFILES[u["id"]]
+    a, a2 = u["accent"], u["accent2"]
+    mx, my, mw, mh = info["main"]
+    out = [_aura_layers_svg(u, info, cfg)]
+
+    # Short, sparse arcs near the body edge (electric / shockwave / dark units only).
+    for i in range(cfg.get("arcs", 0)):
+        side = -1 if i % 2 == 0 else 1
+        x0 = (mx + (0 if side < 0 else mw)) + side * mw * rng.uniform(0.02, 0.10)
+        y0 = my + mh * rng.uniform(0.16, 0.40)
+        x1 = mx + mw * (0.35 if side < 0 else 0.65) + side * mw * rng.uniform(-0.02, 0.06)
+        y1 = my + mh * rng.uniform(0.44, 0.62)
+        d = jagged(rng, x0, y0, x1, y1, 5, mw * 0.045)
+        bx, by = x0 + (x1 - x0) * rng.uniform(.35, .65), y0 + (y1 - y0) * rng.uniform(.35, .65)
+        d2 = jagged(rng, bx, by, bx + side * mw * rng.uniform(.05, .12), by - mh * rng.uniform(.04, .09), 3, mw * .03)
+        col = a if i % 2 == 0 else a2
+        out.append(
+            f'<g class="lgs-arc" style="animation-duration:{fid(3.2 + i * 0.7)}s;animation-delay:-{fid(0.5 + i * 1.1)}s">'
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".3" filter="url(#blurS)"/>'
+            f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>'
+            f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>'
+            f'<path d="{d2}" fill="none" stroke="{col}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></g>'
+        )
+
+    # Calm flowing energy ribbons (ribbon and primal units only).
+    for i in range(cfg.get("ribbons", 0)):
+        yy = my + mh * (0.30 + 0.17 * i)
+        x0, x1 = mx - mw * 0.16, mx + mw * 1.16
+        bend = mh * (0.05 if i % 2 == 0 else -0.05)
+        d = curve_path(x0, yy, x1, yy - mh * 0.03, bend)
+        col = a if i % 2 == 0 else a2
+        out.append(
+            f'<path class="lgs-wisp" d="{d}" fill="none" stroke="{col}" stroke-width="{fid(mw * 0.03)}" '
+            f'stroke-linecap="round" opacity=".3" style="--wd:{fid(cfg["morph"] * rng.uniform(0.9, 1.2))}s;animation-delay:-{fid(i * 1.3)}s"/>'
+        )
+
+    # Ground-level impact shards (impact and shockwave units only).
+    for i in range(cfg.get("streaks", 0)):
+        t = (i + .5) / cfg["streaks"]
+        ang = math.radians(198 + t * 144)
+        r0, r1 = span * 0.52, span * (1.0 + rng.uniform(0, .22))
+        by = base_y * 0.92
+        ox, oy = mx + mw / 2 + math.cos(ang) * r0, by + math.sin(ang) * r0 * 1.1
+        ex, ey = mx + mw / 2 + math.cos(ang) * r1, by + math.sin(ang) * r1 * 1.1
+        nx, ny = -math.sin(ang), math.cos(ang) * 1.1
+        hw = rng.uniform(2.2, 4.0)
+        d = (f"M{fid(ox + nx * hw)} {fid(oy + ny * hw)} L{fid(ex)} {fid(ey)} "
+             f"L{fid(ox - nx * hw)} {fid(oy - ny * hw)} Z")
+        col = "url(#streakA)" if i % 2 == 0 else "url(#streakB)"
+        out.append(
+            f'<path class="lgs-streak" d="{d}" fill="{col}" style="--sd:{fid(4.6 + (i % 3) * .7)}s;'
+            f'--d:{fid(4.6 + (i % 3) * .7)}s;animation-delay:-{fid(i * .62 + rng.uniform(0, .5))}s"/>'
+        )
+    return "\n".join(out)
+
+
+def aura_front_v6(u: dict, rng: random.Random, base_y: float, span: float, info: dict, hero: bool = False) -> str:
+    """Sparse foreground embers that reinforce the depth separation."""
+    cfg = AURA_PROFILES[u["id"]]
+    a, a2 = u["accent"], u["accent2"]
+    mx, my, mw, mh = info["main"]
+    out: list[str] = []
+    for i in range(cfg.get("motes", 6)):
+        x = mx + mw * 0.5 + (rng.random() * 2 - 1) * mw * 0.62
+        y = my + mh * rng.uniform(0.35, 0.92)
+        r = rng.choice([1.4, 1.9, 2.4])
+        col = a if i % 3 else a2
+        if cfg["mode"] == "swirl":
+            dx, dy = rng.uniform(-58, 58), -rng.uniform(22, 62)
+        elif cfg["mode"] == "drift":
+            dx, dy = rng.uniform(20, 60), -rng.uniform(22, 50)
+        else:
+            dx, dy = rng.uniform(-18, 18), -rng.uniform(56, 112)
+        out.append(
+            f'<circle class="lgs-mote" cx="{fid(x)}" cy="{fid(y)}" r="{fid(r)}" fill="{col}" '
+            f'style="--dx:{fid(dx)}px;--dy:{fid(dy)}px;--o:{fid(rng.uniform(.5, .86))};'
+            f'animation-duration:{fid(rng.uniform(5.0, 8.4))}s;animation-delay:-{fid(rng.uniform(0, 7))}s"/>'
+        )
+    return "\n".join(out)
+
+
 def shared_style() -> str:
     return """<style>
 .lgs-pulse,.lgs-rim,.lgs-ghost,.lgs-char,.lgs-plume,.lgs-arc,.lgs-wisp,.lgs-mote,.lgs-streak{will-change:transform,opacity}
@@ -574,12 +790,13 @@ def shared_style() -> str:
 @keyframes lgsFloatChar{0%,100%{transform:translateY(0) rotate(calc(var(--rot,.3deg) * -1))}50%{transform:translateY(calc(var(--amp,7px) * -1)) rotate(var(--rot,.3deg))}}
 .lgs-duo-a{transform-box:fill-box;transform-origin:50% 100%;animation:lgsFloatChar var(--fa,6.4s) cubic-bezier(.45,0,.55,1) infinite}
 .lgs-duo-b{transform-box:fill-box;transform-origin:50% 100%;animation:lgsFloatChar var(--fb,7.4s) cubic-bezier(.45,0,.55,1) infinite;animation-delay:-1.7s}
-.lgs-plume{transform-box:fill-box;transform-origin:50% 100%;animation:lgsPlume var(--pd,6s) cubic-bezier(.45,0,.55,1) infinite}
-@keyframes lgsPlume{0%,100%{opacity:.5;transform:scale(.94,1.04) skewX(-.8deg)}45%{opacity:1;transform:scale(1.04,.9) skewX(.8deg)}72%{opacity:.82;transform:scale(.99,.97) skewX(.2deg)}}
+.lgs-plume{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:lgsPlume var(--pd,5.4s) cubic-bezier(.4,0,.6,1) infinite;animation-delay:var(--pdel,0s)}
+.lgs-plume.lgs-aura-base{opacity:var(--po,.94)}
+@keyframes lgsPlume{0%{opacity:calc(var(--po,.94) * .6);transform:translateY(4px) scale(.985)}6%{opacity:var(--po,.94);transform:translateY(0) scale(1)}22%{opacity:var(--po,.94)}30%{opacity:0;transform:translateY(-8px) scale(1.016)}100%{opacity:0;transform:translateY(-8px) scale(1.016)}}
 .lgs-arc{transform-box:fill-box;animation:lgsArc 4.6s steps(1,end) infinite}
 @keyframes lgsArc{0%,100%{opacity:.12}8%{opacity:.85}14%{opacity:.2}22%{opacity:.92}34%{opacity:.25}52%{opacity:.72}64%{opacity:.18}80%{opacity:.8}90%{opacity:.3}}
 .lgs-wisp{transform-box:fill-box;transform-origin:center;animation:lgsWisp var(--wd,8.4s) ease-in-out infinite alternate}
-@keyframes lgsWisp{0%{opacity:.2;transform:translate(-11px,6px) scale(.97)}100%{opacity:.56;transform:translate(11px,-6px) scale(1.03)}}
+@keyframes lgsWisp{0%{opacity:.14;transform:translate(-11px,6px) scale(.97)}100%{opacity:.4;transform:translate(11px,-6px) scale(1.03)}}
 .lgs-mote{animation:lgsMote 6.8s linear infinite}
 @keyframes lgsMote{0%{opacity:0;transform:translate(0,0) scale(.65)}15%{opacity:var(--o,.85)}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,-70px)) scale(1.05)}}
 .lgs-streak{transform-box:fill-box;transform-origin:center;animation:lgsStreak var(--d,4.8s) cubic-bezier(.2,.6,.3,1) infinite}
@@ -709,7 +926,7 @@ def card_svg(u: dict) -> tuple[str, dict]:
     )
     desc = (
         f"{u['name']} ({u['rarity']}, {u['code']}), character ID {u['id']}. "
-        f"Editorial cutout card with an original {u['aura']} aura recreated from the unit palette and a "
+        f"Editorial cutout card with an original {u['aura']} aura recreated from the character silhouette and a "
         f"{u['profile']} motion profile. Layered 2.5D depth: aura behind, dark depth ghost, accent rim glow, "
         f"the character cutout and a foreground haze; it is a parallax illusion, not a skeletal rig.{layered_note} "
         f"Source: https://dblegends.net/character/{u['id']}. Fan profile with attribution."
@@ -724,10 +941,10 @@ def card_svg(u: dict) -> tuple[str, dict]:
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
 <ellipse cx="{fid(u['cx'])}" cy="330" rx="350" ry="380" fill="url(#backLight)"/>
 <text x="704" y="146" text-anchor="end" font-family="{DISPLAY}" font-size="168" font-weight="700" letter-spacing="2" fill="#ffffff" opacity=".04">{u['id']}</text>
-{aura_back_v6(u, rng, PANEL, u['span'])}
+{aura_back_v6(u, rng, PANEL, u['span'], info)}
 {char_depth_stack(u, info)}
 <rect x="0" y="548" width="{W}" height="156" fill="url(#frontFade)"/>
-{aura_front_v6(u, rng, PANEL, u['span'])}
+{aura_front_v6(u, rng, PANEL, u['span'], info)}
 <rect x="0" y="{PANEL}" width="{W}" height="{H - PANEL}" fill="#0a0c11"/>
 <rect x="0" y="{PANEL}" width="{W}" height="1" fill="#ffffff" opacity=".08"/>
 <rect x="56" y="730" width="40" height="3" rx="1.5" fill="{a}"/>
@@ -768,7 +985,7 @@ def hero_svg() -> tuple[str, dict]:
     desc = (
         "Super Saiyan God SS Vegito (ULTRA, DBL61-01U) — main hero banner, character ID 554. "
         "Official Dragon Ball Legends character cutout on an editorial ink backdrop with a blue-white electric aura "
-        "recreated from the unit palette and a layered 2.5D depth stack: aura behind, dark depth ghost, accent rim glow, "
+        "recreated from the character silhouette and a layered 2.5D depth stack: aura behind, dark depth ghost, accent rim glow, "
         "the character cutout and a foreground haze. This is a parallax illusion, not a skeletal rig. "
         "Frame, typography and aura are original; no official effect layer. Fan profile with attribution; rights review pending."
     )
@@ -781,11 +998,11 @@ def hero_svg() -> tuple[str, dict]:
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
 <ellipse cx="{fid(u['cx'])}" cy="392" rx="480" ry="470" fill="url(#backLight)"/>
 <text x="1504" y="760" text-anchor="end" font-family="{DISPLAY}" font-size="470" font-weight="700" letter-spacing="6" fill="#ffffff" opacity=".03">554</text>
-{aura_back_v6(u, rng, 900, u['span'], hero=True)}
+{aura_back_v6(u, rng, 900, u['span'], info, hero=True)}
 <line x1="940" y1="116" x2="940" y2="784" stroke="#ffffff" stroke-opacity=".07" stroke-width="1"/>
 {char_depth_stack(u, info)}
 <rect x="760" y="650" width="840" height="250" fill="url(#frontFade)"/>
-{aura_front_v6(u, rng, 900, u['span'], hero=True)}
+{aura_front_v6(u, rng, 900, u['span'], info, hero=True)}
 <rect x="96" y="112" width="40" height="3" rx="1.5" fill="{a}"/>
 <text x="96" y="156" font-family="{BODY}" font-size="20" font-weight="600" letter-spacing="5.2" fill="#8b95a7">DRAGON BALL LEGENDS · FAN PROFILE</text>
 <text x="96" y="392" font-family="{DISPLAY}" font-size="168" font-weight="700" letter-spacing="3" fill="#f5f7fb">SSGSS</text>

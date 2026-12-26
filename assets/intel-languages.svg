@@ -1,45 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 360" width="580" height="360" role="img" aria-label="Language distribution by bytes of code"><defs>
-<pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#39c5ff" opacity="0.16"/></pattern>
-<linearGradient id="fillblue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6feb" stop-opacity="0.55"/><stop offset="100%" stop-color="#1f6feb" stop-opacity="0.02"/></linearGradient>
-</defs><style><![CDATA[@keyframes telemetryPulse{0%,100%{opacity:.42}50%{opacity:.9}}@keyframes telemetryDash{to{stroke-dashoffset:-240}}@keyframes telemetryScan{0%{transform:translateX(-8px);opacity:0}12%{opacity:.18}88%{opacity:.18}100%{transform:translateX(588px);opacity:0}}@keyframes telemetryDraw{to{stroke-dashoffset:0}}.telemetry-frame{stroke-dasharray:18 12;animation:telemetryDash 18s linear infinite,telemetryPulse 5s ease-in-out infinite}.telemetry-scan{animation:telemetryScan 9s ease-in-out infinite;pointer-events:none}.telemetry-value{animation:telemetryPulse 4.8s ease-in-out infinite}.telemetry-trend{stroke-dasharray:900;stroke-dashoffset:900;animation:telemetryDraw 3.2s ease-out forwards}@media(prefers-reduced-motion:reduce){.telemetry-frame,.telemetry-scan,.telemetry-value,.telemetry-trend{animation:none!important;stroke-dashoffset:0}}]]></style><rect width="580" height="360" fill="#080b12"/><rect width="580" height="360" fill="url(#halftone)"/><rect class="telemetry-frame" x="1" y="1" width="578" height="358" fill="none" stroke="#39c5ff" stroke-opacity="0.4" stroke-width="1.5"/>
-<text x="40" y="42" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="30" fill="#e6f1ff">LANGUAGE BYTES</text>
-<text x="40" y="64" font-family="'Courier New', Courier, monospace" font-size="10" letter-spacing="2" fill="#39c5ff">SHARE OF CODE VOLUME &#183; NOT EXPERTISE</text>
+<linearGradient id="fillblue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#58a6ff" stop-opacity="0.22"/><stop offset="100%" stop-color="#58a6ff" stop-opacity="0.02"/></linearGradient>
+</defs><style><![CDATA[@keyframes telemetryPulse{0%,100%{opacity:.55}50%{opacity:1}}@keyframes telemetryDraw{to{stroke-dashoffset:0}}.telemetry-value{animation:telemetryPulse 4.8s ease-in-out infinite}.telemetry-trend{stroke-dasharray:900;stroke-dashoffset:900;animation:telemetryDraw 3.2s ease-out forwards}@media(prefers-reduced-motion:reduce){.telemetry-value,.telemetry-trend{animation:none!important;stroke-dashoffset:0}}]]></style><rect width="580" height="360" rx="18" fill="#0b0e14"/><rect x=".5" y=".5" width="579" height="359" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+<text x="40" y="42" font-family="'Arial Narrow','Roboto Condensed','Helvetica Neue',Impact,sans-serif" font-size="30" fill="#f2f4f8">Language by bytes</text>
+<text x="40" y="64" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="10" letter-spacing="1" fill="#6f7889">Share of code volume &#183; not expertise</text>
 
-<text x="40" y="120" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">JavaScript</text>
-<rect x="190" y="109" width="240" height="15" fill="#0d1424"/>
+<text x="40" y="120" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#f2f4f8">JavaScript</text>
+<rect x="190" y="109" width="240" height="15" fill="#11151d"/>
 <rect x="190" y="109" width="294" height="15" fill="#f1e05a" class="telemetry-value"/>
-<text x="446" y="121" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">64%</text>
-<text x="500" y="121" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">766KB</text>
+<text x="446" y="121" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#84c8ff">64%</text>
+<text x="500" y="121" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="9" fill="#6f7889">766KB</text>
 
-<text x="40" y="158" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">PHP</text>
-<rect x="190" y="147" width="240" height="15" fill="#0d1424"/>
+<text x="40" y="158" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#f2f4f8">PHP</text>
+<rect x="190" y="147" width="240" height="15" fill="#11151d"/>
 <rect x="190" y="147" width="32" height="15" fill="#4f5d95" class="telemetry-value"/>
-<text x="446" y="159" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">7%</text>
-<text x="500" y="159" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">90KB</text>
+<text x="446" y="159" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#84c8ff">7%</text>
+<text x="500" y="159" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="9" fill="#6f7889">90KB</text>
 
-<text x="40" y="196" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">HTML</text>
-<rect x="190" y="185" width="240" height="15" fill="#0d1424"/>
+<text x="40" y="196" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#f2f4f8">HTML</text>
+<rect x="190" y="185" width="240" height="15" fill="#11151d"/>
 <rect x="190" y="185" width="27" height="15" fill="#e34c26" class="telemetry-value"/>
-<text x="446" y="197" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">6%</text>
-<text x="500" y="197" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">77KB</text>
+<text x="446" y="197" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#84c8ff">6%</text>
+<text x="500" y="197" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="9" fill="#6f7889">77KB</text>
 
-<text x="40" y="234" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">Python</text>
-<rect x="190" y="223" width="240" height="15" fill="#0d1424"/>
+<text x="40" y="234" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#f2f4f8">Python</text>
+<rect x="190" y="223" width="240" height="15" fill="#11151d"/>
 <rect x="190" y="223" width="27" height="15" fill="#3572a5" class="telemetry-value"/>
-<text x="446" y="235" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">6%</text>
-<text x="500" y="235" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">76KB</text>
+<text x="446" y="235" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#84c8ff">6%</text>
+<text x="500" y="235" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="9" fill="#6f7889">76KB</text>
 
-<text x="40" y="272" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">Go</text>
-<rect x="190" y="261" width="240" height="15" fill="#0d1424"/>
+<text x="40" y="272" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#f2f4f8">Go</text>
+<rect x="190" y="261" width="240" height="15" fill="#11151d"/>
 <rect x="190" y="261" width="23" height="15" fill="#00add8" class="telemetry-value"/>
-<text x="446" y="273" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">5%</text>
-<text x="500" y="273" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">64KB</text>
+<text x="446" y="273" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#84c8ff">5%</text>
+<text x="500" y="273" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="9" fill="#6f7889">64KB</text>
 
-<text x="40" y="310" font-family="'Courier New', Courier, monospace" font-size="11" fill="#e6f1ff">C++</text>
-<rect x="190" y="299" width="240" height="15" fill="#0d1424"/>
+<text x="40" y="310" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#f2f4f8">C++</text>
+<rect x="190" y="299" width="240" height="15" fill="#11151d"/>
 <rect x="190" y="299" width="13" height="15" fill="#f34b7d" class="telemetry-value"/>
-<text x="446" y="311" font-family="'Courier New', Courier, monospace" font-size="11" fill="#79c0ff">3%</text>
-<text x="500" y="311" text-anchor="end" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">36KB</text>
+<text x="446" y="311" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#84c8ff">3%</text>
+<text x="500" y="311" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="9" fill="#6f7889">36KB</text>
 
-<text x="40" y="348" font-family="'Courier New', Courier, monospace" font-size="9" fill="#8b949e">REFRESHED Dec 25, 2026 &#183; SOURCE: GITHUB LANGUAGES API</text>
-<rect class="telemetry-scan" x="0" y="0" width="3" height="360" fill="#39c5ff" opacity="0.12"/></svg>
+<text x="40" y="348" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="9" fill="#6f7889">REFRESHED Dec 25, 2026 &#183; SOURCE: GITHUB LANGUAGES API</text>
+</svg>

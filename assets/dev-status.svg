@@ -1,28 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 330" width="1100" height="330" role="img" aria-label="Developer status with live repository activity and three KPIs"><defs>
-<pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#39c5ff" opacity="0.16"/></pattern>
-<linearGradient id="fillblue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6feb" stop-opacity="0.55"/><stop offset="100%" stop-color="#1f6feb" stop-opacity="0.02"/></linearGradient>
-</defs><style><![CDATA[@keyframes telemetryPulse{0%,100%{opacity:.42}50%{opacity:.9}}@keyframes telemetryDash{to{stroke-dashoffset:-240}}@keyframes telemetryScan{0%{transform:translateX(-8px);opacity:0}12%{opacity:.18}88%{opacity:.18}100%{transform:translateX(1108px);opacity:0}}@keyframes telemetryDraw{to{stroke-dashoffset:0}}.telemetry-frame{stroke-dasharray:18 12;animation:telemetryDash 18s linear infinite,telemetryPulse 5s ease-in-out infinite}.telemetry-scan{animation:telemetryScan 9s ease-in-out infinite;pointer-events:none}.telemetry-value{animation:telemetryPulse 4.8s ease-in-out infinite}.telemetry-trend{stroke-dasharray:900;stroke-dashoffset:900;animation:telemetryDraw 3.2s ease-out forwards}@media(prefers-reduced-motion:reduce){.telemetry-frame,.telemetry-scan,.telemetry-value,.telemetry-trend{animation:none!important;stroke-dashoffset:0}}]]></style><rect width="1100" height="330" fill="#080b12"/><rect width="1100" height="330" fill="url(#halftone)"/><rect class="telemetry-frame" x="1" y="1" width="1098" height="328" fill="none" stroke="#39c5ff" stroke-opacity="0.4" stroke-width="1.5"/>
-<text x="28" y="42" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="24" fill="#39c5ff">DEVELOPER STATUS</text>
-<text x="28" y="66" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="2" fill="#8b949e">CURRENTLY BUILDING</text>
-<rect x="960" y="20" width="112" height="32" fill="#080b12" stroke="#39c5ff" stroke-width="2"/>
-<text x="1016" y="42" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="16" font-weight="bold" fill="#39c5ff">ACTIVE</text>
-<line x1="28" y1="82" x2="1072" y2="82" stroke="#39c5ff" stroke-opacity="0.6"/>
-<text x="28" y="146" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="58" fill="#e6f1ff">automated-sorting-conveyor</text>
-<text x="28" y="176" font-family="'Courier New', Courier, monospace" font-size="16" fill="#79c0ff">Go &#183; 0d ago &#183; UTC</text>
+<linearGradient id="fillblue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#58a6ff" stop-opacity="0.22"/><stop offset="100%" stop-color="#58a6ff" stop-opacity="0.02"/></linearGradient>
+</defs><style><![CDATA[@keyframes telemetryPulse{0%,100%{opacity:.55}50%{opacity:1}}@keyframes telemetryDraw{to{stroke-dashoffset:0}}.telemetry-value{animation:telemetryPulse 4.8s ease-in-out infinite}.telemetry-trend{stroke-dasharray:900;stroke-dashoffset:900;animation:telemetryDraw 3.2s ease-out forwards}@media(prefers-reduced-motion:reduce){.telemetry-value,.telemetry-trend{animation:none!important;stroke-dashoffset:0}}]]></style><rect width="1100" height="330" rx="18" fill="#0b0e14"/><rect x=".5" y=".5" width="1099" height="329" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+<text x="28" y="44" font-family="'Arial Narrow','Roboto Condensed','Helvetica Neue',Impact,sans-serif" font-size="30" fill="#f2f4f8">Developer status</text>
+<text x="28" y="66" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" letter-spacing="1" fill="#6f7889">Currently building</text>
+<rect x="960" y="20" width="112" height="32" rx="16" fill="#0b0e14" stroke="#84c8ff" stroke-opacity="0.55" stroke-width="1"/>
+<text x="1016" y="42" text-anchor="middle" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="16" font-weight="bold" fill="#84c8ff">ACTIVE</text>
+<line x1="28" y1="82" x2="1072" y2="82" stroke="#84c8ff" stroke-opacity="0.6"/>
+<text x="28" y="146" font-family="'Arial Narrow','Roboto Condensed','Helvetica Neue',Impact,sans-serif" font-size="58" fill="#f2f4f8">automated-sorting-conveyor</text>
+<text x="28" y="176" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="16" fill="#84c8ff">Go &#183; 0d ago &#183; UTC</text>
 <g>
-<rect x="28" y="200" width="330" height="96" fill="#0d1424" stroke="#1f6feb" stroke-width="1.5"/>
-<text x="44" y="226" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#8b949e">CURRENT STREAK</text>
-<text x="44" y="276" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" class="telemetry-value" font-size="42" fill="#39c5ff">15d</text>
+<rect x="28" y="200" width="330" height="96" fill="#11151d" stroke="#2a3a52" stroke-width="1.5"/>
+<text x="44" y="226" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="13" letter-spacing="1" fill="#6f7889">CURRENT STREAK</text>
+<text x="44" y="276" font-family="'Arial Narrow','Roboto Condensed','Helvetica Neue',Impact,sans-serif" class="telemetry-value" font-size="42" fill="#84c8ff">15d</text>
 </g>
 <g>
-<rect x="386" y="200" width="330" height="96" fill="#0d1424" stroke="#1f6feb" stroke-width="1.5"/>
-<text x="402" y="226" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#8b949e">ACTIVE DAYS / 365</text>
-<text x="402" y="276" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" class="telemetry-value" font-size="42" fill="#58a6ff">78</text>
+<rect x="386" y="200" width="330" height="96" fill="#11151d" stroke="#2a3a52" stroke-width="1.5"/>
+<text x="402" y="226" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="13" letter-spacing="1" fill="#6f7889">ACTIVE DAYS / 365</text>
+<text x="402" y="276" font-family="'Arial Narrow','Roboto Condensed','Helvetica Neue',Impact,sans-serif" class="telemetry-value" font-size="42" fill="#58a6ff">78</text>
 </g>
 <g>
-<rect x="744" y="200" width="328" height="96" fill="#0d1424" stroke="#1f6feb" stroke-width="1.5"/>
-<text x="760" y="226" font-family="'Courier New', Courier, monospace" font-size="13" letter-spacing="1" fill="#8b949e">LAST PUSH (UTC)</text>
-<text x="760" y="276" font-family="'Courier New', Courier, monospace" font-size="24" fill="#e6f1ff">Dec 25, 2026</text>
+<rect x="744" y="200" width="328" height="96" fill="#11151d" stroke="#2a3a52" stroke-width="1.5"/>
+<text x="760" y="226" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="13" letter-spacing="1" fill="#6f7889">LAST PUSH (UTC)</text>
+<text x="760" y="276" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="24" fill="#f2f4f8">Dec 25, 2026</text>
 </g>
-<text x="28" y="318" font-family="'Courier New', Courier, monospace" font-size="12" fill="#8b949e">SNAPSHOT Dec 26 2026 05:13 UTC &#183; REST + GRAPHQL &#183; PUBLIC DATA ONLY</text>
-<rect class="telemetry-scan" x="0" y="0" width="3" height="330" fill="#39c5ff" opacity="0.12"/></svg>
+<text x="28" y="318" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="12" fill="#6f7889">SNAPSHOT Dec 26 2026 05:13 UTC &#183; REST + GRAPHQL &#183; PUBLIC DATA ONLY</text>
+</svg>

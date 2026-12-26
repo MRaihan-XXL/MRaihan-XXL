@@ -211,16 +211,17 @@ CATEGORY_COLORS = {
     "Other Projects": "#8b949e",
 }
 
-NAVY = "#080b12"
-PANEL = "#0d1424"
-BLUE = "#1f6feb"
-CYAN = "#39c5ff"
-SKY = "#79c0ff"
-ICE = "#e6f1ff"
-SLATE = "#8b949e"
-FONT = "'Segoe UI', Roboto, system-ui, sans-serif"
-MONO = "'Courier New', Courier, monospace"
-DISPLAY = "Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif"
+# Editorial ink palette shared with the Legends roster cards.
+NAVY = "#0b0e14"
+PANEL = "#11151d"
+BLUE = "#2a3a52"
+CYAN = "#84c8ff"
+SKY = "#84c8ff"
+ICE = "#f2f4f8"
+SLATE = "#6f7889"
+FONT = "'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif"
+MONO = "ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace"
+DISPLAY = "'Arial Narrow','Roboto Condensed','Helvetica Neue',Impact,sans-serif"
 
 README_START = "<!-- PROJECT_DISCOVERY:START -->"
 README_END = "<!-- PROJECT_DISCOVERY:END -->"
@@ -461,11 +462,15 @@ def classify_repository(repo: dict, readme_text: str = "") -> dict:
 def normalize_overrides(raw) -> dict:
     """Validate optional manual overrides from data/project-overrides.json."""
     if not isinstance(raw, dict):
-        return {"featured": [], "overrides": {}}
+        return {"featured": [], "overrides": {}, "exclude": []}
     featured = []
     for item in raw.get("featured") or []:
         if isinstance(item, str) and item.strip() and item.strip() not in featured:
             featured.append(item.strip())
+    exclude = []
+    for item in raw.get("exclude") or []:
+        if isinstance(item, str) and item.strip() and item.strip().casefold() not in {e.casefold() for e in exclude}:
+            exclude.append(item.strip())
     overrides: dict[str, dict] = {}
     raw_overrides = raw.get("overrides")
     if isinstance(raw_overrides, dict):
@@ -481,7 +486,7 @@ def normalize_overrides(raw) -> dict:
                 cleaned["description"] = _clean_text(description, 500)
             if cleaned:
                 overrides[name.casefold()] = cleaned
-    return {"featured": featured, "overrides": overrides}
+    return {"featured": featured, "overrides": overrides, "exclude": exclude}
 
 
 def load_overrides(path: Path) -> dict:
@@ -517,7 +522,9 @@ def build_catalog(
     """
     overrides = normalize_overrides(overrides if isinstance(overrides, dict) else None)
     readme_cache = readme_cache if isinstance(readme_cache, dict) else {}
-    eligible = discover_repositories(list(repos or []), owner) or []
+    excluded = {name.casefold() for name in overrides.get("exclude") or []}
+    eligible = [r for r in (discover_repositories(list(repos or []), owner) or [])
+                if r["name"].casefold() not in excluded]
 
     featured_names = [name.casefold() for name in overrides["featured"]]
     featured_rank = {name: i for i, name in enumerate(featured_names)}
@@ -808,8 +815,8 @@ def render_catalog_svg(catalog: dict, *, max_projects: int = 40) -> str:
     gap_y = 14
     margin_x = 28
     card_w = (width - margin_x * 2 - gap_x) // cols
-    card_h = 132
-    header_h = 128
+    card_h = 142
+    header_h = 118
     rows = max(1, (len(projects) + cols - 1) // cols)
     height = header_h + rows * (card_h + gap_y) + 54
 
@@ -818,33 +825,22 @@ def render_catalog_svg(catalog: dict, *, max_projects: int = 40) -> str:
         f'width="{width}" height="{height}" role="img" '
         f'aria-label="Automatically updated project catalog of {total} public repositories">',
         "<defs>",
-        '<pattern id="pd-halftone" width="12" height="12" patternUnits="userSpaceOnUse">'
-        '<circle cx="2" cy="2" r="1.3" fill="#39c5ff" opacity="0.16"/></pattern>',
-        '<linearGradient id="pd-fade" x1="0" y1="0" x2="0" y2="1">'
-        '<stop offset="0%" stop-color="#1f6feb" stop-opacity="0.32"/>'
-        '<stop offset="100%" stop-color="#1f6feb" stop-opacity="0"/></linearGradient>',
         "</defs>",
         "<style><![CDATA[",
-        "@keyframes pdPulse{0%,100%{opacity:.45}50%{opacity:1}}",
-        ".pd-dot{animation:pdPulse 2.8s ease-in-out infinite}",
         ".pd-card{transition:stroke-opacity .2s ease}",
-        "@media(prefers-reduced-motion:reduce){.pd-dot{animation:none}}",
         "]]></style>",
-        f'<rect width="{width}" height="{height}" fill="{NAVY}"/>',
-        f'<rect width="{width}" height="{height}" fill="url(#pd-halftone)"/>',
-        f'<rect width="{width}" height="118" fill="url(#pd-fade)"/>',
-        f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="16" fill="none" '
-        f'stroke="{CYAN}" stroke-opacity="0.4" stroke-width="2"/>',
-        f'<circle class="pd-dot" cx="{margin_x + 10}" cy="32" r="5" fill="{CYAN}"/>',
-        f'<text x="{margin_x + 24}" y="37" font-family="{MONO}" font-size="11" '
-        f'letter-spacing="2" fill="{CYAN}">LIVE · AUTO-DISCOVERED</text>',
-        f'<text x="{margin_x}" y="76" font-family="{DISPLAY}" font-size="34" fill="{ICE}">'
-        f'PROJECT DISCOVERY</text>',
-        f'<text x="{margin_x}" y="101" font-family="{MONO}" font-size="11" fill="{SLATE}">'
-        f'{total} PUBLIC REPOSITORIES · {categories} CATEGORIES · UPDATED {esc(generated)} · '
-        f'PRIVATE / FORK / ARCHIVED EXCLUDED</text>',
-        f'<line x1="{margin_x}" y1="116" x2="{width - margin_x}" y2="116" '
-        f'stroke="{BLUE}" stroke-width="2"/>',
+        f'<rect width="{width}" height="{height}" rx="18" fill="{NAVY}"/>',
+        f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="17.5" fill="none" '
+        f'stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>',
+        f'<text x="{margin_x}" y="38" font-family="{MONO}" font-size="11" '
+        f'letter-spacing="1" fill="{SLATE}">Auto-discovered from GitHub</text>',
+        f'<text x="{margin_x}" y="78" font-family="{DISPLAY}" font-size="34" fill="{ICE}">'
+        f'Project catalog</text>',
+        f'<text x="{margin_x}" y="100" font-family="{MONO}" font-size="11" fill="{SLATE}">'
+        f'{total} public repositories · {categories} categories · updated {esc(generated)} · '
+        f'private / fork / archived excluded</text>',
+        f'<line x1="{margin_x}" y1="112" x2="{width - margin_x}" y2="112" '
+        f'stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>',
     ]
 
     if not projects:
@@ -878,47 +874,43 @@ def render_catalog_svg(catalog: dict, *, max_projects: int = 40) -> str:
         parts.append(f'<a href="{esc(project.get("url"))}" target="_blank" rel="noopener">')
         parts.append(f'<title>{esc(project.get("full_name"))} — {esc(project.get("category"))}</title>')
         parts.append(
-            f'<rect class="pd-card" x="{x}" y="{y}" width="{card_w}" height="{card_h}" rx="10" '
-            f'fill="{PANEL}" stroke="{BLUE}" stroke-opacity="0.55" stroke-width="1.5"/>'
+            f'<rect class="pd-card" x="{x}" y="{y}" width="{card_w}" height="{card_h}" rx="12" '
+            f'fill="{PANEL}" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>'
         )
         parts.append(
-            f'<rect x="{x}" y="{y}" width="5" height="{card_h}" rx="2.5" fill="{color}"/>'
+            f'<rect x="{x + 1}" y="{y + 14}" width="3" height="{card_h - 28}" rx="1.5" fill="{color}"/>'
         )
         parts.append(
-            f'<text x="{x + 20}" y="{y + 27}" font-family="{FONT}" font-size="17" '
+            f'<text x="{x + 22}" y="{y + 28}" font-family="{FONT}" font-size="17" '
             f'font-weight="700" fill="{ICE}">{esc(name)}</text>'
         )
         parts.append(
-            f'<text x="{x + card_w - 14}" y="{y + 26}" text-anchor="end" '
+            f'<text x="{x + card_w - 16}" y="{y + 27}" text-anchor="end" '
             f'font-family="{MONO}" font-size="10" fill="{SLATE}">{esc(_short_date(project.get("updated_at")))}</text>'
         )
         parts.append(
-            f'<text x="{x + 20}" y="{y + 46}" font-family="{MONO}" font-size="10.5" fill="{color}">'
+            f'<text x="{x + 22}" y="{y + 48}" font-family="{MONO}" font-size="11" fill="{color}">'
             f'{esc(featured_badge)}{esc(project.get("category"))}</text>'
         )
         parts.append(
-            f'<circle cx="{x + 21}" cy="{y + 60}" r="4" fill="{lang_color}"/>'
+            f'<circle cx="{x + 26}" cy="{y + 65}" r="4" fill="{lang_color}"/>'
         )
         parts.append(
-            f'<text x="{x + 31}" y="{y + 64}" font-family="{MONO}" font-size="10.5" fill="{SKY}">'
+            f'<text x="{x + 38}" y="{y + 69}" font-family="{MONO}" font-size="11" fill="{SKY}">'
             f'{esc(lang)}</text>'
         )
         parts.append(
-            f'<text x="{x + 150}" y="{y + 64}" font-family="{MONO}" font-size="10.5" fill="{SLATE}">'
+            f'<text x="{x + 160}" y="{y + 69}" font-family="{MONO}" font-size="11" fill="{SLATE}">'
             f'{esc(stars_text)}</text>'
-        )
-        parts.append(
-            f'<text x="{x + card_w - 14}" y="{y + 64}" text-anchor="end" font-family="{MONO}" '
-            f'font-size="9" fill="{BLUE}">github ↗</text>'
         )
         for j, line in enumerate(desc_lines):
             parts.append(
-                f'<text x="{x + 20}" y="{y + 86 + j * 17}" font-family="{FONT}" font-size="12" '
+                f'<text x="{x + 22}" y="{y + 93 + j * 19}" font-family="{FONT}" font-size="13" '
                 f'fill="{desc_fill}">{esc(line)}</text>'
             )
         if topic_text:
             parts.append(
-                f'<text x="{x + 20}" y="{y + card_h - 10}" font-family="{MONO}" font-size="9" '
+                f'<text x="{x + 22}" y="{y + card_h - 12}" font-family="{MONO}" font-size="9.5" '
                 f'fill="{SLATE}">{esc(topic_text)}</text>'
             )
         parts.append("</a>")

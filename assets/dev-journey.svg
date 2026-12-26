@@ -1,39 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-label="Wide development timeline from repository creation dates"><defs>
-<pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#39c5ff" opacity="0.16"/></pattern>
-<linearGradient id="fillblue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6feb" stop-opacity="0.55"/><stop offset="100%" stop-color="#1f6feb" stop-opacity="0.02"/></linearGradient>
-</defs><style><![CDATA[@keyframes telemetryPulse{0%,100%{opacity:.42}50%{opacity:.9}}@keyframes telemetryDash{to{stroke-dashoffset:-240}}@keyframes telemetryScan{0%{transform:translateX(-8px);opacity:0}12%{opacity:.18}88%{opacity:.18}100%{transform:translateX(1108px);opacity:0}}@keyframes telemetryDraw{to{stroke-dashoffset:0}}.telemetry-frame{stroke-dasharray:18 12;animation:telemetryDash 18s linear infinite,telemetryPulse 5s ease-in-out infinite}.telemetry-scan{animation:telemetryScan 9s ease-in-out infinite;pointer-events:none}.telemetry-value{animation:telemetryPulse 4.8s ease-in-out infinite}.telemetry-trend{stroke-dasharray:900;stroke-dashoffset:900;animation:telemetryDraw 3.2s ease-out forwards}@media(prefers-reduced-motion:reduce){.telemetry-frame,.telemetry-scan,.telemetry-value,.telemetry-trend{animation:none!important;stroke-dashoffset:0}}]]></style><rect width="1100" height="300" fill="#080b12"/><rect width="1100" height="300" fill="url(#halftone)"/><rect class="telemetry-frame" x="1" y="1" width="1098" height="298" fill="none" stroke="#39c5ff" stroke-opacity="0.4" stroke-width="1.5"/>
-<text x="28" y="40" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="32" fill="#e6f1ff">DEVELOPER JOURNEY</text>
-<text x="28" y="62" font-family="'Courier New', Courier, monospace" font-size="12" letter-spacing="1" fill="#39c5ff">REPOSITORY CREATION MILESTONES &#183; NO INVENTED FIRST COMMITS</text>
-<line x1="150" y1="158" x2="950" y2="158" stroke="#1f6feb" stroke-width="2"/>
-<circle cx="150" cy="158" r="7" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
-<text x="150" y="126" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="15" fill="#39c5ff">2025</text>
-<text x="150" y="202" text-anchor="middle" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="22" fill="#e6f1ff">PHP-Collection-Frame</text>
-<text x="150" y="228" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="13" fill="#4f5d95">PHP</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 346" width="1100" height="346" role="img" aria-label="Development timeline from repository creation dates"><defs>
+<linearGradient id="fillblue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#58a6ff" stop-opacity="0.22"/><stop offset="100%" stop-color="#58a6ff" stop-opacity="0.02"/></linearGradient>
+</defs><style><![CDATA[@keyframes telemetryPulse{0%,100%{opacity:.55}50%{opacity:1}}@keyframes telemetryDraw{to{stroke-dashoffset:0}}.telemetry-value{animation:telemetryPulse 4.8s ease-in-out infinite}.telemetry-trend{stroke-dasharray:900;stroke-dashoffset:900;animation:telemetryDraw 3.2s ease-out forwards}@media(prefers-reduced-motion:reduce){.telemetry-value,.telemetry-trend{animation:none!important;stroke-dashoffset:0}}]]></style><rect width="1100" height="346" rx="18" fill="#0b0e14"/><rect x=".5" y=".5" width="1099" height="345" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+<text x="28" y="42" font-family="'Arial Narrow','Roboto Condensed','Helvetica Neue',Impact,sans-serif" font-size="30" fill="#f2f4f8">Developer journey</text>
+<text x="28" y="66" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="10" letter-spacing="1" fill="#6f7889">Repository creation milestones &#183; no invented first commits</text>
 
-<circle cx="310" cy="158" r="7" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
-<text x="310" y="126" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="15" fill="#39c5ff">2025</text>
-<text x="310" y="236" text-anchor="middle" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="22" fill="#e6f1ff">Muhammad-Raihan-Izzu</text>
-<text x="310" y="262" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="13" fill="#4f5d95">PHP</text>
+<line x1="28" y1="104" x2="1072" y2="104" stroke="#ffffff" stroke-opacity=".06"/>
+<text x="28" y="124" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="12" fill="#84c8ff">2025</text>
+<text x="96" y="124" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15" fill="#f2f4f8">PHP-Collection-Framework</text>
+<text x="1072" y="124" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#4f5d95">PHP</text>
 
-<circle cx="470" cy="158" r="7" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
-<text x="470" y="126" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="15" fill="#39c5ff">2026</text>
-<text x="470" y="202" text-anchor="middle" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="22" fill="#e6f1ff">Tugas-Sistem-Mikroko</text>
-<text x="470" y="228" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="13" fill="#f34b7d">C++</text>
+<line x1="28" y1="140" x2="1072" y2="140" stroke="#ffffff" stroke-opacity=".06"/>
+<text x="28" y="160" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="12" fill="#84c8ff">2025</text>
+<text x="96" y="160" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15" fill="#f2f4f8">Muhammad-Raihan-Izzuddin-Ismadi_H1H024056_ResponsiP…</text>
+<text x="1072" y="160" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#4f5d95">PHP</text>
 
-<circle cx="630" cy="158" r="7" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
-<text x="630" y="126" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="15" fill="#39c5ff">2026</text>
-<text x="630" y="236" text-anchor="middle" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="22" fill="#e6f1ff">H1H024056_Praktikum-</text>
-<text x="630" y="262" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="13" fill="#f34b7d">C++</text>
+<line x1="28" y1="176" x2="1072" y2="176" stroke="#ffffff" stroke-opacity=".06"/>
+<text x="28" y="196" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="12" fill="#84c8ff">2026</text>
+<text x="96" y="196" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15" fill="#f2f4f8">Tugas-Sistem-Mikrokontroler</text>
+<text x="1072" y="196" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#f34b7d">C++</text>
 
-<circle cx="790" cy="158" r="7" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
-<text x="790" y="126" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="15" fill="#39c5ff">2026</text>
-<text x="790" y="202" text-anchor="middle" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="22" fill="#e6f1ff">Tugas-Sistem-Mikroko</text>
-<text x="790" y="228" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="13" fill="#1f6feb">—</text>
+<line x1="28" y1="212" x2="1072" y2="212" stroke="#ffffff" stroke-opacity=".06"/>
+<text x="28" y="232" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="12" fill="#84c8ff">2026</text>
+<text x="96" y="232" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15" fill="#f2f4f8">H1H024056_Praktikum-Sistem-Mikrokontroler</text>
+<text x="1072" y="232" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#f34b7d">C++</text>
 
-<circle cx="950" cy="158" r="7" fill="#080b12" stroke="#39c5ff" stroke-width="3"/>
-<text x="950" y="126" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="15" fill="#39c5ff">2026</text>
-<text x="950" y="236" text-anchor="middle" font-family="Impact, 'Bahnschrift Condensed', 'Arial Narrow Bold', sans-serif" font-size="22" fill="#e6f1ff">Sistem-Parkir-Otomat</text>
-<text x="950" y="262" text-anchor="middle" font-family="'Courier New', Courier, monospace" font-size="13" fill="#f34b7d">C++</text>
+<line x1="28" y1="248" x2="1072" y2="248" stroke="#ffffff" stroke-opacity=".06"/>
+<text x="28" y="268" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="12" fill="#84c8ff">2026</text>
+<text x="96" y="268" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15" fill="#f2f4f8">Tugas-Sistem-Mikrokontroller</text>
+<text x="1072" y="268" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#6f7889">—</text>
 
-<text x="28" y="286" font-family="'Courier New', Courier, monospace" font-size="11" fill="#8b949e">SNAPSHOT Dec 26 2026 05:13 UTC &#183; SOURCE: REST CREATED_AT</text>
-<rect class="telemetry-scan" x="0" y="0" width="3" height="300" fill="#39c5ff" opacity="0.12"/></svg>
+<line x1="28" y1="284" x2="1072" y2="284" stroke="#ffffff" stroke-opacity=".06"/>
+<text x="28" y="304" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="12" fill="#84c8ff">2026</text>
+<text x="96" y="304" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="15" fill="#f2f4f8">Sistem-Parkir-Otomatis-Tugas-Laporan-Sistem-Mikroko…</text>
+<text x="1072" y="304" text-anchor="end" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="11" fill="#f34b7d">C++</text>
+
+<text x="28" y="332" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="10" fill="#6f7889">Snapshot Dec 26 2026 05:13 UTC &#183; source: REST created_at</text>
+</svg>

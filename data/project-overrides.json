@@ -1,7 +1,10 @@
 {
   "schema_version": 1,
-  "policy": "Optional manual curation for the automatic project catalog. Repositories not listed here are discovered and classified automatically. Setting featured pins a repository to the front of the catalog (curated order). category must be one of the ten documented categories; description only overrides the GitHub description when explicitly curated here. The manual Project Spotlight section in README.md remains separate and is never overwritten.",
+  "policy": "Optional manual curation for the automatic project catalog. Repositories not listed here are discovered and classified automatically. Setting featured pins a repository to the front of the catalog (curated order). Names in exclude stay out of the public catalog (for example temporary test repositories). category must be one of the ten documented categories; description only overrides the GitHub description when explicitly curated here. The manual Project Spotlight section in README.md remains separate and is never overwritten.",
   "featured": [],
+  "exclude": [
+    "profile-auto-discovery-canary"
+  ],
   "overrides": {
     "profile-auto-discovery-canary": {
       "category": "Other Projects",

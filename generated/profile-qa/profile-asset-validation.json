@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
   "status": "PASS",
-  "readme_local_images_checked": 17,
+  "readme_local_images_checked": 16,
   "checked_images": [
     {
       "path": "assets/profile-cover.svg",
-      "size_bytes": 2783,
+      "size_bytes": 2805,
       "status": "PASS",
       "format": "SVG"
     },
     {
       "path": "assets/legends/554-ssgss-vegito.gif",
-      "size_bytes": 1664879,
+      "size_bytes": 1385980,
       "status": "PASS",
       "dimensions": [
         1152,
@@ -22,7 +22,7 @@
     },
     {
       "path": "assets/legends/508-gogeta.gif",
-      "size_bytes": 1231200,
+      "size_bytes": 1091587,
       "status": "PASS",
       "dimensions": [
         640,
@@ -33,7 +33,7 @@
     },
     {
       "path": "assets/legends/495-lss-broly.gif",
-      "size_bytes": 1304223,
+      "size_bytes": 1226475,
       "status": "PASS",
       "dimensions": [
         640,
@@ -44,7 +44,7 @@
     },
     {
       "path": "assets/legends/735-ssj3-goku-ssj2-vegeta.gif",
-      "size_bytes": 2014502,
+      "size_bytes": 2030219,
       "status": "PASS",
       "dimensions": [
         640,
@@ -55,7 +55,7 @@
     },
     {
       "path": "assets/legends/680-ssj-goku.gif",
-      "size_bytes": 1033898,
+      "size_bytes": 1005685,
       "status": "PASS",
       "dimensions": [
         640,
@@ -66,7 +66,7 @@
     },
     {
       "path": "assets/legends/730-broly-fury.gif",
-      "size_bytes": 1685951,
+      "size_bytes": 1745130,
       "status": "PASS",
       "dimensions": [
         640,
@@ -77,7 +77,7 @@
     },
     {
       "path": "assets/legends/751-ssj4-goku-vegeta.gif",
-      "size_bytes": 1212198,
+      "size_bytes": 1145843,
       "status": "PASS",
       "dimensions": [
         640,
@@ -88,7 +88,7 @@
     },
     {
       "path": "assets/legends/726-goku-black-rose.gif",
-      "size_bytes": 1259035,
+      "size_bytes": 1243445,
       "status": "PASS",
       "dimensions": [
         640,
@@ -99,7 +99,7 @@
     },
     {
       "path": "assets/legends/717-super-vegito.gif",
-      "size_bytes": 897025,
+      "size_bytes": 829687,
       "status": "PASS",
       "dimensions": [
         640,
@@ -109,19 +109,8 @@
       "frames": 18
     },
     {
-      "path": "assets/prototypes/broly/preview/broly-web-showcase.gif",
-      "size_bytes": 2885886,
-      "status": "PASS",
-      "dimensions": [
-        960,
-        720
-      ],
-      "format": "GIF",
-      "frames": 24
-    },
-    {
       "path": "assets/dev-status.svg",
-      "size_bytes": 4076,
+      "size_bytes": 3623,
       "status": "PASS",
       "format": "SVG"
     },
@@ -133,25 +122,25 @@
     },
     {
       "path": "assets/project-catalog.svg",
-      "size_bytes": 22791,
+      "size_bytes": 22429,
       "status": "PASS",
       "format": "SVG"
     },
     {
       "path": "assets/intel-insights.svg",
-      "size_bytes": 7274,
+      "size_bytes": 7359,
       "status": "PASS",
       "format": "SVG"
     },
     {
       "path": "assets/dev-journey.svg",
-      "size_bytes": 5538,
+      "size_bytes": 4949,
       "status": "PASS",
       "format": "SVG"
     },
     {
       "path": "assets/intel-dashboard-animated.gif",
-      "size_bytes": 518174,
+      "size_bytes": 511234,
       "status": "PASS",
       "dimensions": [
         1200,

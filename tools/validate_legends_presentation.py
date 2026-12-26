@@ -67,7 +67,7 @@ def check_manifest() -> None:
     if "no skeletal rig" not in hero.get("motion_tier", ""):
         fail("manifest must state that the motion is not a skeletal rig")
     badge = data.get("design_system", {}).get("version", "")
-    if not badge.startswith("editorial-v5"):
+    if not badge.startswith(("editorial-v5", "editorial-v6")):
         fail(f"unexpected design system version: {badge!r}")
 
 

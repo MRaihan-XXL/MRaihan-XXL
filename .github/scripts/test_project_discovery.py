@@ -763,6 +763,12 @@ class RenderingAndSortingTests(unittest.TestCase):
         names = [p["name"] for p in first["projects"]]
         self.assertEqual(names, ["alpha", "zeta", "beta"])
 
+    def test_exclude_override_hides_repository(self):
+        repos = [raw_repo("keep", topics=["web"]), raw_repo("temp-canary", topics=["web"])]
+        catalog = build_catalog(repos, overrides={"exclude": ["temp-canary"]})
+        self.assertEqual([p["name"] for p in catalog["projects"]], ["keep"])
+        self.assertEqual(catalog["counts"]["projects"], 1)
+
     def test_featured_override_pins_project_first(self):
         repos = [raw_repo("zeta", topics=["web"]), raw_repo("alpha", topics=["iot", "arduino"])]
         overrides = {"featured": ["zeta"], "overrides": {"zeta": {"category": "Data & Analytics", "description": "Curated text"}}}
