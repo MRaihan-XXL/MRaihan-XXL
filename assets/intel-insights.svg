@@ -7,9 +7,9 @@
 <rect x="28" y="78" width="520" height="148" rx="12" fill="#11151d" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
 <rect x="29" y="92" width="3" height="120" rx="1.5" fill="#84c8ff"/>
 <text x="46" y="105" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="10" letter-spacing="1" fill="#84c8ff">30 days vs previous 30 da… &#183; GraphQL contribution calendar, UT…</text>
-<text x="46" y="136" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">The last 30 days recorded 464</text><text x="46" y="160" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">contributions, up by 453 from the previous</text><text x="46" y="184" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">30 days (11).</text>
+<text x="46" y="136" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">The last 30 days recorded 465</text><text x="46" y="160" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">contributions, up by 454 from the previous</text><text x="46" y="184" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="18" fill="#f2f4f8">30 days (11).</text>
 <line x1="46" y1="199" x2="530" y2="199" stroke="#2a3a52" stroke-opacity="0.35"/>
-<text x="46" y="216" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="9" fill="#6f7889">contributions_30d=464; prev_30d=11 &#183; Dec 26, 2026</text>
+<text x="46" y="216" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="9" fill="#6f7889">contributions_30d=465; prev_30d=11 &#183; Dec 26, 2026</text>
 
 <rect x="560" y="78" width="520" height="148" rx="12" fill="#11151d" stroke="#ffffff" stroke-opacity=".08" stroke-width="1"/>
 <rect x="561" y="92" width="3" height="120" rx="1.5" fill="#84c8ff"/>
