@@ -2,7 +2,7 @@
   "light": {
     "contributions": 815,
     "contributions_30d": 465,
-    "contributions_90d": 660,
+    "contributions_90d": 652,
     "contributions_365d": 815,
     "prev_30d": 11,
     "delta_30d": 4127.3,
@@ -15,10 +15,6 @@
       "contributions": 331
     },
     "daily_90d": [
-      {
-        "date": "2026-09-28",
-        "count": 8
-      },
       {
         "date": "2026-09-29",
         "count": 16
@@ -374,6 +370,10 @@
       {
         "date": "2026-12-26",
         "count": 3
+      },
+      {
+        "date": "2026-12-27",
+        "count": 0
       }
     ],
     "last_push": {
@@ -782,34 +782,6 @@
     "repos_error": null,
     "days": [
       {
-        "date": "2025-12-21",
-        "count": 0
-      },
-      {
-        "date": "2025-12-22",
-        "count": 0
-      },
-      {
-        "date": "2025-12-23",
-        "count": 0
-      },
-      {
-        "date": "2025-12-24",
-        "count": 0
-      },
-      {
-        "date": "2025-12-25",
-        "count": 0
-      },
-      {
-        "date": "2025-12-26",
-        "count": 0
-      },
-      {
-        "date": "2025-12-27",
-        "count": 0
-      },
-      {
         "date": "2025-12-28",
         "count": 0
       },
@@ -2264,6 +2236,10 @@
       {
         "date": "2026-12-26",
         "count": 3
+      },
+      {
+        "date": "2026-12-27",
+        "count": 0
       }
     ]
   },
@@ -2320,7 +2296,7 @@
   "freshness": {
     "repositories": {
       "status": "ok",
-      "updated_at": "2026-12-26T11:57:50Z",
+      "updated_at": "2026-12-27T00:33:50Z",
       "error": null
     },
     "heavy": {
@@ -2330,34 +2306,6 @@
   },
   "cache": {
     "days": [
-      {
-        "date": "2025-12-21",
-        "count": 0
-      },
-      {
-        "date": "2025-12-22",
-        "count": 0
-      },
-      {
-        "date": "2025-12-23",
-        "count": 0
-      },
-      {
-        "date": "2025-12-24",
-        "count": 0
-      },
-      {
-        "date": "2025-12-25",
-        "count": 0
-      },
-      {
-        "date": "2025-12-26",
-        "count": 0
-      },
-      {
-        "date": "2025-12-27",
-        "count": 0
-      },
       {
         "date": "2025-12-28",
         "count": 0
@@ -3813,6 +3761,10 @@
       {
         "date": "2026-12-26",
         "count": 3
+      },
+      {
+        "date": "2026-12-27",
+        "count": 0
       }
     ],
     "repos": [
@@ -4179,7 +4131,7 @@
       "period": "30 days vs previous 30 days",
       "method": "GraphQL contribution calendar, UTC, 30-day windows",
       "metric": "contributions_30d=465; prev_30d=11",
-      "timestamp": "2026-12-26T11:57:50Z",
+      "timestamp": "2026-12-27T00:33:50Z",
       "status": "available"
     },
     {
@@ -4187,7 +4139,7 @@
       "period": "365 days",
       "method": "Sum of contribution counts grouped by UTC weekday",
       "metric": "busiest_weekday=Thu; count=331",
-      "timestamp": "2026-12-26T11:57:50Z",
+      "timestamp": "2026-12-27T00:33:50Z",
       "status": "available"
     },
     {
@@ -4195,7 +4147,7 @@
       "period": "last daily language refresh",
       "method": "GitHub languages API, byte totals on owned non-fork repositories",
       "metric": "language=JavaScript; share=64%; repos=8",
-      "timestamp": "2026-12-26T11:57:50Z",
+      "timestamp": "2026-12-27T00:33:50Z",
       "status": "available"
     },
     {
@@ -4203,7 +4155,7 @@
       "period": "latest public push",
       "method": "REST repositories list sorted by pushed_at; age in UTC",
       "metric": "repo=all-in-one; pushed_at=2026-12-26T09:43:17Z",
-      "timestamp": "2026-12-26T11:57:50Z",
+      "timestamp": "2026-12-27T00:33:50Z",
       "status": "available"
     },
     {
@@ -4211,11 +4163,11 @@
       "period": "365 days",
       "method": "GraphQL contribution calendar, UTC",
       "metric": "active_days_365=78",
-      "timestamp": "2026-12-26T11:57:50Z",
+      "timestamp": "2026-12-27T00:33:50Z",
       "status": "available"
     }
   ],
-  "generated_at": "2026-12-26T11:57:50Z",
-  "last_success_at": "2026-12-26T11:57:50Z",
+  "generated_at": "2026-12-27T00:33:50Z",
+  "last_success_at": "2026-12-27T00:33:50Z",
   "status": "ok"
 }
