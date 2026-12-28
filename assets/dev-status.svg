@@ -11,7 +11,7 @@
 <g>
 <rect x="28" y="200" width="330" height="96" fill="#11151d" stroke="#2a3a52" stroke-width="1.5"/>
 <text x="44" y="226" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="13" letter-spacing="1" fill="#6f7889">CURRENT STREAK</text>
-<text x="44" y="276" font-family="'Arial Narrow','Roboto Condensed','Helvetica Neue',Impact,sans-serif" class="telemetry-value" font-size="42" fill="#84c8ff">15d</text>
+<text x="44" y="276" font-family="'Arial Narrow','Roboto Condensed','Helvetica Neue',Impact,sans-serif" class="telemetry-value" font-size="42" fill="#84c8ff">0d</text>
 </g>
 <g>
 <rect x="386" y="200" width="330" height="96" fill="#11151d" stroke="#2a3a52" stroke-width="1.5"/>
@@ -23,5 +23,5 @@
 <text x="760" y="226" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="13" letter-spacing="1" fill="#6f7889">LAST PUSH (UTC)</text>
 <text x="760" y="276" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="24" fill="#f2f4f8">Dec 27, 2026</text>
 </g>
-<text x="28" y="318" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="12" fill="#6f7889">SNAPSHOT Dec 27 2026 13:49 UTC &#183; REST + GRAPHQL &#183; PUBLIC DATA ONLY</text>
+<text x="28" y="318" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace" font-size="12" fill="#6f7889">SNAPSHOT Dec 28 2026 02:23 UTC &#183; REST + GRAPHQL &#183; PUBLIC DATA ONLY</text>
 </svg>
