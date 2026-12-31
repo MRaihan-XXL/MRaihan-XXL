@@ -379,7 +379,7 @@
     "last_push": {
       "repo": "all-in-one",
       "language": "JavaScript",
-      "pushed_at": "2026-12-30T10:33:42Z",
+      "pushed_at": "2026-12-31T10:33:14Z",
       "age_days": 0,
       "status": "ACTIVE"
     },
@@ -460,7 +460,7 @@
         "open_issues": 1,
         "homepage": "https://mraihan-xxl.github.io/all-in-one/",
         "default_branch": "main",
-        "pushed_at": "2026-12-30T10:33:42Z",
+        "pushed_at": "2026-12-31T10:33:14Z",
         "updated_at": "2026-11-12T11:54:47Z",
         "created_at": "2026-09-28T11:27:54Z"
       },
@@ -2260,8 +2260,8 @@
     ]
   },
   "heavy": {
-    "fetched_at": "2026-12-30T12:58:01Z",
-    "prs_opened_30d": 38,
+    "fetched_at": "2026-12-31T15:48:21Z",
+    "prs_opened_30d": 36,
     "prs_merged_30d": 34,
     "issues_opened_30d": 2,
     "issues_closed_30d": 0,
@@ -2312,12 +2312,12 @@
   "freshness": {
     "repositories": {
       "status": "ok",
-      "updated_at": "2026-12-31T00:59:41Z",
+      "updated_at": "2026-12-31T15:48:23Z",
       "error": null
     },
     "heavy": {
-      "last_attempt_at": "2026-12-30T12:58:01Z",
-      "last_success_at": "2026-12-30T12:58:01Z"
+      "last_attempt_at": "2026-12-31T15:48:21Z",
+      "last_success_at": "2026-12-31T15:48:21Z"
     }
   },
   "cache": {
@@ -3836,7 +3836,7 @@
         "open_issues": 1,
         "homepage": "https://mraihan-xxl.github.io/all-in-one/",
         "default_branch": "main",
-        "pushed_at": "2026-12-30T10:33:42Z",
+        "pushed_at": "2026-12-31T10:33:14Z",
         "updated_at": "2026-11-12T11:54:47Z",
         "created_at": "2026-09-28T11:27:54Z"
       },
@@ -4155,7 +4155,7 @@
       }
     ],
     "repos_owned": 17,
-    "heavy_attempt_at": "2026-12-30T12:58:01Z"
+    "heavy_attempt_at": "2026-12-31T15:48:21Z"
   },
   "insights": [
     {
@@ -4163,7 +4163,7 @@
       "period": "30 days vs previous 30 days",
       "method": "GraphQL contribution calendar, UTC, 30-day windows",
       "metric": "contributions_30d=457; prev_30d=19",
-      "timestamp": "2026-12-31T00:59:41Z",
+      "timestamp": "2026-12-31T15:48:23Z",
       "status": "available"
     },
     {
@@ -4171,7 +4171,7 @@
       "period": "365 days",
       "method": "Sum of contribution counts grouped by UTC weekday",
       "metric": "busiest_weekday=Thu; count=331",
-      "timestamp": "2026-12-31T00:59:41Z",
+      "timestamp": "2026-12-31T15:48:23Z",
       "status": "available"
     },
     {
@@ -4179,15 +4179,15 @@
       "period": "last daily language refresh",
       "method": "GitHub languages API, byte totals on owned non-fork repositories",
       "metric": "language=JavaScript; share=64%; repos=8",
-      "timestamp": "2026-12-31T00:59:41Z",
+      "timestamp": "2026-12-31T15:48:23Z",
       "status": "available"
     },
     {
       "text": "Most recently pushed repository: all-in-one (JavaScript), 0 days ago at the snapshot time.",
       "period": "latest public push",
       "method": "REST repositories list sorted by pushed_at; age in UTC",
-      "metric": "repo=all-in-one; pushed_at=2026-12-30T10:33:42Z",
-      "timestamp": "2026-12-31T00:59:41Z",
+      "metric": "repo=all-in-one; pushed_at=2026-12-31T10:33:14Z",
+      "timestamp": "2026-12-31T15:48:23Z",
       "status": "available"
     },
     {
@@ -4195,11 +4195,11 @@
       "period": "365 days",
       "method": "GraphQL contribution calendar, UTC",
       "metric": "active_days_365=78",
-      "timestamp": "2026-12-31T00:59:41Z",
+      "timestamp": "2026-12-31T15:48:23Z",
       "status": "available"
     }
   ],
-  "generated_at": "2026-12-31T00:59:41Z",
-  "last_success_at": "2026-12-31T00:59:41Z",
+  "generated_at": "2026-12-31T15:48:23Z",
+  "last_success_at": "2026-12-31T15:48:23Z",
   "status": "ok"
 }
